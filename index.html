@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sem 3 Marketing Notes for Sanskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;
+--desk:#d9e7f6;--paper:#fbfdff;--grid:#e1ebf7;
+--ink:#1d2939;--mut:#62738a;--line:#d2dfee;
+--pink:#d3e7ff;--pinkk:#1d5fc0;--lav:#dde4ff;--lavk:#4053c4;
+--mint:#c9f2dc;--mintk:#1d7448;--yel:#fff2b3;--hl:#fff07a;
+--red:#c4271a;--cell:#edf3fb;--cov:#cbd8ff;--blue:#2a4fd6;
+--hand:"Patrick Hand","Comic Sans MS",cursive;--bubble:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:17px/1.65 var(--sys);overflow-x:clip;padding:10px 8px 24px}
+.ipad{max-width:820px;margin:0 auto;background:var(--paper);border:7px solid #1d2939;border-radius:28px;overflow:hidden;box-shadow:0 14px 40px #7ea4d44d}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper);font:600 16px var(--sys)}
+.toolbar .back{color:var(--pinkk)}.toolbar .ttl{flex:1;text-align:center;color:var(--mut);font-size:14px}.toolbar .ic{color:var(--pinkk);letter-spacing:6px}
+.page{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:18px 14px 26px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.2}
+.title{position:relative;text-align:center;margin:6px 0 4px}
+.title h1{display:inline-block;font:600 clamp(28px,7vw,40px)/1.1 var(--bubble);padding:4px 16px;background:linear-gradient(transparent 55%,var(--lav) 55%);border-radius:6px}
+.tape{position:absolute;top:-14px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,#a9cdf7cc 0 8px,#d8e9fccc 8px 16px);border-radius:3px}
+.for{text-align:center;font:22px var(--hand);color:var(--pinkk);margin:2px 0}
+.hint{text-align:center;font:19px/1.35 var(--hand);color:var(--mut);margin:0 0 12px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+button{font:600 16px var(--sys);min-height:48px;padding:0 12px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.topics button{box-shadow:3px 3px 0 var(--ink);font-size:15px;padding:0 6px;white-space:nowrap}
+.topics button[aria-current=page]{background:var(--pink);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px;background:var(--cell);border:2px solid var(--ink);border-radius:16px;padding:4px}
+.mode button{min-height:46px;border:none;border-radius:12px;background:transparent;font-size:15px;padding:0 4px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.qrow{margin:18px 0 10px}
+label{font:20px var(--hand);display:block;margin-bottom:2px;color:var(--mut)}
+select{width:100%;font:600 16px var(--sys);padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);min-height:50px}
+details.how{background:var(--yel);border-radius:4px 14px 14px 14px;padding:10px 14px;margin-bottom:16px;box-shadow:2px 3px 0 #e8d58a}
+details.how summary{font:21px var(--hand);cursor:pointer;min-height:30px}
+details.how ol{margin:6px 0 0;padding-left:22px}details.how li{margin:4px 0}
+.stepno{font:19px var(--hand);color:var(--mut)}
+h2#st{display:inline-block;font:600 21px/1.25 var(--bubble);margin:2px 0 12px;padding:6px 14px;background:var(--pink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+.stage{border:2px solid var(--ink);border-radius:18px;padding:12px 8px;overflow-x:auto;background:var(--paper);-webkit-overflow-scrolling:touch}
+.blk{border-radius:14px;padding:12px 14px;margin-top:14px;background:var(--paper);border:2px solid var(--lav);position:relative}
+.blk .lab{display:inline-block;font:20px/1 var(--hand);padding:4px 10px 3px;border-radius:999px;background:var(--lav);color:var(--lavk);margin-bottom:6px}
+.blk p{margin:0}
+.blk b,.sec b,.ans b{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
+.blk.why{background:var(--yel);border:none;border-radius:3px;transform:rotate(-.6deg);box-shadow:3px 4px 0 #e8d58a}
+.blk.why .lab{background:none;color:var(--ink);padding-left:0}
+.blk.exam{background:var(--pink);border:2px dashed var(--pinkk)}
+.blk.exam .lab{background:var(--paper);color:var(--pinkk)}
+.blk.exam p{font-weight:600}
+table.m{border-collapse:separate;border-spacing:4px;margin:0 auto;font-variant-numeric:tabular-nums;font-size:18px}
+table.m th{font:700 15px var(--sys);color:var(--mut);padding:4px 6px;text-align:center;white-space:nowrap}
+table.m td{background:var(--cell);border-radius:9px;text-align:center;padding:9px 7px;min-width:42px;font-weight:700;position:relative;white-space:nowrap}
+table.m.tight{border-spacing:3px;font-size:16px}table.m.tight td{min-width:32px;padding:8px 4px}table.m.tight th{padding:4px 2px}
+table.m td.cov{background:var(--cov)}
+table.m td.hl{background:var(--mint);color:var(--mintk);animation:pop .4s}
+table.m td.box{outline:3px solid var(--ink);outline-offset:-3px;background:var(--mint);color:var(--mintk)}
+table.m td.dim{opacity:.28}
+table.m td.side{background:none;color:var(--mut);font-size:15px}
+table.m td small{display:block;font-size:12px;font-weight:600;color:var(--mut);text-align:left;line-height:1}
+table.m td .al{display:block;font-size:19px;line-height:1.2}
+table.m td .dl{display:block;font-size:14px;line-height:1.2;color:var(--mut)}
+table.m td .dl.n{color:var(--red)}
+table.m td .sg{position:absolute;top:1px;right:4px;font-size:15px;color:var(--red);font-weight:800}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.big{font:600 24px var(--bubble);text-align:center;margin:10px 0 2px}
+.lp{font:600 19px/1.7 var(--sys);padding:6px 10px}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+svg text{font-family:var(--sys);fill:currentColor}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr .9s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{animation:fd .5s both}@keyframes fd{from{opacity:0}to{opacity:1}}
+.strip{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:4px 0}
+.strip div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#2b2233;border-right:2px solid var(--paper);text-align:center}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.mk{position:relative;height:30px;margin-bottom:6px}
+.mk span{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 8px;font-weight:700;font-size:15px}
+.gr{display:flex;align-items:center;gap:8px;margin:6px 0}
+.gr b{width:78px;flex:none;font-size:14px}
+.gr .tr{position:relative;flex:1;height:24px;background:var(--cell);border-radius:6px}
+.gr .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px;justify-content:center}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+/* basics */
+.sec{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;margin-top:18px;position:relative}
+.sec p{margin:8px 0}
+.tag{display:inline-block;font:600 18px/1.2 var(--bubble);padding:5px 12px;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);margin:-30px 0 6px -4px;position:relative;top:-2px}
+.tag.pink{background:var(--pink)}.tag.lav{background:var(--lav)}.tag.mint{background:var(--mint)}.tag.yel{background:var(--yel)}.tag.red{background:#ffd2cc}
+.sec.tip{background:var(--mint);border-style:dashed}
+.doodle{margin:10px auto 0;max-width:340px;color:var(--ink)}
+.cap{text-align:center;font:19px/1.3 var(--hand);color:var(--mut)}
+dl.words{margin:6px 0 0;display:grid;gap:8px}
+dl.words dt{font:600 17px var(--bubble);color:var(--lavk)}
+dl.words dd{margin:0 0 0 0;padding-left:12px;border-left:3px solid var(--lav)}
+ol.recipe{margin:6px 0 0;padding:0;list-style:none;counter-reset:r}
+ol.recipe li{counter-increment:r;position:relative;padding:6px 0 6px 40px;margin:4px 0}
+ol.recipe li::before{content:counter(r);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);font:600 16px/26px var(--bubble);text-align:center}
+ul.oops{margin:6px 0 0;padding-left:0;list-style:none}
+ul.oops li{padding:4px 0 4px 28px;position:relative}
+ul.oops li::before{content:"✗";position:absolute;left:4px;color:var(--red);font-weight:800}
+ul.oops.plain li::before{content:"•";color:var(--pinkk)}
+.stages{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:6px}
+.stages>div:not(.arrow){background:var(--cell);border-radius:12px;padding:10px;font-size:15px}
+.stages .arrow{font:700 24px var(--bubble);color:var(--pinkk)}
+@media(max-width:480px){.stages{grid-template-columns:1fr}.stages .arrow{transform:rotate(90deg);text-align:center}}
+table.mini{margin:8px auto;font-size:16px}table.cmp td{white-space:normal;text-align:left;font-weight:500;font-size:14px;min-width:0}
+.strip.mini div{font-size:13px}
+.memory{background:var(--yel);border-radius:3px;padding:10px 12px;font:20px/1.35 var(--hand);transform:rotate(.5deg)}
+.formula{font:600 19px/1.8 var(--sys);text-align:center;background:var(--lav);border-radius:14px;padding:10px;margin:8px 0}
+/* practice */
+.pintro{margin:16px 0 6px;font:20px/1.35 var(--hand);color:var(--mut);text-align:center}
+.pcard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;margin-top:16px;box-shadow:4px 4px 0 var(--lav)}
+.pcard h3{font:600 19px/1.3 var(--bubble);margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pcard .id{background:var(--pink);border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-size:16px}
+.pcard p{margin:6px 0}
+.tw{overflow-x:auto;margin:8px 0}
+table.pq{font-size:16px;margin:0}table.pq td{min-width:34px;padding:7px 6px}table.pq th{font-size:14px}
+.pbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pbtn button{flex:1;min-width:140px}
+.pbtn button.show{background:var(--ink);color:var(--paper)}
+.ans{background:var(--mint);border:2px dashed var(--mintk);border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:600}
+.ans .lab{display:block;font:20px var(--hand);color:var(--mintk);margin-bottom:2px}
+.links{margin-top:28px;border-top:2px dashed var(--line);padding-top:14px;font-size:15px;color:var(--mut)}
+.links a{color:var(--pinkk)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));background:#fbfdffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid var(--ink);border-radius:22px;padding:8px 10px 10px;z-index:5;box-shadow:0 8px 24px #7ea4d455}
+.bar .in{display:flex;gap:8px;align-items:center}
+.bar button{flex:1;min-height:52px;font-size:18px;border-radius:14px}
+.bar button.next{background:var(--ink);color:var(--paper)}
+.bar .cnt{flex:none;font:20px var(--hand);color:var(--mut);min-width:54px;text-align:center}
+.prog{height:6px;background:var(--cell);border-radius:6px;overflow:hidden;margin:0 4px 8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pinkk),var(--lavk));transition:width .25s}
+body.nobar{padding-bottom:24px}body.nobar .bar{display:none}
+
+@media(min-width:900px){
+ body{padding:18px 24px 24px}
+ .ipad{max-width:1240px}
+ .page{padding:22px 28px 30px}
+ .wrap{max-width:none}
+ .topics{grid-template-columns:repeat(5,1fr)}
+ .mode{max-width:640px;margin-left:auto;margin-right:auto}
+ .lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+ .lside{position:sticky;top:10px}
+ .lside .blk:first-child{margin-top:28px}
+ h2#st{font-size:24px}
+ .stage{padding:20px 14px}
+ .stage table.m{font-size:22px}.stage table.m td{min-width:54px;padding:12px 10px}.stage table.m th{font-size:17px}
+ .stage table.m td .al{font-size:22px}.stage table.m td small{font-size:13px}
+ .stage table.m.tight{font-size:18px}.stage table.m.tight td{min-width:40px;padding:10px 6px}
+ .stage svg{max-width:560px;max-height:56vh}
+ .title{margin:0}.title h1{font-size:30px}.tape{top:-10px;height:18px}
+ .for{display:inline-block;font-size:20px;margin:0 10px 0 0}.hint{display:inline-block;font-size:18px;margin:0}
+ .meta{text-align:center;margin:0 0 10px}
+ .page{padding-top:14px}
+ .mode{margin-top:10px}.mode button{min-height:40px}
+ .topics button{min-height:44px}
+ .qrow{margin:12px 0 8px}details.how{margin-bottom:10px}
+ .bar{position:static;transform:none;width:auto;margin-top:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ body .bar{display:block}
+ .bgrid,.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.blk.why,.memory{transform:none}}
+
+a{color:var(--pinkk)}
+.toolbar a.back{text-decoration:none}
+.snav{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:-4px -2px 10px;scrollbar-width:thin}
+.snav a{flex:none;text-decoration:none;color:var(--ink);font:600 14px var(--sys);border:2px solid var(--ink);border-radius:999px;padding:7px 12px;background:var(--paper);min-height:40px;display:flex;align-items:center}
+.snav a.on{background:var(--ink);color:var(--paper)}
+.view{margin-top:6px}
+.utabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 10px;scrollbar-width:thin;scroll-margin-top:8px}
+.utabs button{flex:none;max-width:220px;text-align:left;white-space:normal;line-height:1.25;padding:8px 12px;font-size:14px;box-shadow:3px 3px 0 var(--ink);min-height:56px}
+.utabs button small{display:block;font:17px var(--hand);color:var(--pinkk)}
+.utabs button[aria-current=page]{background:var(--pink)}
+h2.uh{font:600 26px/1.2 var(--bubble);margin:12px 0 6px;padding:10px 14px;background:var(--pink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+h2.uh span{display:block;font:20px var(--hand);color:var(--pinkk)}
+.notes{font-size:17px}
+.notes h3{display:inline-block;font:600 20px/1.3 var(--bubble);margin:26px 0 6px;padding:4px 12px;background:var(--lav);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);scroll-margin-top:12px}
+.notes h3.flash{animation:flash 2s}
+@keyframes flash{0%,40%{background:var(--hl)}100%{background:var(--lav)}}
+.notes h4{font:600 18px var(--bubble);margin:16px 0 4px;color:var(--pinkk)}
+.notes p{margin:8px 0}
+.notes strong,.ans strong,.qtext strong,.sec strong{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
+.notes ul,.notes ol,.ans ul,.ans ol{padding-left:24px;margin:6px 0}
+.notes li,.ans li{margin:4px 0}
+.notes ul li::marker,.ans ul li::marker{color:var(--pinkk)}
+.notes blockquote{margin:12px 0;background:var(--yel);border-radius:3px;padding:10px 14px;transform:rotate(-.4deg);box-shadow:3px 4px 0 #e8d58a}
+.notes blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table.nt{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+table.nt th{background:var(--lav);text-align:left;padding:8px 10px;font:600 15px var(--bubble);border-bottom:2px solid var(--ink)}
+table.nt td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;min-width:110px}
+table.nt tr:nth-child(even) td{background:var(--cell)}
+figure.diagram{margin:14px 0;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px;overflow-x:auto}
+figure.diagram .dw{min-width:560px}
+figure.diagram svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figure.diagram figcaption{font:18px var(--hand);color:#62738a;text-align:center}
+.star{color:#e0a100;font-size:1.1em}
+.conn{background:var(--cell);border-radius:12px;padding:8px 12px;margin-top:8px}
+.conn summary{cursor:pointer;font:600 16px var(--bubble);min-height:32px;display:flex;align-items:center;gap:6px}
+.conn .cnt{margin-left:auto;font:16px var(--hand);color:var(--mut)}
+.conn .here{font-size:14px;color:var(--mut);margin:4px 0}
+.clinks{display:grid;gap:6px;margin-top:4px}
+.clinks a,.ccol a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px}
+.clinks a span{color:var(--pinkk);font-weight:600}
+.ccol{display:grid;gap:6px;align-content:start}.ccol b{font:600 15px var(--bubble)}
+.ccol a small{display:block;color:var(--mut);font-size:12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.links-sec{margin-top:28px}
+.unav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.unav button{flex:1;max-width:260px}
+.paper{font:600 22px var(--bubble);margin:28px 0 4px;padding:6px 12px;background:var(--yel);border-radius:4px;display:inline-block;transform:rotate(-.6deg)}
+.qtext p{margin:4px 0}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.scard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;box-shadow:5px 5px 0 var(--lav);transition:transform .15s}
+.scard:hover{transform:translate(-2px,-2px)}
+.scard .emo{font-size:34px;line-height:1}
+.scard .nm{font:600 21px/1.2 var(--bubble)}
+.scard .dt{font:19px var(--hand);color:var(--pinkk)}
+.scard .us{display:grid;gap:3px;margin-top:6px;font-size:13.5px;color:var(--mut)}
+.scard .us i{font-style:normal;border-left:3px solid var(--pink);padding-left:8px}
+@media(min-width:900px){.notes{font-size:17.5px}}
+
+/* light theme only, full width */
+:root{color-scheme:light}
+body{padding:0!important;background:var(--paper)}
+.ipad{max-width:none!important;border:none;border-radius:0;box-shadow:none;overflow:visible}
+.page{min-height:100vh}
+@media(min-width:900px){.page{padding:20px 32px 32px!important}}
+
+.nlay{display:block}
+.toc{display:none}
+@media(min-width:1000px){
+ .nlay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+ .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px 6px 10px 2px}
+ .side .utabs{flex-direction:column;overflow:visible;padding-top:4px}
+ .side .utabs button{max-width:none;width:100%}
+ .toc{display:grid;gap:4px;margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+ .toc b{font:19px var(--hand);color:var(--mut)}
+ .toc a{display:block;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;padding:6px 10px;border-radius:8px}
+ .toc a:hover{background:var(--cell)}
+ .notes{max-width:980px}
+ .hgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1500px){.hgrid{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body><div class="ipad">
+<div class="page"><div class="wrap"><nav class="snav" aria-label="Subjects"><a href="index.html" class="on">🏠 All subjects</a><a href="b2b.html" class="">🏭 B2B</a><a href="pbm.html" class="">🏷️ Product &amp; Brand</a><a href="retail.html" class="">🛒 Retail</a><a href="service.html" class="">🛎️ Service</a><a href="rural.html" class="">🌾 Rural</a><a href="imc.html" class="">📣 Integrated</a></nav><div class="title"><span class="tape" aria-hidden="true"></span><h1>Sem 3 Marketing Notes</h1></div>
+<div class="meta"><p class="for">Prepared for Sanskar 💙</p><p class="hint">Exam order: 23 Dec 🏭 → 24 Dec 🏷️ → 26 Dec 🛒 → 28 Dec 🛎️ → 29 Dec 🌾 → 30 Dec 📣</p></div>
+<div class="hgrid"><a class="scard" href="b2b.html"><span class="emo">🏭</span><span class="nm">B2B Marketing</span><span class="dt">304M · exam 23 Dec</span><span class="us"><i>U1: Introduction to B2B marketing and B2B research</i><i>U2: Organisational buying behaviour</i><i>U3: Managing B2B customer relationships</i><i>U4: Segmentation, targeting and positioning in B2B</i><i>U5: B2B marketing mix</i></span></a><a class="scard" href="pbm.html"><span class="emo">🏷️</span><span class="nm">Product &amp; Brand Management</span><span class="dt">305M · exam 24 Dec</span><span class="us"><i>U1: Product planning and development</i><i>U2: Brand nature and importance</i><i>U3: Brand persona</i><i>U4: Building brand equity and loyalty</i><i>U5: Branding strategies</i></span></a><a class="scard" href="retail.html"><span class="emo">🛒</span><span class="nm">Retail Management</span><span class="dt">306M · exam 26 Dec</span><span class="us"><i>U1: Introduction to retailing</i><i>U2: Retail marketing strategies, formats, location, design and merchandising</i><i>U3: Retail administration and planning</i><i>U4: Retail marketing communication and pricing</i><i>U5: CRM and recent trends in retailing</i></span></a><a class="scard" href="service.html"><span class="emo">🛎️</span><span class="nm">Service Marketing</span><span class="dt">307M · exam 28 Dec</span><span class="us"><i>U1: Introduction to services marketing</i><i>U2: Process, people and physical evidence</i><i>U3: Consumer behaviour and service quality</i><i>U4: STP and relationships in services</i><i>U5: New paradigms and applications</i></span></a><a class="scard" href="rural.html"><span class="emo">🌾</span><span class="nm">Rural Marketing</span><span class="dt">308M · exam 29 Dec</span><span class="us"><i>U1: Rural marketing fundamentals</i><i>U2: Rural consumer behaviour, research and STP</i><i>U3: Rural product, pricing, promotion and distribution</i><i>U4: Agricultural marketing and ICT</i><i>U5: BFSI and supporting organisations in rural markets</i></span></a><a class="scard" href="imc.html"><span class="emo">📣</span><span class="nm">Integrated Marketing Communication</span><span class="dt">309M · exam 30 Dec</span><span class="us"><i>U1: Integrated marketing communication</i><i>U2: Advertising I: concepts, design and copywriting</i><i>U3: Advertising II: media planning and media</i><i>U4: Sales promotion and personal selling</i><i>U5: Public relations, publicity, corporate advertising and trends</i></span></a></div>
+<div class="sec" style="margin-top:28px"><span class="tag lav">🔗 How your subjects connect</span>
+<p>Many ideas come up in more than one subject. Learn them once, then see how each subject uses them. Open a topic and tap any link to jump straight to that part of the notes.</p><details class="conn big"><summary>🎯 STP: segmentation, targeting, positioning <span class="cnt">5 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u4-0">Segmenting business markets <small>Unit 4</small></a><a href="b2b.html#u4-1">Requirements for good segments <small>Unit 4</small></a><a href="b2b.html#u4-2">Benefits and limitations of B2B segmentation <small>Unit 4</small></a><a href="b2b.html#u4-3">Targeting strategies <small>Unit 4</small></a></div><div class="ccol"><b>🏷️ Product &amp; Brand Management</b><a href="pbm.html#u2-4">Brand positioning <small>Unit 2</small></a><a href="pbm.html#u5-2">Repositioning, revitalisation and rebranding <small>Unit 5</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u2-0">Retail strategy and market segmentation <small>Unit 2</small></a></div><div class="ccol"><b>🛎️ Service Marketing</b><a href="service.html#u4-0">Bases for segmenting services <small>Unit 4</small></a><a href="service.html#u4-1">Selecting target markets and approaches <small>Unit 4</small></a><a href="service.html#u4-2">Positioning services <small>Unit 4</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u2-6">Segmenting rural markets <small>Unit 2</small></a><a href="rural.html#u2-7">Target marketing and coverage of rural markets <small>Unit 2</small></a><a href="rural.html#u2-8">Positioning in rural markets <small>Unit 2</small></a></div></div></details><details class="conn big"><summary>🧠 Consumer and buyer behaviour <span class="cnt">4 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u2-0">Organisational buying process (the eight buy phases) <small>Unit 2</small></a><a href="b2b.html#u2-2">The buying centre: multiple buying influences <small>Unit 2</small></a><a href="b2b.html#u2-4">Sheth model of industrial buying behaviour <small>Unit 2</small></a><a href="b2b.html#u2-5">OEM buyers and sellers <small>Unit 2</small></a></div><div class="ccol"><b>🏷️ Product &amp; Brand Management</b><a href="pbm.html#u2-0">Buyer personas <small>Unit 2</small></a></div><div class="ccol"><b>🛎️ Service Marketing</b><a href="service.html#u3-0">Consumer and organisational behaviour in services <small>Unit 3</small></a><a href="service.html#u3-9">Complaining behaviour and complaint resolution <small>Unit 3</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u2-3">The rural consumer buying process <small>Unit 2</small></a></div></div></details><details class="conn big"><summary>📦 Product and new product development <span class="cnt">4 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u5-0">Industrial product life cycle and strategies <small>Unit 5</small></a><a href="b2b.html#u5-1">Product strategies for existing and new products <small>Unit 5</small></a></div><div class="ccol"><b>🏷️ Product &amp; Brand Management</b><a href="pbm.html#u1-1">Product mix and product lines <small>Unit 1</small></a><a href="pbm.html#u1-2">Product levels (Kotler&#x27;s five levels) <small>Unit 1</small></a><a href="pbm.html#u1-3">Product life cycle and strategies <small>Unit 1</small></a><a href="pbm.html#u1-4">Product strategy <small>Unit 1</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u3-9">Product mix trends <small>Unit 3</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u2-2">Diffusion of innovation in rural markets <small>Unit 2</small></a></div></div></details><details class="conn big"><summary>🏷️ Branding and brand equity <span class="cnt">4 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u5-2">Branding industrial products <small>Unit 5</small></a></div><div class="ccol"><b>🏷️ Product &amp; Brand Management</b><a href="pbm.html#u2-1">What a brand is <small>Unit 2</small></a><a href="pbm.html#u2-2">Brand elements (Keller&#x27;s criteria) <small>Unit 2</small></a><a href="pbm.html#u2-3">Brand image <small>Unit 2</small></a><a href="pbm.html#u2-4">Brand positioning <small>Unit 2</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u3-1">Branding in rural markets <small>Unit 3</small></a><a href="rural.html#u3-2">The problem of fake brands <small>Unit 3</small></a></div><div class="ccol"><b>📣 Integrated Marketing Communication</b><a href="imc.html#u1-2">Role of IMC in building brand identity, brand equity and customer franchise <small>Unit 1</small></a><a href="imc.html#u1-8">Successful and failed campaigns: Amul, Asian Paints, Bajaj Auto, deodorant brands <small>Unit 1</small></a></div></div></details><details class="conn big"><summary>💰 Pricing <span class="cnt">3 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u5-5">Pricing for business markets <small>Unit 5</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u4-3">Retail pricing <small>Unit 4</small></a><a href="retail.html#u4-4">Pricing strategies, including EDLP <small>Unit 4</small></a><a href="retail.html#u4-5">Price adjustments and discrimination <small>Unit 4</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u3-3">Pricing strategy for rural markets <small>Unit 3</small></a><a href="rural.html#u4-5">Minimum Support Price (MSP) <small>Unit 4</small></a></div></div></details><details class="conn big"><summary>🚚 Distribution and channels <span class="cnt">3 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u2-7">Channel distribution and B2B marketing communication <small>Unit 2</small></a><a href="b2b.html#u5-4">Managing business channels and supply chains <small>Unit 5</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u3-1">Supply chain management in retail <small>Unit 3</small></a><a href="retail.html#u3-8">Omnichannel retailing <small>Unit 3</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u3-8">Modern supply chain approaches <small>Unit 3</small></a><a href="rural.html#u3-9">Syndicated distribution <small>Unit 3</small></a><a href="rural.html#u3-10">Challenges of distribution in rural markets <small>Unit 3</small></a><a href="rural.html#u3-12">The public distribution system (PDS) <small>Unit 3</small></a></div></div></details><details class="conn big"><summary>📣 Promotion and communication <span class="cnt">4 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u2-7">Channel distribution and B2B marketing communication <small>Unit 2</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u4-0">Role of communication in retailing <small>Unit 4</small></a><a href="retail.html#u4-1">Elements and communication tools <small>Unit 4</small></a><a href="retail.html#u4-2">Retail marketing communication process and plan <small>Unit 4</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u3-4">Rural promotion and communication <small>Unit 3</small></a><a href="rural.html#u4-10">Role of social media in agricultural marketing <small>Unit 4</small></a></div><div class="ccol"><b>📣 Integrated Marketing Communication</b><a href="imc.html#u1-3">The communication process <small>Unit 1</small></a><a href="imc.html#u1-5">The promotional mix: tools of IMC <small>Unit 1</small></a><a href="imc.html#u2-0">Definition and history of advertising <small>Unit 2</small></a><a href="imc.html#u2-1">Roles and functions of advertising <small>Unit 2</small></a></div></div></details><details class="conn big"><summary>🤝 Relationships, CRM and loyalty <span class="cnt">4 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u3-0">Why relationships matter in B2B <small>Unit 3</small></a><a href="b2b.html#u3-1">Types of buyer–seller relationships <small>Unit 3</small></a><a href="b2b.html#u3-2">Strategies for building lasting relationships <small>Unit 3</small></a><a href="b2b.html#u3-3">Relationship marketing versus CRM <small>Unit 3</small></a></div><div class="ccol"><b>🏷️ Product &amp; Brand Management</b><a href="pbm.html#u4-1">Brand loyalty <small>Unit 4</small></a><a href="pbm.html#u5-5">Brands as relationship builders: engagement, the 3Bs and the 3Es <small>Unit 5</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u5-0">Relationship marketing and CRM <small>Unit 5</small></a><a href="retail.html#u5-1">The CRM process and strategies <small>Unit 5</small></a><a href="retail.html#u5-2">Components of CRM <small>Unit 5</small></a><a href="retail.html#u5-4">CRM and loyalty programmes <small>Unit 5</small></a></div><div class="ccol"><b>🛎️ Service Marketing</b><a href="service.html#u4-3">Relationship marketing in services <small>Unit 4</small></a><a href="service.html#u4-5">Customer retention and customer lifetime value <small>Unit 4</small></a></div></div></details><details class="conn big"><summary>🔍 Marketing research <span class="cnt">3 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u1-6">Researching B2B markets <small>Unit 1</small></a><a href="b2b.html#u1-7">Demand estimation and sales forecasting <small>Unit 1</small></a><a href="b2b.html#u1-8">The internet and research agencies in B2B research <small>Unit 1</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u3-7">Sales forecasting in retail <small>Unit 3</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u2-4">Rural marketing research: secondary data <small>Unit 2</small></a></div></div></details><details class="conn big"><summary>💻 Digital, technology and trends <span class="cnt">6 subjects</span></summary><div class="cgrid"><div class="ccol"><b>🏭 B2B Marketing</b><a href="b2b.html#u1-8">The internet and research agencies in B2B research <small>Unit 1</small></a><a href="b2b.html#u3-5">Technology-enabled B2B marketing <small>Unit 3</small></a></div><div class="ccol"><b>🏷️ Product &amp; Brand Management</b><a href="pbm.html#u5-9">Digital brand strategy <small>Unit 5</small></a></div><div class="ccol"><b>🛒 Retail Management</b><a href="retail.html#u3-8">Omnichannel retailing <small>Unit 3</small></a><a href="retail.html#u3-9">Product mix trends <small>Unit 3</small></a><a href="retail.html#u4-6">Retail technology: automation, VR and AR, NFC, agentic AI, payments <small>Unit 4</small></a><a href="retail.html#u5-5">Role of technology and IT in retail <small>Unit 5</small></a></div><div class="ccol"><b>🛎️ Service Marketing</b><a href="service.html#u5-1">New service opportunities: work from home, automation and new technologies <small>Unit 5</small></a></div><div class="ccol"><b>🌾 Rural Marketing</b><a href="rural.html#u3-7">Digital intervention in rural markets <small>Unit 3</small></a><a href="rural.html#u4-8">ICT tools in agricultural marketing <small>Unit 4</small></a><a href="rural.html#u4-9">ICT initiatives of NGOs <small>Unit 4</small></a><a href="rural.html#u4-10">Role of social media in agricultural marketing <small>Unit 4</small></a></div><div class="ccol"><b>📣 Integrated Marketing Communication</b><a href="imc.html#u3-8">Internet advertising <small>Unit 3</small></a><a href="imc.html#u5-6">The role of the internet in PR <small>Unit 5</small></a><a href="imc.html#u5-9">Trends in marketing communications: CGI, agentic AI, social media, AR, VR, experiential <small>Unit 5</small></a></div></div></details></div>
+<div class="sec tip"><span class="tag mint">💯 How to use these notes</span><p>For each subject: read <b>🌱 Basics</b> first (5 minutes), then <b>📒 Notes</b> unit by unit (★ marks the topics most likely to be asked), then try the <b>✏️ Past papers</b> before looking at the answers. Your full PDF notes for each subject are still in your project files.</p></div></div></div></div>
+<script></script></body></html>

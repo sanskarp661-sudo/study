@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decision Science step by step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--desk:#d9e7f6;--paper:#fbfdff;--grid:#e1ebf7;
+--ink:#1d2939;--mut:#62738a;--line:#d2dfee;
+--pink:#d3e7ff;--pinkk:#1d5fc0;--lav:#dde4ff;--lavk:#4053c4;
+--mint:#c9f2dc;--mintk:#1d7448;--yel:#fff2b3;--hl:#fff07a;
+--red:#c4271a;--cell:#edf3fb;--cov:#cbd8ff;--blue:#2a4fd6;
+--hand:"Patrick Hand","Comic Sans MS",cursive;--bubble:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:17px/1.6 var(--sys);overflow-x:clip;padding:10px 8px calc(104px + env(safe-area-inset-bottom))}
+.ipad{max-width:820px;margin:0 auto;background:var(--paper);border:7px solid #1d2939;border-radius:28px;overflow:hidden;box-shadow:0 14px 40px #7ea4d44d}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper);font:600 16px var(--sys)}
+.toolbar .back{color:var(--pinkk)}.toolbar .ttl{flex:1;text-align:center;color:var(--mut);font-size:14px}.toolbar .ic{color:var(--pinkk);letter-spacing:6px}
+.page{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:18px 14px 26px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.2}
+.title{position:relative;text-align:center;margin:6px 0 4px}
+.title h1{display:inline-block;font:600 clamp(28px,7vw,40px)/1.1 var(--bubble);padding:4px 16px;background:linear-gradient(transparent 55%,var(--lav) 55%);border-radius:6px}
+.tape{position:absolute;top:-14px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,#a9cdf7cc 0 8px,#d8e9fccc 8px 16px);border-radius:3px}
+.for{text-align:center;font:22px var(--hand);color:var(--pinkk);margin:2px 0}
+.hint{text-align:center;font:19px/1.35 var(--hand);color:var(--mut);margin:0 0 12px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+button{font:600 16px var(--sys);min-height:48px;padding:0 12px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.topics button{box-shadow:3px 3px 0 var(--ink);font-size:15px;padding:0 6px;white-space:nowrap}
+.topics button[aria-current=page]{background:var(--pink);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px;background:var(--cell);border:2px solid var(--ink);border-radius:16px;padding:4px}
+.mode button{min-height:46px;border:none;border-radius:12px;background:transparent;font-size:15px;padding:0 4px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.qrow{margin:18px 0 10px}
+label{font:20px var(--hand);display:block;margin-bottom:2px;color:var(--mut)}
+select{width:100%;font:600 16px var(--sys);padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);min-height:50px}
+details.how{background:var(--yel);border-radius:4px 14px 14px 14px;padding:10px 14px;margin-bottom:16px;box-shadow:2px 3px 0 #e8d58a}
+details.how summary{font:21px var(--hand);cursor:pointer;min-height:30px}
+details.how ol{margin:6px 0 0;padding-left:22px}details.how li{margin:4px 0}
+.stepno{font:19px var(--hand);color:var(--mut)}
+h2#st{display:inline-block;font:600 21px/1.25 var(--bubble);margin:2px 0 12px;padding:6px 14px;background:var(--pink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+.stage{border:2px solid var(--ink);border-radius:18px;padding:12px 8px;overflow-x:auto;background:var(--paper);-webkit-overflow-scrolling:touch}
+.blk{border-radius:14px;padding:12px 14px;margin-top:14px;background:var(--paper);border:2px solid var(--lav);position:relative}
+.blk .lab{display:inline-block;font:20px/1 var(--hand);padding:4px 10px 3px;border-radius:999px;background:var(--lav);color:var(--lavk);margin-bottom:6px}
+.blk p{margin:0}
+.blk b,.sec b,.ans b{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
+.blk.why{background:var(--yel);border:none;border-radius:3px;transform:rotate(-.6deg);box-shadow:3px 4px 0 #e8d58a}
+.blk.why .lab{background:none;color:var(--ink);padding-left:0}
+.blk.exam{background:var(--pink);border:2px dashed var(--pinkk)}
+.blk.exam .lab{background:var(--paper);color:var(--pinkk)}
+.blk.exam p{font-weight:600}
+table.m{border-collapse:separate;border-spacing:4px;margin:0 auto;font-variant-numeric:tabular-nums;font-size:18px}
+table.m th{font:700 15px var(--sys);color:var(--mut);padding:4px 6px;text-align:center;white-space:nowrap}
+table.m td{background:var(--cell);border-radius:9px;text-align:center;padding:9px 7px;min-width:42px;font-weight:700;position:relative;white-space:nowrap}
+table.m.tight{border-spacing:3px;font-size:16px}table.m.tight td{min-width:32px;padding:8px 4px}table.m.tight th{padding:4px 2px}
+table.m td.cov{background:var(--cov)}
+table.m td.hl{background:var(--mint);color:var(--mintk);animation:pop .4s}
+table.m td.box{outline:3px solid var(--ink);outline-offset:-3px;background:var(--mint);color:var(--mintk)}
+table.m td.dim{opacity:.28}
+table.m td.side{background:none;color:var(--mut);font-size:15px}
+table.m td small{display:block;font-size:12px;font-weight:600;color:var(--mut);text-align:left;line-height:1}
+table.m td .al{display:block;font-size:19px;line-height:1.2}
+table.m td .dl{display:block;font-size:14px;line-height:1.2;color:var(--mut)}
+table.m td .dl.n{color:var(--red)}
+table.m td .sg{position:absolute;top:1px;right:4px;font-size:15px;color:var(--red);font-weight:800}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.big{font:600 24px var(--bubble);text-align:center;margin:10px 0 2px}
+.lp{font:600 19px/1.7 var(--sys);padding:6px 10px}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+svg text{font-family:var(--sys);fill:currentColor}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr .9s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{animation:fd .5s both}@keyframes fd{from{opacity:0}to{opacity:1}}
+.strip{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:4px 0}
+.strip div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#2b2233;border-right:2px solid var(--paper);text-align:center}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.mk{position:relative;height:30px;margin-bottom:6px}
+.mk span{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 8px;font-weight:700;font-size:15px}
+.gr{display:flex;align-items:center;gap:8px;margin:6px 0}
+.gr b{width:78px;flex:none;font-size:14px}
+.gr .tr{position:relative;flex:1;height:24px;background:var(--cell);border-radius:6px}
+.gr .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px;justify-content:center}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+/* basics */
+.sec{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;margin-top:18px;position:relative}
+.sec p{margin:8px 0}
+.tag{display:inline-block;font:600 18px/1.2 var(--bubble);padding:5px 12px;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);margin:-30px 0 6px -4px;position:relative;top:-2px}
+.tag.pink{background:var(--pink)}.tag.lav{background:var(--lav)}.tag.mint{background:var(--mint)}.tag.yel{background:var(--yel)}.tag.red{background:#ffd2cc}
+.sec.tip{background:var(--mint);border-style:dashed}
+.doodle{margin:10px auto 0;max-width:340px;color:var(--ink)}
+.cap{text-align:center;font:19px/1.3 var(--hand);color:var(--mut)}
+dl.words{margin:6px 0 0;display:grid;gap:8px}
+dl.words dt{font:600 17px var(--bubble);color:var(--lavk)}
+dl.words dd{margin:0 0 0 0;padding-left:12px;border-left:3px solid var(--lav)}
+ol.recipe{margin:6px 0 0;padding:0;list-style:none;counter-reset:r}
+ol.recipe li{counter-increment:r;position:relative;padding:6px 0 6px 40px;margin:4px 0}
+ol.recipe li::before{content:counter(r);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);font:600 16px/26px var(--bubble);text-align:center}
+ul.oops{margin:6px 0 0;padding-left:0;list-style:none}
+ul.oops li{padding:4px 0 4px 28px;position:relative}
+ul.oops li::before{content:"✗";position:absolute;left:4px;color:var(--red);font-weight:800}
+ul.oops.plain li::before{content:"•";color:var(--pinkk)}
+.stages{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:6px}
+.stages>div:not(.arrow){background:var(--cell);border-radius:12px;padding:10px;font-size:15px}
+.stages .arrow{font:700 24px var(--bubble);color:var(--pinkk)}
+@media(max-width:480px){.stages{grid-template-columns:1fr}.stages .arrow{transform:rotate(90deg);text-align:center}}
+table.mini{margin:8px auto;font-size:16px}table.cmp td{white-space:normal;text-align:left;font-weight:500;font-size:14px;min-width:0}
+.strip.mini div{font-size:13px}
+.memory{background:var(--yel);border-radius:3px;padding:10px 12px;font:20px/1.35 var(--hand);transform:rotate(.5deg)}
+.formula{font:600 19px/1.8 var(--sys);text-align:center;background:var(--lav);border-radius:14px;padding:10px;margin:8px 0}
+/* practice */
+.pintro{margin:16px 0 6px;font:20px/1.35 var(--hand);color:var(--mut);text-align:center}
+.pcard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;margin-top:16px;box-shadow:4px 4px 0 var(--lav)}
+.pcard h3{font:600 19px/1.3 var(--bubble);margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pcard .id{background:var(--pink);border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-size:16px}
+.pcard p{margin:6px 0}
+.tw{overflow-x:auto;margin:8px 0}
+table.pq{font-size:16px;margin:0}table.pq td{min-width:34px;padding:7px 6px}table.pq th{font-size:14px}
+.pbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pbtn button{flex:1;min-width:140px}
+.pbtn button.show{background:var(--ink);color:var(--paper)}
+.ans{background:var(--mint);border:2px dashed var(--mintk);border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:600}
+.ans .lab{display:block;font:20px var(--hand);color:var(--mintk);margin-bottom:2px}
+.links{margin-top:28px;border-top:2px dashed var(--line);padding-top:14px;font-size:15px;color:var(--mut)}
+.links a{color:var(--pinkk)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));background:#fbfdffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid var(--ink);border-radius:22px;padding:8px 10px 10px;z-index:5;box-shadow:0 8px 24px #7ea4d455}
+.bar .in{display:flex;gap:8px;align-items:center}
+.bar button{flex:1;min-height:52px;font-size:18px;border-radius:14px}
+.bar button.next{background:var(--ink);color:var(--paper)}
+.bar .cnt{flex:none;font:20px var(--hand);color:var(--mut);min-width:54px;text-align:center}
+.prog{height:6px;background:var(--cell);border-radius:6px;overflow:hidden;margin:0 4px 8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pinkk),var(--lavk));transition:width .25s}
+body.nobar{padding-bottom:24px}body.nobar .bar{display:none}
+
+@media(min-width:900px){
+ body{padding:18px 24px 24px}
+ .ipad{max-width:1240px}
+ .page{padding:22px 28px 30px}
+ .wrap{max-width:none}
+ .topics{grid-template-columns:repeat(5,1fr)}
+ .mode{max-width:640px;margin-left:auto;margin-right:auto}
+ .lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+ .lside{position:sticky;top:10px}
+ .lside .blk:first-child{margin-top:28px}
+ h2#st{font-size:24px}
+ .stage{padding:20px 14px}
+ .stage table.m{font-size:22px}.stage table.m td{min-width:54px;padding:12px 10px}.stage table.m th{font-size:17px}
+ .stage table.m td .al{font-size:22px}.stage table.m td small{font-size:13px}
+ .stage table.m.tight{font-size:18px}.stage table.m.tight td{min-width:40px;padding:10px 6px}
+ .stage svg{max-width:560px;max-height:56vh}
+ .title{margin:0}.title h1{font-size:30px}.tape{top:-10px;height:18px}
+ .for{display:inline-block;font-size:20px;margin:0 10px 0 0}.hint{display:inline-block;font-size:18px;margin:0}
+ .meta{text-align:center;margin:0 0 10px}
+ .page{padding-top:14px}
+ .mode{margin-top:10px}.mode button{min-height:40px}
+ .topics button{min-height:44px}
+ .qrow{margin:12px 0 8px}details.how{margin-bottom:10px}
+ .bar{position:static;transform:none;width:auto;margin-top:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ body .bar{display:block}
+ .bgrid,.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.blk.why,.memory{transform:none}}
+
+/* light theme only, full width */
+:root{color-scheme:light}
+body{padding:0!important;background:var(--paper)}
+.ipad{max-width:none!important;border:none;border-radius:0;box-shadow:none;overflow:visible}
+.page{min-height:100vh}
+@media(min-width:900px){.page{padding:20px 32px 32px!important}}
+@media(min-width:900px){.lgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="ipad">
+<div class="page">
+<div class="wrap">
+  <div class="title"><span class="tape" aria-hidden="true"></span><h1>Decision Science</h1></div>
+  <div class="meta"><p class="for">Prepared for Sanskar 💙</p>
+  <p class="hint">Pick a topic, then go 🌱 Basics → 📖 Steps → ✏️ Practice</p></div>
+  <div class="topics" id="nav" role="navigation" aria-label="Topics"></div>
+  <div class="mode" id="mode"><button data-m="basics">🌱 Basics</button><button data-m="learn">📖 Steps</button><button data-m="practice">✏️ Practice</button></div>
+  <div id="basics" hidden></div>
+  <div id="practice" hidden></div>
+  <div id="learn">
+  <div class="qrow"><label for="q">Question</label><select id="q"></select></div>
+  <details class="how" id="how"><summary>📌 The whole method in short</summary><ol id="howl"></ol></details>
+  <div class="lgrid">
+  <div class="lmain">
+  <div class="stepno" id="sn"></div>
+  <h2 id="st"></h2>
+  <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+  <div class="lside">
+  <div class="blk"><span class="lab">What we do</span><p id="c"></p></div>
+  <div class="blk why"><span class="lab">Why? 🤔</span><p id="y"></p></div>
+  <div class="blk exam"><span class="lab">✍️ Write this in the exam</span><p id="w"></p></div>
+<div class="bar" id="bar">
+  <div class="prog"><i id="pg"></i></div>
+  <div class="in">
+    <button id="prev" aria-label="Previous step">← Back</button>
+    <span class="cnt" id="cnt"></span>
+    <button id="next" class="next" aria-label="Next step">Next →</button>
+  </div>
+</div>
+  </div>
+  </div>
+  </div>
+  <div class="links">
+    Watch the method too: <a href="https://youtube.com/@shilpapandey182">Shilpa Pandey's channel</a> · <a href="https://youtu.be/NqXFWCHIbII">the video you shared</a>. All 14 questions are solved in full in your practice PDF.
+  </div>
+</div>
+</div>
+</div>
+<script>
+{
+const D = {"A": [{"title": "Minimise the cost of assigning four jobs to four machines", "rows": ["J1", "J2", "J3", "J4"], "cols": ["M1", "M2", "M3", "M4"], "orig": [[17, 6, 12, 6], [22, 9, 14, 18], [9, 22, 8, 23], [14, 22, 10, 8]], "maxi": false, "start": [[17, 6, 12, 6], [22, 9, 14, 18], [9, 22, 8, 23], [14, 22, 10, 8]], "steps": [{"kind": "row", "mat": [[11, 0, 6, 0], [13, 0, 5, 9], [1, 14, 0, 15], [6, 14, 2, 0]], "info": [6, 9, 8, 8]}, {"kind": "col", "mat": [[10, 0, 6, 0], [12, 0, 5, 9], [0, 14, 0, 15], [5, 14, 2, 0]], "info": [1, 0, 0, 0]}, {"kind": "lines", "mat": [[10, 0, 6, 0], [12, 0, 5, 9], [0, 14, 0, 15], [5, 14, 2, 0]], "info": [[2], [1, 3]]}, {"kind": "adjust", "mat": [[8, 0, 4, 0], [10, 0, 3, 9], [0, 16, 0, 17], [3, 14, 0, 0]], "info": [2, [2], [1, 3]]}, {"kind": "lines", "mat": [[8, 0, 4, 0], [10, 0, 3, 9], [0, 16, 0, 17], [3, 14, 0, 0]], "info": [[0, 1, 2, 3], []]}, {"kind": "assign", "mat": [[8, 0, 4, 0], [10, 0, 3, 9], [0, 16, 0, 17], [3, 14, 0, 0]], "info": [3, 1, 0, 2]}], "answer": [3, 1, 0, 2], "total": 34}, {"title": "Maximise sales: four salespeople, four territories", "rows": ["A", "B", "C", "D"], "cols": ["I", "II", "III", "IV"], "orig": [[49, 37, 46, 55], [25, 36, 40, 34], [52, 38, 21, 24], [56, 26, 45, 26]], "maxi": true, "start": [[7, 19, 10, 1], [31, 20, 16, 22], [4, 18, 35, 32], [0, 30, 11, 30]], "steps": [{"kind": "row", "mat": [[6, 18, 9, 0], [15, 4, 0, 6], [0, 14, 31, 28], [0, 30, 11, 30]], "info": [1, 16, 4, 0]}, {"kind": "col", "mat": [[6, 14, 9, 0], [15, 0, 0, 6], [0, 10, 31, 28], [0, 26, 11, 30]], "info": [0, 4, 0, 0]}, {"kind": "lines", "mat": [[6, 14, 9, 0], [15, 0, 0, 6], [0, 10, 31, 28], [0, 26, 11, 30]], "info": [[0, 1], [0]]}, {"kind": "adjust", "mat": [[16, 14, 9, 0], [25, 0, 0, 6], [0, 0, 21, 18], [0, 16, 1, 20]], "info": [10, [0, 1], [0]]}, {"kind": "lines", "mat": [[16, 14, 9, 0], [25, 0, 0, 6], [0, 0, 21, 18], [0, 16, 1, 20]], "info": [[0, 1, 2, 3], []]}, {"kind": "assign", "mat": [[16, 14, 9, 0], [25, 0, 0, 6], [0, 0, 21, 18], [0, 16, 1, 20]], "info": [3, 2, 1, 0]}], "answer": [3, 2, 1, 0], "total": 189}, {"title": "Unbalanced: five workers, four jobs", "rows": ["W1", "W2", "W3", "W4", "W5"], "cols": ["J1", "J2", "J3", "J4", "Dummy"], "orig": [[7, 11, 14, 10], [19, 14, 18, 10], [23, 22, 24, 21], [16, 8, 14, 7], [11, 19, 8, 14]], "maxi": false, "start": [[7, 11, 14, 10, 0], [19, 14, 18, 10, 0], [23, 22, 24, 21, 0], [16, 8, 14, 7, 0], [11, 19, 8, 14, 0]], "steps": [{"kind": "row", "mat": [[7, 11, 14, 10, 0], [19, 14, 18, 10, 0], [23, 22, 24, 21, 0], [16, 8, 14, 7, 0], [11, 19, 8, 14, 0]], "info": [0, 0, 0, 0, 0]}, {"kind": "col", "mat": [[0, 3, 6, 3, 0], [12, 6, 10, 3, 0], [16, 14, 16, 14, 0], [9, 0, 6, 0, 0], [4, 11, 0, 7, 0]], "info": [7, 8, 8, 7, 0]}, {"kind": "lines", "mat": [[0, 3, 6, 3, 0], [12, 6, 10, 3, 0], [16, 14, 16, 14, 0], [9, 0, 6, 0, 0], [4, 11, 0, 7, 0]], "info": [[0, 3, 4], [4]]}, {"kind": "adjust", "mat": [[0, 3, 6, 3, 3], [9, 3, 7, 0, 0], [13, 11, 13, 11, 0], [9, 0, 6, 0, 3], [4, 11, 0, 7, 3]], "info": [3, [0, 3, 4], [4]]}, {"kind": "lines", "mat": [[0, 3, 6, 3, 3], [9, 3, 7, 0, 0], [13, 11, 13, 11, 0], [9, 0, 6, 0, 3], [4, 11, 0, 7, 3]], "info": [[0, 1, 2, 3, 4], []]}, {"kind": "assign", "mat": [[0, 3, 6, 3, 3], [9, 3, 7, 0, 0], [13, 11, 13, 11, 0], [9, 0, 6, 0, 3], [4, 11, 0, 7, 3]], "info": [0, 3, 4, 1, 2]}], "answer": [0, 3, 4, 1, 2], "total": 33}], "T": [{"title": "IFS by NWCM, LCM and VAM, then the optimum by MODI", "rows": ["F1", "F2", "F3"], "cols": ["W1", "W2", "W3", "W4"], "S": [7, 9, 18], "D": [5, 8, 7, 14], "C": [[19, 30, 50, 10], [70, 30, 40, 60], [40, 8, 70, 20]], "maxi": false, "P": null, "methods": {"NWCM": {"order": [[0, 0, 5], [0, 1, 2], [1, 1, 6], [1, 2, 3], [2, 2, 4], [2, 3, 14]], "cost": 1015, "profit": null}, "LCM": {"order": [[2, 1, 8], [0, 3, 7], [2, 3, 7], [1, 2, 7], [2, 0, 3], [1, 0, 2]], "cost": 814, "profit": null}, "VAM": {"order": [[2, 1, 8], [0, 0, 5], [2, 3, 10], [0, 3, 2], [1, 2, 7], [1, 3, 2]], "cost": 779, "profit": null}}, "vam_rounds": [{"rp": {"0": 9, "1": 10, "2": 12}, "cp": {"0": 21, "1": 22, "2": 10, "3": 10}, "pick": ["col", 1], "cell": [2, 1], "q": 8}, {"rp": {"0": 9, "1": 20, "2": 20}, "cp": {"0": 21, "2": 10, "3": 10}, "pick": ["col", 0], "cell": [0, 0], "q": 5}, {"rp": {"0": 40, "1": 20, "2": 50}, "cp": {"2": 10, "3": 10}, "pick": ["row", 2], "cell": [2, 3], "q": 10}, {"rp": {"0": 40, "1": 20}, "cp": {"2": 10, "3": 50}, "pick": ["col", 3], "cell": [0, 3], "q": 2}, {"rp": {}, "cp": {}, "pick": null, "cell": null, "q": null}], "modi": [{"alloc": [[2, 1, 8], [0, 0, 5], [2, 3, 10], [0, 3, 2], [1, 2, 7], [1, 3, 2]], "u": [0, 50, 10], "v": [19, -2, -10, 10], "delta": [[0, 1, 32], [0, 2, 60], [1, 0, 1], [1, 1, -18], [2, 0, 11], [2, 2, 70]], "cost": 779, "optimal": false, "enter": [1, 1], "path": [[1, 1], [1, 3], [2, 3], [2, 1]], "theta": 2, "leave": [1, 3]}, {"alloc": [[2, 1, 6], [0, 0, 5], [2, 3, 12], [0, 3, 2], [1, 2, 7], [1, 1, 2]], "u": [0, 32, 10], "v": [19, -2, 8, 10], "delta": [[0, 1, 32], [0, 2, 42], [1, 0, 19], [1, 3, 18], [2, 0, 11], [2, 2, 52]], "cost": 743, "optimal": true}]}, {"title": "Unbalanced problem: VAM and MODI", "rows": ["P1", "P2", "P3"], "cols": ["M1", "M2", "M3", "Dummy"], "S": [40, 65, 55], "D": [45, 55, 45, 15], "C": [[15, 15, 11, 0], [5, 6, 15, 0], [4, 10, 10, 0]], "maxi": false, "P": null, "methods": {"VAM": {"order": [[0, 3, 15], [2, 0, 45], [1, 1, 55], [0, 2, 25], [1, 2, 10], [2, 2, 10]], "cost": 1035, "profit": null}}, "vam_rounds": [{"rp": {"0": 11, "1": 5, "2": 4}, "cp": {"0": 1, "1": 4, "2": 1, "3": 0}, "pick": ["row", 0], "cell": [0, 3], "q": 15}, {"rp": {"0": 4, "1": 1, "2": 6}, "cp": {"0": 1, "1": 4, "2": 1}, "pick": ["row", 2], "cell": [2, 0], "q": 45}, {"rp": {"0": 4, "1": 9, "2": 0}, "cp": {"1": 4, "2": 1}, "pick": ["row", 1], "cell": [1, 1], "q": 55}, {"rp": {}, "cp": {}, "pick": null, "cell": null, "q": null}], "modi": [{"alloc": [[0, 3, 15], [2, 0, 45], [1, 1, 55], [0, 2, 25], [1, 2, 10], [2, 2, 10]], "u": [0, 4, -1], "v": [5, 2, 11, 0], "delta": [[0, 0, 10], [0, 1, 13], [1, 0, -4], [1, 3, -4], [2, 1, 9], [2, 3, 1]], "cost": 1035, "optimal": false, "enter": [1, 0], "path": [[1, 0], [1, 2], [2, 2], [2, 0]], "theta": 10, "leave": [1, 2]}, {"alloc": [[0, 3, 15], [2, 0, 35], [1, 1, 55], [0, 2, 25], [2, 2, 20], [1, 0, 10]], "u": [0, 0, -1], "v": [5, 6, 11, 0], "delta": [[0, 0, 10], [0, 1, 9], [1, 2, 4], [1, 3, 0], [2, 1, 5], [2, 3, 1]], "cost": 995, "optimal": true}]}, {"title": "Maximisation: profit transportation problem", "rows": ["D1", "D2", "D3"], "cols": ["X", "Y", "Z"], "S": [35, 35, 50], "D": [75, 25, 20], "C": [[6, 8, 3], [0, 3, 2], [0, 10, 4]], "maxi": true, "P": [[11, 9, 14], [17, 14, 15], [17, 7, 13]], "methods": {"VAM": {"order": [[1, 1, 25], [2, 0, 50], [1, 0, 10], [0, 2, 20], [0, 0, 15]], "cost": 225, "profit": 1815}}, "vam_rounds": [{"rp": {"0": 3, "1": 2, "2": 4}, "cp": {"0": 0, "1": 5, "2": 1}, "pick": ["col", 1], "cell": [1, 1], "q": 25}, {"rp": {"0": 3, "1": 2, "2": 4}, "cp": {"0": 0, "2": 1}, "pick": ["row", 2], "cell": [2, 0], "q": 50}, {"rp": {"0": 3, "1": 2}, "cp": {"0": 6, "2": 1}, "pick": ["col", 0], "cell": [1, 0], "q": 10}, {"rp": {}, "cp": {}, "pick": null, "cell": null, "q": null}], "modi": [{"alloc": [[1, 1, 25], [2, 0, 50], [1, 0, 10], [0, 2, 20], [0, 0, 15]], "u": [0, -6, -6], "v": [6, 9, 3], "delta": [[0, 1, -1], [1, 2, 5], [2, 1, 7], [2, 2, 7]], "cost": 225, "optimal": false, "enter": [0, 1], "path": [[0, 1], [0, 0], [1, 0], [1, 1]], "theta": 15, "leave": [0, 0]}, {"alloc": [[1, 1, 10], [2, 0, 50], [1, 0, 25], [0, 2, 20], [0, 1, 15]], "u": [0, -5, -5], "v": [5, 8, 3], "delta": [[0, 0, 1], [1, 2, 4], [2, 1, 7], [2, 2, 6]], "cost": 210, "optimal": true}]}], "L": [{"q": "L1", "title": "Maximise with four constraints", "obj": [5, 4], "cons": [[6, 4, "<=", 24], [1, 2, "<=", 6], [-1, 1, "<=", 1], [0, 1, "<=", 2]], "sense": "max", "corners": [[0.0, 0.0, 0.0], [0.0, 1.0, 4.0], [1.0, 2.0, 13.0], [2.0, 2.0, 18.0], [3.0, 1.5, 21.0], [4.0, 0.0, 20.0]], "best": [3.0, 1.5, 21.0]}, {"q": "L2", "title": "Minimise with mixed constraints", "obj": [20, 10], "cons": [[1, 2, "<=", 40], [3, 1, ">=", 30], [4, 3, ">=", 60]], "sense": "min", "corners": [[4.0, 18.0, 260.0], [6.0, 12.0, 240.0], [15.0, 0.0, 300.0], [40.0, 0.0, 800.0]], "best": [6.0, 12.0, 240.0]}, {"q": "L3", "title": "Formulate and solve: tables and chairs", "obj": [60, 40], "cons": [[4, 3, "<=", 240], [2, 1, "<=", 100]], "sense": "max", "corners": [[0.0, 0.0, 0.0], [0.0, 80.0, 3200.0], [30.0, 40.0, 3400.0], [50.0, 0.0, 3000.0]], "best": [30.0, 40.0, 3400.0]}], "S": [{"q": "S1", "title": "Daily demand at a sweet shop", "var": "Demand", "rows": [[20, 0.05, 0.05, 0, 4], [21, 0.15, 0.2, 5, 19], [22, 0.25, 0.45, 20, 44], [23, 0.3, 0.75, 45, 74], [24, 0.15, 0.9, 75, 89], [25, 0.1, 1.0, 90, 99]], "rns": [48, 78, 19, 51, 56, 77, 15, 14, 68, 9], "sim": [23, 24, 21, 23, 23, 24, 21, 21, 23, 21]}, {"q": "S2", "title": "Profit with a fixed stock", "var": "Demand", "rows": [[10, 0.1, 0.1, 0, 9], [11, 0.25, 0.35, 10, 34], [12, 0.35, 0.7, 35, 69], [13, 0.2, 0.9, 70, 89], [14, 0.1, 1.0, 90, 99]], "rns": [26, 82, 54, 7, 91, 38, 63, 19, 75, 44], "sim": [11, 13, 12, 10, 14, 12, 12, 11, 13, 12]}, {"q": "S3", "title": "Single-counter queue", "queue": [[64, 3, 3, 93, 4, 3, 7, 0, 3], [4, 1, 4, 87, 4, 7, 11, 3, 0], [2, 1, 5, 29, 2, 11, 13, 6, 0], [70, 3, 8, 52, 3, 13, 16, 5, 0], [50, 3, 11, 16, 2, 16, 18, 5, 0], [99, 4, 15, 64, 3, 18, 21, 3, 0]]}], "N": {"N1": {"acts": [[1, 2, 4], [1, 3, 5], [2, 4, 6], [3, 4, 3], [3, 5, 7], [4, 6, 8], [5, 6, 4], [6, 7, 3]], "E": {"1": 0, "2": 4, "3": 5, "4": 10, "5": 12, "6": 18, "7": 21}, "L": {"7": 21, "6": 18, "5": 14, "4": 10, "3": 7, "2": 4, "1": 0}, "rows": [["1\u20132", 4, 0, 4, 0, 4, 0, 0], ["1\u20133", 5, 0, 5, 2, 7, 2, 0], ["2\u20134", 6, 4, 10, 4, 10, 0, 0], ["3\u20134", 3, 5, 8, 7, 10, 2, 2], ["3\u20135", 7, 5, 12, 7, 14, 2, 0], ["4\u20136", 8, 10, 18, 10, 18, 0, 0], ["5\u20136", 4, 12, 16, 14, 18, 2, 2], ["6\u20137", 3, 18, 21, 18, 21, 0, 0]]}, "N2": {"pert": {"A": [2, 4, 6, []], "B": [3, 5, 13, ["A"]], "C": [4, 7, 10, ["A"]], "D": [4, 6, 8, ["B"]], "E": [1, 3, 5, ["C"]], "F": [3, 5, 7, ["D", "E"]], "G": [2, 4, 6, ["C"]]}, "te": {"A": 4.0, "B": 6.0, "C": 7.0, "D": 6.0, "E": 3.0, "F": 5.0, "G": 4.0}, "ES": {"A": 0, "B": 4, "C": 4, "D": 10, "E": 11, "F": 16, "G": 11}, "EF": {"A": 4, "B": 10, "C": 11, "D": 16, "E": 14, "F": 21, "G": 15}, "LS": {"G": 17, "F": 16, "E": 13, "D": 10, "C": 6, "B": 4, "A": 0}, "LF": {"G": 21, "F": 21, "E": 16, "D": 16, "C": 13, "B": 10, "A": 4}, "T": 21, "z": 1.4795908857482158, "p": 0.9305087698534072}}};
+const PQ = {"A1": {"t": "Minimise the cost of assigning four jobs to four machines", "q": "<p>A workshop must assign jobs J1–J4 to machines M1–M4, one job per machine. The table gives the processing cost (₹ hundred). Find the assignment with the minimum total cost.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>M1</th><th>M2</th><th>M3</th><th>M4</th></tr><tr><th><b>J1</b></th><td>17</td><td>6</td><td>12</td><td>6</td></tr><tr><th><b>J2</b></th><td>22</td><td>9</td><td>14</td><td>18</td></tr><tr><th><b>J3</b></th><td>9</td><td>22</td><td>8</td><td>23</td></tr><tr><th><b>J4</b></th><td>14</td><td>22</td><td>10</td><td>8</td></tr></table></div>", "a": "J1→M4, J2→M2, J3→M1, J4→M3 = <b>₹34 hundred</b>"}, "A2": {"t": "Maximise sales: four salespeople, four territories", "q": "<p>A company has four salespeople (A–D) and four territories (I–IV). The table gives the expected monthly sales (₹ thousand). Assign one salesperson to each territory to <b>maximise</b> total sales.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>I</th><th>II</th><th>III</th><th>IV</th></tr><tr><th><b>A</b></th><td>49</td><td>37</td><td>46</td><td>55</td></tr><tr><th><b>B</b></th><td>25</td><td>36</td><td>40</td><td>34</td></tr><tr><th><b>C</b></th><td>52</td><td>38</td><td>21</td><td>24</td></tr><tr><th><b>D</b></th><td>56</td><td>26</td><td>45</td><td>26</td></tr></table></div>", "a": "A→IV, B→III, C→II, D→I = <b>₹189 thousand</b>"}, "A3": {"t": "Unbalanced: five workers, four jobs", "q": "<p>Five workers (W1–W5) are available for four jobs (J1–J4). The table gives the time each worker takes (hours). Each job needs one worker. Find the assignment with the minimum total time, and say which worker is left out.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr><tr><th><b>W1</b></th><td>7</td><td>11</td><td>14</td><td>10</td></tr><tr><th><b>W2</b></th><td>19</td><td>14</td><td>18</td><td>10</td></tr><tr><th><b>W3</b></th><td>23</td><td>22</td><td>24</td><td>21</td></tr><tr><th><b>W4</b></th><td>16</td><td>8</td><td>14</td><td>7</td></tr><tr><th><b>W5</b></th><td>11</td><td>19</td><td>8</td><td>14</td></tr></table></div>", "a": "W1→J1, W2→J4, W4→J2, W5→J3 = <b>33 hours</b>; W3 left out"}, "T1": {"t": "IFS by NWCM, LCM and VAM, then the optimum by MODI", "q": "<p>A company has three factories (F1–F3) and four warehouses (W1–W4). The table gives the transport cost per unit (₹). Find the initial feasible solution by (i) NWCM, (ii) LCM and (iii) VAM, then test the VAM solution for optimality by the MODI method.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>Supply</th></tr><tr><th><b>F1</b></th><td>19</td><td>30</td><td>50</td><td>10</td><td>7</td></tr><tr><th><b>F2</b></th><td>70</td><td>30</td><td>40</td><td>60</td><td>9</td></tr><tr><th><b>F3</b></th><td>40</td><td>8</td><td>70</td><td>20</td><td>18</td></tr><tr><th><b>Demand</b></th><td>5</td><td>8</td><td>7</td><td>14</td><td>34</td></tr></table></div>", "a": "NWCM ₹1,015; LCM ₹814; VAM ₹779; MODI optimum <b>₹743</b>"}, "T2": {"t": "Unbalanced problem: VAM and MODI", "q": "<p>Three plants (P1–P3) supply three markets (M1–M3). The costs (₹ per unit), supplies and demands are below. Find the optimal schedule using VAM for the IFS and MODI for the optimum.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>M1</th><th>M2</th><th>M3</th><th>Supply</th></tr><tr><th><b>P1</b></th><td>15</td><td>15</td><td>11</td><td>40</td></tr><tr><th><b>P2</b></th><td>5</td><td>6</td><td>15</td><td>65</td></tr><tr><th><b>P3</b></th><td>4</td><td>10</td><td>10</td><td>55</td></tr><tr><th><b>Demand</b></th><td>45</td><td>55</td><td>45</td><td></td></tr></table></div>", "a": "VAM ₹1,035; MODI optimum <b>₹995</b> (15 units of P1 not shipped)"}, "T3": {"t": "Maximisation: profit transportation problem", "q": "<p>A firm sends goods from three depots (D1–D3) to three cities (X, Y, Z). The table gives the <b>profit</b> per unit (₹). Find the allocation that <b>maximises</b> total profit (VAM, then MODI).</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>X</th><th>Y</th><th>Z</th><th>Supply</th></tr><tr><th><b>D1</b></th><td>11</td><td>9</td><td>14</td><td>35</td></tr><tr><th><b>D2</b></th><td>17</td><td>14</td><td>15</td><td>35</td></tr><tr><th><b>D3</b></th><td>17</td><td>7</td><td>13</td><td>50</td></tr><tr><th><b>Demand</b></th><td>75</td><td>25</td><td>20</td><td>120</td></tr></table></div>", "a": "VAM profit ₹1,815; MODI optimum profit <b>₹1,830</b>"}, "L1": {"t": "Maximise with four constraints", "q": "<p>Maximise Z = 5x₁ + 4x₂, subject to 6x₁ + 4x₂ ≤ 24, x₁ + 2x₂ ≤ 6, −x₁ + x₂ ≤ 1, x₂ ≤ 2, and x₁, x₂ ≥ 0.</p>", "a": "<b>Z = 21</b> at (3, 1.5)"}, "L2": {"t": "Minimise with mixed constraints", "q": "<p>Minimise Z = 20x₁ + 10x₂, subject to x₁ + 2x₂ ≤ 40, 3x₁ + x₂ ≥ 30, 4x₁ + 3x₂ ≥ 60, and x₁, x₂ ≥ 0.</p>", "a": "<b>Z = 240</b> at (6, 12)"}, "L3": {"t": "Formulate and solve: tables and chairs", "q": "<p>A furniture maker earns ₹60 profit on a table and ₹40 on a chair. A table needs 4 hours of carpentry and 2 hours of painting; a chair needs 3 hours of carpentry and 1 hour of painting. Each week there are 240 carpentry hours and 100 painting hours. How many of each should be made to maximise profit?</p>", "a": "30 tables, 40 chairs, <b>₹3,400</b>"}, "S1": {"t": "Simulate daily demand at a sweet shop", "q": "<p>The daily demand for a sweet box has this distribution. Simulate demand for 10 days with the random numbers <b>48, 78, 19, 51, 56, 77, 15, 14, 68, 09</b>, find the average daily demand, and compare it with the expected demand.</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Demand (boxes)</th><th>Probability</th></tr><tr><th>20</th><td>0.05</td></tr><tr><th>21</th><td>0.15</td></tr><tr><th>22</th><td>0.25</td></tr><tr><th>23</th><td>0.30</td></tr><tr><th>24</th><td>0.15</td></tr><tr><th>25</th><td>0.10</td></tr></table></div>", "a": "Simulated average <b>22.4 boxes</b>; expected 22.65"}, "S2": {"t": "Profit with a fixed stock (newspaper-boy type)", "q": "<p>A newsagent buys <b>12 copies</b> of a magazine every day at ₹30 and sells them at ₹50. Unsold copies are returned for ₹10 each. Daily demand is below. Simulate 10 days with the random numbers <b>26, 82, 54, 07, 91, 38, 63, 19, 75, 44</b> and find the average daily profit.</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Demand</th><th>Probability</th></tr><tr><th>10</th><td>0.10</td></tr><tr><th>11</th><td>0.25</td></tr><tr><th>12</th><td>0.35</td></tr><tr><th>13</th><td>0.20</td></tr><tr><th>14</th><td>0.10</td></tr></table></div>", "a": "Average profit <b>₹224</b> a day"}, "S3": {"t": "Single-counter queue at a bank", "q": "<p>Customers arrive at a one-counter bank. The time between arrivals and the service time (minutes) have these distributions. Simulate the arrival and service of <b>6 customers</b>, starting at time 0 with the counter empty. Find the average waiting time of a customer and the idle time of the cashier.</p><p>Random numbers for arrivals: <b>64, 04, 02, 70, 50, 99</b>. Random numbers for service: <b>93, 87, 29, 52, 16, 64</b>.</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Minutes</th><th>Inter-arrival probability</th><th>Service probability</th></tr><tr><th>1</th><td>0.20</td><td>0.15</td></tr><tr><th>2</th><td>0.30</td><td>0.35</td></tr><tr><th>3</th><td>0.35</td><td>0.30</td></tr><tr><th>4</th><td>0.15</td><td>0.20</td></tr></table></div>", "a": "Average wait <b>3.67 min</b>; cashier idle 3 min"}, "N1": {"t": "CPM: forward pass, backward pass and floats", "q": "<p>A project has the activities below (durations in days). Draw the network, find the earliest and latest times, the total and free float of each activity, the critical path, and the project duration.</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Activity</th><th>Duration</th></tr><tr><th>1–2</th><td>4</td></tr><tr><th>1–3</th><td>5</td></tr><tr><th>2–4</th><td>6</td></tr><tr><th>3–4</th><td>3</td></tr><tr><th>3–5</th><td>7</td></tr><tr><th>4–6</th><td>8</td></tr><tr><th>5–6</th><td>4</td></tr><tr><th>6–7</th><td>3</td></tr></table></div>", "a": "Critical path <b>1–2–4–6–7, 21 days</b>"}, "N2": {"t": "PERT: expected time and the probability of finishing on time", "q": "<p>The three time estimates (days) for a project are below. Find the expected duration and the critical path, and the probability that the project is completed within <b>24 days</b>.</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Activity</th><th>After</th><th>a</th><th>m</th><th>b</th></tr><tr><th>A</th><td>—</td><td>2</td><td>4</td><td>6</td></tr><tr><th>B</th><td>A</td><td>3</td><td>5</td><td>13</td></tr><tr><th>C</th><td>A</td><td>4</td><td>7</td><td>10</td></tr><tr><th>D</th><td>B</td><td>4</td><td>6</td><td>8</td></tr><tr><th>E</th><td>C</td><td>1</td><td>3</td><td>5</td></tr><tr><th>F</th><td>D, E</td><td>3</td><td>5</td><td>7</td></tr><tr><th>G</th><td>C</td><td>2</td><td>4</td><td>6</td></tr></table></div>", "a": "Critical path <b>A–B–D–F, 21 days</b>; P(≤ 24 days) ≈ <b>93%</b>"}, "X1": {"t": "Minimise cost: four operators, four machines", "q": "<p>Four operators (O1–O4) must each be given one machine (P–S). The cost (₹) of each operator on each machine is below. Find the assignment with the minimum total cost.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>P</th><th>Q</th><th>R</th><th>S</th></tr><tr><th><b>O1</b></th><td>10</td><td>14</td><td>22</td><td>12</td></tr><tr><th><b>O2</b></th><td>16</td><td>10</td><td>18</td><td>20</td></tr><tr><th><b>O3</b></th><td>14</td><td>24</td><td>16</td><td>10</td></tr><tr><th><b>O4</b></th><td>18</td><td>12</td><td>14</td><td>16</td></tr></table></div>", "a": "O1→P (10), O2→Q (10), O3→S (10), O4→R (14). Minimum cost = 10 + 10 + 10 + 14 = <b>₹44</b>. This is the only best assignment."}, "X2": {"t": "NWCM, LCM and VAM, then check with MODI", "q": "<p>Find the initial solution by NWCM, LCM and VAM, then test the best one for optimality by MODI.</p><div class=\"tw\"><table class=\"m pq\"><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th></tr><tr><th><b>S1</b></th><td>4</td><td>6</td><td>8</td><td>13</td><td>50</td></tr><tr><th><b>S2</b></th><td>13</td><td>11</td><td>10</td><td>8</td><td>70</td></tr><tr><th><b>S3</b></th><td>14</td><td>4</td><td>10</td><td>13</td><td>30</td></tr><tr><th><b>Demand</b></th><td>25</td><td>35</td><td>50</td><td>40</td><td>150</td></tr></table></div>", "a": "NWCM ₹1,330. LCM ₹1,030. VAM ₹1,030 (allocations S1D1 = 25, S1D2 = 5, S1D3 = 20, S2D3 = 30, S2D4 = 40, S3D2 = 30; 6 cells = m + n − 1). MODI: u = 0, 2, −2; v = 4, 6, 8, 6. Every Δ is positive, so this is already optimal: <b>minimum cost ₹1,030</b>. (VAM has ties here; if you break them another way your IFS may differ, but the optimum is still ₹1,030.)"}, "X3": {"t": "Maximise with three constraints", "q": "<p>Maximise Z = 3x₁ + 2x₂, subject to x₁ + x₂ ≤ 4, x₁ + 3x₂ ≤ 9, x₁ ≤ 3, and x₁, x₂ ≥ 0. Solve by the graphical method.</p>", "a": "Corner points: (0, 0) Z = 0; (0, 3) Z = 6; (1.5, 2.5) Z = 9.5; (3, 1) Z = 11; (3, 0) Z = 9. <b>Maximum Z = 11 at x₁ = 3, x₂ = 1</b>."}, "X4": {"t": "Simulate cars sold per day", "q": "<p>A showroom's daily car sales follow the distribution below. Simulate 10 days with the random numbers <b>35, 08, 91, 62, 17, 74, 49, 23, 56, 80</b> and find the average daily sales.</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Cars sold</th><th>Probability</th></tr><tr><th>0</th><td>0.10</td></tr><tr><th>1</th><td>0.20</td></tr><tr><th>2</th><td>0.40</td></tr><tr><th>3</th><td>0.20</td></tr><tr><th>4</th><td>0.10</td></tr></table></div>", "a": "RN ranges: 0 → 00–09, 1 → 10–29, 2 → 30–69, 3 → 70–89, 4 → 90–99. Simulated sales: 2, 0, 4, 2, 1, 3, 2, 1, 2, 3 (total 20). <b>Average = 20 ÷ 10 = 2 cars a day</b>, the same as the expected value 2."}, "X5": {"t": "CPM: critical path and floats", "q": "<p>Find the critical path, the project duration and the total float of each activity (durations in days).</p><div class=\"tw\"><table class=\"m pq\"><tr><th>Activity</th><th>Duration</th></tr><tr><th>1–2</th><td>3</td></tr><tr><th>1–3</th><td>6</td></tr><tr><th>2–4</th><td>5</td></tr><tr><th>3–4</th><td>1</td></tr><tr><th>2–5</th><td>4</td></tr><tr><th>4–5</th><td>3</td></tr><tr><th>5–6</th><td>2</td></tr><tr><th>4–6</th><td>6</td></tr></table></div>", "a": "E: 1 = 0, 2 = 3, 3 = 6, 4 = 8, 5 = 11, 6 = 14. L: 6 = 14, 5 = 12, 4 = 8, 3 = 7, 2 = 3, 1 = 0. Total float: 1–2 = 0, 1–3 = 1, 2–4 = 0, 3–4 = 1, 2–5 = 5, 4–5 = 1, 5–6 = 1, 4–6 = 0. <b>Critical path 1–2–4–6, 14 days</b>."}};
+const BASICS = {
+assignment: `
+<div class="sec"><span class="tag pink">🧠 The idea</span>
+<p>Imagine <b>4 friends and 4 chores</b>. Every friend must do exactly <b>one</b> chore, and every chore needs exactly <b>one</b> friend. Each friend takes a different time for each chore. Who should do what, so the <b>total time is the smallest</b>?</p>
+<p>That is an <b>assignment problem</b>: match each row (people, jobs, workers) to one column (tasks, machines, territories) at the lowest total cost, or the highest total profit.</p>
+<svg viewBox="0 0 320 170" class="doodle" role="img" aria-label="Four people matched one-to-one with four jobs">
+${['Riya','Aman','Neha','Kabir'].map((n,i)=>`<rect x="10" y="${10+i*40}" width="80" height="30" rx="15" fill="var(--pink)" stroke="currentColor"/><text x="50" y="${30+i*40}" text-anchor="middle" font-size="14">${n}</text>`).join('')}
+${['Cook','Clean','Shop','Wash'].map((n,i)=>`<rect x="230" y="${10+i*40}" width="80" height="30" rx="8" fill="var(--lav)" stroke="currentColor"/><text x="270" y="${30+i*40}" text-anchor="middle" font-size="14">${n}</text>`).join('')}
+${[[0,2],[1,0],[2,3],[3,1]].map(([a,b])=>`<line x1="92" y1="${25+a*40}" x2="226" y2="${25+b*40}" stroke="var(--pinkk)" stroke-width="2.5" marker-end="url(#ba)"/>`).join('')}
+<defs><marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--pinkk)"/></marker></defs></svg>
+<p class="cap">One arrow out of every person, one arrow into every job.</p></div>
+
+<div class="sec"><span class="tag lav">🔎 Tiny example</span>
+<p>2 people, 2 jobs. Cost table:</p>
+<table class="m pq mini"><tr><th></th><th>Job 1</th><th>Job 2</th></tr><tr><th>A</th><td>3</td><td>8</td></tr><tr><th>B</th><td>5</td><td>4</td></tr></table>
+<p>Only two ways: A→1 and B→2 costs 3 + 4 = <b>7</b>. A→2 and B→1 costs 8 + 5 = 13. So the answer is 7.</p>
+<p>With 4 people there are 24 ways, and with 5 there are 120. Checking them all is too slow, so we use a shortcut: the <b>Hungarian method</b>.</p></div>
+
+<div class="sec"><span class="tag mint">📒 Words to know</span>
+<dl class="words">
+<dt>Balanced</dt><dd>Rows = columns (a square table). The method needs this.</dd>
+<dt>Dummy</dt><dd>A fake row or column of 0s that we add to make the table square. Whoever gets it does nothing.</dd>
+<dt>Opportunity loss</dt><dd>How much worse a choice is than the best choice. Making zeros finds the "no-loss" choices.</dd>
+<dt>Optimal</dt><dd>The best possible answer.</dd>
+</dl></div>
+
+<div class="sec"><span class="tag yel">🪜 The method like a recipe</span>
+<ol class="recipe">
+<li><b>Square?</b> If not, add a dummy row or column of 0s.</li>
+<li><b>Maximise?</b> Subtract every number from the biggest number. Now it is a minimise problem.</li>
+<li><b>Row minus row-smallest.</b> Every row gets a 0.</li>
+<li><b>Column minus column-smallest.</b> Every column gets a 0.</li>
+<li><b>Cover all zeros with the fewest lines.</b> Lines = number of rows? Go to step 7.</li>
+<li><b>Too few lines?</b> Take the smallest uncovered number. Subtract it from uncovered numbers, add it where lines cross. Go back to step 5.</li>
+<li><b>Box one 0 in each row and column.</b> Add the matching numbers from the <b>original</b> table.</li>
+</ol></div>
+
+<div class="sec"><span class="tag red">⚠️ Common mistakes</span>
+<ul class="oops">
+<li>Forgetting to convert a <b>maximise</b> problem first.</li>
+<li>Adding up the final numbers from the <b>reduced</b> table instead of the original.</li>
+<li>Using more lines than needed. Start with the row or column with the most zeros.</li>
+<li>Forgetting the <b>dummy</b> when rows ≠ columns.</li>
+</ul></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Write a heading for every step ("Row reduction", "Column reduction", "Covering zeros") and copy each new table. Marks are given for every step, not only the answer.</p></div>`,
+
+transportation: `
+<div class="sec"><span class="tag pink">🧠 The idea</span>
+<p>Imagine <b>3 bakeries</b> that make cakes and <b>4 shops</b> that need them. Sending one cake on each road costs a different amount. How many cakes should each bakery send to each shop, so every shop gets what it needs at the <b>lowest total cost</b>?</p>
+<svg viewBox="0 0 320 160" class="doodle" role="img" aria-label="Three factories sending goods to four shops">
+${['Bakery 1','Bakery 2','Bakery 3'].map((n,i)=>`<rect x="8" y="${12+i*50}" width="88" height="32" rx="8" fill="var(--pink)" stroke="currentColor"/><text x="52" y="${33+i*50}" text-anchor="middle" font-size="13">${n}</text>`).join('')}
+${['Shop A','Shop B','Shop C','Shop D'].map((n,i)=>`<rect x="232" y="${6+i*38}" width="80" height="28" rx="14" fill="var(--lav)" stroke="currentColor"/><text x="272" y="${25+i*38}" text-anchor="middle" font-size="13">${n}</text>`).join('')}
+${[[0,0],[0,1],[1,1],[1,2],[2,2],[2,3]].map(([a,b])=>`<line x1="98" y1="${28+a*50}" x2="228" y2="${20+b*38}" stroke="var(--pinkk)" stroke-width="2" stroke-dasharray="5 4"/>`).join('')}
+</svg>
+<p class="cap">Supply = what each bakery has. Demand = what each shop needs.</p></div>
+
+<div class="sec"><span class="tag lav">🧭 It happens in 2 stages</span>
+<div class="stages"><div><b>Stage 1: a first plan</b><br>Make any plan that works. This is the <b>IFS</b> (initial feasible solution). Use NWCM, LCM or VAM.</div><div class="arrow">→</div><div><b>Stage 2: improve it</b><br>Use <b>MODI</b> to check if any empty route would save money. If yes, shift goods. Repeat until no saving is left.</div></div></div>
+
+<div class="sec"><span class="tag yel">🆚 The three first-plan methods</span>
+<table class="m pq mini cmp"><tr><th></th><th>How it picks a box</th><th>Result</th></tr>
+<tr><th>NWCM</th><td>Top-left box first, then move right or down</td><td>Fast, usually costly</td></tr>
+<tr><th>LCM</th><td>Cheapest box in the whole table first</td><td>Better</td></tr>
+<tr><th>VAM</th><td>Row or column with the biggest penalty first</td><td>Usually best</td></tr></table>
+<p class="cap">Penalty = second-cheapest cost − cheapest cost in that row or column.</p></div>
+
+<div class="sec"><span class="tag mint">📒 Words to know</span>
+<dl class="words">
+<dt>Balanced</dt><dd>Total supply = total demand. If not, add a <b>dummy</b> row or column with cost 0 for the difference.</dd>
+<dt>Allocation</dt><dd>The number of units you put in a box.</dd>
+<dt>m + n − 1</dt><dd>A good first plan has exactly (rows + columns − 1) filled boxes. Fewer means <b>degenerate</b>.</dd>
+<dt>u and v</dt><dd>Helper numbers for each row (u) and column (v). For every filled box, cost = u + v.</dd>
+<dt>Δ (delta)</dt><dd>For an empty box: cost − (u + v). A negative Δ means using that box saves money.</dd>
+<dt>Closed loop, θ</dt><dd>A path of + and − boxes used to shift θ units into the new box.</dd>
+</dl></div>
+
+<div class="sec"><span class="tag red">⚠️ Common mistakes</span>
+<ul class="oops">
+<li>Not checking <b>supply = demand</b> first.</li>
+<li>Forgetting to count filled boxes (m + n − 1) before MODI.</li>
+<li>Turning the loop at an <b>empty</b> box. Turns happen only at filled boxes.</li>
+<li>In a profit problem, giving the answer in "loss" numbers. Use the original profits at the end.</li>
+</ul></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Show the full table after each method, write the total as a sum (like 5×19 + 2×30 + …), and write "m + n − 1 = 6, so non-degenerate" before MODI.</p></div>`,
+
+lp: `
+<div class="sec"><span class="tag pink">🧠 The idea</span>
+<p>You make <b>tables and chairs</b>. Each one gives profit, but each also needs carpentry hours and painting hours, and the hours are <b>limited</b>. How many of each should you make to earn the <b>most profit</b>?</p>
+<p>Linear programming (LP) answers this kind of question: get the best result (most profit or least cost) while staying inside your limits.</p></div>
+
+<div class="sec"><span class="tag mint">📒 Words to know</span>
+<dl class="words">
+<dt>Decision variables</dt><dd>What you decide. x₁ = tables, x₂ = chairs.</dd>
+<dt>Objective function (Z)</dt><dd>What you want to maximise or minimise. Example: Z = 60x₁ + 40x₂.</dd>
+<dt>Constraints</dt><dd>Your limits. Example: 4x₁ + 3x₂ ≤ 240 carpentry hours.</dd>
+<dt>Non-negativity</dt><dd>x₁, x₂ ≥ 0. You can't make minus 3 chairs.</dd>
+<dt>Feasible region</dt><dd>The area on the graph that follows all the limits at once.</dd>
+<dt>Corner point</dt><dd>A corner of that area. The best answer is always at a corner.</dd>
+</dl></div>
+
+<div class="sec"><span class="tag lav">✍️ Turning words into maths (formulation)</span>
+<ol class="recipe">
+<li>Say what x₁ and x₂ are.</li>
+<li>Write Z: profit (or cost) per unit × quantity.</li>
+<li>Write one constraint for each limited resource: (used per unit × quantity) ≤ available.</li>
+<li>Add x₁, x₂ ≥ 0.</li>
+</ol></div>
+
+<div class="sec"><span class="tag yel">📈 Graph method</span>
+<svg viewBox="0 0 300 200" class="doodle" role="img" aria-label="A shaded feasible region under two lines, with corners marked">
+<line x1="30" y1="175" x2="290" y2="175" stroke="currentColor"/><line x1="30" y1="175" x2="30" y2="10" stroke="currentColor"/>
+<polygon points="30,175 30,70 140,110 190,175" fill="var(--mint)"/>
+<line x1="30" y1="70" x2="250" y2="150" stroke="var(--pinkk)" stroke-width="3"/><line x1="30" y1="20" x2="190" y2="175" stroke="var(--lavk)" stroke-width="3"/>
+${[[30,175],[30,70],[140,110],[190,175]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="currentColor"/><text x="${x+8}" y="${y-8}" font-size="15" font-weight="700">${'OABC'[i]}</text>`).join('')}
+<text x="272" y="192" font-size="13">x₁</text><text x="8" y="18" font-size="13">x₂</text></svg>
+<ol class="recipe">
+<li>Change each "≤" or "≥" to "=". Put x₁ = 0 to find one point, then x₂ = 0 to find another. Join them.</li>
+<li><b>Shade the right side.</b> Test (0, 0): if it fits the constraint, shade towards the origin; if not, away from it.</li>
+<li>The area shaded by <b>all</b> constraints is the feasible region.</li>
+<li>Write every corner point (read it off the graph or solve two line equations together).</li>
+<li>Put each corner into Z. Biggest Z for maximise, smallest for minimise.</li>
+</ol></div>
+
+<div class="sec"><span class="tag red">⚠️ Common mistakes</span>
+<ul class="oops">
+<li>Forgetting <b>x₁, x₂ ≥ 0</b> in the formulation.</li>
+<li>Shading the wrong side of a "≥" line.</li>
+<li>Missing a corner where two lines cross. Solve the two equations to find it exactly.</li>
+<li>Checking points that are not corners.</li>
+</ul></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Draw the graph neatly with a scale, label every line, shade the region, and make a small table: Corner | (x₁, x₂) | Z.</p></div>`,
+
+simulation: `
+<div class="sec"><span class="tag pink">🧠 The idea</span>
+<p>Think of a <b>lucky-dip box with 100 chits</b> numbered 00 to 99. If a demand of 22 happens 25% of the time, you write "22" on <b>25 of the chits</b>. Pull out one chit and that is today's demand. Do it 10 times and you have 10 pretend days.</p>
+<p>That is <b>simulation</b> (the Monte Carlo method): copying real life with random numbers when it is hard to calculate the answer directly. The question gives you the random numbers, which are your chits.</p></div>
+
+<div class="sec"><span class="tag lav">🔎 Tiny example</span>
+<table class="m pq mini"><tr><th>Weather</th><th>Prob.</th><th>Cum.</th><th>RN range</th></tr><tr><th>Rain</th><td>0.30</td><td>0.30</td><td>00–29</td></tr><tr><th>No rain</th><td>0.70</td><td>1.00</td><td>30–99</td></tr></table>
+<p>Random number <b>57</b> falls in 30–99, so that day has <b>no rain</b>. Random number <b>12</b> falls in 00–29, so it <b>rains</b>.</p>
+<div class="strip mini"><div style="flex:30;background:#9fd3ff">Rain 00–29</div><div style="flex:70;background:#ffd59e">No rain 30–99</div></div></div>
+
+<div class="sec"><span class="tag mint">📒 Words to know</span>
+<dl class="words">
+<dt>Probability</dt><dd>How often something happens (0.25 = 25% of the time).</dd>
+<dt>Cumulative probability</dt><dd>The running total of the probabilities. The last one is always 1.</dd>
+<dt>Random number (RN)</dt><dd>A number from 00 to 99 picked by chance. The question gives them.</dd>
+<dt>RN interval</dt><dd>The block of random numbers given to each value, from 00 up to (cumulative × 100) − 1.</dd>
+</dl></div>
+
+<div class="sec"><span class="tag yel">🪜 The method like a recipe</span>
+<ol class="recipe">
+<li>Write the probabilities.</li>
+<li>Add them up as you go: the cumulative probability.</li>
+<li>Make the RN intervals: 00 to (first cumulative × 100) − 1, then carry on from the next number.</li>
+<li>Take each random number in order and find its interval. That is the value for that day (or customer).</li>
+<li>Do any extra maths the question asks for (profit, waiting time), then the total and the average.</li>
+</ol></div>
+
+<div class="sec"><span class="tag lav">🏦 Queue problems (one counter)</span>
+<p>Use two sets of random numbers: one for the <b>gap between arrivals</b> and one for the <b>service time</b>. For each customer:</p>
+<ul class="oops plain"><li>Arrival = previous arrival + gap.</li><li>Service starts at the <b>later</b> of (their arrival, previous customer's end).</li><li>End = start + service time.</li><li>Wait = start − arrival. Idle = time the counter sat empty before them.</li></ul></div>
+
+<div class="sec"><span class="tag red">⚠️ Common mistakes</span>
+<ul class="oops">
+<li>Cumulative not ending at 1. Check your adding.</li>
+<li>Mixing up interval styles. Some books use 01–30 and others 00–29; pick one and use it throughout.</li>
+<li>Using the random numbers out of order.</li>
+</ul></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Make one neat table with columns: Value | Probability | Cumulative | RN interval, then a second table: Day | RN | Simulated value | (profit or waiting time).</p></div>`,
+
+network: `
+<div class="sec"><span class="tag pink">🧠 The idea</span>
+<p>Planning a <b>party</b>: buy things (2 days), then cook (1 day). Meanwhile, decorate (1 day) any time before the party. Cooking can't start before shopping ends, but decorating can happen side by side.</p>
+<p>The party is ready only when the <b>longest chain</b> of jobs is done (buy → cook = 3 days). That longest chain is the <b>critical path</b>: if anything on it is late, the whole project is late.</p>
+<svg viewBox="0 0 320 130" class="doodle" role="img" aria-label="Small network: start, buy then cook on the critical path, decorate in parallel">
+<defs><marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker><marker id="nr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--pinkk)"/></marker></defs>
+<line x1="50" y1="40" x2="134" y2="40" stroke="var(--pinkk)" stroke-width="3" marker-end="url(#nr)"/><line x1="176" y1="40" x2="260" y2="40" stroke="var(--pinkk)" stroke-width="3" marker-end="url(#nr)"/>
+<path d="M44,58 Q155,125 266,58" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#na)"/>
+${[[30,'1'],[155,'2'],[285,'3']].map(([x,t])=>`<circle cx="${x}" cy="40" r="20" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><text x="${x}" y="46" text-anchor="middle" font-size="16" font-weight="700">${t}</text>`).join('')}
+<text x="92" y="30" text-anchor="middle" font-size="13" fill="var(--pinkk)" font-weight="700">Buy 2</text><text x="218" y="30" text-anchor="middle" font-size="13" fill="var(--pinkk)" font-weight="700">Cook 1</text><text x="155" y="112" text-anchor="middle" font-size="13">Decorate 1</text></svg>
+<p class="cap">Red = critical path, 3 days. Decorating has 2 days of spare time (float).</p></div>
+
+<div class="sec"><span class="tag mint">📒 Words to know</span>
+<dl class="words">
+<dt>Activity</dt><dd>A job that takes time. Drawn as an <b>arrow</b>.</dd>
+<dt>Event (node)</dt><dd>A moment when jobs start or end. Drawn as a <b>circle</b>.</dd>
+<dt>E (earliest time)</dt><dd>The soonest an event can happen. Found in the forward pass.</dd>
+<dt>L (latest time)</dt><dd>The latest an event can happen without delaying the project. Found in the backward pass.</dd>
+<dt>Float (slack)</dt><dd>Spare time an activity has. Float = LS − ES.</dd>
+<dt>Critical path</dt><dd>The longest path. Every activity on it has float 0.</dd>
+<dt>CPM vs PERT</dt><dd>CPM: each activity has one fixed time. PERT: three guesses per activity (a = best case, m = most likely, b = worst case).</dd>
+</dl></div>
+
+<div class="sec"><span class="tag yel">🪜 CPM like a recipe</span>
+<ol class="recipe">
+<li>Draw the network from the activity list.</li>
+<li><b>Forward pass</b> (left to right): E of the start = 0. E of the next node = E + activity time. If several arrows come in, take the <b>biggest</b>.</li>
+<li><b>Backward pass</b> (right to left): L of the end = its E. L of a node = L of the next node − activity time. If several arrows go out, take the <b>smallest</b>.</li>
+<li>For each activity i–j: ES = Eᵢ, EF = ES + t, LF = Lⱼ, LS = LF − t, Float = LS − ES.</li>
+<li>Activities with float 0 make the critical path. Its total time is the project duration.</li>
+</ol>
+<p class="memory">Memory trick: going <b>forward</b>, wait for the slowest arrow (MAX). Going <b>backward</b>, leave room for every arrow (MIN).</p></div>
+
+<div class="sec"><span class="tag lav">🎲 PERT extra</span>
+<div class="formula">te = (a + 4m + b) ÷ 6<br>σ² = ((b − a) ÷ 6)²<br>Z = (T − Te) ÷ σ</div>
+<ol class="recipe">
+<li>Find te for each activity, then use te like CPM times to find the critical path and Te.</li>
+<li>Add σ² of the <b>critical activities only</b>, then take the square root to get σ.</li>
+<li>Find Z for the deadline T, and read the probability from the normal (Z) table.</li>
+</ol></div>
+
+<div class="sec"><span class="tag red">⚠️ Common mistakes</span>
+<ul class="oops">
+<li>Taking the smallest in the forward pass. Forward = <b>MAX</b>.</li>
+<li>Adding σ² of <b>all</b> activities. Only the critical ones count.</li>
+<li>Forgetting the square root: σ = √σ².</li>
+</ul></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Draw the network big. Write E and L in each circle. Then make the table Activity | t | ES | EF | LS | LF | Float, and underline the critical path.</p></div>`
+}
+;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-IN');
+const p2 = n => String(n).padStart(2, '0');
+const r2 = n => +(+n).toFixed(2);
+
+/* table: o.cov=[rows,cols], o.hl/box/dim = Set of "i,j" */
+function mat(M, R, C, o = {}) {
+  const cr = new Set((o.cov || [[], []])[0]), cc = new Set((o.cov || [[], []])[1]);
+  let h = '<table class="m"><tr><th></th>' + C.map(c => `<th>${esc(c)}</th>`).join('') + (o.side ? `<th>${o.sideHead || ''}</th>` : '') + '</tr>';
+  M.forEach((r, i) => {
+    h += `<tr><th>${esc(R[i])}</th>` + r.map((v, j) => {
+      const k = i + ',' + j, cls = [];
+      if (cr.has(i) || cc.has(j)) cls.push('cov');
+      if (o.hl && o.hl.has(k)) cls.push('hl');
+      if (o.box && o.box.has(k)) cls.push('box');
+      if (o.dim && o.dim.has(k)) cls.push('dim');
+      return `<td class="${cls.join(' ')}">${o.cell ? o.cell(i, j, v) : esc(v)}</td>`;
+    }).join('') + (o.side ? `<td class="side">${o.side[i] ?? ''}</td>` : '') + '</tr>';
+  });
+  if (o.bottom) h += `<tr><th>${o.bottomHead || ''}</th>` + o.bottom.map(v => `<td class="side">${v ?? ''}</td>`).join('') + (o.side ? '<td class="side"></td>' : '') + '</tr>';
+  return h + '</table>';
+}
+
+/* ================= 1. ASSIGNMENT ================= */
+const HOW_A = ['Square table? If not, add a dummy row or column of 0s.', 'Maximisation? Subtract every number from the largest.', 'Row reduction: subtract each row\'s smallest number.', 'Column reduction: subtract each column\'s smallest number.', 'Cover all zeros with the fewest lines. Lines = n? Go to step 7.', 'Lines < n: smallest uncovered number k. Subtract k from uncovered, add k where lines cross. Back to step 5.', 'Box one zero in each row and column. Add up the original values.'];
+function assignFrames(r) {
+  const F = [], R = r.rows, C = r.cols, n = r.start.length, nc = r.orig[0].length;
+  const word = r.maxi ? 'sales' : 'cost';
+  F.push({h: mat(r.orig, R, C.slice(0, nc)), t: 'Read the question',
+    c: `Each row (${R.join(', ')}) must be matched with exactly one column (${C.slice(0, nc).join(', ')}). The numbers are ${r.maxi ? 'sales or profit, so we want the <b>biggest</b> total' : 'costs or times, so we want the <b>smallest</b> total'}.`,
+    y: `Trying every possible matching takes too long (just 4 rows already give 24 ways). The Hungarian method finds the best answer in a few steps.`,
+    w: `Given: a ${R.length} × ${nc} ${r.maxi ? 'maximisation' : 'minimisation'} assignment problem. We solve it by the Hungarian method.`});
+  if (r.start[0].length > nc) F.push({h: mat(r.start, R, C, {hl: new Set(R.map((_, i) => i + ',' + (C.length - 1)))}), t: 'Make the table square',
+    c: `There are ${R.length} rows but only ${nc} columns. Add one extra <b>Dummy</b> column filled with 0s.`,
+    y: `The method only works on a square table. Whoever gets the Dummy column simply gets no real job.`,
+    w: `No. of rows (${R.length}) ≠ no. of columns (${nc}), so the problem is unbalanced. Add a dummy column with all costs 0.`});
+  if (r.maxi) { const mx = Math.max(...r.orig.flat());
+    F.push({h: mat(r.start, R, C, {hl: new Set(r.start.flatMap((row, i) => row.map((_, j) => i + ',' + j)))}), t: 'Turn it into a minimum problem',
+      c: `The biggest number is <b>${mx}</b>. Replace every number by ${mx} − number. Example: ${R[0]}–${C[0]} becomes ${mx} − ${r.orig[0][0]} = ${r.start[0][0]}.`,
+      y: `The Hungarian method can only find a minimum. ${mx} − sales is the "loss" from not picking the best one. The smallest total loss gives the biggest total sales.`,
+      w: `Since it is a maximisation problem, subtract every element from the largest element (${mx}) to get the opportunity-loss matrix.`}); }
+  let prev = r.start;
+  const zeros = M => { const z = new Set(); M.forEach((row, i) => row.forEach((v, j) => { if (v === 0) z.add(i + ',' + j); })); return z; };
+  r.steps.forEach(s => {
+    if (s.kind === 'row') {
+      F.push({h: mat(prev, R, C, {side: s.info.map(v => '−' + v), sideHead: 'min'}), t: 'Row reduction, part 1',
+        c: `In each row, find the smallest number. They are shown on the right.`,
+        y: `Taking the same amount away from a whole row does not change which choice is best. It only creates zeros, and a 0 means "the cheapest choice in this row".`,
+        w: `Row reduction. Row minimums: ${R.map((x, i) => `${x} = ${s.info[i]}`).join(', ')}.`});
+      F.push({h: mat(s.mat, R, C, {hl: zeros(s.mat)}), t: 'Row reduction, part 2',
+        c: `Subtract each row's smallest number from every number in that row. Now every row has at least one 0 (green).`,
+        y: `Zeros are the cells we will finally pick.`,
+        w: `Subtracting the row minimum from each element of its row gives the row-reduced matrix (copy this table).`});
+    } else if (s.kind === 'col') {
+      const none = s.info.every(v => v === 0);
+      F.push({h: mat(prev, R, C, {bottom: s.info.map(v => '−' + v), bottomHead: 'min'}), t: 'Column reduction, part 1',
+        c: `Now do the same for columns: find the smallest number in each column (shown at the bottom).${none ? ' Every column already has a 0, so nothing changes.' : ''}`,
+        y: `Every column also needs a 0, otherwise that column could never be picked for free.`,
+        w: `Column reduction. Column minimums: ${C.map((x, j) => `${x} = ${s.info[j]}`).join(', ')}.`});
+      F.push({h: mat(s.mat, R, C, {hl: zeros(s.mat)}), t: 'Column reduction, part 2',
+        c: `Subtract each column's smallest number from that column. Now every row and every column has a 0.`,
+        y: `We now have enough zeros to try making the assignment.`,
+        w: `Subtracting the column minimum from each element of its column gives the reduced matrix (copy this table).`});
+    } else if (s.kind === 'lines') {
+      const [lr, lc] = s.info, nl = lr.length + lc.length;
+      const names = [...lr.map(i => 'row ' + R[i]), ...lc.map(j => 'column ' + C[j])].join(', ');
+      F.push({h: mat(s.mat, R, C, {cov: s.info}), t: 'Cover the zeros with lines',
+        c: `Draw the fewest straight lines (whole rows or whole columns) that cover every 0. Tip: start with the row or column that has the most zeros. Here: <b>${names}</b> (shaded blue) = <b>${nl} lines</b>.`,
+        y: nl < n ? `We need ${n} lines (one for each row) to be able to give every row its own 0. ${nl} is not enough yet, so we must improve the table.` : `${nl} lines = ${n} rows, so there are enough separate zeros to give every row its own 0. We can assign now.`,
+        w: nl < n ? `No. of lines (${nl}) < order of matrix (${n}). The solution is not optimal, so we improve the matrix.` : `No. of lines (${nl}) = order of matrix (${n}). The solution is optimal, so we make the assignment.`});
+    } else if (s.kind === 'adjust') {
+      const [k, lr, lc] = s.info, un = new Set(), x = new Set();
+      prev.forEach((row, i) => row.forEach((_, j) => { const a = lr.includes(i), b = lc.includes(j); if (!a && !b) un.add(i + ',' + j); if (a && b) x.add(i + ',' + j); }));
+      F.push({h: mat(prev, R, C, {cov: [lr, lc], hl: un}), t: 'Find the smallest uncovered number',
+        c: `Look only at the numbers with <b>no line</b> through them (green). The smallest of them is <b>${k}</b>.`,
+        y: `Using the smallest one creates at least one new 0 without making any number negative.`,
+        w: `Smallest uncovered element = ${k}.`});
+      F.push({h: mat(s.mat, R, C, {hl: new Set([...un, ...x])}), t: 'Adjust the table',
+        c: `Subtract <b>${k}</b> from every uncovered number. Add <b>${k}</b> where two lines cross. Numbers with one line stay the same. (Changed cells are green.)`,
+        y: `This makes new zeros, so next time we may be able to cover with ${n} lines.`,
+        w: `Subtract ${k} from all uncovered elements, add ${k} to the elements at the intersection of two lines, leave the rest unchanged. New matrix (copy the table).`});
+    } else if (s.kind === 'assign') {
+      const b = new Set(s.info.map((j, i) => i + ',' + j));
+      const pairs = s.info.map((j, i) => `${R[i]} → ${C[j]}`).join(', ');
+      F.push({h: mat(s.mat, R, C, {box: b}), t: 'Make the assignment',
+        c: `Find a row with only one 0. Box it, and cross out the other zeros in its column. Do the same for columns. Repeat until every row has exactly one box.`,
+        y: `Each box matches one row with one column at the lowest possible ${word === 'cost' ? 'cost' : 'loss'}.`,
+        w: `Optimal assignment: ${pairs}.`});
+      const val = (i, j) => j < nc ? r.orig[i][j] : 0;
+      const full = r.orig.map(row => row.concat(r.start[0].length > row.length ? [0] : []));
+      const terms = s.info.map((j, i) => val(i, j)), idle = s.info.findIndex(j => j >= nc);
+      F.push({h: mat(full, R, C, {box: b}) + `<p class="big">Total = ${fmt(r.total)}</p>`, t: 'Final answer',
+        c: `Look up each boxed cell in the <b>original</b> table and add them.`,
+        y: `The reduced tables are only a tool. The real ${word} values are in the original table.`,
+        w: `${r.maxi ? 'Maximum sales' : 'Minimum total'} = ${terms.join(' + ')} = <b>${fmt(r.total)}</b>.${idle >= 0 ? ` ${R[idle]} gets the dummy, so ${R[idle]} is left without a job.` : ''}`});
+    }
+    prev = s.mat;
+  });
+  return F;
+}
+
+/* ================= 2. TRANSPORTATION ================= */
+const HOW_T = ['Check total supply = total demand. If not, add a dummy row or column with cost 0.', 'Maximisation? Subtract every profit from the largest.', 'Find a starting answer (IFS) with NWCM, LCM or VAM.', 'Check: filled boxes = m + n − 1.', 'MODI: u₁ = 0, then cost = u + v for each filled box.', 'Δ = cost − (u + v) for each empty box. All Δ ≥ 0 means optimal.', 'If some Δ < 0: closed loop from that box, move θ, repeat MODI.'];
+function transFrames(t) {
+  const F = [], R = t.rows, C = t.cols, m = R.length, n = C.length, costM = t.C, word = t.maxi ? 'profit' : 'cost';
+  const cell = (i, j) => R[i] + C[j];
+  const tab = (alloc, o = {}) => mat(costM, R, C, {
+    cell: (i, j, v) => { const k = i + ',' + j, a = alloc[k], dl = o.delta && o.delta[k], sg = o.sign && o.sign[k];
+      return `<small>${v}</small>` + (a !== undefined ? `<span class="al">${a}</span>` : dl !== undefined ? `<span class="dl ${dl < 0 ? 'n' : ''}">Δ ${dl}</span>` : '<span class="al">&nbsp;</span>') + (sg ? `<span class="sg">${sg}</span>` : ''); },
+    side: o.side || t.S, sideHead: o.sideHead || 'Supply', bottom: o.bottom || t.D, bottomHead: o.bottomHead || 'Demand', hl: o.hl, dim: o.dim });
+  const S = t.S.reduce((a, b) => a + b), Dt = t.D.reduce((a, b) => a + b), dj = C.indexOf('Dummy');
+  const showM = t.maxi ? t.P : t.C;
+  F.push({h: mat(showM, R, C, {side: t.S, sideHead: 'Supply', bottom: t.D, bottomHead: 'Demand'}), t: 'Read the question',
+    c: `Rows (${R.join(', ')}) are sources with supply on the right. Columns are destinations with demand at the bottom. The number in each box is the ${word} of sending one unit.`,
+    y: `We must send all the goods so that every demand is met, at the ${t.maxi ? 'highest total profit' : 'lowest total cost'}.`,
+    w: dj >= 0 ? `Total supply = ${S}, total demand = ${Dt - t.D[dj]}. Not equal, so the problem is unbalanced. Add a Dummy column with demand ${t.D[dj]} and cost 0.` : `Total supply = ${S} = total demand = ${Dt}, so the problem is balanced.`});
+  if (t.maxi) { const mx = Math.max(...t.P.flat());
+    F.push({h: tab({}), t: 'Turn profit into loss',
+      c: `The biggest profit is <b>${mx}</b>. Write ${mx} − profit in every box. Example: ${cell(0, 0)} becomes ${mx} − ${t.P[0][0]} = ${costM[0][0]}.`,
+      y: `NWCM, LCM, VAM and MODI all find a minimum. The smallest loss gives the biggest profit. At the end we use the original profits.`,
+      w: `Since it is a maximisation problem, subtract each profit from the largest profit (${mx}) to get the loss matrix.`}); }
+  const INTRO = {
+    NWCM: {t: 'Method 1: North-West Corner (NWCM)', c: 'Start at the top-left box. Put in as much as you can, which is the smaller of its supply and demand. Then move right if the column is full, or down if the row is used up.', y: 'It is the quickest way to get a starting answer (IFS = initial feasible solution). It ignores cost, so the cost is usually high.', w: 'Initial feasible solution by the North-West Corner Method:'},
+    LCM: {t: 'Method 2: Least Cost (LCM)', c: 'Find the cheapest open box in the whole table. Put in as much as you can. Cross out the row or column that is finished. Repeat.', y: 'Using cheap routes first usually gives a lower cost than NWCM.', w: 'Initial feasible solution by the Least Cost Method:'},
+    VAM: {t: "Method 3: Vogel's method (VAM)", c: 'For every row and column: penalty = second-smallest cost − smallest cost. Pick the row or column with the <b>biggest penalty</b> and fill its cheapest box. Cross out what is finished, then work out the penalties again.', y: 'A big penalty means we lose a lot if we miss that cheap box, so we fill those first. VAM usually gives the best starting answer.', w: "Initial feasible solution by Vogel's Approximation Method (VAM):"}};
+  const results = [];
+  for (const [meth, rec] of Object.entries(t.methods)) {
+    let s = t.S.slice(), d = t.D.slice(), alloc = {}, doneR = new Set(), doneC = new Set();
+    F.push({h: tab({}), ...INTRO[meth]});
+    rec.order.forEach(([i, j, q], k) => {
+      const key = i + ',' + j, dim = new Set();
+      for (let a = 0; a < m; a++) for (let b = 0; b < n; b++) if (doneR.has(a) || doneC.has(b)) dim.add(a + ',' + b);
+      let side = s.map(String), bottom = d.map(String), sideHead, bottomHead, y, w = '';
+      if (meth === 'VAM') {
+        const rd = t.vam_rounds[k] || {};
+        if (rd.rp && Object.keys(rd.rp).length) {
+          const isR = rd.pick[0] === 'row', who = isR ? 'row ' + R[rd.pick[1]] : 'column ' + C[rd.pick[1]], pen = isR ? rd.rp[rd.pick[1]] : rd.cp[rd.pick[1]];
+          side = s.map((v, a) => v + (rd.rp[a] !== undefined ? ` <span style="color:${isR && rd.pick[1] === a ? 'var(--red)' : 'var(--mut)'}">(${rd.rp[a]})</span>` : ''));
+          bottom = d.map((v, b) => v + (rd.cp[b] !== undefined ? ` <span style="color:${!isR && rd.pick[1] === b ? 'var(--red)' : 'var(--mut)'}">(${rd.cp[b]})</span>` : ''));
+          sideHead = 'Sup. (pen.)'; bottomHead = 'pen.';
+          y = `Penalties are in brackets. The biggest is <b>${pen}</b> in ${who} (red), and ${cell(i, j)} is the cheapest box in it.`;
+          w = `Row penalties: ${Object.values(rd.rp).join(', ')}; column penalties: ${Object.values(rd.cp).join(', ')}. Highest = ${pen} (${who}). `;
+        } else y = 'Only one row or column is left, so we simply fill the remaining boxes.';
+      } else y = meth === 'NWCM' ? 'NWCM always takes the top-left box that is still open.' : `It is the cheapest box still open (${word} ${costM[i][j]}).`;
+      const sl = s[i] - q, dl = d[j] - q;
+      const fin = sl === 0 && dl === 0 ? `Both ${R[i]} and ${C[j]} are now finished.` : sl === 0 ? `${R[i]} has no supply left, so its row is crossed out.` : `${C[j]}'s demand is met, so its column is crossed out.`;
+      F.push({h: tab(alloc, {side, bottom, sideHead, bottomHead, dim, hl: new Set([key])}), t: `${meth}: step ${k + 1}`,
+        c: `Fill box <b>${cell(i, j)}</b> with the smaller of supply ${s[i]} and demand ${d[j]} = <b>${q}</b>. ${fin}`, y,
+        w: `${w}Allocate ${q} units to cell ${cell(i, j)}.`});
+      alloc[key] = q; s[i] -= q; d[j] -= q;
+      if (s[i] === 0) doneR.add(i); else doneC.add(j);
+      if (d[j] === 0) doneC.add(j);
+    });
+    const ents = Object.entries(alloc).map(([k, q]) => { const [i, j] = k.split(',').map(Number); return [q, t.maxi ? t.P[i][j] : costM[i][j]]; });
+    const tot = ents.reduce((z, [q, c]) => z + q * c, 0); results.push([meth, tot]);
+    F.push({h: tab(alloc) + `<p class="big">${t.maxi ? 'Profit' : 'Cost'} = ₹${fmt(tot)}</p>`, t: `${meth} answer`,
+      c: `Multiply each filled box by its ${word}${t.maxi ? ' (original profit)' : ''} and add them up.`,
+      y: `Also count the filled boxes. They must equal m + n − 1 = ${m} + ${n} − 1 = ${m + n - 1}. If there are fewer, the answer is "degenerate" and MODI cannot be used directly.`,
+      w: `Total ${word} = ${ents.map(([q, c]) => `${q}×${c}`).join(' + ')} = <b>₹${fmt(tot)}</b>. No. of allocations = ${ents.length} = m + n − 1, so the IFS is non-degenerate.`});
+  }
+  if (results.length > 1) F.push({h: `<table class="m"><tr><th>Method</th><th>Cost</th></tr>${results.map(([a, b]) => `<tr><th>${a}</th><td class="${a === 'VAM' ? 'hl' : ''}">₹${fmt(b)}</td></tr>`).join('')}</table>`, t: 'Compare the three methods',
+    c: `NWCM gives the highest cost, VAM the lowest.`, y: `None of them is guaranteed to be the best answer. We take the VAM answer and test it with MODI.`,
+    w: `Comparing the IFS: ${results.map(([a, b]) => `${a} ₹${fmt(b)}`).join(', ')}. VAM gives the lowest cost, so we test it for optimality by MODI.`});
+  (t.modi || []).forEach((it, k) => {
+    const alloc = {}; it.alloc.forEach(([i, j, q]) => alloc[i + ',' + j] = q);
+    const side = it.u.map(v => `u=${v}`), bottom = it.v.map(v => `v=${v}`);
+    F.push({h: tab(alloc, {side, bottom, sideHead: 'u', bottomHead: 'v'}), t: `MODI round ${k + 1}: find u and v`,
+      c: `Put <b>u = 0</b> for the first row. For every <b>filled</b> box, cost = u of its row + v of its column. Use this to find the other u and v one by one.`,
+      y: `u and v let us test every empty box quickly, to see if using it would lower the ${t.maxi ? 'loss' : 'cost'}.`,
+      w: `For occupied cells cᵢⱼ = uᵢ + vⱼ. Taking u₁ = 0: ${it.u.map((v, i) => `u${i + 1} = ${v}`).join(', ')}; ${it.v.map((v, j) => `v${j + 1} = ${v}`).join(', ')}.`});
+    const delta = {}, neg = new Set(); it.delta.forEach(([i, j, dl]) => { delta[i + ',' + j] = dl; if (dl < 0) neg.add(i + ',' + j); });
+    const ek = it.enter ? it.enter.join(',') : null;
+    F.push({h: tab(alloc, {side, bottom, sideHead: 'u', bottomHead: 'v', delta, hl: neg}), t: 'Test every empty box (Δ)',
+      c: `For every <b>empty</b> box: Δ = cost − (u + v). The Δ is written inside the box.`,
+      y: it.optimal ? `Every Δ is 0 or more, so no empty box can lower the ${t.maxi ? 'loss' : 'cost'}. This is the best answer.` : `A negative Δ (green box) means sending goods through that box would <b>lower</b> the ${t.maxi ? 'loss' : 'cost'}. So we are not at the best answer yet.`,
+      w: it.optimal ? `Since all Δᵢⱼ ≥ 0, the solution is optimal.` : `Δᵢⱼ = cᵢⱼ − (uᵢ + vⱼ). Δ(${cell(...it.enter)}) = ${delta[ek]} < 0, so the solution is not optimal. ${cell(...it.enter)} enters.`});
+    if (!it.optimal) {
+      const sign = {}, path = new Set(); it.path.forEach(([i, j], p) => { sign[i + ',' + j] = p % 2 ? '−' : '+'; path.add(i + ',' + j); });
+      const pathTxt = it.path.map(([i, j], p) => cell(i, j) + (p % 2 ? '(−)' : '(+)')).join(' → ');
+      F.push({h: tab(alloc, {side, bottom, sideHead: 'u', bottomHead: 'v', sign, hl: path}), t: 'Closed loop and θ',
+        c: `Start at ${cell(...it.enter)} with +. Move along a row or column to a filled box, turn, and keep going until you come back. Signs go + − + −. θ = the smallest number in a "−" box = <b>${it.theta}</b>.`,
+        y: `Moving θ around the loop keeps every supply and demand total correct, while using the cheaper box.`,
+        w: `Loop: ${pathTxt}. θ = ${it.theta}. Add θ at (+) cells and subtract at (−) cells. ${cell(...it.leave)} becomes empty.`});
+    } else {
+      const ents = it.alloc.map(([i, j, q]) => [q, t.maxi ? t.P[i][j] : costM[i][j]]), tot = ents.reduce((z, [q, c]) => z + q * c, 0);
+      F.push({h: tab(alloc) + `<p class="big">${t.maxi ? 'Max profit' : 'Min cost'} = ₹${fmt(tot)}</p>`, t: 'Final answer',
+        c: `Multiply each filled box by its ${t.maxi ? 'original profit' : 'cost'} and add.`,
+        y: `All Δ ≥ 0, so this plan cannot be improved.`,
+        w: `Optimal: ${it.alloc.map(([i, j, q]) => `${cell(i, j)} = ${q}`).join(', ')}. ${t.maxi ? 'Maximum profit' : 'Minimum cost'} = ${ents.map(([q, c]) => `${q}×${c}`).join(' + ')} = <b>₹${fmt(tot)}</b>.`});
+    }
+  });
+  return F;
+}
+
+/* ================= 3. LINEAR PROGRAMMING ================= */
+const HOW_L = ['Write the objective (Max or Min Z) and the constraints.', 'Change each ≤ or ≥ to = and find two points: put x₁ = 0, then x₂ = 0.', 'Draw each line and shade the allowed side (test with (0, 0)).', 'The area allowed by every constraint is the feasible region.', 'Find the corner points of the region.', 'Work out Z at every corner. Pick the largest (Max) or smallest (Min).'];
+function lpFrames(L) {
+  const F = [], W = 400, H = 330, P = 40;
+  const xs = L.corners.map(c => c[0]), ys = L.corners.map(c => c[1]);
+  const ints = L.cons.map(([a, b, , r]) => [a > 0 ? r / a : 0, b > 0 ? r / b : 0]);
+  const xmax = Math.max(...xs, ...ints.map(v => v[0])) * 1.12 || 5, ymax = Math.max(...ys, ...ints.map(v => v[1])) * 1.12 || 5;
+  const X = x => P + x / xmax * (W - P - 12), Y = y => H - P - y / ymax * (H - P - 12);
+  const cols = ['#2a4fd6', '#d9822b', '#0f8a6a', '#8a3fd1'];
+  const axes = () => { let s = `<line x1="${P}" y1="${H - P}" x2="${W - 4}" y2="${H - P}" stroke="currentColor" stroke-width="1.5"/><line x1="${P}" y1="${H - P}" x2="${P}" y2="6" stroke="currentColor" stroke-width="1.5"/>`;
+    for (let k = 0; k <= 4; k++) { const vx = xmax / 1.12 * k / 4, vy = ymax / 1.12 * k / 4; s += `<text x="${X(vx)}" y="${H - P + 20}" font-size="15" text-anchor="middle" fill="currentColor">${r2(vx)}</text>` + (k ? `<text x="${P - 6}" y="${Y(vy) + 5}" font-size="15" text-anchor="end" fill="currentColor">${r2(vy)}</text>` : ''); }
+    return s + `<text x="${W - 6}" y="${H - P - 8}" font-size="17" font-weight="700" text-anchor="end" fill="currentColor">x₁</text><text x="${P + 8}" y="20" font-size="17" font-weight="700" fill="currentColor">x₂</text>`; };
+  const seg = ([a, b, op, r], k, anim) => {
+    let p1, p2;
+    if (b === 0) { p1 = [r / a, 0]; p2 = [r / a, ymax]; }
+    else if (a === 0) { p1 = [0, r / b]; p2 = [xmax, r / b]; }
+    else { const yAt = x => (r - a * x) / b; p1 = [0, yAt(0)]; p2 = [xmax, yAt(xmax)];
+      if (p2[1] < 0) p2 = [r / a, 0]; if (p1[1] > ymax) p1 = [(r - b * ymax) / a, ymax]; if (p2[1] > ymax) p2 = [(r - b * ymax) / a, ymax]; }
+    return `<line class="${anim ? 'draw' : ''}" x1="${X(p1[0])}" y1="${Y(p1[1])}" x2="${X(p2[0])}" y2="${Y(p2[1])}" stroke="${cols[k % 4]}" stroke-width="3"/>`;
+  };
+  const ct = ([a, b, op, r], eq) => { const t1 = a ? (a === 1 ? '' : a === -1 ? '−' : a) + 'x₁' : ''; const t2 = b ? (a ? (b > 0 ? ' + ' : ' − ') : (b < 0 ? '−' : '')) + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x₂' : ''; return `${t1}${t2} ${eq ? '=' : op === '<=' ? '≤' : '≥'} ${r}`; };
+  const cx = xs.reduce((a, b) => a + b) / xs.length, cy = ys.reduce((a, b) => a + b) / ys.length;
+  const ordered = L.corners.slice().sort((p, q) => Math.atan2(p[1] - cy, p[0] - cx) - Math.atan2(q[1] - cy, q[0] - cx));
+  const poly = ordered.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
+  const LET = 'ABCDEFG';
+  const svgW = b => `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)">${b}</svg>`;
+  const legend = upto => `<div class="key">${L.cons.slice(0, upto).map((c, k) => `<span style="--c:${cols[k % 4]}">${ct(c)}</span>`).join('')}</div>`;
+  const obj = `Z = ${L.obj[0]}x₁ + ${L.obj[1]}x₂`, sense = L.sense === 'max' ? 'Maximise' : 'Minimise';
+  const vars = L.q === 'L3' ? 'x₁ = number of tables, x₂ = number of chairs. ' : '';
+  const model = `<div class="lp">${sense} ${obj}<br>subject to:<br>${L.cons.map(c => '&nbsp;&nbsp;' + ct(c)).join('<br>')}<br>&nbsp;&nbsp;x₁, x₂ ≥ 0</div>`;
+  F.push({h: model, t: 'Read the question',
+    c: `${vars}We want to ${L.sense === 'max' ? 'make Z as big' : 'make Z as small'} as possible, but the constraints limit what x₁ and x₂ can be.`,
+    y: `With only two variables (x₁, x₂), we can draw every constraint as a straight line and simply see the answer. This is the graphical method.`,
+    w: `${vars}${sense} ${obj} subject to ${L.cons.map(c => ct(c)).join(', ')}, and x₁, x₂ ≥ 0.`});
+  L.cons.forEach((c, k) => {
+    const [a, b, op, r] = c;
+    const pts = a && b ? `Put x₁ = 0 → x₂ = ${r2(r / b)}. Put x₂ = 0 → x₁ = ${r2(r / a)}. Join the two points.` : a ? `This is a straight up-and-down line at x₁ = ${r2(r / a)}.` : `This is a flat line at x₂ = ${r2(r / b)}.`;
+    const wpts = a && b ? `points (0, ${r2(r / b)}) and (${r2(r / a)}, 0)` : a ? `vertical line x₁ = ${r2(r / a)}` : `horizontal line x₂ = ${r2(r / b)}`;
+    const ok = op === '<=' ? 0 <= r : 0 >= r;
+    F.push({h: svgW(axes() + L.cons.slice(0, k).map((cc, kk) => seg(cc, kk)).join('') + seg(c, k, true)) + legend(k + 1), t: `Draw line ${k + 1}: ${ct(c)}`,
+      c: `Change "${op === '<=' ? '≤' : '≥'}" to "=": <b>${ct(c, true)}</b>. ${pts}`,
+      y: `To find the allowed side, test the point (0, 0): ${ct(c).replace(/x₁|x₂/g, '(0)')} is ${ok ? '<b>true</b>, so the allowed side is the side <b>with</b> the origin' : '<b>false</b>, so the allowed side is <b>away from</b> the origin'}.`,
+      w: `${ct(c, true)}: ${wpts}. ${ok ? 'Shade towards the origin.' : 'Shade away from the origin.'}`});
+  });
+  const allL = L.cons.map((c, k) => seg(c, k)).join('');
+  const nameOf = p => LET[L.corners.indexOf(p)];
+  const dots = (upto, best) => ordered.map((p, k) => [p, k]).filter(([p]) => L.corners.indexOf(p) < upto).map(([p, k]) => { const [x, y] = p, b = best && x === L.best[0] && y === L.best[1];
+    const dx = x > cx ? 8 : -22, dy = y > cy ? -8 : 22;
+    return `<circle cx="${X(x)}" cy="${Y(y)}" r="${b ? 9 : 6}" fill="${b ? 'var(--red)' : 'var(--ink)'}"/><text x="${X(x) + dx}" y="${Y(y) + dy}" font-size="20" font-weight="800" fill="${b ? 'var(--red)' : 'currentColor'}">${nameOf(p)}</text>`; }).join('');
+  
+  const ztab = (upto, best) => `<table class="m" style="margin-top:10px"><tr><th>Corner</th><th>(x₁, x₂)</th><th>Z</th></tr>${L.corners.slice(0, upto).map((p, k) => `<tr><th>${nameOf(p)}</th><td>(${r2(p[0])}, ${r2(p[1])})</td><td class="${k === upto - 1 && !best ? 'hl' : best && p === L.corners.find(q => q[0] === L.best[0] && q[1] === L.best[1]) ? 'box' : ''}">${fmt(r2(p[2]))}</td></tr>`).join('')}</table>`;
+  const region = `<polygon class="fade" points="${poly}" fill="var(--mint)" opacity=".9"/>`;
+  F.push({h: svgW(axes() + region + allL + dots(L.corners.length)) + legend(L.cons.length), t: 'Shade the feasible region',
+    c: `The green area is allowed by <b>every</b> constraint at once. Its corner points are ${L.corners.map(nameOf).join(', ')}.`,
+    y: `Only points inside this area are possible answers. The best answer is always at one of the corners, so we only need to check the corners.`,
+    w: `The feasible region is ${ordered.map(nameOf).join('')} (shaded). Its corner points are ${L.corners.map(p => `${nameOf(p)}(${r2(p[0])}, ${r2(p[1])})`).join(', ')}.`});
+  L.corners.forEach((p, k) => F.push({h: svgW(axes() + region + allL + dots(L.corners.length)) + ztab(k + 1), t: `Z at corner ${nameOf(p)}`,
+    c: `Put x₁ = ${r2(p[0])} and x₂ = ${r2(p[1])} into Z.`,
+    y: `We check every corner and compare the Z values.`,
+    w: `At ${nameOf(p)}(${r2(p[0])}, ${r2(p[1])}): Z = ${L.obj[0]}(${r2(p[0])}) + ${L.obj[1]}(${r2(p[1])}) = <b>${fmt(r2(p[2]))}</b>`}));
+  const [bx, by, bz] = L.best;
+  F.push({h: svgW(axes() + region + allL + dots(L.corners.length, true)) + ztab(L.corners.length, true), t: 'Final answer',
+    c: `The ${L.sense === 'max' ? 'largest' : 'smallest'} Z in the table is <b>${fmt(r2(bz))}</b> (red corner).`,
+    y: `We are ${L.sense === 'max' ? 'maximising' : 'minimising'}, so we pick the ${L.sense === 'max' ? 'biggest' : 'smallest'} Z.`,
+    w: `${L.sense === 'max' ? 'Maximum' : 'Minimum'} Z = <b>${fmt(r2(bz))}</b> at x₁ = ${r2(bx)}, x₂ = ${r2(by)}.${L.q === 'L3' ? ` So make ${r2(bx)} tables and ${r2(by)} chairs for a profit of ₹${fmt(bz)}.` : ''}`});
+  return F;
+}
+
+/* ================= 4. SIMULATION ================= */
+const HOW_S = ['Write the probability of each value.', 'Cumulative probability: keep adding. The last one is 1.', 'Random-number ranges: from 00 up to (cumulative × 100) − 1.', 'Take the given random numbers one by one and see which range each falls in.', 'That gives the simulated value for each day. Then find the total and average.'];
+const PAL = ['#b8f5d0', '#9fd3ff', '#ffd59e', '#e2c6ff', '#ffb3a8', '#c9f0f7'];
+function simFrames(S) {
+  if (S.queue) return queueFrames(S);
+  const F = [], rows = S.rows, V = S.var.toLowerCase(), isP = S.q === 'S2';
+  const dist = n => `<table class="m"><tr><th>${S.var}</th><th>Prob.</th>${n > 1 ? '<th>Cum.</th>' : ''}${n > 2 ? '<th>RN range</th>' : ''}</tr>` + rows.map((r, k) => `<tr><th>${r[0]}</th><td>${r[1]}</td>${n > 1 ? `<td class="${n === 2 ? 'hl' : ''}">${r[2]}</td>` : ''}${n > 2 ? `<td style="background:${PAL[k % 6]};color:#0b0b0c">${p2(r[3])}–${p2(r[4])}</td>` : ''}</tr>`).join('') + '</table>';
+  const strip = rn => `<div class="strip">${rows.map((r, k) => `<div style="flex:${r[4] - r[3] + 1};background:${PAL[k % 6]}">${r[0]}</div>`).join('')}</div><div class="ticks"><span>00</span><span>50</span><span>99</span></div><div class="mk">${rn !== undefined ? `<span style="left:${rn + 0.5}%">${p2(rn)}</span>` : ''}</div>`;
+  const prof = d => Math.min(d, 12) * 50 + Math.max(12 - d, 0) * 10 - 360;
+  const res = k => `<table class="m"><tr><th>Day</th><th>RN</th><th>${S.var}</th>${isP ? '<th>Profit ₹</th>' : ''}</tr>${S.rns.slice(0, k).map((r, i) => `<tr><th>${i + 1}</th><td class="${i === k - 1 ? 'hl' : ''}">${p2(r)}</td><td class="${i === k - 1 ? 'hl' : ''}">${S.sim[i]}</td>${isP ? `<td class="${i === k - 1 ? 'hl' : ''}">${prof(S.sim[i])}</td>` : ''}</tr>`).join('')}</table>`;
+  F.push({h: dist(1), t: 'Read the question',
+    c: `We know how likely each ${V} value is.${isP ? ' The shop stocks 12 copies each day, buys at ₹30, sells at ₹50 and returns unsold copies for ₹10.' : ''} We use the given random numbers to "play out" 10 days.`,
+    y: `Simulation copies real life with random numbers when the answer is hard to calculate directly. This is the Monte Carlo method.`,
+    w: `Step 1: Probability distribution of ${V} (copy the table).`});
+  F.push({h: dist(2), t: 'Cumulative probability',
+    c: `Keep adding the probabilities: ${rows.map(r => r[1]).join(', ')} become ${rows.map(r => r[2]).join(', ')}. The last one must be 1.`,
+    y: `The running total tells us where each value's block of random numbers ends.`,
+    w: `Step 2: Cumulative probability column.`});
+  const r0 = rows[0], r1 = rows[1];
+  F.push({h: dist(3) + strip(), t: 'Random-number ranges',
+    c: `Give each value a block of the numbers 00 to 99. The first block is 00 to (${r0[2]} × 100) − 1 = ${p2(r0[4])}. The next starts at ${p2(r1[3])} and ends at (${r1[2]} × 100) − 1 = ${p2(r1[4])}, and so on.`,
+    y: `A value with probability ${r1[1]} gets ${Math.round(r1[1] * 100)} of the 100 numbers, so it comes up ${Math.round(r1[1] * 100)}% of the time, just like in real life.`,
+    w: `Step 3: Random number intervals: ${rows.map(r => `${r[0]} → ${p2(r[3])}–${p2(r[4])}`).join(', ')}.`});
+  S.rns.forEach((rn, k) => { const row = rows.find(r => rn >= r[3] && rn <= r[4]);
+    F.push({h: strip(rn) + res(k + 1), t: `Day ${k + 1}`,
+      c: `The random number is <b>${p2(rn)}</b>. It falls in the block ${p2(row[3])}–${p2(row[4])}, so ${V} = <b>${S.sim[k]}</b>.${isP ? ` Profit = ${Math.min(S.sim[k], 12)} sold × 50${S.sim[k] < 12 ? ` + ${12 - S.sim[k]} returned × 10` : ''} − 12 × 30 = ₹${prof(S.sim[k])}.` : ''}`,
+      y: k === 0 ? `We just look up which block each random number lands in.` : isP && S.sim[k] > 12 ? `Demand is more than 12, but we only have 12 copies, so we can only sell 12.` : `Same rule as before: find the block.`,
+      w: `Day ${k + 1}: RN ${p2(rn)} → ${V} ${S.sim[k]}${isP ? `, profit ₹${prof(S.sim[k])}` : ''}.`}); });
+  const tot = S.sim.reduce((a, b) => a + b, 0), ptot = S.sim.reduce((a, d) => a + prof(d), 0);
+  F.push({h: res(S.rns.length) + `<p class="big">${isP ? `Avg profit = ₹${ptot / 10}` : `Average = ${(tot / S.sim.length).toFixed(1)}`}</p>`, t: 'Final answer',
+    c: isP ? `Add the 10 daily profits and divide by 10.` : `Add the 10 simulated values and divide by 10.`,
+    y: `The average of the simulated days estimates what will happen on a typical day.`,
+    w: isP ? `Total profit = ₹${fmt(ptot)}. Average daily profit = ${fmt(ptot)} ÷ 10 = <b>₹${ptot / 10}</b>.` : `Total ${V} = ${tot}. Average ${V} = ${tot} ÷ ${S.sim.length} = <b>${(tot / S.sim.length).toFixed(1)}</b>.`});
+  return F;
+}
+function queueFrames(S) {
+  const F = [], Q = S.queue, T = Math.max(...Q.map(r => r[6])), pct = t => t / T * 100;
+  const g = n => `<div>${Q.slice(0, n).map((r, k) => `<div class="gr"><b>Cust. ${k + 1}</b><div class="tr">${r[7] ? `<i style="left:${pct(r[2])}%;width:${pct(r[7])}%;background:#ffb3a8"></i>` : ''}<i style="left:${pct(r[5])}%;width:${pct(r[4])}%;background:#b8f5d0"></i></div></div>`).join('')}<div class="gr"><b>Idle</b><div class="tr">${Q.slice(0, n).map(r => r[8] ? `<i style="left:${pct(r[5] - r[8])}%;width:${pct(r[8])}%;background:#9fd3ff"></i>` : '').join('')}</div></div><div class="ticks" style="margin-left:86px"><span>0 min</span><span>${T}</span></div><div class="key"><span style="--c:#ffb3a8">waiting</span><span style="--c:#b8f5d0">being served</span><span style="--c:#9fd3ff">cashier idle</span></div></div>`;
+  const tab = n => `<table class="m" style="margin-top:10px"><tr><th>#</th><th>Arr.</th><th>Serv.</th><th>Start</th><th>End</th><th>Wait</th><th>Idle</th></tr>` + Q.slice(0, n).map((r, k) => `<tr><th>${k + 1}</th>${[r[2], r[4], r[5], r[6], r[7], r[8]].map(v => `<td class="${k === n - 1 ? 'hl' : ''}">${v}</td>`).join('')}</tr>`).join('') + '</table>';
+  F.push({h: g(0), t: 'Read the question',
+    c: `Customers arrive at one counter with random gaps, and each takes a random time to be served. We use random numbers for both, then follow the clock. RN ranges: gap 00–19, 20–49, 50–84, 85–99; service 00–14, 15–49, 50–79, 80–99 (from the question's probabilities).`,
+    y: `We want the average waiting time of customers and how long the cashier sits idle.`,
+    w: `Make random-number intervals for the inter-arrival time and the service time (as in the PDF), then build the simulation table.`});
+  Q.forEach((r, k) => F.push({h: g(k + 1) + `<div style="overflow-x:auto">${tab(k + 1)}</div>`, t: `Customer ${k + 1}`,
+    c: `RN ${p2(r[0])} → gap ${r[1]} min, so they arrive at <b>${r[2]}</b>. RN ${p2(r[3])} → service ${r[4]} min. Service starts at the later of (arrival time, previous customer's end) = <b>${r[5]}</b>, and ends at ${r[5]} + ${r[4]} = <b>${r[6]}</b>.`,
+    y: r[7] ? `The counter was still busy until ${r[5]}, so this customer waits ${r[5]} − ${r[2]} = ${r[7]} min.` : r[8] ? `The counter was free before they came, so the cashier sat idle for ${r[8]} min.` : `They arrived exactly when the counter became free: no wait, no idle time.`,
+    w: `Customer ${k + 1}: arrives ${r[2]}, starts ${r[5]}, ends ${r[6]}, waits ${r[7]}, cashier idle ${r[8]}.`}));
+  const w = Q.reduce((a, r) => a + r[7], 0), id = Q.reduce((a, r) => a + r[8], 0);
+  F.push({h: g(Q.length) + `<div style="overflow-x:auto">${tab(Q.length)}</div><p class="big">Avg wait = ${(w / Q.length).toFixed(2)} min</p>`, t: 'Final answer',
+    c: `Add the waiting times and divide by the number of customers. Add the idle times.`,
+    y: `These two numbers tell the manager whether one counter is enough.`,
+    w: `Average waiting time = ${w} ÷ ${Q.length} = <b>${(w / Q.length).toFixed(2)} min</b>. Cashier idle time = <b>${id} min</b> out of ${T} min.`});
+  return F;
+}
+
+/* ================= 5. NETWORKS ================= */
+const HOW_N = ['Draw the network: circles are events, arrows are activities.', 'Forward pass: E of each node. When arrows merge, take the LARGEST.', 'Backward pass: L of each node. When arrows split, take the SMALLEST.', 'Float = LS − ES for each activity.', 'Zero-float activities form the critical path. Its length is the project time.', 'PERT: te = (a + 4m + b) ÷ 6, σ² = ((b − a) ÷ 6)², Z = (T − Te) ÷ σ, read P from the Z table.'];
+function n1Frames(N) {
+  const F = [], pos = {1: [30, 140], 2: [120, 50], 3: [120, 230], 4: [215, 140], 5: [215, 290], 6: [310, 140], 7: [395, 140]};
+  const crit = new Set(['1-2', '2-4', '4-6', '6-7']), r = 24;
+  const draw = (Ek, Lk, showCrit) => {
+    let s = '';
+    N.acts.forEach(([i, j, d]) => { const [x1, y1] = pos[i], [x2, y2] = pos[j], L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, c = showCrit && crit.has(i + '-' + j);
+      s += `<line x1="${x1 + ux * r}" y1="${y1 + uy * r}" x2="${x2 - ux * (r + 4)}" y2="${y2 - uy * (r + 4)}" stroke="${c ? 'var(--red)' : 'currentColor'}" stroke-width="${c ? 4 : 2}" marker-end="url(#a${c ? 'r' : ''})"/><text x="${(x1 + x2) / 2 - uy * 13}" y="${(y1 + y2) / 2 + ux * 13 + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="${c ? 'var(--red)' : 'currentColor'}">${d}</text>`; });
+    Object.entries(pos).forEach(([k, [x, y]]) => { k = +k;
+      s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${Ek.cur === k || Lk.cur === k ? 'var(--mint)' : 'var(--paper)'}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${k}</text>`; });
+    return `<svg viewBox="0 0 425 320" style="color:var(--ink)"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--red)"/></marker></defs>${s}</svg>`;
+  };
+  const nodes = Object.keys(pos).map(Number);
+  const et = (Ek, Lk) => `<table class="m" style="margin-top:8px"><tr><th>Node</th>${nodes.map(k => `<th>${k}</th>`).join('')}</tr><tr><th>E</th>${nodes.map(k => `<td class="${Ek.cur === k ? 'hl' : ''}">${Ek.has(k) ? N.E[k] : ''}</td>`).join('')}</tr><tr><th>L</th>${nodes.map(k => `<td class="${Lk.cur === k ? 'hl' : ''}">${Lk.has(k) ? N.L[k] : ''}</td>`).join('')}</tr></table>`.replace('<table class="m"', '<table class="m tight"');
+  const mk = (a, cur) => { const s = new Set(a); s.cur = cur; return s; };
+  F.push({h: draw(mk([]), mk([])), t: 'Read the network',
+    c: `Circles are events, numbered 1 to 7. Arrows are activities; the number on an arrow is how many days it takes.`,
+    y: `We want two things: the shortest time to finish the whole project, and which activities can't be delayed at all (the critical path).`,
+    w: `Draw the network (copy it), then do the forward and backward pass.`});
+  const doneE = [];
+  nodes.forEach(k => { doneE.push(k); const ins = N.acts.filter(a => a[1] === k);
+    F.push({h: draw(mk(doneE, k), mk([])) + et(mk(doneE, k), mk([])), t: `Forward pass: node ${k}`,
+      c: !ins.length ? `Node 1 is the start, so E₁ = 0.` : ins.length > 1 ? `Two arrows come into node ${k}. Work out both: ${ins.map(([i, , d]) => `E${i} + ${d} = ${N.E[i] + d}`).join(' and ')}. Take the <b>largest</b> = <b>${N.E[k]}</b>.` : `One arrow comes from node ${ins[0][0]}: E${ins[0][0]} + ${ins[0][2]} = <b>${N.E[k]}</b>.`,
+      y: !ins.length ? `Nothing happens before the start.` : ins.length > 1 ? `Node ${k} can only happen after <b>all</b> arrows into it are finished, so we wait for the slowest one.` : `Earliest time = earliest time of the previous node + the activity's days.`,
+      w: !ins.length ? `E₁ = 0` : ins.length > 1 ? `E${k} = max(${ins.map(([i, , d]) => `${N.E[i]} + ${d}`).join(', ')}) = ${N.E[k]}` : `E${k} = ${N.E[ins[0][0]]} + ${ins[0][2]} = ${N.E[k]}`}); });
+  const doneL = [];
+  [...nodes].reverse().forEach(k => { doneL.push(k); const outs = N.acts.filter(a => a[0] === k);
+    F.push({h: draw(mk(nodes), mk(doneL, k)) + et(mk(nodes), mk(doneL, k)), t: `Backward pass: node ${k}`,
+      c: !outs.length ? `Node ${k} is the end. Its latest time = its earliest time: L${k} = ${N.L[k]}.` : outs.length > 1 ? `Two arrows go out of node ${k}. Work out both: ${outs.map(([, j, d]) => `L${j} − ${d} = ${N.L[j] - d}`).join(' and ')}. Take the <b>smallest</b> = <b>${N.L[k]}</b>.` : `One arrow goes to node ${outs[0][1]}: L${outs[0][1]} − ${outs[0][2]} = <b>${N.L[k]}</b>.`,
+      y: !outs.length ? `We now walk backwards from the end to find the latest each event can happen without delaying the project.` : outs.length > 1 ? `We must leave enough time for <b>every</b> arrow going out, so we take the smallest.` : `Latest time = latest time of the next node − the activity's days.`,
+      w: !outs.length ? `L${k} = E${k} = ${N.L[k]}` : outs.length > 1 ? `L${k} = min(${outs.map(([, j, d]) => `${N.L[j]} − ${d}`).join(', ')}) = ${N.L[k]}` : `L${k} = ${N.L[outs[0][1]]} − ${outs[0][2]} = ${N.L[k]}`}); });
+  const tbl = `<table class="m" style="margin-top:10px"><tr><th>Act.</th><th>t</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Float</th></tr>${N.rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1, 7).map(v => `<td class="${r[6] === 0 ? 'hl' : ''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+  F.push({h: draw(mk(nodes), mk(nodes), true) + `<div style="overflow-x:auto">${tbl}</div>`, t: 'Float and critical path',
+    c: `For each activity i–j: ES = Eᵢ, EF = ES + t, LF = Lⱼ, LS = LF − t, Float = LS − ES. The green rows have float 0.`,
+    y: `Float is how many days an activity can slip without delaying the project. Zero float means no slack at all, so those activities form the critical path (red).`,
+    w: `Critical path: 1 → 2 → 4 → 6 → 7. Project duration = 4 + 6 + 8 + 3 = <b>${N.E[7]} days</b>.`});
+  return F;
+}
+function n2Frames(N) {
+  const F = [], acts = Object.keys(N.pert);
+  const v2 = k => { const [a, , b] = N.pert[k]; return ((b - a) / 6) ** 2; };
+  const tt = n => `<table class="m"><tr><th>Act.</th><th>a</th><th>m</th><th>b</th><th>te</th><th>σ²</th></tr>${acts.map((k, i) => { const [a, m, b] = N.pert[k]; return `<tr><th>${k}</th><td>${a}</td><td>${m}</td><td>${b}</td><td class="${i === n - 1 ? 'hl' : ''}">${i < n ? N.te[k] : ''}</td><td class="${i === n - 1 ? 'hl' : ''}">${i < n ? r2(v2(k).toFixed(3)) : ''}</td></tr>`; }).join('')}</table>`;
+  F.push({h: tt(0), t: 'Read the question',
+    c: `Each activity has three time estimates: <b>a</b> = optimistic (best case), <b>m</b> = most likely, <b>b</b> = pessimistic (worst case). Activity order: ${acts.map(k => N.pert[k][3].length ? `${k} after ${N.pert[k][3].join(', ')}` : `${k} starts`).join('; ')}.`,
+    y: `PERT is used when activity times are uncertain. It tells us the chance of finishing by a deadline (here 24 days).`,
+    w: `te = (a + 4m + b) ÷ 6 and σ² = ((b − a) ÷ 6)² for each activity.`});
+  acts.forEach((k, i) => { const [a, m, b] = N.pert[k];
+    F.push({h: tt(i + 1), t: `Activity ${k}`,
+      c: `te = (${a} + 4×${m} + ${b}) ÷ 6 = ${a + 4 * m + b} ÷ 6 = <b>${N.te[k]}</b>. σ² = ((${b} − ${a}) ÷ 6)² = <b>${r2(v2(k).toFixed(3))}</b>.`,
+      y: i === 0 ? `te is a weighted average that counts the most likely time 4 times. σ² measures how uncertain the time is.` : `Same two formulas for every activity.`,
+      w: `${k}: te = ${N.te[k]}, σ² = ${r2(v2(k).toFixed(3))}`}); });
+  const paths = [['A', 'B', 'D', 'F'], ['A', 'C', 'E', 'F'], ['A', 'C', 'G']];
+  F.push({h: `<div>${paths.map(p => { const L = p.reduce((s, k) => s + N.te[k], 0); return `<div class="gr"><b>${p.join('–')}</b><div class="tr"><i style="left:0;width:${L / 24 * 100}%;background:${L === N.T ? '#ffb3a8' : '#b8f5d0'}"></i></div><span style="width:30px;font-weight:700">${L}</span></div>`; }).join('')}</div>`, t: 'Find the critical path',
+    c: `List every path from start to end and add the te values: ${paths.map(p => `${p.join('–')} = ${p.map(k => N.te[k]).join(' + ')} = ${p.reduce((s, k) => s + N.te[k], 0)}`).join('; ')}.`,
+    y: `The longest path decides how long the whole project takes. That is the critical path.`,
+    w: `Critical path A–B–D–F. Expected project time Te = <b>${N.T} days</b>.`});
+  const v = ['A', 'B', 'D', 'F'].reduce((s, k) => s + v2(k), 0), sd = Math.sqrt(v);
+  const W = 400, H = 220, X = z => W / 2 + z * 58, Yc = z => H - 34 - Math.exp(-z * z / 2) * 160;
+  let curve = '', fill = `M${X(-3.3)},${H - 34} `; for (let z = -3.3; z <= 3.31; z += 0.05) { curve += `${X(z)},${Yc(z)} `; if (z <= N.z) fill += `L${X(z)},${Yc(z)} `; }
+  fill += `L${X(N.z)},${H - 34} Z`;
+  F.push({h: `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)"><path d="${fill}" fill="var(--mint)" class="fade"/><polyline points="${curve}" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${X(N.z)}" y1="${H - 34}" x2="${X(N.z)}" y2="${Yc(N.z) - 12}" stroke="var(--red)" stroke-width="3"/><text x="${X(0)}" y="${H - 10}" text-anchor="middle" font-size="16" fill="currentColor">Te = ${N.T}</text><text x="${X(N.z) + 6}" y="${H - 10}" text-anchor="start" font-size="16" font-weight="700" fill="var(--red)">T = 24</text><text x="${X(0)}" y="${H - 60}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${(N.p * 100).toFixed(1)}%</text></svg>`, t: 'Chance of finishing in 24 days',
+    c: `Add σ² of the critical activities only: ${['A', 'B', 'D', 'F'].map(k => r2(v2(k).toFixed(3))).join(' + ')} = ${v.toFixed(3)}. σ = √${v.toFixed(3)} = ${sd.toFixed(3)}. Z = (24 − ${N.T}) ÷ ${sd.toFixed(3)} = <b>${N.z.toFixed(2)}</b>. Look up 1.48 in the normal (Z) table.`,
+    y: `Z tells how many standard deviations the deadline is above the expected time. The shaded area under the curve is the probability.`,
+    w: `σ² = ${v.toFixed(3)}, σ = ${sd.toFixed(3)}. Z = (T − Te) ÷ σ = (24 − ${N.T}) ÷ ${sd.toFixed(3)} = ${N.z.toFixed(2)}. P(T ≤ 24) = P(Z ≤ ${N.z.toFixed(2)}) = <b>${N.p.toFixed(4)} ≈ ${Math.round(N.p * 100)}%</b>.`});
+  return F;
+}
+
+/* ================= wiring ================= */
+const TOP = {
+  assignment: {name: '🧩 Assignment', how: HOW_A, qs: D.A.map((r, i) => ({label: ['A1', 'A2', 'A3'][i] + ': ' + r.title, f: () => assignFrames(r)}))},
+  transportation: {name: '🚚 Transportation', how: HOW_T, qs: D.T.map((r, i) => ({label: ['T1', 'T2', 'T3'][i] + ': ' + r.title, f: () => transFrames(r)}))},
+  lp: {name: '📈 Linear prog.', how: HOW_L, qs: D.L.map(r => ({label: r.q + ': ' + r.title, f: () => lpFrames(r)}))},
+  simulation: {name: '🎲 Simulation', how: HOW_S, qs: D.S.map(r => ({label: r.q + ': ' + r.title, f: () => simFrames(r)}))},
+  network: {name: '🕸️ CPM / PERT', how: HOW_N, qs: [{label: 'N1: CPM forward and backward pass', f: () => n1Frames(D.N.N1)}, {label: 'N2: PERT probability', f: () => n2Frames(D.N.N2)}]},
+};
+const keys = Object.keys(TOP);
+const PIDS = {assignment: ['A1', 'A2', 'A3', 'X1'], transportation: ['T1', 'T2', 'T3', 'X2'], lp: ['L1', 'L2', 'L3', 'X3'], simulation: ['S1', 'S2', 'S3', 'X4'], network: ['N1', 'N2', 'X5']};
+let cur = 'assignment', qi = 0, frames = [], fi = 0, mode = 'basics';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('ds-guide3') || '{}'); } catch (e) {}
+$('nav').innerHTML = keys.map(k => `<button id="nav-${k}" data-k="${k}">${TOP[k].name}</button>`).join('');
+const suf = m => m === 'learn' ? '' : '/' + m;
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.k + suf(mode); };
+$('mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; saved = {t: cur, q: qi, f: fi}; const h = cur + suf(b.dataset.m); if (location.hash === '#' + h) route(); else location.hash = h; };
+function save() { try { localStorage.setItem('ds-guide3', JSON.stringify({t: cur, q: qi, f: fi, m: mode})); } catch (e) {} }
+function show(scroll) {
+  const f = frames[fi];
+  $('stage').innerHTML = f.h; $('st').innerHTML = f.t; $('c').innerHTML = f.c; $('y').innerHTML = f.y; $('w').innerHTML = f.w;
+  $('sn').textContent = `Step ${fi + 1} of ${frames.length}`; $('cnt').textContent = `${fi + 1} / ${frames.length}`;
+  $('pg').style.width = ((fi + 1) / frames.length * 100) + '%';
+  $('prev').disabled = fi === 0; $('next').disabled = fi === frames.length - 1;
+  if (scroll) { const top = $('sn').getBoundingClientRect().top + scrollY - 8; if (Math.abs(scrollY - top) > 40) scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  save();
+}
+function setMode(m) {
+  mode = m; document.body.classList.toggle('nobar', m !== 'learn');
+  $('learn').hidden = m !== 'learn'; $('practice').hidden = m !== 'practice'; $('basics').hidden = m !== 'basics';
+  $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+}
+function practice(t) {
+  const ids = PIDS[t];
+  $('practice').innerHTML = `<p class="pintro">Try each question on paper first, then tap <b>Show answer</b>. ${ids.some(x => x[0] === 'X') ? 'The question marked <b>New</b> is not in your PDF, so it is a real test.' : ''}</p><div class="pgrid">` + ids.map(id => { const q = PQ[id], k = TOP[t].qs.findIndex(x => x.label.startsWith(id + ':'));
+    return `<div class="pcard"><h3><span class="id">${id[0] === 'X' ? 'New' : id}</span>${esc(q.t)}</h3>${q.q}<div class="pbtn"><button class="show" data-a="${id}" aria-expanded="false">Show answer</button>${k >= 0 ? `<button data-go="${k}">See every step →</button>` : ''}</div><div class="ans" id="ans-${id}" hidden><span class="lab">Answer</span>${q.a}</div></div>`; }).join('') + '</div>';
+}
+$('practice').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) { const a = $('ans-' + b.dataset.a), open = a.hidden; a.hidden = !open; b.textContent = open ? 'Hide answer' : 'Show answer'; b.setAttribute('aria-expanded', open); }
+  if (b.dataset.go) { saved = {t: cur, q: +b.dataset.go, f: 0}; if (location.hash === '#' + cur) route(); else location.hash = cur; scrollTo(0, 0); } };
+function load(t, q, f = 0, m = 'learn') {
+  $('basics').innerHTML = '<div class="bgrid">' + BASICS[t] + '</div>' + `<div class="pbtn" style="margin-top:18px"><button class="show" data-go-steps>📖 Now see the steps →</button></div>`;
+  cur = t; qi = q; const T = TOP[t];
+  keys.forEach(k => $('nav-' + k).removeAttribute('aria-current')); $('nav-' + t).setAttribute('aria-current', 'page');
+  $('howl').innerHTML = T.how.map(x => `<li>${x}</li>`).join('');
+  $('q').innerHTML = T.qs.map((x, i) => `<option value="${i}">${esc(x.label)}</option>`).join(''); $('q').value = q;
+  frames = T.qs[q].f(); fi = Math.min(f, frames.length - 1); setMode(m); practice(t); show();
+}
+$('prev').onclick = () => { if (fi > 0) { fi--; show(true); } };
+$('next').onclick = () => { if (fi < frames.length - 1) { fi++; show(true); } };
+$('q').onchange = e => load(cur, +e.target.value);
+addEventListener('keydown', e => { if (mode !== 'learn' || e.target.tagName === 'SELECT') return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+const route = () => { const [h, pm] = location.hash.slice(1).split('/'); if (!TOP[h]) return; const same = h === saved.t;
+  load(h, same ? Math.min(saved.q || 0, TOP[h].qs.length - 1) : 0, same ? saved.f || 0 : 0, pm === 'practice' || pm === 'basics' ? pm : 'learn'); saved = {}; };
+addEventListener('hashchange', route);
+$('basics').onclick = e => { if (e.target.closest('[data-go-steps]')) { saved = {t: cur, q: qi, f: 0}; if (location.hash === '#' + cur) route(); else location.hash = cur; scrollTo(0, 0); } };
+if (TOP[location.hash.slice(1).split('/')[0]]) route(); else { const t = TOP[saved.t] ? saved.t : 'assignment'; load(t, TOP[saved.t] ? Math.min(saved.q || 0, TOP[t].qs.length - 1) : 0, saved.f || 0, ['practice', 'basics', 'learn'].includes(saved.m) ? saved.m : 'basics'); saved = {}; }
+}
+</script>
+</body>
+</html>
