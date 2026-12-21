@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 3: Transportation models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem3/index.html">Semester 3</a><span>›</span><a href="../../sem3/decision-science/index.html">Decision Science</a><span>›</span><b>Unit 3</b></nav></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 3 · Decision Science</span>Transportation models</h1><div class="notes">
+<p><strong>Concept:</strong> ship goods from m sources (factories, with given supplies) to n destinations (warehouses, with given demands) at the lowest total cost.</p>
+<ul>
+<li><strong>Balanced:</strong> total supply equals total demand.</li>
+<li><strong>Unbalanced:</strong> add a <strong>dummy</strong> row (if demand is greater) or a dummy column (if supply is greater) with zero cost.</li>
+<li><strong>Restricted route:</strong> put cost <strong>M</strong> (a very large number) in that cell.</li>
+<li><strong>Maximisation (profit):</strong> subtract every number from the largest to get a loss matrix, then minimise.</li>
+<li><strong>Basic feasible solution:</strong> the number of allocations must equal <strong>m + n − 1</strong>. If there are fewer, the solution is <strong>degenerate</strong>. Put a tiny amount <strong>ε</strong> in an empty cell that does not form a closed loop, then carry on.</li>
+</ul>
+<h3 id="unit-3-1">Worked problem (cost in ₹ per unit)</h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>Supply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>19</td>
+<td>30</td>
+<td>50</td>
+<td>10</td>
+<td>7</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>70</td>
+<td>30</td>
+<td>40</td>
+<td>60</td>
+<td>9</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>40</td>
+<td>8</td>
+<td>70</td>
+<td>20</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Demand</td>
+<td>5</td>
+<td>8</td>
+<td>7</td>
+<td>14</td>
+<td>34</td>
+</tr>
+</tbody>
+</table></div>
+<p>Supply and demand both total 34, so the problem is balanced. m + n − 1 = 3 + 4 − 1 = 6 allocations are needed.</p>
+<h3 id="unit-3-2">Method 1: North-West Corner (NWC)</h3>
+<p>Start at the top-left cell. Allocate as much as you can, then move right if the row’s supply is used up, or down if the column’s demand is met.</p>
+<p>Allocations: S1D1 = 5, S1D2 = 2, S2D2 = 6, S2D3 = 3, S3D3 = 4, S3D4 = 14.</p>
+<p>Cost = 5(19) + 2(30) + 6(30) + 3(40) + 4(70) + 14(20) = <strong>₹1,015</strong>. The method is quick, but it ignores cost.</p>
+<h3 id="unit-3-3">Method 2: Least Cost Method (LCM)</h3>
+<p>Allocate to the cheapest cell first, then the next cheapest, and so on. When two cells tie, choose the one that can take more units.</p>
+<ol>
+<li>Cost 8 (S3D2): allocate 8. D2 is filled.</li>
+<li>Cost 10 (S1D4): allocate 7. S1 is used up.</li>
+<li>Cost 20 (S3D4): allocate 7. D4 is filled.</li>
+<li>Cost 40 ties between S2D3 (can take 7) and S3D1 (can take 3). Choose S2D3 and allocate 7, then S3D1 gets 3.</li>
+<li>Cost 70 (S2D1): allocate 2.</li>
+</ol>
+<p>Cost = 8(8) + 7(10) + 7(20) + 7(40) + 3(40) + 2(70) = <strong>₹814</strong>.</p>
+<h3 id="unit-3-4">Method 3: Vogel’s Approximation Method (VAM) <span class="star" title="likely to be asked">★</span></h3>
+<p>Penalty = the second-lowest cost minus the lowest cost in each row and column. Pick the row or column with the <strong>highest penalty</strong>, and allocate as much as possible to its cheapest cell. Remove the row or column that is used up, then recalculate the penalties.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Round</th>
+<th>Row penalties (S1, S2, S3)</th>
+<th>Column penalties (D1, D2, D3, D4)</th>
+<th>Highest</th>
+<th>Allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9, 10, 12</td>
+<td>21, <strong>22</strong>, 10, 10</td>
+<td>D2</td>
+<td>S3D2 = 8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9, 20, 20</td>
+<td><strong>21</strong>, –, 10, 10</td>
+<td>D1</td>
+<td>S1D1 = 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40, 20, <strong>50</strong></td>
+<td>–, –, 10, 10</td>
+<td>S3</td>
+<td>S3D4 = 10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>40, 20, –</td>
+<td>–, –, 10, <strong>50</strong></td>
+<td>D4</td>
+<td>S1D4 = 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Only S2 is left</td>
+<td></td>
+<td></td>
+<td>S2D3 = 7, S2D4 = 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cost = 5(19) + 2(10) + 7(40) + 2(60) + 8(8) + 10(20) = <strong>₹779</strong>. VAM usually gives the best starting solution.</p>
+<h3 id="unit-3-5">Optimality test: MODI (uᵢ + vⱼ) method <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="170.0" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">D1</text><text x="290.0" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">D2</text><text x="410.0" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">D3</text><text x="530.0" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">D4</text><text x="90" y="73.0" text-anchor="end" font-size="14" font-weight="700" fill="#1f3a5f">S1</text><rect x="110" y="40" width="120" height="56" fill="#e8f0fb" stroke="#9aa7b8"/><text x="128" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6db5">5</text><rect x="230" y="40" width="120" height="56" fill="#fff" stroke="#9aa7b8"/><rect x="350" y="40" width="120" height="56" fill="#fff" stroke="#9aa7b8"/><rect x="470" y="40" width="120" height="56" fill="#e8f0fb" stroke="#9aa7b8"/><text x="488" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6db5">2</text><text x="90" y="129.0" text-anchor="end" font-size="14" font-weight="700" fill="#1f3a5f">S2</text><rect x="110" y="96" width="120" height="56" fill="#fff" stroke="#9aa7b8"/><rect x="230" y="96" width="120" height="56" fill="#e9f6ee" stroke="#9aa7b8"/><rect x="350" y="96" width="120" height="56" fill="#e8f0fb" stroke="#9aa7b8"/><text x="368" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6db5">7</text><rect x="470" y="96" width="120" height="56" fill="#e8f0fb" stroke="#9aa7b8"/><text x="488" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6db5">2</text><text x="90" y="185.0" text-anchor="end" font-size="14" font-weight="700" fill="#1f3a5f">S3</text><rect x="110" y="152" width="120" height="56" fill="#fff" stroke="#9aa7b8"/><rect x="230" y="152" width="120" height="56" fill="#e8f0fb" stroke="#9aa7b8"/><text x="248" y="174" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6db5">8</text><rect x="350" y="152" width="120" height="56" fill="#fff" stroke="#9aa7b8"/><rect x="470" y="152" width="120" height="56" fill="#e8f0fb" stroke="#9aa7b8"/><text x="488" y="174" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6db5">10</text><text x="238" y="144" font-size="12" font-weight="700" fill="#2e8b57">enters</text><path d="M290.0,124.0 L290.0,180.0 L530.0,180.0 L530.0,124.0 L290.0,124.0" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="7,5"/><circle cx="336" cy="112" r="10" fill="#c0392b"/><text x="336" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">+</text><circle cx="336" cy="168" r="10" fill="#c0392b"/><text x="336" y="173" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">−</text><circle cx="576" cy="168" r="10" fill="#c0392b"/><text x="576" y="173" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">+</text><circle cx="576" cy="112" r="10" fill="#c0392b"/><text x="576" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">−</text><text x="110" y="234" font-size="12.5" fill="#333">θ = smallest value in a − cell = min(8, 2) = 2  →  S2D2 = 2, S3D2 = 6, S3D4 = 12, S2D4 leaves</text></svg><figcaption>The MODI closed loop for cell S2D2: corners alternate + and −</figcaption></figure>
+
+<ol>
+<li>For each <strong>occupied</strong> cell, set uᵢ + vⱼ = cᵢⱼ. Start with u₁ = 0.</li>
+<li>For each <strong>empty</strong> cell, work out the opportunity cost dᵢⱼ = cᵢⱼ − (uᵢ + vⱼ).</li>
+<li>If every dᵢⱼ ≥ 0, the solution is optimal. If any dᵢⱼ = 0, there are alternative optimal solutions.</li>
+<li>Otherwise, bring in the cell with the most negative dᵢⱼ. Draw a closed loop through occupied cells, marking the corners +, −, +, − in turn. Move the smallest quantity found in the − cells (θ), then repeat.</li>
+</ol>
+<p><strong>Applied to the VAM solution:</strong></p>
+<ul>
+<li>Occupied cells give: u₁ = 0, v₁ = 19, v₄ = 10, u₂ = 50 (from S2D4), v₃ = −10 (from S2D3), u₃ = 10 (from S3D4), v₂ = −2 (from S3D2).</li>
+<li>Empty cells: S1D2 = 32, S1D3 = 60, S2D1 = 1, <strong>S2D2 = 30 − (50 − 2) = −18</strong>, S3D1 = 11, S3D3 = 70.</li>
+<li>S2D2 is negative, so it enters. The loop is S2D2 (+), S3D2 (−), S3D4 (+), S2D4 (−). The smallest − quantity is θ = min(8, 2) = 2.</li>
+<li>New allocations: S2D2 = 2, S3D2 = 6, S3D4 = 12, and S2D4 becomes empty.</li>
+<li>The new cost is 779 − 18 × 2 = <strong>₹743</strong>.</li>
+<li>Re-test: u = (0, 32, 10) and v = (19, −2, 8, 10). Every empty-cell dᵢⱼ is now positive (32, 42, 19, 18, 11, 52), so the solution is <strong>optimal and unique</strong>.</li>
+</ul>
+<p><strong>Final answer:</strong> S1→D1 5, S1→D4 2, S2→D2 2, S2→D3 7, S3→D2 6, S3→D4 12. The minimum cost is <strong>₹743</strong>.</p>
+</div><div class="pager"><a class="btn" href="unit-2.html">← Unit 2</a><a class="btn dark" href="unit-4.html">Unit 4 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

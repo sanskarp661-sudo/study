@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 4: Decision theory, game theory and simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem3/index.html">Semester 3</a><span>›</span><a href="../../sem3/decision-science/index.html">Decision Science</a><span>›</span><b>Unit 4</b></nav></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 4 · Decision Science</span>Decision theory, game theory and simulation</h1><div class="notes">
+<h3 id="unit-4-1">Parts of a decision problem</h3>
+<p>A decision problem has alternatives (what you control), states of nature (what you don’t control), and a payoff table (the result of each alternative in each state).</p>
+<ul>
+<li><strong>Certainty:</strong> the outcome is known.</li>
+<li><strong>Uncertainty:</strong> the probabilities are unknown, so use the five criteria below.</li>
+<li><strong>Risk:</strong> the probabilities are known, so use EMV.</li>
+</ul>
+<h3 id="unit-4-2">Worked example: decision under uncertainty <span class="star" title="likely to be asked">★</span></h3>
+<p>Payoffs are profit in ₹ thousands.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Alternative</th>
+<th>High demand</th>
+<th>Medium demand</th>
+<th>Low demand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 Large plant</td>
+<td>200</td>
+<td>50</td>
+<td>−120</td>
+</tr>
+<tr>
+<td>A2 Medium plant</td>
+<td>120</td>
+<td>80</td>
+<td>−30</td>
+</tr>
+<tr>
+<td>A3 Small plant</td>
+<td>60</td>
+<td>40</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Rule</th>
+<th>Working</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximax (optimist)</td>
+<td>Best of the row maximums</td>
+<td>200, 120, 60</td>
+<td><strong>A1</strong></td>
+</tr>
+<tr>
+<td>Maximin (pessimist)</td>
+<td>Best of the row minimums</td>
+<td>−120, −30, 20</td>
+<td><strong>A3</strong></td>
+</tr>
+<tr>
+<td>Minimax regret (Savage)</td>
+<td>Regret = column best − payoff; choose the smallest maximum regret</td>
+<td>Maximum regrets 140, 80, 140</td>
+<td><strong>A2</strong></td>
+</tr>
+<tr>
+<td>Hurwicz (α = 0.6)</td>
+<td>α × max + (1 − α) × min</td>
+<td>72, 60, 44</td>
+<td><strong>A1</strong></td>
+</tr>
+<tr>
+<td>Laplace (equal likelihood)</td>
+<td>Average of each row</td>
+<td>43.3, 56.7, 40</td>
+<td><strong>A2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The regret table uses column bests of 200, 80 and 20:</p>
+<ul>
+<li>A1: 0, 30, 140</li>
+<li>A2: 80, 0, 50</li>
+<li>A3: 140, 40, 0</li>
+</ul>
+<h3 id="unit-4-3">Decision under risk: EMV and EVPI <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20" y="150" width="44" height="44" fill="#1f3a5f"/><text x="42" y="215" text-anchor="middle" font-size="11" fill="#1f3a5f">Decide</text><line x1="64" y1="172" x2="250" y2="60" stroke="#44546a" stroke-width="2"/><text x="150" y="108.0" font-size="12.5" font-weight="700" fill="#1f3a5f">A1 Large</text><circle cx="270" cy="60" r="20" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="270" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#14857a">EMV 61</text><line x1="290" y1="60" x2="470" y2="26" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="39.0" font-size="11" fill="#555">High (0.3)</text><text x="480" y="30" font-size="12.5" font-weight="700" fill="#13263f">₹200k</text><line x1="290" y1="60" x2="470" y2="60" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="56.0" font-size="11" fill="#555">Med (0.5)</text><text x="480" y="64" font-size="12.5" font-weight="700" fill="#13263f">₹50k</text><line x1="290" y1="60" x2="470" y2="94" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="73.0" font-size="11" fill="#555">Low (0.2)</text><text x="480" y="98" font-size="12.5" font-weight="700" fill="#13263f">₹-120k</text><line x1="64" y1="172" x2="250" y2="172" stroke="#c0392b" stroke-width="3"/><text x="150" y="164.0" font-size="12.5" font-weight="700" fill="#1f3a5f">A2 Medium</text><circle cx="270" cy="172" r="20" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="270" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">EMV 70</text><line x1="290" y1="172" x2="470" y2="138" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="151.0" font-size="11" fill="#555">High (0.3)</text><text x="480" y="142" font-size="12.5" font-weight="700" fill="#13263f">₹120k</text><line x1="290" y1="172" x2="470" y2="172" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="168.0" font-size="11" fill="#555">Med (0.5)</text><text x="480" y="176" font-size="12.5" font-weight="700" fill="#13263f">₹80k</text><line x1="290" y1="172" x2="470" y2="206" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="185.0" font-size="11" fill="#555">Low (0.2)</text><text x="480" y="210" font-size="12.5" font-weight="700" fill="#13263f">₹-30k</text><line x1="64" y1="172" x2="250" y2="284" stroke="#44546a" stroke-width="2"/><text x="150" y="220.0" font-size="12.5" font-weight="700" fill="#1f3a5f">A3 Small</text><circle cx="270" cy="284" r="20" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="270" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#14857a">EMV 42</text><line x1="290" y1="284" x2="470" y2="250" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="263.0" font-size="11" fill="#555">High (0.3)</text><text x="480" y="254" font-size="12.5" font-weight="700" fill="#13263f">₹60k</text><line x1="290" y1="284" x2="470" y2="284" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="280.0" font-size="11" fill="#555">Med (0.5)</text><text x="480" y="288" font-size="12.5" font-weight="700" fill="#13263f">₹40k</text><line x1="290" y1="284" x2="470" y2="318" stroke="#9aa7b8" stroke-width="1.6"/><text x="380" y="297.0" font-size="11" fill="#555">Low (0.2)</text><text x="480" y="322" font-size="12.5" font-weight="700" fill="#13263f">₹20k</text><text x="560" y="176" font-size="13" font-weight="700" fill="#c0392b">Choose A2:</text><text x="560" y="194" font-size="13" fill="#c0392b">highest EMV, 70</text></svg><figcaption>Decision tree: square = decision, circle = chance; fold back by EMV</figcaption></figure>
+
+<p>Suppose the probabilities are 0.3 (high), 0.5 (medium) and 0.2 (low).</p>
+<ul>
+<li>EMV(A1) = 0.3(200) + 0.5(50) + 0.2(−120) = 60 + 25 − 24 = 61</li>
+<li>EMV(A2) = 36 + 40 − 6 = <strong>70</strong>, the best choice</li>
+<li>EMV(A3) = 18 + 20 + 4 = 42</li>
+<li><strong>EPPI</strong> (expected payoff with perfect information) = 0.3(200) + 0.5(80) + 0.2(20) = 104</li>
+<li><strong>EVPI</strong> = EPPI − best EMV = 104 − 70 = <strong>₹34 thousand</strong>. This is the most worth paying for perfect forecast information.</li>
+<li>EVPI also equals the smallest expected regret (EOL), which is a useful check.</li>
+</ul>
+<h3 id="unit-4-4">Perishable items with and without salvage value (newsboy type)</h3>
+<p>A bakery buys a cake for ₹10 and sells it for ₹25. Each unsold cake is sold off for ₹4 (its salvage value). Demand is 10, 11 or 12 cakes, with probabilities 0.2, 0.5 and 0.3.</p>
+<ul>
+<li>If demand is at least the stock, profit = 15 × stock.</li>
+<li>If demand is less than the stock, profit = 25D + 4(S − D) − 10S.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stock</th>
+<th>D = 10</th>
+<th>D = 11</th>
+<th>D = 12</th>
+<th>EMV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>150</td>
+<td>150</td>
+<td>150</td>
+<td>150.0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>144</td>
+<td>165</td>
+<td>165</td>
+<td>160.8</td>
+</tr>
+<tr>
+<td>12</td>
+<td>138</td>
+<td>159</td>
+<td>180</td>
+<td><strong>161.1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Stock <strong>12 cakes</strong> (EMV ₹161.1). EPPI = 0.2(150) + 0.5(165) + 0.3(180) = 166.5, so EVPI = ₹5.4. Without salvage value, set the salvage figure to 0 and work out the table again.</p>
+<h3 id="unit-4-5">Game theory <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Concept:</strong> two players compete. In a <strong>two-person zero-sum game</strong>, one player’s gain is the other’s loss. The payoff matrix is from the row player A’s view. A maximises and B minimises.</li>
+<li><strong>Saddle point (pure strategy):</strong> if maximin (the best row minimum) equals minimax (the best column maximum), that value is the <strong>value of the game</strong>. Each player always plays that one strategy.</li>
+<li><strong>Mixed strategy:</strong> when there is no saddle point, the players mix strategies with set probabilities.</li>
+<li><strong>Dominance rules:</strong> for A, delete a row that is ≤ another row in every column. For B, delete a column that is ≥ another column in every row. Under <strong>average dominance</strong>, a row (or column) is also dominated by the average of two others.</li>
+</ul>
+<p>For a 2×2 game with no saddle point, where the matrix is [[a, b], [c, d]]:</p>
+<div class="formula"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="383.85pt" height="27.6pt" viewBox="0 0 383.85 27.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-21T13:11:45.412201</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 27.6 
+L 383.85 27.6 
+L 383.85 -0 
+L -0 -0 
+L -0 27.6 
+z
+" style="fill: none"/>
+  </g>
+  <g id="text_1">
+   <!-- $p = \frac{d-c}{(a+d)-(b+c)},\quad q = \frac{d-b}{(a+d)-(b+c)},\quad V = \frac{ad-bc}{(a+d)-(b+c)}$ -->
+   <g style="fill: #13263f" transform="translate(3.6 16.95) scale(0.15 -0.15)">
+    <defs>
+     <path id="DejaVuSans-Oblique-53" d="M 3175 2156 
+Q 3175 2616 2975 2859 
+Q 2775 3103 2400 3103 
+Q 2144 3103 1911 2972 
+Q 1678 2841 1497 2591 
+Q 1319 2344 1212 1994 
+Q 1106 1644 1106 1300 
+Q 1106 863 1306 627 
+Q 1506 391 1875 391 
+Q 2147 391 2380 519 
+Q 2613 647 2778 891 
+Q 2956 1147 3065 1494 
+Q 3175 1841 3175 2156 
+z
+M 1394 2969 
+Q 1625 3272 1939 3428 
+Q 2253 3584 2638 3584 
+Q 3175 3584 3472 3232 
+Q 3769 2881 3769 2247 
+Q 3769 1728 3584 1258 
+Q 3400 788 3053 416 
+Q 2822 169 2531 39 
+Q 2241 -91 1919 -91 
+Q 1547 -91 1294 64 
+Q 1041 219 916 525 
+L 556 -1331 
+L -19 -1331 
+L 922 3500 
+L 1497 3500 
+L 1394 2969 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-Oblique-47" d="M 2675 525 
+Q 2444 222 2128 65 
+Q 1813 -91 1428 -91 
+Q 903 -91 598 267 
+Q 294 625 294 1247 
+Q 294 1766 478 2236 
+Q 663 2706 1013 3078 
+Q 1244 3325 1534 3454 
+Q 1825 3584 2144 3584 
+Q 2481 3584 2739 3421 
+Q 2997 3259 3138 2956 
+L 3513 4863 
+L 4091 4863 
+L 3144 0 
+L 2566 0 
+L 2675 525 
+z
+M 891 1350 
+Q 891 897 1095 644 
+Q 1300 391 1663 391 
+Q 1931 391 2161 520 
+Q 2391 650 2566 903 
+Q 2750 1166 2856 1509 
+Q 2963 1853 2963 2188 
+Q 2963 2622 2758 2865 
+Q 2553 3109 2194 3109 
+Q 1922 3109 1687 2981 
+Q 1453 2853 1288 2613 
+Q 1106 2353 998 2009 
+Q 891 1666 891 1350 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-c9c" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-Oblique-46" d="M 3431 3366 
+L 3316 2797 
+Q 3109 2947 2876 3022 
+Q 2644 3097 2394 3097 
+Q 2119 3097 1870 3000 
+Q 1622 2903 1453 2725 
+Q 1184 2453 1037 2087 
+Q 891 1722 891 1331 
+Q 891 859 1127 628 
+Q 1363 397 1844 397 
+Q 2081 397 2348 469 
+Q 2616 541 2906 684 
+L 2797 116 
+Q 2547 13 2283 -39 
+Q 2019 -91 1741 -91 
+Q 1044 -91 669 257 
+Q 294 606 294 1253 
+Q 294 1797 489 2255 
+Q 684 2713 1069 3078 
+Q 1331 3328 1684 3456 
+Q 2038 3584 2456 3584 
+Q 2700 3584 2940 3529 
+Q 3181 3475 3431 3366 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-Oblique-44" d="M 3438 1997 
+L 3047 0 
+L 2472 0 
+L 2578 531 
+Q 2325 219 2001 64 
+Q 1678 -91 1281 -91 
+Q 834 -91 548 182 
+Q 263 456 263 884 
+Q 263 1497 752 1853 
+Q 1241 2209 2100 2209 
+L 2900 2209 
+L 2931 2363 
+Q 2938 2388 2941 2417 
+Q 2944 2447 2944 2509 
+Q 2944 2788 2717 2942 
+Q 2491 3097 2081 3097 
+Q 1800 3097 1504 3025 
+Q 1209 2953 897 2809 
+L 997 3341 
+Q 1322 3463 1633 3523 
+Q 1944 3584 2234 3584 
+Q 2853 3584 3176 3315 
+Q 3500 3047 3500 2534 
+Q 3500 2431 3484 2292 
+Q 3469 2153 3438 1997 
+z
+M 2816 1759 
+L 2241 1759 
+Q 1534 1759 1195 1570 
+Q 856 1381 856 984 
+Q 856 709 1029 553 
+Q 1203 397 1509 397 
+Q 1978 397 2328 733 
+Q 2678 1069 2791 1631 
+L 2816 1759 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-e" d="M 2944 4013 
+L 2944 2272 
+L 4684 2272 
+L 4684 1741 
+L 2944 1741 
+L 2944 0 
+L 2419 0 
+L 2419 1741 
+L 678 1741 
+L 678 2272 
+L 2419 2272 
+L 2419 4013 
+L 2944 4013 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-Oblique-45" d="M 3169 2138 
+Q 3169 2591 2961 2847 
+Q 2753 3103 2388 3103 
+Q 2122 3103 1889 2973 
+Q 1656 2844 1484 2597 
+Q 1303 2338 1198 1995 
+Q 1094 1653 1094 1313 
+Q 1094 881 1298 636 
+Q 1503 391 1863 391 
+Q 2134 391 2365 517 
+Q 2597 644 2772 891 
+Q 2950 1147 3059 1487 
+Q 3169 1828 3169 2138 
+z
+M 1381 2969 
+Q 1594 3256 1914 3420 
+Q 2234 3584 2584 3584 
+Q 3122 3584 3439 3221 
+Q 3756 2859 3756 2241 
+Q 3756 1734 3570 1259 
+Q 3384 784 3041 416 
+Q 2816 172 2522 40 
+Q 2228 -91 1906 -91 
+Q 1566 -91 1316 65 
+Q 1066 222 909 531 
+L 806 0 
+L 231 0 
+L 1178 4863 
+L 1753 4863 
+L 1381 2969 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-Oblique-54" d="M 2669 525 
+Q 2438 222 2123 65 
+Q 1809 -91 1428 -91 
+Q 897 -91 595 267 
+Q 294 625 294 1253 
+Q 294 1759 480 2231 
+Q 666 2703 1013 3078 
+Q 1238 3322 1530 3453 
+Q 1822 3584 2144 3584 
+Q 2531 3584 2781 3431 
+Q 3031 3278 3144 2969 
+L 3244 3494 
+L 3822 3494 
+L 2888 -1319 
+L 2309 -1319 
+L 2669 525 
+z
+M 891 1338 
+Q 891 875 1084 633 
+Q 1278 391 1644 391 
+Q 2188 391 2572 911 
+Q 2956 1431 2956 2175 
+Q 2956 2625 2757 2864 
+Q 2559 3103 2188 3103 
+Q 1916 3103 1684 2976 
+Q 1453 2850 1281 2606 
+Q 1100 2350 995 2006 
+Q 891 1663 891 1338 
+z
+" transform="scale(0.015625)"/>
+     <path id="DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#DejaVuSans-Oblique-53" transform="translate(0 0.440625)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(82.958984 0.440625)"/>
+    <use xlink:href="#DejaVuSans-Oblique-47" transform="translate(376.480469 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c9c" transform="translate(434.551758 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-46" transform="translate(506.841797 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-b" transform="translate(192.480469 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-44" transform="translate(219.790039 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-e" transform="translate(276.323242 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-47" transform="translate(348.613281 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c" transform="translate(393.046875 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c9c" transform="translate(433.994141 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-b" transform="translate(506.28418 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-45" transform="translate(533.59375 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-e" transform="translate(591.665039 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-46" transform="translate(663.955078 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c" transform="translate(702.441406 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-f" transform="translate(736.000977 0.440625)"/>
+    <use xlink:href="#DejaVuSans-Oblique-54" transform="translate(884.682617 0.440625)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(967.641602 0.440625)"/>
+    <use xlink:href="#DejaVuSans-Oblique-47" transform="translate(1258.163086 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c9c" transform="translate(1316.234375 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-45" transform="translate(1388.524414 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-b" transform="translate(1077.163086 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-44" transform="translate(1104.472656 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-e" transform="translate(1161.005859 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-47" transform="translate(1233.295898 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c" transform="translate(1277.729492 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c9c" transform="translate(1318.676758 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-b" transform="translate(1390.966797 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-45" transform="translate(1418.276367 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-e" transform="translate(1476.347656 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-46" transform="translate(1548.637695 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c" transform="translate(1587.124023 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-f" transform="translate(1620.683594 0.440625)"/>
+    <use xlink:href="#DejaVuSans-Oblique-39" transform="translate(1769.365234 0.440625)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(1857.255859 0.440625)"/>
+    <use xlink:href="#DejaVuSans-Oblique-44" transform="translate(2107.777344 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-47" transform="translate(2150.672852 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c9c" transform="translate(2208.744141 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-45" transform="translate(2281.03418 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-46" transform="translate(2325.467773 35.810938) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-b" transform="translate(1966.777344 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-44" transform="translate(1994.086914 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-e" transform="translate(2050.620117 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-47" transform="translate(2122.910156 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c" transform="translate(2167.34375 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c9c" transform="translate(2208.291016 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-b" transform="translate(2280.581055 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-45" transform="translate(2307.890625 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-e" transform="translate(2365.961914 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-Oblique-46" transform="translate(2438.251953 -37.123437) scale(0.7)"/>
+    <use xlink:href="#DejaVuSans-c" transform="translate(2476.738281 -37.123437) scale(0.7)"/>
+    <path d="M 192.480469 22.315625 
+L 192.480469 28.565625 
+L 729.750977 28.565625 
+L 729.750977 22.315625 
+L 192.480469 22.315625 
+z
+"/>
+    <path d="M 1077.163086 22.315625 
+L 1077.163086 28.565625 
+L 1614.433594 28.565625 
+L 1614.433594 22.315625 
+L 1077.163086 22.315625 
+z
+"/>
+    <path d="M 1966.777344 22.315625 
+L 1966.777344 28.565625 
+L 2504.047852 28.565625 
+L 2504.047852 22.315625 
+L 1966.777344 22.315625 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div>
+
+<p>Here p is the probability that A plays row 1, and q is the probability that B plays column 1.</p>
+<h3 id="unit-4-6">Worked example: game with dominance</h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>A \ B</th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>Row minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>1</td>
+<td>7</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>6</td>
+<td>2</td>
+<td>7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>5</td>
+<td>1</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Column maximum</td>
+<td>6</td>
+<td>7</td>
+<td>7</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Maximin = 2 and minimax = 6. They differ, so there is <strong>no saddle point</strong>.</li>
+<li>A2 (6, 2, 7) beats A3 (5, 1, 6) in every column, so <strong>delete A3</strong>.</li>
+<li>For B, B1 (1, 6) is smaller than B3 (2, 7) in every row, so <strong>delete B3</strong>.</li>
+<li>That leaves the 2×2 matrix [[1, 7], [6, 2]], so a = 1, b = 7, c = 6, d = 2, and the denominator is (1 + 2) − (7 + 6) = −10.</li>
+<li>p = (2 − 6) ÷ (−10) = <strong>0.4</strong>. A plays A1 40% and A2 60% of the time.</li>
+<li>q = (2 − 7) ÷ (−10) = <strong>0.5</strong>. B plays B1 50% and B2 50% of the time.</li>
+<li>V = (1 × 2 − 7 × 6) ÷ (−10) = <strong>4</strong>.</li>
+</ol>
+<p><strong>Answer:</strong> A plays (0.4, 0.6, 0) and B plays (0.5, 0.5, 0). The value of the game is 4.</p>
+<h3 id="unit-4-7">Monte Carlo simulation</h3>
+<ul>
+<li><strong>Steps:</strong> (1) Write the probability distribution. (2) Work out the cumulative probabilities. (3) Give each outcome a range of random numbers, 00–99, in proportion to its probability. (4) Read random numbers from a table and map each to its outcome. (5) Add up the results and draw a conclusion.</li>
+<li><strong>Example:</strong> daily demand is 10, 20, 30 or 40 units, with probabilities 0.1, 0.3, 0.4 and 0.2. The random-number ranges are 00–09, 10–39, 40–79 and 80–99.</li>
+<li>The random numbers 48, 78, 09, 51, 56, 77, 15, 14, 68 and 09 give demands of 30, 30, 10, 30, 30, 30, 20, 20, 30 and 10.</li>
+<li>Average simulated demand = 240 ÷ 10 = <strong>24 units</strong>. The expected value is 27, and the gap shrinks as you run more trials.</li>
+<li><strong>Scope:</strong> queues, inventory, cash flow, project risk, any problem too complex to solve with a formula.</li>
+<li><strong>Limitations:</strong> the answer is an estimate, not an exact optimum. It needs many trials. Results depend on how good the input distribution is, and building the model takes time and cost.</li>
+</ul>
+</div><div class="pager"><a class="btn" href="unit-3.html">← Unit 3</a><a class="btn dark" href="unit-5.html">Unit 5 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

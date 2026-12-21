@@ -1,261 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>B2B Marketing: notes for Sanskar</title>
+<title>B2B Marketing: one-shot revision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light;
---desk:#d9e7f6;--paper:#fbfdff;--grid:#e1ebf7;
---ink:#1d2939;--mut:#62738a;--line:#d2dfee;
---pink:#d3e7ff;--pinkk:#1d5fc0;--lav:#dde4ff;--lavk:#4053c4;
---mint:#c9f2dc;--mintk:#1d7448;--yel:#fff2b3;--hl:#fff07a;
---red:#c4271a;--cell:#edf3fb;--cov:#cbd8ff;--blue:#2a4fd6;
---hand:"Patrick Hand","Comic Sans MS",cursive;--bubble:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--desk);color:var(--ink);font:17px/1.65 var(--sys);overflow-x:clip;padding:10px 8px 24px}
-.ipad{max-width:820px;margin:0 auto;background:var(--paper);border:7px solid #1d2939;border-radius:28px;overflow:hidden;box-shadow:0 14px 40px #7ea4d44d}
-.toolbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper);font:600 16px var(--sys)}
-.toolbar .back{color:var(--pinkk)}.toolbar .ttl{flex:1;text-align:center;color:var(--mut);font-size:14px}.toolbar .ic{color:var(--pinkk);letter-spacing:6px}
-.page{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:18px 14px 26px}
-.wrap{max-width:760px;margin:0 auto}
-h1,h2,h3{margin:0;line-height:1.2}
-.title{position:relative;text-align:center;margin:6px 0 4px}
-.title h1{display:inline-block;font:600 clamp(28px,7vw,40px)/1.1 var(--bubble);padding:4px 16px;background:linear-gradient(transparent 55%,var(--lav) 55%);border-radius:6px}
-.tape{position:absolute;top:-14px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,#a9cdf7cc 0 8px,#d8e9fccc 8px 16px);border-radius:3px}
-.for{text-align:center;font:22px var(--hand);color:var(--pinkk);margin:2px 0}
-.hint{text-align:center;font:19px/1.35 var(--hand);color:var(--mut);margin:0 0 12px}
-.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-button{font:600 16px var(--sys);min-height:48px;padding:0 12px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
-button:disabled{opacity:.3;cursor:default}
-button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.topics button{box-shadow:3px 3px 0 var(--ink);font-size:15px;padding:0 6px;white-space:nowrap}
-.topics button[aria-current=page]{background:var(--pink);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px;background:var(--cell);border:2px solid var(--ink);border-radius:16px;padding:4px}
-.mode button{min-height:46px;border:none;border-radius:12px;background:transparent;font-size:15px;padding:0 4px}
-.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.qrow{margin:18px 0 10px}
-label{font:20px var(--hand);display:block;margin-bottom:2px;color:var(--mut)}
-select{width:100%;font:600 16px var(--sys);padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);min-height:50px}
-details.how{background:var(--yel);border-radius:4px 14px 14px 14px;padding:10px 14px;margin-bottom:16px;box-shadow:2px 3px 0 #e8d58a}
-details.how summary{font:21px var(--hand);cursor:pointer;min-height:30px}
-details.how ol{margin:6px 0 0;padding-left:22px}details.how li{margin:4px 0}
-.stepno{font:19px var(--hand);color:var(--mut)}
-h2#st{display:inline-block;font:600 21px/1.25 var(--bubble);margin:2px 0 12px;padding:6px 14px;background:var(--pink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
-.stage{border:2px solid var(--ink);border-radius:18px;padding:12px 8px;overflow-x:auto;background:var(--paper);-webkit-overflow-scrolling:touch}
-.blk{border-radius:14px;padding:12px 14px;margin-top:14px;background:var(--paper);border:2px solid var(--lav);position:relative}
-.blk .lab{display:inline-block;font:20px/1 var(--hand);padding:4px 10px 3px;border-radius:999px;background:var(--lav);color:var(--lavk);margin-bottom:6px}
-.blk p{margin:0}
-.blk b,.sec b,.ans b{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
-.blk.why{background:var(--yel);border:none;border-radius:3px;transform:rotate(-.6deg);box-shadow:3px 4px 0 #e8d58a}
-.blk.why .lab{background:none;color:var(--ink);padding-left:0}
-.blk.exam{background:var(--pink);border:2px dashed var(--pinkk)}
-.blk.exam .lab{background:var(--paper);color:var(--pinkk)}
-.blk.exam p{font-weight:600}
-table.m{border-collapse:separate;border-spacing:4px;margin:0 auto;font-variant-numeric:tabular-nums;font-size:18px}
-table.m th{font:700 15px var(--sys);color:var(--mut);padding:4px 6px;text-align:center;white-space:nowrap}
-table.m td{background:var(--cell);border-radius:9px;text-align:center;padding:9px 7px;min-width:42px;font-weight:700;position:relative;white-space:nowrap}
-table.m.tight{border-spacing:3px;font-size:16px}table.m.tight td{min-width:32px;padding:8px 4px}table.m.tight th{padding:4px 2px}
-table.m td.cov{background:var(--cov)}
-table.m td.hl{background:var(--mint);color:var(--mintk);animation:pop .4s}
-table.m td.box{outline:3px solid var(--ink);outline-offset:-3px;background:var(--mint);color:var(--mintk)}
-table.m td.dim{opacity:.28}
-table.m td.side{background:none;color:var(--mut);font-size:15px}
-table.m td small{display:block;font-size:12px;font-weight:600;color:var(--mut);text-align:left;line-height:1}
-table.m td .al{display:block;font-size:19px;line-height:1.2}
-table.m td .dl{display:block;font-size:14px;line-height:1.2;color:var(--mut)}
-table.m td .dl.n{color:var(--red)}
-table.m td .sg{position:absolute;top:1px;right:4px;font-size:15px;color:var(--red);font-weight:800}
-@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-.big{font:600 24px var(--bubble);text-align:center;margin:10px 0 2px}
-.lp{font:600 19px/1.7 var(--sys);padding:6px 10px}
-svg{display:block;max-width:100%;height:auto;margin:0 auto}
-svg text{font-family:var(--sys);fill:currentColor}
-.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr .9s forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.fade{animation:fd .5s both}@keyframes fd{from{opacity:0}to{opacity:1}}
-.strip{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:4px 0}
-.strip div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#2b2233;border-right:2px solid var(--paper);text-align:center}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
-.mk{position:relative;height:30px;margin-bottom:6px}
-.mk span{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 8px;font-weight:700;font-size:15px}
-.gr{display:flex;align-items:center;gap:8px;margin:6px 0}
-.gr b{width:78px;flex:none;font-size:14px}
-.gr .tr{position:relative;flex:1;height:24px;background:var(--cell);border-radius:6px}
-.gr .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
-.key{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px;justify-content:center}
-.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
-/* basics */
-.sec{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;margin-top:18px;position:relative}
-.sec p{margin:8px 0}
-.tag{display:inline-block;font:600 18px/1.2 var(--bubble);padding:5px 12px;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);margin:-30px 0 6px -4px;position:relative;top:-2px}
-.tag.pink{background:var(--pink)}.tag.lav{background:var(--lav)}.tag.mint{background:var(--mint)}.tag.yel{background:var(--yel)}.tag.red{background:#ffd2cc}
-.sec.tip{background:var(--mint);border-style:dashed}
-.doodle{margin:10px auto 0;max-width:340px;color:var(--ink)}
-.cap{text-align:center;font:19px/1.3 var(--hand);color:var(--mut)}
-dl.words{margin:6px 0 0;display:grid;gap:8px}
-dl.words dt{font:600 17px var(--bubble);color:var(--lavk)}
-dl.words dd{margin:0 0 0 0;padding-left:12px;border-left:3px solid var(--lav)}
-ol.recipe{margin:6px 0 0;padding:0;list-style:none;counter-reset:r}
-ol.recipe li{counter-increment:r;position:relative;padding:6px 0 6px 40px;margin:4px 0}
-ol.recipe li::before{content:counter(r);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);font:600 16px/26px var(--bubble);text-align:center}
-ul.oops{margin:6px 0 0;padding-left:0;list-style:none}
-ul.oops li{padding:4px 0 4px 28px;position:relative}
-ul.oops li::before{content:"✗";position:absolute;left:4px;color:var(--red);font-weight:800}
-ul.oops.plain li::before{content:"•";color:var(--pinkk)}
-.stages{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:6px}
-.stages>div:not(.arrow){background:var(--cell);border-radius:12px;padding:10px;font-size:15px}
-.stages .arrow{font:700 24px var(--bubble);color:var(--pinkk)}
-@media(max-width:480px){.stages{grid-template-columns:1fr}.stages .arrow{transform:rotate(90deg);text-align:center}}
-table.mini{margin:8px auto;font-size:16px}table.cmp td{white-space:normal;text-align:left;font-weight:500;font-size:14px;min-width:0}
-.strip.mini div{font-size:13px}
-.memory{background:var(--yel);border-radius:3px;padding:10px 12px;font:20px/1.35 var(--hand);transform:rotate(.5deg)}
-.formula{font:600 19px/1.8 var(--sys);text-align:center;background:var(--lav);border-radius:14px;padding:10px;margin:8px 0}
-/* practice */
-.pintro{margin:16px 0 6px;font:20px/1.35 var(--hand);color:var(--mut);text-align:center}
-.pcard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;margin-top:16px;box-shadow:4px 4px 0 var(--lav)}
-.pcard h3{font:600 19px/1.3 var(--bubble);margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pcard .id{background:var(--pink);border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-size:16px}
-.pcard p{margin:6px 0}
-.tw{overflow-x:auto;margin:8px 0}
-table.pq{font-size:16px;margin:0}table.pq td{min-width:34px;padding:7px 6px}table.pq th{font-size:14px}
-.pbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pbtn button{flex:1;min-width:140px}
-.pbtn button.show{background:var(--ink);color:var(--paper)}
-.ans{background:var(--mint);border:2px dashed var(--mintk);border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:600}
-.ans .lab{display:block;font:20px var(--hand);color:var(--mintk);margin-bottom:2px}
-.links{margin-top:28px;border-top:2px dashed var(--line);padding-top:14px;font-size:15px;color:var(--mut)}
-.links a{color:var(--pinkk)}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));background:#fbfdffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid var(--ink);border-radius:22px;padding:8px 10px 10px;z-index:5;box-shadow:0 8px 24px #7ea4d455}
-.bar .in{display:flex;gap:8px;align-items:center}
-.bar button{flex:1;min-height:52px;font-size:18px;border-radius:14px}
-.bar button.next{background:var(--ink);color:var(--paper)}
-.bar .cnt{flex:none;font:20px var(--hand);color:var(--mut);min-width:54px;text-align:center}
-.prog{height:6px;background:var(--cell);border-radius:6px;overflow:hidden;margin:0 4px 8px}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pinkk),var(--lavk));transition:width .25s}
-body.nobar{padding-bottom:24px}body.nobar .bar{display:none}
-
-@media(min-width:900px){
- body{padding:18px 24px 24px}
- .ipad{max-width:1240px}
- .page{padding:22px 28px 30px}
- .wrap{max-width:none}
- .topics{grid-template-columns:repeat(5,1fr)}
- .mode{max-width:640px;margin-left:auto;margin-right:auto}
- .lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
- .lside{position:sticky;top:10px}
- .lside .blk:first-child{margin-top:28px}
- h2#st{font-size:24px}
- .stage{padding:20px 14px}
- .stage table.m{font-size:22px}.stage table.m td{min-width:54px;padding:12px 10px}.stage table.m th{font-size:17px}
- .stage table.m td .al{font-size:22px}.stage table.m td small{font-size:13px}
- .stage table.m.tight{font-size:18px}.stage table.m.tight td{min-width:40px;padding:10px 6px}
- .stage svg{max-width:560px;max-height:56vh}
- .title{margin:0}.title h1{font-size:30px}.tape{top:-10px;height:18px}
- .for{display:inline-block;font-size:20px;margin:0 10px 0 0}.hint{display:inline-block;font-size:18px;margin:0}
- .meta{text-align:center;margin:0 0 10px}
- .page{padding-top:14px}
- .mode{margin-top:10px}.mode button{min-height:40px}
- .topics button{min-height:44px}
- .qrow{margin:12px 0 8px}details.how{margin-bottom:10px}
- .bar{position:static;transform:none;width:auto;margin-top:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
- body .bar{display:block}
- .bgrid,.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.blk.why,.memory{transform:none}}
-
-a{color:var(--pinkk)}
-.toolbar a.back{text-decoration:none}
-.snav{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:-4px -2px 10px;scrollbar-width:thin}
-.snav a{flex:none;text-decoration:none;color:var(--ink);font:600 14px var(--sys);border:2px solid var(--ink);border-radius:999px;padding:7px 12px;background:var(--paper);min-height:40px;display:flex;align-items:center}
-.snav a.on{background:var(--ink);color:var(--paper)}
-.view{margin-top:6px}
-.utabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 10px;scrollbar-width:thin;scroll-margin-top:8px}
-.utabs button{flex:none;max-width:220px;text-align:left;white-space:normal;line-height:1.25;padding:8px 12px;font-size:14px;box-shadow:3px 3px 0 var(--ink);min-height:56px}
-.utabs button small{display:block;font:17px var(--hand);color:var(--pinkk)}
-.utabs button[aria-current=page]{background:var(--pink)}
-h2.uh{font:600 26px/1.2 var(--bubble);margin:12px 0 6px;padding:10px 14px;background:var(--pink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
-h2.uh span{display:block;font:20px var(--hand);color:var(--pinkk)}
-.notes{font-size:17px}
-.notes h3{display:inline-block;font:600 20px/1.3 var(--bubble);margin:26px 0 6px;padding:4px 12px;background:var(--lav);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);scroll-margin-top:12px}
-.notes h3.flash{animation:flash 2s}
-@keyframes flash{0%,40%{background:var(--hl)}100%{background:var(--lav)}}
-.notes h4{font:600 18px var(--bubble);margin:16px 0 4px;color:var(--pinkk)}
-.notes p{margin:8px 0}
-.notes strong,.ans strong,.qtext strong,.sec strong{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
-.notes ul,.notes ol,.ans ul,.ans ol{padding-left:24px;margin:6px 0}
-.notes li,.ans li{margin:4px 0}
-.notes ul li::marker,.ans ul li::marker{color:var(--pinkk)}
-.notes blockquote{margin:12px 0;background:var(--yel);border-radius:3px;padding:10px 14px;transform:rotate(-.4deg);box-shadow:3px 4px 0 #e8d58a}
-.notes blockquote p{margin:4px 0}
-.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
-table.nt{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
-table.nt th{background:var(--lav);text-align:left;padding:8px 10px;font:600 15px var(--bubble);border-bottom:2px solid var(--ink)}
-table.nt td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;min-width:110px}
-table.nt tr:nth-child(even) td{background:var(--cell)}
-figure.diagram{margin:14px 0;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px;overflow-x:auto}
-figure.diagram .dw{min-width:560px}
-figure.diagram svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
-figure.diagram figcaption{font:18px var(--hand);color:#62738a;text-align:center}
-.star{color:#e0a100;font-size:1.1em}
-.conn{background:var(--cell);border-radius:12px;padding:8px 12px;margin-top:8px}
-.conn summary{cursor:pointer;font:600 16px var(--bubble);min-height:32px;display:flex;align-items:center;gap:6px}
-.conn .cnt{margin-left:auto;font:16px var(--hand);color:var(--mut)}
-.conn .here{font-size:14px;color:var(--mut);margin:4px 0}
-.clinks{display:grid;gap:6px;margin-top:4px}
-.clinks a,.ccol a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px}
-.clinks a span{color:var(--pinkk);font-weight:600}
-.ccol{display:grid;gap:6px;align-content:start}.ccol b{font:600 15px var(--bubble)}
-.ccol a small{display:block;color:var(--mut);font-size:12px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
-.links-sec{margin-top:28px}
-.unav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.unav button{flex:1;max-width:260px}
-.paper{font:600 22px var(--bubble);margin:28px 0 4px;padding:6px 12px;background:var(--yel);border-radius:4px;display:inline-block;transform:rotate(-.6deg)}
-.qtext p{margin:4px 0}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
-.scard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;box-shadow:5px 5px 0 var(--lav);transition:transform .15s}
-.scard:hover{transform:translate(-2px,-2px)}
-.scard .emo{font-size:34px;line-height:1}
-.scard .nm{font:600 21px/1.2 var(--bubble)}
-.scard .dt{font:19px var(--hand);color:var(--pinkk)}
-.scard .us{display:grid;gap:3px;margin-top:6px;font-size:13.5px;color:var(--mut)}
-.scard .us i{font-style:normal;border-left:3px solid var(--pink);padding-left:8px}
-@media(min-width:900px){.notes{font-size:17.5px}}
-
-/* light theme only, full width */
-:root{color-scheme:light}
-body{padding:0!important;background:var(--paper)}
-.ipad{max-width:none!important;border:none;border-radius:0;box-shadow:none;overflow:visible}
-.page{min-height:100vh}
-@media(min-width:900px){.page{padding:20px 32px 32px!important}}
-
-.nlay{display:block}
-.toc{display:none}
-@media(min-width:1000px){
- .nlay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
- .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px 6px 10px 2px}
- .side .utabs{flex-direction:column;overflow:visible;padding-top:4px}
- .side .utabs button{max-width:none;width:100%}
- .toc{display:grid;gap:4px;margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
- .toc b{font:19px var(--hand);color:var(--mut)}
- .toc a{display:block;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;padding:6px 10px;border-radius:8px}
- .toc a:hover{background:var(--cell)}
- .notes{max-width:980px}
- .hgrid{grid-template-columns:repeat(3,1fr)}
-}
-@media(min-width:1500px){.hgrid{grid-template-columns:repeat(6,1fr)}}
-</style></head>
-<body><div class="ipad">
-<div class="page"><div class="wrap"><nav class="snav" aria-label="Subjects"><a href="index.html" class="">🏠 All subjects</a><a href="b2b.html" class="on">🏭 B2B</a><a href="pbm.html" class="">🏷️ Product &amp; Brand</a><a href="retail.html" class="">🛒 Retail</a><a href="service.html" class="">🛎️ Service</a><a href="rural.html" class="">🌾 Rural</a><a href="imc.html" class="">📣 Integrated</a></nav><div class="title"><span class="tape" aria-hidden="true"></span><h1>🏭 B2B Marketing</h1></div>
-<div class="meta"><p class="for">Prepared for Sanskar 💙</p><p class="hint">Course 304M · exam 23 Dec · end-term 8–10 AM, mid-term 10:30–11:30 AM</p></div>
-<div class="mode" id="mode"><button data-m="basics">🌱 Basics</button><button data-m="notes">📒 Notes</button><button data-m="pyq">✏️ Past papers</button></div>
-<div id="v-basics" class="view" hidden><div class="bgrid">
-<div class="sec"><span class="tag pink">🧠 The idea</span><p>B2B means <b>business-to-business</b>: one company selling to another company, not to you and me. Think of a firm selling steel to a car maker, or software to a bank.</p><p>The buyer is not one person shopping on impulse. It is a <b>group of people</b> (engineers, finance, purchase, the boss) who compare offers carefully, buy in <b>large amounts</b> and usually keep buying from the same supplier for years. So B2B marketing is about <b>trust, relationships and solving the client's problem</b>.</p></div>
-<div class="sec"><span class="tag yel">🍎 Real-life example</span><p>Tata Steel wants to sell steel sheets to Maruti. Maruti's engineers check quality, the purchase team negotiates the price, finance checks payment terms, and top management signs a <b>3-year contract</b>. Tata Steel keeps a <b>key account manager</b> just for Maruti. That whole journey is B2B marketing.</p></div>
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem3/index.html">Semester 3</a><span>›</span><a href="../../sem3/b2b-marketing/index.html">B2B Marketing</a><span>›</span><b>One-shot</b></nav></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · B2B Marketing</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p>B2B means <b>business-to-business</b>: one company selling to another company, not to you and me. Think of a firm selling steel to a car maker, or software to a bank.</p><p>The buyer is not one person shopping on impulse. It is a <b>group of people</b> (engineers, finance, purchase, the boss) who compare offers carefully, buy in <b>large amounts</b> and usually keep buying from the same supplier for years. So B2B marketing is about <b>trust, relationships and solving the client's problem</b>.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>Tata Steel wants to sell steel sheets to Maruti. Maruti's engineers check quality, the purchase team negotiates the price, finance checks payment terms, and top management signs a <b>3-year contract</b>. Tata Steel keeps a <b>key account manager</b> just for Maruti. That whole journey is B2B marketing.</p></div>
 <div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Organisational buying</dt><dd>How companies (not individuals) decide what to buy.</dd><dt>Buying centre</dt><dd>The group of people who influence a company's purchase: users, influencers, buyers, deciders, gatekeepers.</dd><dt>Derived demand</dt><dd>Demand for B2B goods comes from demand for the final product. More cars sold means more steel needed.</dd><dt>Key account</dt><dd>A very important customer that gets special attention.</dd><dt>Straight rebuy / modified rebuy / new task</dt><dd>The three buying situations: repeat order, repeat with changes, buying something new.</dd></dl></div>
-<div class="sec"><span class="tag lav">🗺️ The 5 units in one line each</span><ol class="recipe"><li><b>Introduction to B2B marketing and B2B research:</b> what makes B2B different from consumer marketing, and how B2B research is done.</li><li><b>Organisational buying behaviour:</b> how companies buy: the buying centre, buying situations and the steps in a purchase.</li><li><b>Managing B2B customer relationships:</b> keeping business customers for years: CRM, trust, key accounts and partnerships.</li><li><b>Segmentation, targeting and positioning in B2B:</b> splitting business markets into groups (macro and micro segmentation), choosing targets and positioning.</li><li><b>B2B marketing mix:</b> the 4Ps for business markets: industrial products, pricing, channels and B2B promotion.</li></ol></div>
-<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Always use an Indian B2B example (Tata Steel, L&T, Infosys, SAIL). For case questions, write: problem → analysis → options → recommendation.</p></div>
-</div><div class="pbtn" style="margin-top:18px"><button class="show" data-goto="notes">📒 Now read the notes →</button></div></div>
-<div id="v-notes" class="view" hidden><div class="nlay"><aside class="side"><div class="utabs" id="utabs"><button data-u="u0"><small>Start here</small>How to use these notes</button><button data-u="u1"><small>Unit 1</small>Introduction to B2B marketing and B2B research</button><button data-u="u2"><small>Unit 2</small>Organisational buying behaviour</button><button data-u="u3"><small>Unit 3</small>Managing B2B customer relationships</button><button data-u="u4"><small>Unit 4</small>Segmentation, targeting and positioning in B2B</button><button data-u="u5"><small>Unit 5</small>B2B marketing mix</button></div><nav class="toc" id="toc" aria-label="Topics in this unit"></nav></aside><div class="nmain"><section class="unit" id="u0" hidden><h2 class="uh"><span>Start here</span>How to use these notes</h2><div class="notes">
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Always use an Indian B2B example (Tata Steel, L&T, Infosys, SAIL). For case questions, write: problem → analysis → options → recommendation.</p></div></div></section><section id="s1"><h2 class="uh">How to use these notes</h2><div class="notes">
 <p>This is a theory and case-study paper. Every past paper opens with a 20-mark case, so practise applying the frameworks: STP, the buy grid, the marketing plan and the product life cycle. In every answer, name a real Indian B2B firm: Tata Steel, SAIL, L&amp;T, Infosys, Asian Paints industrial, Siemens, BHEL, Thermax or Godrej &amp; Boyce.</p>
 <ol>
 <li>Units 1 and 2 (about 2.5 hours): B2B versus B2C, types of customers and goods, forecasting, buying behaviour, the buy grid, the Sheth model.</li>
@@ -263,8 +17,8 @@ body{padding:0!important;background:var(--paper)}
 <li>Units 4 and 5 (about 2 hours): STP, industrial PLC, branding, services, channels, pricing.</li>
 <li>Past papers (about 1.5 hours): write out the case answers.</li>
 </ol>
-</div><div class="unav"></div></section><section class="unit" id="u1" hidden><h2 class="uh"><span>Unit 1</span>Introduction to B2B marketing and B2B research</h2><div class="notes">
-<h3 id="u1-0">Meaning and characteristics of B2B <span class="star" title="likely to be asked">★</span></h3>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Introduction to B2B marketing and B2B research</h2><div class="notes">
+<h3 id="unit-1-1">Meaning and characteristics of B2B <span class="star" title="likely to be asked">★</span></h3>
 <p><strong>B2B (business or industrial) marketing</strong> is the marketing of goods and services to organisations (businesses, government and institutions) that use them to make other products, to run their operations, or to resell them. Examples: Tata Steel selling to Maruti, Infosys selling IT services to banks, L&amp;T selling to the railways.</p>
 <p><strong>Characteristics:</strong></p>
 <ol>
@@ -281,7 +35,7 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Reciprocity:</strong> "I buy from you, you buy from me."</li>
 <li><strong>Leasing</strong> is often used instead of buying.</li>
 </ol>
-<h3 id="u1-1">Consumer marketing versus B2B marketing <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-1-2">Consumer marketing versus B2B marketing <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="342.0" height="176" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><path d="M10.0,56 L10.0,20 Q10.0,10 20.0,10 L342.0,10 Q352.0,10 352.0,20 L352.0,56 z" fill="#2f6db5"/><text x="181.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">B2C</text><circle cx="22.0" cy="74" r="2.6" fill="#2f6db5"/><text x="30.0" y="78" font-size="11.5" fill="#222">Many small buyers</text><circle cx="22.0" cy="92.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="96.5" font-size="11.5" fill="#222">Emotional motives</text><circle cx="22.0" cy="111.0" r="2.6" fill="#2f6db5"/><text x="30.0" y="115.0" font-size="11.5" fill="#222">Individual decides</text><circle cx="22.0" cy="129.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="133.5" font-size="11.5" fill="#222">Mass advertising</text><circle cx="22.0" cy="148.0" r="2.6" fill="#2f6db5"/><text x="30.0" y="152.0" font-size="11.5" fill="#222">Long channels</text><rect x="368.0" y="10" width="342.0" height="176" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><path d="M368.0,56 L368.0,20 Q368.0,10 378.0,10 L700.0,10 Q710.0,10 710.0,20 L710.0,56 z" fill="#14857a"/><text x="539.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">B2B</text><circle cx="380.0" cy="74" r="2.6" fill="#14857a"/><text x="388.0" y="78" font-size="11.5" fill="#222">Few large buyers</text><circle cx="380.0" cy="92.5" r="2.6" fill="#14857a"/><text x="388.0" y="96.5" font-size="11.5" fill="#222">Derived demand</text><circle cx="380.0" cy="111.0" r="2.6" fill="#14857a"/><text x="388.0" y="115.0" font-size="11.5" fill="#222">Buying centre decides</text><circle cx="380.0" cy="129.5" r="2.6" fill="#14857a"/><text x="388.0" y="133.5" font-size="11.5" fill="#222">Personal selling</text><circle cx="380.0" cy="148.0" r="2.6" fill="#14857a"/><text x="388.0" y="152.0" font-size="11.5" fill="#222">Short or direct channels</text></svg><figcaption>B2C versus B2B at a glance</figcaption></figure>
 
@@ -352,7 +106,7 @@ body{padding:0!important;background:var(--paper)}
 </tbody>
 </table></div>
 <p><strong>Similarities:</strong> both need customer focus, STP, the marketing mix, branding, and the goal of creating customer value.</p>
-<h3 id="u1-2">Types of business customers <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-1-3">Types of business customers <span class="star" title="likely to be asked">★</span></h3>
 <ol>
 <li><strong>Commercial enterprises:</strong><ul>
 <li><em>Users</em> buy goods to make other products. Example: Maruti buys machine tools.</li>
@@ -371,7 +125,7 @@ body{padding:0!important;background:var(--paper)}
 <li>Government wants the lowest price and compliance, so sellers must handle paperwork and tenders.</li>
 <li>Institutions are budget-driven and value service.</li>
 </ul>
-<h3 id="u1-3">Classification of industrial goods and services <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-1-4">Classification of industrial goods and services <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 186" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="222.66666666666666" height="166" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><path d="M10.0,56 L10.0,20 Q10.0,10 20.0,10 L222.66666666666666,10 Q232.66666666666666,10 232.66666666666666,20 L232.66666666666666,56 z" fill="#2f6db5"/><text x="121.33333333333333" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Entering goods</text><circle cx="22.0" cy="74" r="2.6" fill="#2f6db5"/><text x="30.0" y="78" font-size="11.5" fill="#222">Raw materials: iron ore, cotton</text><circle cx="22.0" cy="92.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="96.5" font-size="11.5" fill="#222">Parts and materials: steel</text><text x="30.0" y="111.0" font-size="11.5" fill="#222">sheets, tyres, chips</text><rect x="248.66666666666666" y="10" width="222.66666666666666" height="166" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><path d="M248.66666666666666,56 L248.66666666666666,20 Q248.66666666666666,10 258.66666666666663,10 L461.3333333333333,10 Q471.3333333333333,10 471.3333333333333,20 L471.3333333333333,56 z" fill="#14857a"/><text x="360.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Foundation goods</text><circle cx="260.66666666666663" cy="74" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="78" font-size="11.5" fill="#222">Installations: plants, boilers,</text><text x="268.66666666666663" y="92.5" font-size="11.5" fill="#222">turbines</text><circle cx="260.66666666666663" cy="107.0" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="111.0" font-size="11.5" fill="#222">Accessory equipment: forklifts,</text><text x="268.66666666666663" y="125.5" font-size="11.5" fill="#222">PCs, tools</text><rect x="487.3333333333333" y="10" width="222.66666666666666" height="166" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><path d="M487.3333333333333,56 L487.3333333333333,20 Q487.3333333333333,10 497.3333333333333,10 L700.0,10 Q710.0,10 710.0,20 L710.0,56 z" fill="#d9822b"/><text x="598.6666666666666" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Facilitating goods</text><circle cx="499.3333333333333" cy="74" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="78" font-size="11.5" fill="#222">Supplies (MRO): lubricants,</text><text x="507.3333333333333" y="92.5" font-size="11.5" fill="#222">stationery</text><circle cx="499.3333333333333" cy="107.0" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="111.0" font-size="11.5" fill="#222">Business services: IT,</text><text x="507.3333333333333" y="125.5" font-size="11.5" fill="#222">logistics, consulting</text></svg><figcaption>Three families of industrial goods (Hutt and Speh)</figcaption></figure>
 
@@ -423,7 +177,7 @@ body{padding:0!important;background:var(--paper)}
 </tr>
 </tbody>
 </table></div>
-<h3 id="u1-4">Purchasing orientations</h3>
+<h3 id="unit-1-5">Purchasing orientations</h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="216.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="118.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Buying</text><text x="118.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Price, transactions</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="216.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Procurement</text><text x="360.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Total cost, quality</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="216.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="602.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Supply management</text><text x="602.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Strategic partnership</text></svg><figcaption>How business buyers&#x27; purchasing has evolved</figcaption></figure>
 
@@ -435,13 +189,13 @@ body{padding:0!important;background:var(--paper)}
 </ol>
 <p><strong>Practices:</strong> e-procurement, reverse auctions, just-in-time delivery, single or dual sourcing, vendor rating, and global sourcing.</p>
 <p><strong>Implication for marketers:</strong> move from selling on price to selling on value and partnership.</p>
-<h3 id="u1-5">B2B marketing environment</h3>
+<h3 id="unit-1-6">B2B marketing environment</h3>
 <ul>
 <li><strong>Micro environment:</strong> the company, suppliers, intermediaries, customers, competitors, the public.</li>
 <li><strong>Macro environment (PESTEL):</strong> political (government policy, Make in India, PLI schemes), economic (GDP, interest rates, the industrial cycle), social, technological (Industry 4.0, AI), environmental (ESG, carbon norms), legal (contract law, GST, the Competition Act).</li>
 <li><strong>Strategies for managing the environment:</strong> environmental scanning, forecasting, lobbying through industry associations (CII, FICCI), strategic alliances, diversification, flexible capacity and scenario planning.</li>
 </ul>
-<h3 id="u1-6">Researching B2B markets <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-1-7">Researching B2B markets <span class="star" title="likely to be asked">★</span></h3>
 <p><strong>Differences between consumer and business research:</strong></p>
 <div class="tw"><table class="nt">
 <thead>
@@ -488,7 +242,7 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Secondary data sources:</strong> government statistics (the Annual Survey of Industries, the Ministry of Commerce, DGCIS), industry associations (CII, FICCI, ASSOCHAM), company annual reports, CMIE Prowess, trade journals, the IBEF website, stock-exchange filings, and research agencies (Frost &amp; Sullivan, Nielsen, Gartner, IDC).</li>
 <li><strong>Why secondary data matters:</strong> it is cheap and quick, there are few customers to survey, and it is often enough to estimate market size.</li>
 </ul>
-<h3 id="u1-7">Demand estimation and sales forecasting <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-1-8">Demand estimation and sales forecasting <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 191" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="342.0" height="171" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><path d="M10.0,56 L10.0,20 Q10.0,10 20.0,10 L342.0,10 Q352.0,10 352.0,20 L352.0,56 z" fill="#2f6db5"/><text x="181.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Qualitative methods</text><circle cx="22.0" cy="74" r="2.6" fill="#2f6db5"/><text x="30.0" y="78" font-size="11.5" fill="#222">Jury of executive opinion</text><circle cx="22.0" cy="92.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="96.5" font-size="11.5" fill="#222">Sales-force composite</text><circle cx="22.0" cy="111.0" r="2.6" fill="#2f6db5"/><text x="30.0" y="115.0" font-size="11.5" fill="#222">Survey of buyers&#x27; intentions</text><circle cx="22.0" cy="129.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="133.5" font-size="11.5" fill="#222">Delphi method</text><rect x="368.0" y="10" width="342.0" height="171" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><path d="M368.0,56 L368.0,20 Q368.0,10 378.0,10 L700.0,10 Q710.0,10 710.0,20 L710.0,56 z" fill="#14857a"/><text x="539.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Quantitative methods</text><circle cx="380.0" cy="74" r="2.6" fill="#14857a"/><text x="388.0" y="78" font-size="11.5" fill="#222">Moving average, exponential smoothing</text><circle cx="380.0" cy="92.5" r="2.6" fill="#14857a"/><text x="388.0" y="96.5" font-size="11.5" fill="#222">Trend projection</text><circle cx="380.0" cy="111.0" r="2.6" fill="#14857a"/><text x="388.0" y="115.0" font-size="11.5" fill="#222">Regression, leading indicators</text><circle cx="380.0" cy="129.5" r="2.6" fill="#14857a"/><text x="388.0" y="133.5" font-size="11.5" fill="#222">Machine learning</text></svg><figcaption>Sales forecasting methods</figcaption></figure>
 
@@ -509,10 +263,10 @@ body{padding:0!important;background:var(--paper)}
 </li>
 <li><strong>Improving forecast accuracy:</strong> combine several methods, update with real-time CRM and ERP data, share data with customers (collaborative planning, forecasting and replenishment, CPFR), track forecast error (MAPE), use AI and machine-learning tools, and check results against leading indicators.</li>
 </ul>
-<h3 id="u1-8">The internet and research agencies in B2B research</h3>
+<h3 id="unit-1-9">The internet and research agencies in B2B research</h3>
 <p>Online surveys (SurveyMonkey), LinkedIn for reaching respondents, web analytics, social listening, online databases, and CRM data mining. Specialist agencies such as Frost &amp; Sullivan, IMRB (Kantar), Gartner and IDC run expert panels and studies of particular industries.</p>
-</div><div class="sec links-sec"><span class="tag lav">🔗 Connects to your other subjects</span><p class="cap">Same idea, other subject. Tap to open.</p><details class="conn"><summary>🔍 Marketing research</summary><p class="here">In this unit: <a href="#u1-6">Researching B2B markets</a>, <a href="#u1-7">Demand estimation and sales forecasting</a>, <a href="#u1-8">The internet and research agencies in B2B research</a></p><div class="clinks"><a href="retail.html#u3-7">🛒 Retail Management: <span>Sales forecasting in retail</span></a><a href="rural.html#u2-4">🌾 Rural Marketing: <span>Rural marketing research: secondary data</span></a></div></details><details class="conn"><summary>💻 Digital, technology and trends</summary><p class="here">In this unit: <a href="#u1-8">The internet and research agencies in B2B research</a></p><div class="clinks"><a href="pbm.html#u5-9">🏷️ Product &amp; Brand Management: <span>Digital brand strategy</span></a><a href="retail.html#u3-8">🛒 Retail Management: <span>Omnichannel retailing</span></a><a href="retail.html#u3-9">🛒 Retail Management: <span>Product mix trends</span></a><a href="service.html#u5-1">🛎️ Service Marketing: <span>New service opportunities: work from home, automation and new technologies</span></a><a href="rural.html#u3-7">🌾 Rural Marketing: <span>Digital intervention in rural markets</span></a><a href="rural.html#u4-8">🌾 Rural Marketing: <span>ICT tools in agricultural marketing</span></a></div></details></div><div class="unav"></div></section><section class="unit" id="u2" hidden><h2 class="uh"><span>Unit 2</span>Organisational buying behaviour</h2><div class="notes">
-<h3 id="u2-0">Organisational buying process (the eight buy phases) <span class="star" title="likely to be asked">★</span></h3>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Organisational buying behaviour</h2><div class="notes">
+<h3 id="unit-2-1">Organisational buying process (the eight buy phases) <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="44.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">1. Recognise problem</text><line x1="164.5" y1="40.0" x2="190.5" y2="40.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="44.6" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">2. Describe need</text><line x1="347.0" y1="40.0" x2="373.0" y2="40.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="36.8" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">3. Product</text><text x="451.25" y="52.4" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">specification</text><line x1="529.5" y1="40.0" x2="555.5" y2="40.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="44.6" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">4. Supplier search</text><line x1="633.75" y1="72" x2="633.75" y2="108" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="110" width="152.5" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="136.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">5. Request proposals</text><text x="633.75" y="155.6" text-anchor="middle" font-size="10.5" fill="#333">RFQ or RFP</text><line x1="555.5" y1="140.0" x2="529.5" y2="140.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="110" width="152.5" height="60" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="136.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">6. Select supplier</text><text x="451.25" y="155.6" text-anchor="middle" font-size="10.5" fill="#333">Negotiate</text><line x1="373.0" y1="140.0" x2="347.0" y2="140.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="110" width="152.5" height="60" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="136.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">7. Order routine</text><text x="268.75" y="155.6" text-anchor="middle" font-size="10.5" fill="#333">Purchase order</text><line x1="190.5" y1="140.0" x2="164.5" y2="140.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="110" width="152.5" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="128.2" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">8. Review</text><text x="86.25" y="143.8" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">performance</text><text x="86.25" y="163.4" text-anchor="middle" font-size="10.5" fill="#333">Vendor rating</text></svg><figcaption>The eight buy phases (Robinson, Faris and Wind)</figcaption></figure>
 
@@ -526,7 +280,7 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Order routine specification:</strong> the purchase order, quantities and delivery schedule.</li>
 <li><strong>Review performance:</strong> vendor rating, then continue, change or drop the supplier.</li>
 </ol>
-<h3 id="u2-1">Buying situations: the buy grid (Robinson, Faris and Wind) <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-2-2">Buying situations: the buy grid (Robinson, Faris and Wind) <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 314" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="172.0" y="4" width="172.66666666666666" height="28" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/><text x="258.3333333333333" y="22.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">New task</text><rect x="348.66666666666663" y="4" width="172.66666666666666" height="28" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/><text x="434.99999999999994" y="22.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Modified rebuy</text><rect x="525.3333333333333" y="4" width="172.66666666666666" height="28" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/><text x="611.6666666666666" y="22.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Straight rebuy</text><rect x="4" y="36" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="55.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1. Recognise need</text><rect x="172.0" y="36" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="56.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="36" width="172.66666666666666" height="30" rx="5" fill="#fff6e5" stroke="#c9d3e0"/><text x="434.99999999999994" y="56.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Maybe</text><rect x="525.3333333333333" y="36" width="172.66666666666666" height="30" rx="5" fill="#fbe9e7" stroke="#c9d3e0"/><text x="611.6666666666666" y="56.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">No</text><rect x="4" y="70" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="89.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2. Describe need</text><rect x="172.0" y="70" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="90.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="70" width="172.66666666666666" height="30" rx="5" fill="#fff6e5" stroke="#c9d3e0"/><text x="434.99999999999994" y="90.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Maybe</text><rect x="525.3333333333333" y="70" width="172.66666666666666" height="30" rx="5" fill="#fbe9e7" stroke="#c9d3e0"/><text x="611.6666666666666" y="90.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">No</text><rect x="4" y="104" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="123.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3. Specification</text><rect x="172.0" y="104" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="124.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="104" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="434.99999999999994" y="124.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="525.3333333333333" y="104" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="611.6666666666666" y="124.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="4" y="138" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="157.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4. Supplier search</text><rect x="172.0" y="138" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="158.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="138" width="172.66666666666666" height="30" rx="5" fill="#fff6e5" stroke="#c9d3e0"/><text x="434.99999999999994" y="158.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Maybe</text><rect x="525.3333333333333" y="138" width="172.66666666666666" height="30" rx="5" fill="#fbe9e7" stroke="#c9d3e0"/><text x="611.6666666666666" y="158.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">No</text><rect x="4" y="172" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="191.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">5. Proposals</text><rect x="172.0" y="172" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="192.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="172" width="172.66666666666666" height="30" rx="5" fill="#fff6e5" stroke="#c9d3e0"/><text x="434.99999999999994" y="192.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Maybe</text><rect x="525.3333333333333" y="172" width="172.66666666666666" height="30" rx="5" fill="#fbe9e7" stroke="#c9d3e0"/><text x="611.6666666666666" y="192.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">No</text><rect x="4" y="206" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="225.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">6. Selection</text><rect x="172.0" y="206" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="226.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="206" width="172.66666666666666" height="30" rx="5" fill="#fff6e5" stroke="#c9d3e0"/><text x="434.99999999999994" y="226.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Maybe</text><rect x="525.3333333333333" y="206" width="172.66666666666666" height="30" rx="5" fill="#fbe9e7" stroke="#c9d3e0"/><text x="611.6666666666666" y="226.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">No</text><rect x="4" y="240" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="259.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">7. Order routine</text><rect x="172.0" y="240" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="260.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="240" width="172.66666666666666" height="30" rx="5" fill="#fff6e5" stroke="#c9d3e0"/><text x="434.99999999999994" y="260.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Maybe</text><rect x="525.3333333333333" y="240" width="172.66666666666666" height="30" rx="5" fill="#fbe9e7" stroke="#c9d3e0"/><text x="611.6666666666666" y="260.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">No</text><rect x="4" y="274" width="162" height="30" rx="6" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="85.0" y="293.2" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">8. Review</text><rect x="172.0" y="274" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="258.3333333333333" y="294.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="348.66666666666663" y="274" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="434.99999999999994" y="294.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text><rect x="525.3333333333333" y="274" width="172.66666666666666" height="30" rx="5" fill="#e9f6ee" stroke="#c9d3e0"/><text x="611.6666666666666" y="294.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#13263f">Yes</text></svg><figcaption>Buy grid: a new task goes through all 8 phases, a straight rebuy through very few</figcaption></figure>
 
@@ -569,7 +323,7 @@ body{padding:0!important;background:var(--paper)}
 </tbody>
 </table></div>
 <p>The buy grid is a matrix of these 3 buying situations against the 8 buy phases. It shows which phases each situation goes through and how complex it is.</p>
-<h3 id="u2-2">The buying centre: multiple buying influences <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-2-3">The buying centre: multiple buying influences <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="200.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="200.0" x2="565.6" y2="101.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="200.0" x2="616.4" y2="235.2" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="200.0" x2="474.1" y2="342.4" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="200.0" x2="245.9" y2="342.4" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="200.0" x2="103.6" y2="235.2" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="200.0" x2="154.4" y2="101.5" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Initiator</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">Spots the need</text><rect x="480.62167988909187" y="71.4886113063201" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="565.6216798890919" y="97.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">User</text><text x="565.6216798890919" y="117.1" text-anchor="middle" font-size="10.5" fill="#333">Operates it</text><rect x="531.4060409038195" y="205.15830756509766" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="616.4060409038195" y="231.1" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Influencer</text><text x="616.4060409038195" y="250.7" text-anchor="middle" font-size="10.5" fill="#333">Sets specs</text><rect x="389.1114233879178" y="312.3530811285822" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="474.1114233879178" y="338.3" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Decider</text><text x="474.1114233879178" y="357.9" text-anchor="middle" font-size="10.5" fill="#333">Final say</text><rect x="160.88857661208226" y="312.35308112858223" width="170" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="245.88857661208226" y="338.3" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Approver</text><text x="245.88857661208226" y="357.9" text-anchor="middle" font-size="10.5" fill="#333">Authorises spend</text><rect x="18.593959096180413" y="205.15830756509772" width="170" height="60" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="103.59395909618041" y="231.1" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Buyer</text><text x="103.59395909618041" y="250.7" text-anchor="middle" font-size="10.5" fill="#333">Negotiates, orders</text><rect x="69.37832011090813" y="71.48861130632012" width="170" height="60" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="154.37832011090813" y="97.5" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">Gatekeeper</text><text x="154.37832011090813" y="117.1" text-anchor="middle" font-size="10.5" fill="#333">Controls information</text><rect x="275.0" y="162.0" width="170" height="76" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="205.6" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Buying centre</text></svg><figcaption>The seven buying-centre roles (Webster and Wind)</figcaption></figure>
 
@@ -584,7 +338,7 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Gatekeeper:</strong> controls information flow, for example a secretary or the purchase assistant.</li>
 </ul>
 <p><strong>Implication:</strong> identify every member, find out what each one cares about (engineers want performance, finance wants cost, users want ease of use), and sell to each with a different message.</p>
-<h3 id="u2-3">Factors that influence organisational buying (Webster and Wind)</h3>
+<h3 id="unit-2-4">Factors that influence organisational buying (Webster and Wind)</h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><ellipse cx="360.0" cy="165.0" rx="350" ry="157" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2f6db5">Environmental factors</text><ellipse cx="360.0" cy="165.0" rx="270" ry="121" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">Organisational factors</text><ellipse cx="360.0" cy="165.0" rx="191" ry="86" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="101" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">Interpersonal (buying centre)</text><ellipse cx="360.0" cy="165.0" rx="111" ry="50" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">Individual</text></svg><figcaption>Webster and Wind: four layers of influence on a purchase decision</figcaption></figure>
 
@@ -594,7 +348,7 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Interpersonal (buying centre):</strong> authority, status, empathy, persuasiveness.</li>
 <li><strong>Individual:</strong> age, education, job position, personality, attitude to risk.</li>
 </ul>
-<h3 id="u2-4">Sheth model of industrial buying behaviour <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-2-5">Sheth model of industrial buying behaviour <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 134" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="104" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="48.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Psychological</text><text x="69.6" y="64.2" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">world</text><text x="69.6" y="83.8" text-anchor="middle" font-size="10.5" fill="#333">Expectations of</text><text x="69.6" y="96.9" text-anchor="middle" font-size="10.5" fill="#333">buyer, engineer, user</text><line x1="131.2" y1="67.0" x2="153.2" y2="67.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="104" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="48.6" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Product and</text><text x="214.79999999999998" y="64.2" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">company factors</text><text x="214.79999999999998" y="83.8" text-anchor="middle" font-size="10.5" fill="#333">Risk, time pressure,</text><text x="214.79999999999998" y="96.9" text-anchor="middle" font-size="10.5" fill="#333">size, centralisation</text><line x1="276.4" y1="67.0" x2="298.4" y2="67.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="104" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="63.8" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Autonomous or</text><text x="360.0" y="79.3" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">joint decision</text><line x1="421.59999999999997" y1="67.0" x2="443.59999999999997" y2="67.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="104" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="42.1" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Conflict</text><text x="505.2" y="57.7" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">resolution</text><text x="505.2" y="77.3" text-anchor="middle" font-size="10.5" fill="#333">Problem solving,</text><text x="505.2" y="90.4" text-anchor="middle" font-size="10.5" fill="#333">persuasion,</text><text x="505.2" y="103.5" text-anchor="middle" font-size="10.5" fill="#333">bargaining, politics</text><line x1="566.8" y1="67.0" x2="588.8" y2="67.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="104" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="48.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Supplier or</text><text x="650.4" y="64.2" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">brand choice</text><text x="650.4" y="83.8" text-anchor="middle" font-size="10.5" fill="#333">Situational factors</text><text x="650.4" y="96.9" text-anchor="middle" font-size="10.5" fill="#333">can override</text></svg><figcaption>Sheth model of industrial buying (1973)</figcaption></figure>
 
@@ -606,9 +360,9 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Situational factors:</strong> strikes, price controls, economic conditions and similar events can override the process.</li>
 </ol>
 <p>Exam tip: draw the model as a flow from left to right (see the diagram).</p>
-<h3 id="u2-5">OEM buyers and sellers</h3>
+<h3 id="unit-2-6">OEM buyers and sellers</h3>
 <p>An <strong>OEM</strong> buys components to include in its own product. OEM buyers want consistent quality, just-in-time delivery, engineering support, volume pricing and long-term contracts. Examples: Bosch to Maruti, Intel to Dell, Motherson Sumi wiring to car makers. OEM suppliers often co-design parts with the buyer.</p>
-<h3 id="u2-6">B2B sales funnel and lead generation <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-2-7">B2B sales funnel and lead generation <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><polygon points="40.0,10 680.0,10 653.75,50 66.25,50" fill="#2f6db5" opacity="0.88"/><text x="360.0" y="30.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Awareness</text><text x="360.0" y="45.0" text-anchor="middle" font-size="10.5" fill="#fff">Content, SEO, trade shows</text><polygon points="66.25,54 653.75,54 627.5,94 92.5,94" fill="#14857a" opacity="0.88"/><text x="360.0" y="79.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Interest and leads</text><polygon points="92.5,98 627.5,98 601.25,138 118.75,138" fill="#d9822b" opacity="0.88"/><text x="360.0" y="118.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Marketing qualified lead</text><text x="360.0" y="133.0" text-anchor="middle" font-size="10.5" fill="#fff">Fits profile, engaged</text><polygon points="118.75,142 601.25,142 575.0,182 145.0,182" fill="#6c4ab6" opacity="0.88"/><text x="360.0" y="162.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Sales qualified lead</text><text x="360.0" y="177.0" text-anchor="middle" font-size="10.5" fill="#fff">BANT checked</text><polygon points="145.0,186 575.0,186 548.75,226 171.25,226" fill="#2e8b57" opacity="0.88"/><text x="360.0" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Proposal</text><polygon points="171.25,230 548.75,230 522.5,270 197.5,270" fill="#c0392b" opacity="0.88"/><text x="360.0" y="255.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Negotiation</text><polygon points="197.5,274 522.5,274 496.25,314 223.75,314" fill="#5f6b7a" opacity="0.88"/><text x="360.0" y="299.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Closed won</text><polygon points="223.75,318 496.25,318 470.0,358 250.0,358" fill="#2f6db5" opacity="0.88"/><text x="360.0" y="343.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Retention and expansion</text></svg><figcaption>The B2B sales funnel narrows from awareness to a won, retained account</figcaption></figure>
 
@@ -629,7 +383,7 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>B2B proposal:</strong> an executive summary, understanding of the client's problem, the proposed solution and scope, the implementation timeline, pricing and commercial terms, the team and credentials, case studies, and terms and conditions.</li>
 <li><strong>Follow-up:</strong> clear up queries promptly, arrange demos and site visits, negotiate, and maintain contact through CRM reminders after the sale.</li>
 </ul>
-<h3 id="u2-7">Channel distribution and B2B marketing communication</h3>
+<h3 id="unit-2-8">Channel distribution and B2B marketing communication</h3>
 <ul>
 <li><strong>Channels:</strong><ul>
 <li>Direct: the company's own sales force, or e-commerce.</li>
@@ -646,10 +400,10 @@ body{padding:0!important;background:var(--paper)}
 </ul>
 </li>
 </ul>
-</div><div class="sec links-sec"><span class="tag lav">🔗 Connects to your other subjects</span><p class="cap">Same idea, other subject. Tap to open.</p><details class="conn"><summary>🧠 Consumer and buyer behaviour</summary><p class="here">In this unit: <a href="#u2-0">Organisational buying process (the eight buy phases)</a>, <a href="#u2-2">The buying centre: multiple buying influences</a>, <a href="#u2-4">Sheth model of industrial buying behaviour</a></p><div class="clinks"><a href="pbm.html#u2-0">🏷️ Product &amp; Brand Management: <span>Buyer personas</span></a><a href="service.html#u3-0">🛎️ Service Marketing: <span>Consumer and organisational behaviour in services</span></a><a href="service.html#u3-9">🛎️ Service Marketing: <span>Complaining behaviour and complaint resolution</span></a><a href="rural.html#u2-3">🌾 Rural Marketing: <span>The rural consumer buying process</span></a></div></details><details class="conn"><summary>🚚 Distribution and channels</summary><p class="here">In this unit: <a href="#u2-7">Channel distribution and B2B marketing communication</a></p><div class="clinks"><a href="retail.html#u3-1">🛒 Retail Management: <span>Supply chain management in retail</span></a><a href="retail.html#u3-8">🛒 Retail Management: <span>Omnichannel retailing</span></a><a href="rural.html#u3-8">🌾 Rural Marketing: <span>Modern supply chain approaches</span></a><a href="rural.html#u3-9">🌾 Rural Marketing: <span>Syndicated distribution</span></a></div></details><details class="conn"><summary>📣 Promotion and communication</summary><p class="here">In this unit: <a href="#u2-7">Channel distribution and B2B marketing communication</a></p><div class="clinks"><a href="retail.html#u4-0">🛒 Retail Management: <span>Role of communication in retailing</span></a><a href="retail.html#u4-1">🛒 Retail Management: <span>Elements and communication tools</span></a><a href="rural.html#u3-4">🌾 Rural Marketing: <span>Rural promotion and communication</span></a><a href="rural.html#u4-10">🌾 Rural Marketing: <span>Role of social media in agricultural marketing</span></a><a href="imc.html#u1-3">📣 Integrated Marketing Communication: <span>The communication process</span></a><a href="imc.html#u1-5">📣 Integrated Marketing Communication: <span>The promotional mix: tools of IMC</span></a></div></details></div><div class="unav"></div></section><section class="unit" id="u3" hidden><h2 class="uh"><span>Unit 3</span>Managing B2B customer relationships</h2><div class="notes">
-<h3 id="u3-0">Why relationships matter in B2B</h3>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Managing B2B customer relationships</h2><div class="notes">
+<h3 id="unit-3-1">Why relationships matter in B2B</h3>
 <p>Buyers are few and large, so losing one hurts badly. Purchases repeat and switching costs are high. Products are complex and need support. Keeping a customer costs 5–7 times less than winning a new one (approximate). Long relationships enable co-development and planning.</p>
-<h3 id="u3-1">Types of buyer–seller relationships <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-3-2">Types of buyer–seller relationships <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="216.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="118.0" y="46.5" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Transactional exchange</text><text x="118.0" y="67.3" text-anchor="middle" font-size="11.5" fill="#333">Price focus, short term, MRO and</text><text x="118.0" y="81.7" text-anchor="middle" font-size="11.5" fill="#333">commodities</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="216.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Value-added exchange</text><text x="360.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Seller adds service and insight</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="216.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="602.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Collaborative exchange</text><text x="602.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Trust, shared information, long term</text></svg><figcaption>The relationship spectrum: trust and commitment grow from left to right</figcaption></figure>
 
@@ -660,7 +414,7 @@ body{padding:0!important;background:var(--paper)}
 <li>In between are <strong>value-added exchanges</strong>: the seller understands the customer's needs and adds service.</li>
 </ul>
 <p>The key ingredients are <strong>trust and commitment</strong>, Morgan and Hunt's commitment–trust theory.</p>
-<h3 id="u3-2">Strategies for building lasting relationships</h3>
+<h3 id="unit-3-3">Strategies for building lasting relationships</h3>
 <ol>
 <li>Know each account's needs and its relationship history.</li>
 <li>Segment the accounts: key accounts get collaborative treatment, small accounts get transactional treatment.</li>
@@ -671,7 +425,7 @@ body{padding:0!important;background:var(--paper)}
 <li>Measure customer profitability and satisfaction.</li>
 <li>Recover service failures quickly.</li>
 </ol>
-<h3 id="u3-3">Relationship marketing versus CRM <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-3-4">Relationship marketing versus CRM <span class="star" title="likely to be asked">★</span></h3>
 <div class="tw"><table class="nt">
 <thead>
 <tr>
@@ -709,7 +463,7 @@ body{padding:0!important;background:var(--paper)}
 </tbody>
 </table></div>
 <p>In short, RM is the "why" and CRM is the "how".</p>
-<h3 id="u3-4">Developing a business marketing plan <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-3-5">Developing a business marketing plan <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="40.0" y="10" width="640" height="48" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="29.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Situation analysis</text><text x="360.0" y="50.5" text-anchor="middle" font-size="11.5" fill="#333">Market, customers, competitors, SWOT</text><line x1="360.0" y1="60" x2="360.0" y2="70" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="60.0" y="72" width="600" height="48" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="91.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Objectives</text><text x="360.0" y="112.5" text-anchor="middle" font-size="11.5" fill="#333">SMART targets</text><line x1="360.0" y1="122" x2="360.0" y2="132" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="80.0" y="134" width="560" height="48" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="153.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Strategy</text><text x="360.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#333">STP and value proposition</text><line x1="360.0" y1="184" x2="360.0" y2="194" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="100.0" y="196" width="520" height="48" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="215.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Marketing mix and budget</text><text x="360.0" y="236.5" text-anchor="middle" font-size="11.5" fill="#333">Product, price, place, promotion</text><line x1="360.0" y1="246" x2="360.0" y2="256" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="120.0" y="258" width="480" height="48" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="277.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Implementation</text><text x="360.0" y="298.5" text-anchor="middle" font-size="11.5" fill="#333">Who, what, when</text><line x1="360.0" y1="308" x2="360.0" y2="318" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="140.0" y="320" width="440" height="48" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="360.0" y="339.7" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">Control</text><text x="360.0" y="360.5" text-anchor="middle" font-size="11.5" fill="#333">KPIs, reviews, marketing audit</text></svg><figcaption>The business marketing plan, step by step</figcaption></figure>
 
@@ -727,14 +481,14 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Types of control:</strong> annual plan control (sales and market share against target), profitability control (by product, segment or customer), efficiency control (sales force, advertising, distribution), and strategic control (a marketing audit).</li>
 <li><strong>The balanced scorecard:</strong> financial, customer, internal process, and learning and growth measures.</li>
 </ul>
-<h3 id="u3-5">Technology-enabled B2B marketing <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-3-6">Technology-enabled B2B marketing <span class="star" title="likely to be asked">★</span></h3>
 <ul>
 <li><strong>Marketing automation:</strong> software that automates repetitive marketing tasks such as email nurturing, lead scoring, segmentation, campaign tracking and handing leads to sales. Examples: HubSpot, Marketo, Salesforce Pardot, Zoho.</li>
 <li><strong>Benefits:</strong> better lead quality, marketing and sales alignment, personalisation at scale, measurable ROI, and less manual work.</li>
 <li><strong>Emerging trends:</strong> AI and predictive analytics, chatbots, account-based marketing (ABM), intent data, B2B e-commerce marketplaces (IndiaMART, Udaan, Moglix), virtual trade shows and webinars, AR/VR product demos, IoT-based predictive maintenance services, blockchain in the supply chain, and social selling on LinkedIn.</li>
 </ul>
-</div><div class="sec links-sec"><span class="tag lav">🔗 Connects to your other subjects</span><p class="cap">Same idea, other subject. Tap to open.</p><details class="conn"><summary>🧠 Consumer and buyer behaviour</summary><p class="here">In this unit: <a href="#u3-1">Types of buyer–seller relationships</a></p><div class="clinks"><a href="pbm.html#u2-0">🏷️ Product &amp; Brand Management: <span>Buyer personas</span></a><a href="service.html#u3-0">🛎️ Service Marketing: <span>Consumer and organisational behaviour in services</span></a><a href="service.html#u3-9">🛎️ Service Marketing: <span>Complaining behaviour and complaint resolution</span></a><a href="rural.html#u2-3">🌾 Rural Marketing: <span>The rural consumer buying process</span></a></div></details><details class="conn"><summary>🤝 Relationships, CRM and loyalty</summary><p class="here">In this unit: <a href="#u3-0">Why relationships matter in B2B</a>, <a href="#u3-1">Types of buyer–seller relationships</a>, <a href="#u3-2">Strategies for building lasting relationships</a></p><div class="clinks"><a href="pbm.html#u4-1">🏷️ Product &amp; Brand Management: <span>Brand loyalty</span></a><a href="pbm.html#u5-5">🏷️ Product &amp; Brand Management: <span>Brands as relationship builders: engagement, the 3Bs and the 3Es</span></a><a href="retail.html#u5-0">🛒 Retail Management: <span>Relationship marketing and CRM</span></a><a href="retail.html#u5-1">🛒 Retail Management: <span>The CRM process and strategies</span></a><a href="service.html#u4-3">🛎️ Service Marketing: <span>Relationship marketing in services</span></a><a href="service.html#u4-5">🛎️ Service Marketing: <span>Customer retention and customer lifetime value</span></a></div></details><details class="conn"><summary>💻 Digital, technology and trends</summary><p class="here">In this unit: <a href="#u3-5">Technology-enabled B2B marketing</a></p><div class="clinks"><a href="pbm.html#u5-9">🏷️ Product &amp; Brand Management: <span>Digital brand strategy</span></a><a href="retail.html#u3-8">🛒 Retail Management: <span>Omnichannel retailing</span></a><a href="retail.html#u3-9">🛒 Retail Management: <span>Product mix trends</span></a><a href="service.html#u5-1">🛎️ Service Marketing: <span>New service opportunities: work from home, automation and new technologies</span></a><a href="rural.html#u3-7">🌾 Rural Marketing: <span>Digital intervention in rural markets</span></a><a href="rural.html#u4-8">🌾 Rural Marketing: <span>ICT tools in agricultural marketing</span></a></div></details></div><div class="unav"></div></section><section class="unit" id="u4" hidden><h2 class="uh"><span>Unit 4</span>Segmentation, targeting and positioning in B2B</h2><div class="notes">
-<h3 id="u4-0">Segmenting business markets <span class="star" title="likely to be asked">★</span></h3>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Segmentation, targeting and positioning in B2B</h2><div class="notes">
+<h3 id="unit-4-1">Segmenting business markets <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><ellipse cx="360.0" cy="180.0" rx="350" ry="172" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2f6db5">Demographics (industry, size, location)</text><ellipse cx="360.0" cy="180.0" rx="285" ry="140" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">Operating variables (technology, usage)</text><ellipse cx="360.0" cy="180.0" rx="220" ry="108" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">Purchasing approach</text><ellipse cx="360.0" cy="180.0" rx="156" ry="76" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">Situational factors (urgency, order size)</text><ellipse cx="360.0" cy="180.0" rx="91" ry="45" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="185" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57">Personal characteristics</text></svg><figcaption>Bonoma and Shapiro&#x27;s nested approach: work from the outside in</figcaption></figure>
 
@@ -761,14 +515,14 @@ body{padding:0!important;background:var(--paper)}
 </ul>
 <p><strong>The nested approach (Bonoma and Shapiro):</strong> work inwards through five layers: demographics, operating variables, purchasing approach, situational factors, and personal characteristics.</p>
 <p><strong>The process:</strong> identify the bases, form the segments, profile each one, assess their attractiveness, choose targets and position.</p>
-<h3 id="u4-1">Requirements for good segments</h3>
+<h3 id="unit-4-2">Requirements for good segments</h3>
 <p>Segments must be <strong>measurable, substantial, accessible, differentiable (responsive) and actionable</strong>. Some books also add stable.</p>
-<h3 id="u4-2">Benefits and limitations of B2B segmentation</h3>
+<h3 id="unit-4-3">Benefits and limitations of B2B segmentation</h3>
 <ul>
 <li><strong>Benefits:</strong> better understanding of customers, efficient allocation of resources, tailored offerings, a competitive edge, and better pricing.</li>
 <li><strong>Limitations:</strong> too few customers to segment finely, difficulty getting data, a single buyer having a mix of needs, high cost of customisation, and over-segmentation.</li>
 </ul>
-<h3 id="u4-3">Targeting strategies</h3>
+<h3 id="unit-4-4">Targeting strategies</h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="163.0" height="116" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><path d="M10.0,56 L10.0,20 Q10.0,10 20.0,10 L163.0,10 Q173.0,10 173.0,20 L173.0,56 z" fill="#2f6db5"/><text x="91.5" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Undifferentiated</text><circle cx="22.0" cy="74" r="2.6" fill="#2f6db5"/><text x="30.0" y="78" font-size="11.5" fill="#222">One offer for all</text><rect x="189.0" y="10" width="163.0" height="116" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><path d="M189.0,56 L189.0,20 Q189.0,10 199.0,10 L342.0,10 Q352.0,10 352.0,20 L352.0,56 z" fill="#14857a"/><text x="270.5" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Differentiated</text><circle cx="201.0" cy="74" r="2.6" fill="#14857a"/><text x="209.0" y="78" font-size="11.5" fill="#222">Separate offer per</text><text x="209.0" y="92.5" font-size="11.5" fill="#222">segment</text><rect x="368.0" y="10" width="163.0" height="116" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><path d="M368.0,56 L368.0,20 Q368.0,10 378.0,10 L521.0,10 Q531.0,10 531.0,20 L531.0,56 z" fill="#d9822b"/><text x="449.5" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Concentrated</text><circle cx="380.0" cy="74" r="2.6" fill="#d9822b"/><text x="388.0" y="78" font-size="11.5" fill="#222">Focus on one niche</text><rect x="547.0" y="10" width="163.0" height="116" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><path d="M547.0,56 L547.0,20 Q547.0,10 557.0,10 L700.0,10 Q710.0,10 710.0,20 L710.0,56 z" fill="#6c4ab6"/><text x="628.5" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Customised</text><circle cx="559.0" cy="74" r="2.6" fill="#6c4ab6"/><text x="567.0" y="78" font-size="11.5" fill="#222">One-to-one for key</text><text x="567.0" y="92.5" font-size="11.5" fill="#222">accounts</text></svg><figcaption>Four targeting strategies</figcaption></figure>
 
@@ -779,16 +533,16 @@ body{padding:0!important;background:var(--paper)}
 <li><strong>Customised (one-to-one):</strong> for key accounts.</li>
 </ul>
 <p><strong>How to evaluate segments:</strong> size and growth, profitability, competition, fit with the company's resources, and access.</p>
-<h3 id="u4-4">Positioning in B2B</h3>
+<h3 id="unit-4-5">Positioning in B2B</h3>
 <p>Positioning is how the brand is placed in the buyer's mind compared with competitors. The usual bases are attributes, benefits, price and quality, application, service, technology leadership, and reliability. Use a <strong>perceptual map</strong>, for example price against quality. Examples: Thermax ("Conserving resources, preserving the future"), Tata Steel ("Values stronger than steel"), and Siemens on engineering excellence.</p>
-</div><div class="sec links-sec"><span class="tag lav">🔗 Connects to your other subjects</span><p class="cap">Same idea, other subject. Tap to open.</p><details class="conn"><summary>🎯 STP: segmentation, targeting, positioning</summary><p class="here">In this unit: <a href="#u4-0">Segmenting business markets</a>, <a href="#u4-1">Requirements for good segments</a>, <a href="#u4-2">Benefits and limitations of B2B segmentation</a></p><div class="clinks"><a href="pbm.html#u2-4">🏷️ Product &amp; Brand Management: <span>Brand positioning</span></a><a href="pbm.html#u5-2">🏷️ Product &amp; Brand Management: <span>Repositioning, revitalisation and rebranding</span></a><a href="retail.html#u2-0">🛒 Retail Management: <span>Retail strategy and market segmentation</span></a><a href="service.html#u4-0">🛎️ Service Marketing: <span>Bases for segmenting services</span></a><a href="service.html#u4-1">🛎️ Service Marketing: <span>Selecting target markets and approaches</span></a><a href="rural.html#u2-6">🌾 Rural Marketing: <span>Segmenting rural markets</span></a></div></details></div><div class="unav"></div></section><section class="unit" id="u5" hidden><h2 class="uh"><span>Unit 5</span>B2B marketing mix</h2><div class="notes">
-<h3 id="u5-0">Industrial product life cycle and strategies <span class="star" title="likely to be asked">★</span></h3>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>B2B marketing mix</h2><div class="notes">
+<h3 id="unit-5-1">Industrial product life cycle and strategies <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg style="max-width:640px;width:100%;height:auto" xmlns:xlink="http://www.w3.org/1999/xlink" width="371.52pt" height="216.896781pt" viewBox="0 0 371.52 216.896781" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-21T12:57:24.124175</dc:date>
+    <dc:date>2026-12-21T13:11:45.560904</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -971,7 +725,7 @@ L 337.229261 95.352841
 L 343.744068 99.174987 
 L 348.087273 101.582487 
 L 348.087273 101.582487 
-" clip-path="url(#p96c1c89df1)" style="fill: none; stroke: #2f6db5; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#pc150dc5c2a)" style="fill: none; stroke: #2f6db5; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 23.432727 198.481141 
@@ -1024,27 +778,27 @@ L 337.229261 161.582151
 L 345.91567 166.933066 
 L 348.087273 168.228922 
 L 348.087273 168.228922 
-" clip-path="url(#p96c1c89df1)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #2e8b57; stroke-width: 2"/>
+" clip-path="url(#pc150dc5c2a)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #2e8b57; stroke-width: 2"/>
    </g>
    <g id="line2d_3">
     <path d="M 7.2 152.196923 
 L 364.32 152.196923 
-" clip-path="url(#p96c1c89df1)" style="fill: none; stroke: #888888; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc150dc5c2a)" style="fill: none; stroke: #888888; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
     <path d="M 98.103273 195.696 
 L 98.103273 7.2 
-" clip-path="url(#p96c1c89df1)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #bbbbbb"/>
+" clip-path="url(#pc150dc5c2a)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #bbbbbb"/>
    </g>
    <g id="line2d_5">
     <path d="M 185.76 195.696 
 L 185.76 7.2 
-" clip-path="url(#p96c1c89df1)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #bbbbbb"/>
+" clip-path="url(#pc150dc5c2a)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #bbbbbb"/>
    </g>
    <g id="line2d_6">
     <path d="M 270.170182 195.696 
 L 270.170182 7.2 
-" clip-path="url(#p96c1c89df1)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #bbbbbb"/>
+" clip-path="url(#pc150dc5c2a)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #bbbbbb"/>
    </g>
    <g id="patch_3">
     <path d="M 7.2 195.696 
@@ -1737,7 +1491,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p96c1c89df1">
+  <clipPath id="pc150dc5c2a">
    <rect x="7.2" y="7.2" width="357.12" height="188.496"/>
   </clipPath>
  </defs>
@@ -1775,26 +1529,26 @@ z
 </tr>
 </tbody>
 </table></div>
-<h3 id="u5-1">Product strategies for existing and new products</h3>
+<h3 id="unit-5-2">Product strategies for existing and new products</h3>
 <ul>
 <li><strong>Existing products:</strong> improve quality or features, extend the line, modify the product, find new applications, add services, or reposition.</li>
 <li><strong>New products:</strong> the new product development process runs idea generation, screening, concept testing, business analysis, development, test marketing, and commercialisation.</li>
 <li><strong>Types of innovation:</strong> incremental (small improvements), breakthrough or radical (a new technology), platform, and disruptive.</li>
 <li><strong>Classification of new industrial products</strong> (Booz Allen Hamilton): new-to-the-world, new product lines, additions to existing lines, improvements or revisions, repositionings, and cost reductions.</li>
 </ul>
-<h3 id="u5-2">Branding industrial products <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-5-3">Branding industrial products <span class="star" title="likely to be asked">★</span></h3>
 <ul>
 <li><strong>Why it matters:</strong> it lowers the buyer's perceived risk, supports premium prices, builds loyalty, gives an edge in commodity markets, and adds trust in tenders.</li>
 <li><strong>Building a strong B2B brand:</strong> consistent quality, certifications (ISO, BIS), a strong corporate brand, thought leadership (white papers, technical seminars), case studies and testimonials, sustainability credentials, and good relationships with the sales force.</li>
 <li><strong>Ingredient branding:</strong> marketing a component directly to end users. Examples: Intel Inside, Gore-Tex, Tata Tiscon in house construction.</li>
 </ul>
-<h3 id="u5-3">Managing services for business markets</h3>
+<h3 id="unit-5-4">Managing services for business markets</h3>
 <ul>
 <li><strong>Characteristics of services:</strong> intangible, inseparable (produced and consumed together), variable (heterogeneous) and perishable.</li>
 <li><strong>Business services</strong> include IT, maintenance, logistics, consulting and training.</li>
 <li><strong>How to manage them:</strong> standardise processes, train people, tangibilise the service (certificates, reports), match capacity to demand, use <strong>SERVQUAL</strong> to measure quality, and set service level agreements (SLAs).</li>
 </ul>
-<h3 id="u5-4">Managing business channels and supply chains <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-5-5">Managing business channels and supply chains <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 176" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="222.66666666666666" height="156" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><path d="M10.0,56 L10.0,20 Q10.0,10 20.0,10 L222.66666666666666,10 Q232.66666666666666,10 232.66666666666666,20 L232.66666666666666,56 z" fill="#2f6db5"/><text x="121.33333333333333" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Intensive</text><circle cx="22.0" cy="74" r="2.6" fill="#2f6db5"/><text x="30.0" y="78" font-size="11.5" fill="#222">Many outlets</text><circle cx="22.0" cy="92.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="96.5" font-size="11.5" fill="#222">MRO: fasteners, lubricants</text><circle cx="22.0" cy="111.0" r="2.6" fill="#2f6db5"/><text x="30.0" y="115.0" font-size="11.5" fill="#222">Low control</text><rect x="248.66666666666666" y="10" width="222.66666666666666" height="156" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><path d="M248.66666666666666,56 L248.66666666666666,20 Q248.66666666666666,10 258.66666666666663,10 L461.3333333333333,10 Q471.3333333333333,10 471.3333333333333,20 L471.3333333333333,56 z" fill="#14857a"/><text x="360.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Selective</text><circle cx="260.66666666666663" cy="74" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="78" font-size="11.5" fill="#222">A few chosen dealers</text><circle cx="260.66666666666663" cy="92.5" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="96.5" font-size="11.5" fill="#222">Power tools, pumps</text><circle cx="260.66666666666663" cy="111.0" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="115.0" font-size="11.5" fill="#222">Balance of reach and control</text><rect x="487.3333333333333" y="10" width="222.66666666666666" height="156" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><path d="M487.3333333333333,56 L487.3333333333333,20 Q487.3333333333333,10 497.3333333333333,10 L700.0,10 Q710.0,10 710.0,20 L710.0,56 z" fill="#d9822b"/><text x="598.6666666666666" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Exclusive</text><circle cx="499.3333333333333" cy="74" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="78" font-size="11.5" fill="#222">One dealer per territory</text><circle cx="499.3333333333333" cy="92.5" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="96.5" font-size="11.5" fill="#222">JCB, Caterpillar</text><circle cx="499.3333333333333" cy="111.0" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="115.0" font-size="11.5" fill="#222">Maximum control, service</text></svg><figcaption>Distribution intensity in business markets</figcaption></figure>
 
@@ -1813,7 +1567,7 @@ z
 <li><strong>Channel conflict:</strong> vertical, horizontal or multichannel conflict. It comes from different goals, overlapping territories, margin disputes or direct selling to the dealer's customers. Resolve it with clear territory and account rules, joint planning, communication, a channel council, mediation, and fair commissions.</li>
 <li><strong>Market logistics and physical distribution:</strong> order processing, warehousing, inventory, transportation and material handling. The aim is the right service at the lowest total cost.</li>
 </ul>
-<h3 id="u5-5">Pricing for business markets <span class="star" title="likely to be asked">★</span></h3>
+<h3 id="unit-5-6">Pricing for business markets <span class="star" title="likely to be asked">★</span></h3>
 <figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 186" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
 <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="222.66666666666666" height="166" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><path d="M10.0,56 L10.0,20 Q10.0,10 20.0,10 L222.66666666666666,10 Q232.66666666666666,10 232.66666666666666,20 L232.66666666666666,56 z" fill="#2f6db5"/><text x="121.33333333333333" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Pricing methods</text><circle cx="22.0" cy="74" r="2.6" fill="#2f6db5"/><text x="30.0" y="78" font-size="11.5" fill="#222">Cost-plus</text><circle cx="22.0" cy="92.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="96.5" font-size="11.5" fill="#222">Target return</text><circle cx="22.0" cy="111.0" r="2.6" fill="#2f6db5"/><text x="30.0" y="115.0" font-size="11.5" fill="#222">Value-based (EVC)</text><circle cx="22.0" cy="129.5" r="2.6" fill="#2f6db5"/><text x="30.0" y="133.5" font-size="11.5" fill="#222">Competitive bidding</text><rect x="248.66666666666666" y="10" width="222.66666666666666" height="166" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><path d="M248.66666666666666,56 L248.66666666666666,20 Q248.66666666666666,10 258.66666666666663,10 L461.3333333333333,10 Q471.3333333333333,10 471.3333333333333,20 L471.3333333333333,56 z" fill="#14857a"/><text x="360.0" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Strategies</text><circle cx="260.66666666666663" cy="74" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="78" font-size="11.5" fill="#222">Skimming</text><circle cx="260.66666666666663" cy="92.5" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="96.5" font-size="11.5" fill="#222">Penetration</text><circle cx="260.66666666666663" cy="111.0" r="2.6" fill="#14857a"/><text x="268.66666666666663" y="115.0" font-size="11.5" fill="#222">Life-cycle costing (TCO)</text><rect x="487.3333333333333" y="10" width="222.66666666666666" height="166" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><path d="M487.3333333333333,56 L487.3333333333333,20 Q487.3333333333333,10 497.3333333333333,10 L700.0,10 Q710.0,10 710.0,20 L710.0,56 z" fill="#d9822b"/><text x="598.6666666666666" y="38.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Policies and tactics</text><circle cx="499.3333333333333" cy="74" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="78" font-size="11.5" fill="#222">Trade and quantity discounts</text><circle cx="499.3333333333333" cy="92.5" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="96.5" font-size="11.5" fill="#222">FOB or delivered pricing</text><circle cx="499.3333333333333" cy="111.0" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="115.0" font-size="11.5" fill="#222">Escalation clauses</text><circle cx="499.3333333333333" cy="129.5" r="2.6" fill="#d9822b"/><text x="507.3333333333333" y="133.5" font-size="11.5" fill="#222">Bundling, rebates</text></svg><figcaption>B2B pricing toolkit</figcaption></figure>
 
@@ -1837,679 +1591,6 @@ z
 <li><strong>Pricing policies:</strong> list price with trade and quantity discounts, geographic pricing (FOB or delivered), and price escalation clauses in long contracts.</li>
 <li><strong>Pricing tactics:</strong> bundling, volume rebates, and quick price matching.</li>
 <li><strong>Responding to a price cut:</strong> hold price and add value, partly match, launch a fighter brand, or fully match. Example: answering a medical equipment competitor's discounts.</li>
-</ul></div><div class="sec links-sec"><span class="tag lav">🔗 Connects to your other subjects</span><p class="cap">Same idea, other subject. Tap to open.</p><details class="conn"><summary>📦 Product and new product development</summary><p class="here">In this unit: <a href="#u5-0">Industrial product life cycle and strategies</a>, <a href="#u5-1">Product strategies for existing and new products</a></p><div class="clinks"><a href="pbm.html#u1-1">🏷️ Product &amp; Brand Management: <span>Product mix and product lines</span></a><a href="pbm.html#u1-2">🏷️ Product &amp; Brand Management: <span>Product levels (Kotler&#x27;s five levels)</span></a><a href="retail.html#u3-9">🛒 Retail Management: <span>Product mix trends</span></a><a href="rural.html#u2-2">🌾 Rural Marketing: <span>Diffusion of innovation in rural markets</span></a></div></details><details class="conn"><summary>🏷️ Branding and brand equity</summary><p class="here">In this unit: <a href="#u5-2">Branding industrial products</a></p><div class="clinks"><a href="pbm.html#u2-1">🏷️ Product &amp; Brand Management: <span>What a brand is</span></a><a href="pbm.html#u2-2">🏷️ Product &amp; Brand Management: <span>Brand elements (Keller&#x27;s criteria)</span></a><a href="rural.html#u3-1">🌾 Rural Marketing: <span>Branding in rural markets</span></a><a href="rural.html#u3-2">🌾 Rural Marketing: <span>The problem of fake brands</span></a><a href="imc.html#u1-2">📣 Integrated Marketing Communication: <span>Role of IMC in building brand identity, brand equity and customer franchise</span></a><a href="imc.html#u1-8">📣 Integrated Marketing Communication: <span>Successful and failed campaigns: Amul, Asian Paints, Bajaj Auto, deodorant brands</span></a></div></details><details class="conn"><summary>💰 Pricing</summary><p class="here">In this unit: <a href="#u5-5">Pricing for business markets</a></p><div class="clinks"><a href="retail.html#u4-3">🛒 Retail Management: <span>Retail pricing</span></a><a href="retail.html#u4-4">🛒 Retail Management: <span>Pricing strategies, including EDLP</span></a><a href="rural.html#u3-3">🌾 Rural Marketing: <span>Pricing strategy for rural markets</span></a><a href="rural.html#u4-5">🌾 Rural Marketing: <span>Minimum Support Price (MSP)</span></a></div></details><details class="conn"><summary>🚚 Distribution and channels</summary><p class="here">In this unit: <a href="#u5-4">Managing business channels and supply chains</a></p><div class="clinks"><a href="retail.html#u3-1">🛒 Retail Management: <span>Supply chain management in retail</span></a><a href="retail.html#u3-8">🛒 Retail Management: <span>Omnichannel retailing</span></a><a href="rural.html#u3-8">🌾 Rural Marketing: <span>Modern supply chain approaches</span></a><a href="rural.html#u3-9">🌾 Rural Marketing: <span>Syndicated distribution</span></a></div></details></div><div class="unav"></div></section></div></div></div>
-<div id="v-pyq" class="view" hidden><p class="pintro">18 past-paper questions. Write your answer in points first, then tap <b>Show answer</b>.</p><div class="sec"><span class="tag yel">📌 About the papers</span><p>There are three past papers: the Dec 2024 end-term, and two July 2026 backlog end-terms. Each is 2 hours and 60 marks: Q1 is a compulsory case worth 20 marks, and you answer any four of Q2–Q6 at 10 marks each.</p>
-<p><strong>Topics that came up more than once:</strong> the characteristics of services (2 papers), segmentation, targeting and positioning (2 cases), channel conflict and distribution strategy, and new industrial products and innovation.</p></div><h2 class="paper">Paper 1: Dec 2024 end-term (2023–25 batch)</h2><div class="pcard"><div class="qtext"><p><strong>Q1 (case study, 20 marks). Air Flow Pvt Ltd.</strong> Star Group diversified into durables and launched an innovative table fan, with a rectangular shape and vertical blades for oscillation. Production was delayed by 2 months, so the fan missed the summer peak season. Then the oscillation mechanism failed, retailers refused the product, and the CEO, Ramesh Shah, wanted to keep selling defective fans. The marketing head, Rohit Sharma, resigned.</p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>(a) What were the main reasons the Air Flow fans failed?</strong></p>
-<ol>
-<li><strong>No proper product development or testing.</strong> The design was bought from a German trade fair and went straight to production without technical testing or field trials, especially of the new oscillation mechanism.</li>
-<li><strong>Weak market research.</strong> Mall surveys measured only liking for the look (an opinion survey). They did not test whether people would buy, at what price, or whether the product worked in use.</li>
-<li><strong>Bad timing.</strong> The launch was delayed from March to late May, missing the peak summer season. The firm lost the selling window and dealer stock-up time.</li>
-<li><strong>Poor coordination between departments.</strong> Production at the Baroda factory and marketing in Mumbai worked in silos, with no integrated launch plan.</li>
-<li><strong>Quality failure.</strong> The defective oscillation damaged credibility with business customers, the retailers.</li>
-<li><strong>Unethical leadership.</strong> Shah insisted on selling known defective products, which risked the brand and dealer relationships.</li>
-<li><strong>Inexperience in the category.</strong> A textile and industrial firm entered consumer durables without the needed capability, against strong rivals (Usha, Havells, Bajaj).</li>
-<li><strong>No market testing or pilot launch</strong>, and no contingency plan.</li>
-</ol>
-<p><strong>(b) Which stages of new product development did the company not follow properly?</strong></p>
-<p>The standard process runs: idea generation, idea screening, concept development and testing, marketing strategy, business analysis, product development, test marketing, and commercialisation.</p>
-<div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>NPD stage</th>
-<th>What went wrong</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Idea screening</td>
-<td>The idea was accepted because of the CEO's personal liking, with no feasibility screening</td>
-</tr>
-<tr>
-<td>Concept testing</td>
-<td>Only the look was tested, not the functional concept or purchase intent</td>
-</tr>
-<tr>
-<td>Business analysis</td>
-<td>No demand or cost study, and no timeline risk analysis</td>
-</tr>
-<tr>
-<td><strong>Product development</strong></td>
-<td>No engineering validation or reliability testing of the oscillation mechanism</td>
-</tr>
-<tr>
-<td><strong>Test marketing</strong></td>
-<td>Skipped completely; it went straight to a full launch</td>
-</tr>
-<tr>
-<td><strong>Commercialisation</strong></td>
-<td>Wrong timing, after the season, and no quality check on the first shipments</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>(c) If you were Ramesh Shah, how would you have managed the new product development?</strong></p>
-<ul>
-<li>Set up a cross-functional NPD team (marketing, production, R&amp;D, quality and finance) with stage-gate reviews.</li>
-<li>Adapt and test the German design for Indian conditions (voltage, dust, heat), and do prototype and reliability testing.</li>
-<li>Run proper research: concept tests, conjoint analysis on price, and dealer feedback.</li>
-<li>Plan the launch backwards from the season: production ready by January, dealers stocked by March.</li>
-<li>Test-market in one city (for example Mumbai) before a national launch.</li>
-<li>Put quality assurance on the first batches. When defects appear, <strong>recall the product immediately and fix it</strong>, offer replacements, and tell dealers openly.</li>
-<li>Never sell defective products. Protect brand trust and support the marketing head's ethical stand.</li>
-</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q2. SAIL markets steel in India and abroad. Which macro and micro segmentation variables and which target market would you propose? Justify your answer. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Macro segmentation</strong> (characteristics of the buying organisation):</p>
-<ul>
-<li><strong>End-use industry:</strong> construction and infrastructure (TMT bars, structurals), automotive (CRNO and CRCA sheets), railways (rails, wheels), defence and shipbuilding (special plates), oil and gas pipes (API grade), consumer durables and white goods.</li>
-<li><strong>Customer type:</strong> government and PSUs (railways, defence, NHAI), large private OEMs (Maruti, L&amp;T), small and medium fabricators through distributors, and exporters.</li>
-<li><strong>Geography:</strong> domestic regions near the plants (Bhilai, Bokaro, Rourkela, Durgapur, Burnpur); international markets (Nepal, Bangladesh, Middle East, Africa).</li>
-<li><strong>Size and usage rate:</strong> bulk buyers and occasional buyers.</li>
-</ul>
-<p><strong>Micro segmentation</strong> (characteristics of the buying centre):</p>
-<ul>
-<li><strong>Key buying criteria:</strong> price (government tenders), quality and grade consistency (auto OEMs), delivery reliability (infrastructure projects).</li>
-<li><strong>Purchasing strategy:</strong> long-term contracts or spot buying.</li>
-<li><strong>Importance of the purchase:</strong> critical inputs (rails) or routine buys.</li>
-<li><strong>Attitude to suppliers:</strong> preference for PSUs, or for imports.</li>
-</ul>
-<p><strong>Proposed targets:</strong></p>
-<ol>
-<li><strong>Primary:</strong> government infrastructure and railways (Gati Shakti, the National Infrastructure Pipeline, Vande Bharat). SAIL is a PSU with a large capacity and the biggest rail mill (Bhilai), and government purchase preferences favour it.</li>
-<li><strong>Secondary:</strong> construction (SAIL TMT through dealers for housing) and automotive (value-added flat products).</li>
-<li><strong>Exports:</strong> neighbouring countries with logistics advantages, and project exports.</li>
-</ol>
-<p><strong>Justification:</strong> these segments are large and growing, they match SAIL's product range and capacity, and SAIL has a cost and policy advantage there. Use differentiated targeting.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q3. Classify innovations. How are breakthrough innovations different from incremental innovations? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Classification:</strong></p>
-<ul>
-<li><strong>By degree:</strong> incremental, architectural, radical (breakthrough), disruptive.</li>
-<li><strong>By type:</strong> product, process, business model, marketing, organisational.</li>
-<li><strong>By source:</strong> technology push or market pull.</li>
-<li><strong>By Booz Allen Hamilton newness:</strong> new to the world, new lines, additions, improvements, repositionings, cost reductions.</li>
-<li><strong>Henderson and Clark's four types:</strong> incremental, modular, architectural, radical.</li>
-</ul>
-<div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Basis</th>
-<th>Incremental innovation</th>
-<th>Breakthrough (radical) innovation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nature</td>
-<td>Small improvements to an existing product or process</td>
-<td>A totally new technology or concept</td>
-</tr>
-<tr>
-<td>Risk</td>
-<td>Low</td>
-<td>High</td>
-</tr>
-<tr>
-<td>Investment and time</td>
-<td>Low, quick</td>
-<td>High, long R&amp;D</td>
-</tr>
-<tr>
-<td>Market</td>
-<td>Existing customers and markets</td>
-<td>Often creates new markets</td>
-</tr>
-<tr>
-<td>Effect on competition</td>
-<td>Keeps the current advantage</td>
-<td>Can make existing products obsolete</td>
-</tr>
-<tr>
-<td>Source</td>
-<td>Customer feedback, the engineering team</td>
-<td>R&amp;D labs, scientific discovery</td>
-</tr>
-<tr>
-<td>Example</td>
-<td>A more energy-efficient motor; Maruti model refreshes</td>
-<td>3D printing; EV batteries; industrial IoT; cloud computing replacing on-premise servers</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Conclusion:</strong> B2B firms need both. Incremental innovation keeps current customers, and breakthrough innovation creates future growth.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q4. What are the possible sources of conflict between a manufacturer and its agents? How can these conflicts be controlled or managed? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Sources of conflict:</strong></p>
-<ol>
-<li><strong>Goal incompatibility:</strong> the manufacturer wants market share, the agent wants high commission and less effort.</li>
-<li><strong>Territory disputes:</strong> overlapping territories, or the manufacturer selling directly to house accounts.</li>
-<li><strong>Commission or margin disputes</strong>, and delayed payments.</li>
-<li><strong>Product focus:</strong> the agent sells competing or easier products and neglects new ones.</li>
-<li><strong>Information gaps:</strong> agents do not share market data, and the manufacturer does not share plans.</li>
-<li><strong>Performance expectations:</strong> unrealistic targets and poor service levels.</li>
-<li><strong>Multichannel conflict:</strong> online or e-procurement sales bypass the agent.</li>
-<li><strong>Role ambiguity</strong> about who provides after-sales service and technical support.</li>
-<li><strong>Pricing decisions</strong> that hurt the agent's competitiveness.</li>
-</ol>
-<p><strong>Managing conflict:</strong></p>
-<ul>
-<li><strong>Prevention:</strong> a clear written agency agreement (territories, house accounts, commission, targets), superordinate shared goals, and careful selection of agents.</li>
-<li><strong>Communication:</strong> regular meetings, dealer councils, and shared CRM and data portals.</li>
-<li><strong>Incentives:</strong> fair and timely commission, bonuses for new products, and co-op promotion.</li>
-<li><strong>Support:</strong> training, technical help and lead sharing.</li>
-<li><strong>Resolution mechanisms:</strong> negotiation, mediation, arbitration, and diplomacy.</li>
-<li><strong>Power management:</strong> use reward and expert power rather than coercive power.</li>
-<li><strong>Multichannel rules:</strong> split accounts by size, or credit online sales to the agent of that territory.</li>
-</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q5. What are the unique characteristics of services that differentiate them from goods? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Characteristic</th>
-<th>Meaning</th>
-<th>Marketing implication</th>
-<th>B2B example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Intangibility</strong></td>
-<td>Cannot be seen, touched or tested before purchase</td>
-<td>Make the service tangible with case studies, certifications, SLAs and reports; build reputation</td>
-<td>IT consulting, auditing</td>
-</tr>
-<tr>
-<td><strong>Inseparability</strong></td>
-<td>Produced and consumed at the same time; the provider is part of the service</td>
-<td>Train staff, manage the client's involvement</td>
-<td>On-site maintenance by engineers</td>
-</tr>
-<tr>
-<td><strong>Variability (heterogeneity)</strong></td>
-<td>Quality varies by person, time and place</td>
-<td>Standardise processes (SOPs), quality control, SERVQUAL</td>
-<td>Different engineers deliver different service</td>
-</tr>
-<tr>
-<td><strong>Perishability</strong></td>
-<td>Cannot be stored</td>
-<td>Manage demand and capacity: pricing, reservations, part-time staff</td>
-<td>Unused consultant hours or idle cargo space</td>
-</tr>
-<tr>
-<td><strong>Lack of ownership</strong></td>
-<td>The buyer gets access or use, not ownership</td>
-<td>Stress benefits, build relationships</td>
-<td>Leasing, cloud SaaS</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Conclusion:</strong> because of these features, services need the extended marketing mix (people, process, physical evidence) and active management of service quality.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q6. What technology-led trends affect the B2B marketing industry? Describe them with examples, including their pros and cons. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Trend</th>
-<th>Example</th>
-<th>Pros</th>
-<th>Cons</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Marketing automation and CRM</td>
-<td>HubSpot, Salesforce, Zoho</td>
-<td>Lead nurturing at scale, sales and marketing alignment, ROI tracking</td>
-<td>Cost, data quality needs, learning curve</td>
-</tr>
-<tr>
-<td>AI and predictive analytics</td>
-<td>Lead scoring, demand forecasting, chatbots</td>
-<td>Personalisation, efficiency, better forecasts</td>
-<td>Algorithm bias, data privacy, skills gap</td>
-</tr>
-<tr>
-<td>Account-based marketing (ABM)</td>
-<td>Personalised campaigns for target accounts (Infosys, TCS)</td>
-<td>High conversion on large deals</td>
-<td>Resource-intensive, limited reach</td>
-</tr>
-<tr>
-<td>B2B e-commerce marketplaces</td>
-<td>IndiaMART, Udaan, Moglix, Amazon Business</td>
-<td>Wide reach, lower selling cost, price transparency</td>
-<td>Price competition, platform dependence</td>
-</tr>
-<tr>
-<td>Social selling and content</td>
-<td>LinkedIn, webinars, white papers</td>
-<td>Thought leadership, trust, low cost</td>
-<td>Takes time, results are hard to attribute</td>
-</tr>
-<tr>
-<td>Industrial IoT and servitisation</td>
-<td>Predictive maintenance (GE, Siemens, Thermax remote monitoring)</td>
-<td>New service revenue, closer relationships</td>
-<td>High investment, cybersecurity risk</td>
-</tr>
-<tr>
-<td>AR/VR and virtual trade shows</td>
-<td>3D machinery demos</td>
-<td>Lower travel cost, global reach</td>
-<td>Less personal touch</td>
-</tr>
-<tr>
-<td>Blockchain in the supply chain</td>
-<td>Traceability, smart contracts</td>
-<td>Transparency, trust</td>
-<td>Immature, interoperability problems</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Conclusion:</strong> technology makes B2B marketing faster, more data-driven and more personal. Firms must balance it with human relationships, data security and investment discipline.</p></div></div><h2 class="paper">Paper 2: July 2026 backlog end-term (2024–26 batch)</h2><div class="pcard"><div class="qtext"><p><strong>Q1 (20 marks). As a consultant, design a business marketing plan for a mid-sized industrial equipment maker expanding into Southeast Asia. It must cover situation analysis, objectives, STP, the marketing mix, and implementation and control, and show how it fits the business plan and sustainable growth.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><em>Assumption: the company is an Indian maker of industrial pumps and compressors called "Indus Equipments", and its first targets are Vietnam, Indonesia and Thailand.</em></p>
-<p><strong>1. Situation analysis</strong></p>
-<ul>
-<li><strong>Market:</strong> ASEAN manufacturing is growing about 5–6% a year. The "China+1" shift of supply chains is driving new factories in Vietnam and Indonesia. Infrastructure spending is rising, along with demand for energy-efficient equipment.</li>
-<li><strong>SWOT:</strong><ul>
-<li>Strengths: cost-competitive Indian engineering, a proven product range, after-sales capability.</li>
-<li>Weaknesses: no local brand, no distribution, limited experience abroad.</li>
-<li>Opportunities: the India–ASEAN free trade agreement on tariffs, green manufacturing, and replacement demand.</li>
-<li>Threats: Chinese low-cost rivals, Japanese and European premium brands, exchange-rate risk, and local regulations.</li>
-</ul>
-</li>
-<li><strong>PESTEL:</strong> trade agreements, local certifications (SNI in Indonesia, TISI in Thailand), and language and culture.</li>
-</ul>
-<p><strong>2. Marketing objectives (SMART)</strong></p>
-<ul>
-<li>Sign 3 distributors and 40 industrial accounts within 18 months.</li>
-<li>Reach ₹50 crore in ASEAN revenue and a 2% share of the mid-range pump segment by year 3.</li>
-<li>Keep 90% of key accounts and a Net Promoter Score above 40.</li>
-</ul>
-<p><strong>3. STP</strong></p>
-<ul>
-<li><strong>Segmentation:</strong> macro by industry (food processing, textiles, chemicals, water utilities), company size and country. Micro by buying criteria (price versus reliability) and buying centre.</li>
-<li><strong>Targeting:</strong> concentrate on <strong>mid-sized manufacturers in food processing and textiles in Vietnam and Indonesia</strong>. They want reliable equipment at about 20–30% below European prices.</li>
-<li><strong>Positioning:</strong> "European-grade reliability at Asian value, backed by 24-hour local service." Draw a perceptual map with price on one axis and reliability and service on the other.</li>
-</ul>
-<p><strong>4. Marketing mix</strong></p>
-<ul>
-<li><strong>Product:</strong> adapt to local power standards, offer energy-efficient (IE3) models, and sell service contracts and spare-parts kits.</li>
-<li><strong>Price:</strong> value-based pricing, between Chinese and Japanese brands. Offer life-cycle cost proposals, leasing or instalments, and introductory distributor margins.</li>
-<li><strong>Place:</strong> local exclusive distributors per country, plus a regional warehouse in Ho Chi Minh City for spares. Use direct key-account sales for large clients.</li>
-<li><strong>Promotion:</strong> trade shows (Vietnam Manufacturing Expo, Manufacturing Indonesia), LinkedIn and local-language digital content, case studies, demo plants, and technical seminars.</li>
-<li><strong>People, process and physical evidence:</strong> local service engineers, SLAs, and a demo centre.</li>
-</ul>
-<p><strong>5. Implementation</strong></p>
-<div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Phase</th>
-<th>Time</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Months 0–6</td>
-<td>Market research, certification, appoint distributors, hire a country manager</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Months 6–12</td>
-<td>Launch at trade shows, sign pilot accounts, set up a service centre</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Months 12–36</td>
-<td>Scale to Thailand, add products, consider local assembly</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>6. Control</strong></p>
-<ul>
-<li>KPIs: sales against target, number of leads and conversion rate, distributor performance, customer satisfaction, service response time, and profitability by country.</li>
-<li>Quarterly reviews, a balanced scorecard, and an annual marketing audit.</li>
-<li><strong>Contingency plans:</strong> exchange-rate hedging, and a back-up distributor.</li>
-</ul>
-<p><strong>Alignment and sustainability:</strong> the plan supports the business goals of diversifying revenue and reducing dependence on India. It is phased so capital is committed gradually. It builds lasting advantage through service relationships rather than price, and it promotes energy-efficient products in line with ESG goals.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q2. Marketing says sales ignores its leads; sales says the leads are irrelevant. The firm runs email campaigns and CRM separately. (a) How can a marketing automation platform improve marketing–sales alignment? (b) Which technologies should be integrated, and why? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>The problem:</strong> disconnected systems, no shared definition of a qualified lead, and no feedback loop. This is the classic "sales–marketing divide".</p>
-<p><strong>(a) How a marketing automation platform helps:</strong></p>
-<ol>
-<li><strong>A shared lead definition and service level agreement:</strong> marketing qualified lead (MQL) to sales qualified lead (SQL) criteria agreed by both teams (BANT), with set follow-up times.</li>
-<li><strong>Lead scoring:</strong> demographic fit plus behaviour (pages visited, emails opened, webinars attended). Only high-scoring leads go to sales.</li>
-<li><strong>Lead nurturing:</strong> automated drip emails warm up leads until they are ready.</li>
-<li><strong>Automatic routing:</strong> leads are assigned by territory or product, with alerts.</li>
-<li><strong>Closed-loop reporting:</strong> sales outcomes flow back to marketing, so it learns which campaigns produce revenue.</li>
-<li><strong>Shared dashboards:</strong> one funnel view and joint KPIs (pipeline and revenue, not only lead counts).</li>
-</ol>
-<p><strong>(b) Technologies to integrate:</strong></p>
-<ul>
-<li><strong>CRM</strong> (Salesforce, Zoho, HubSpot) with the <strong>marketing automation platform</strong> (Marketo, Pardot, HubSpot), for one customer record.</li>
-<li>Website analytics (Google Analytics) and intent data (Bombora, LinkedIn).</li>
-<li>Email and LinkedIn Sales Navigator.</li>
-<li>AI-based predictive lead scoring.</li>
-<li>A customer data platform (CDP) for a single view of each customer.</li>
-<li>BI dashboards (Power BI or Tableau).</li>
-<li>ERP, for order and customer value data.</li>
-</ul>
-<p><strong>Why:</strong> a single source of truth, no duplicated data, better lead quality, and measurable revenue attribution. <strong>Also needed:</strong> "smarketing" meetings between the two teams, and shared incentives.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q3. A B2B firm is struggling with inaccurate demand forecasting. Suggest forecasting methods and explain how they can improve accuracy. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Why B2B forecasting is hard:</strong> derived demand, few large orders, lumpy demand and long cycles.</p>
-<p><strong>Methods:</strong></p>
-<ul>
-<li><strong>Qualitative:</strong><ul>
-<li>Jury of executive opinion.</li>
-<li>Sales-force composite (bottom-up from each territory).</li>
-<li>Survey of buyers' intentions (feasible because there are few customers).</li>
-<li>Delphi method (anonymous expert rounds).</li>
-</ul>
-</li>
-<li><strong>Quantitative:</strong><ul>
-<li>Time series: moving average, exponential smoothing, trend and seasonal decomposition.</li>
-<li>Causal: regression on drivers such as GDP, the IIP, customers' production plans and construction permits.</li>
-<li>Leading indicators.</li>
-<li>Machine-learning models.</li>
-</ul>
-</li>
-<li><strong>Market build-up:</strong> add up the forecast demand of each key account.</li>
-</ul>
-<p><strong>How to improve accuracy:</strong></p>
-<ol>
-<li><strong>Combine methods</strong>, qualitative and quantitative, and average them.</li>
-<li><strong>Collaborative forecasting (CPFR)</strong> with key customers, sharing their production schedules.</li>
-<li><strong>Use real-time CRM pipeline data</strong>, weighting each deal by its probability of closing.</li>
-<li><strong>Track forecast error</strong> (MAPE, bias) and adjust.</li>
-<li><strong>Forecast by segment or account</strong>, not only in total.</li>
-<li><strong>Watch leading indicators</strong> and macro data.</li>
-<li><strong>Update often</strong> (rolling forecasts).</li>
-<li><strong>Use AI analytics tools</strong> in the ERP (for example SAP IBP).</li>
-<li><strong>Run sales and operations planning (S&amp;OP)</strong> meetings across departments.</li>
-</ol></div></div><div class="pcard"><div class="qtext"><p><strong>Q4. Steelware Industries makes high-grade steel but is seen as a commodity and struggles to be recognised against global giants. Design a branding strategy that builds long-term trust with construction and automotive clients, using certifications, sustainability, case studies and thought leadership. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>The goal</strong> is to move from a commodity to a trusted brand by building brand equity on <strong>reliability, sustainability and innovation</strong>.</p>
-<ol>
-<li><strong>Brand positioning:</strong> "Precision steel you can build on: consistent, certified, low-carbon." Create sub-brands for each segment, for example "Steelware StructPro" for construction and "Steelware AutoGrade" for automotive.</li>
-<li><strong>Proof of reliability:</strong> ISO 9001, IATF 16949 (automotive), BIS and ISO 14001 certifications. Provide a <strong>test certificate and digital traceability (QR code) on every batch</strong>, and offer guarantees and consistency SLAs.</li>
-<li><strong>Sustainability:</strong> green steel (scrap-based EAF production, renewable power), published carbon footprint per tonne (EPDs, environmental product declarations), and ResponsibleSteel certification. This matters because automotive clients have Scope 3 emission targets.</li>
-<li><strong>Client case studies:</strong> document projects such as a metro bridge or an EV chassis, with measurable results (failure rates, savings), and get testimonials and co-branded case studies.</li>
-<li><strong>Thought leadership:</strong> technical white papers, seminars for structural engineers and architects, an applications lab, participation in standards committees, and LinkedIn content from company engineers.</li>
-<li><strong>Long-term trust and loyalty:</strong> key account management, early supplier involvement in clients' designs, vendor-managed inventory, long-term contracts with price-escalation formulas, and loyalty or volume rebates.</li>
-<li><strong>Ingredient branding:</strong> ask customers to mention "made with Steelware steel", as Tata Tiscon and JSW Neosteel do.</li>
-<li><strong>Consistent identity and touchpoints:</strong> website, trade shows, uniformed service teams and packaging.</li>
-</ol>
-<p><strong>Measure</strong> brand equity through share of preference in tenders, the price premium achieved, repeat orders and NPS.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q5. You market medical equipment to hospitals, and a competitor has started offering aggressive discounts. How would you protect your market share without eroding brand value? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>First analyse:</strong> is the cut temporary or permanent? Which segments are affected? What are the competitor's costs and capacity? Are customers price-sensitive or focused on value?</p>
-<p><strong>Strategies (avoid a price war):</strong></p>
-<ol>
-<li><strong>Reinforce value, not price:</strong> sell <strong>total cost of ownership</strong>: uptime, accuracy, service, lifespan and lower maintenance. Show ROI calculations and clinical outcomes.</li>
-<li><strong>Bundle value-adds:</strong> extended warranty, free training for clinicians, annual maintenance contracts, software upgrades and quick replacement.</li>
-<li><strong>Selective, non-price responses:</strong> flexible financing (leasing, pay-per-use), volume or loyalty rebates for key hospital chains, and trade-in offers. These protect the list price.</li>
-<li><strong>A fighter brand or lower-spec model</strong> for price-sensitive hospitals, so the premium line is not discounted.</li>
-<li><strong>Lock in relationships:</strong> multi-year contracts, key account management, and clinical-support staff placed in hospitals.</li>
-<li><strong>Communicate quality and risk:</strong> certifications (CE, FDA, CDSCO), service network coverage, and testimonials from leading hospitals. Point out the risks of cheap equipment.</li>
-<li><strong>Improve costs and innovation</strong> so that a price cut is possible later if it becomes necessary.</li>
-<li><strong>Monitor</strong> share and win/loss data, and respond with targeted measures.</li>
-</ol>
-<p><strong>Conclusion:</strong> compete on value and relationships. Never start a broad price war that damages brand equity and margins.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q6. A corporate client hesitates to sign a long-term IT maintenance contract. What negotiation and relationship-building strategies would you use to secure the deal? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Understand the hesitation:</strong> fear of lock-in, cost uncertainty, doubts about service quality, internal approvals, or a bad past experience.</p>
-<p><strong>Negotiation strategies:</strong></p>
-<ol>
-<li><strong>Principled negotiation (Fisher and Ury):</strong> focus on interests, not positions, and create options that benefit both sides.</li>
-<li><strong>Reduce perceived risk:</strong><ul>
-<li>A pilot or trial period of 3–6 months.</li>
-<li>Exit clauses and break options.</li>
-<li><strong>SLA-based penalties</strong> (uptime 99.5%, response-time guarantees).</li>
-<li>Performance-linked pricing.</li>
-</ul>
-</li>
-<li><strong>Flexible commercials:</strong> tiered or modular packages, price locks, volume discounts, and a phased rollout.</li>
-<li><strong>Value demonstration:</strong> a TCO and ROI analysis (lower downtime cost), and benchmarks.</li>
-<li><strong>Know your BATNA</strong> (best alternative to a negotiated agreement) and the client's, and make concessions that are planned and two-way.</li>
-<li><strong>Address every member of the buying centre:</strong> IT wants technical quality, finance wants cost, the CXO wants business continuity.</li>
-</ol>
-<p><strong>Relationship-building strategies:</strong></p>
-<ul>
-<li>Consultative selling: an IT health audit and a free assessment.</li>
-<li>References and case studies from similar clients, and site visits.</li>
-<li>A dedicated account manager, quarterly business reviews, and transparent reporting dashboards.</li>
-<li>Joint governance: a steering committee and escalation matrix.</li>
-<li>Trust: honesty, keeping commitments, and responsiveness.</li>
-<li>Long-term partnership: innovation roadmaps, co-investment, and training the client's staff.</li>
-</ul></div></div><h2 class="paper">Paper 3: July 2026 backlog end-term (2023–25 batch)</h2><div class="pcard"><div class="qtext"><p><strong>Q1 (20 marks). Govind Doors Pvt Ltd.</strong> The GTEX brand sells PVC and FRP doors. There are five segments: government (CPWD, MES, railways), residential builders, commercial institutions, individual house owners and the replacement market, and fabricators. The company targets all of them through three sub-brands: Solidex (medium quality, medium to low price), Fiberex (high quality, high price) and Lightex (low quality, low price). The market grew 34–64% a year, and small players are catching up.</p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>(a) Was it right to target all the segments?</strong></p>
-<p><strong>Partly right, but risky.</strong></p>
-<ul>
-<li><strong>For:</strong> the market was growing very fast (34–64% a year), so covering several segments captured growth. The three sub-brands allow <strong>differentiated targeting</strong>, and the PVC and FRP technology is common across segments.</li>
-<li><strong>Against:</strong><ul>
-<li>The segments' needs conflict: government wants the lowest price (L1), builders want quality, and replacement buyers want cheap, available products.</li>
-<li>Spreading resources thin weakens the brand image, since "GTEX" stands for both premium and cheap.</li>
-<li>Small players are attacking the low-price segments.</li>
-<li>Selling raw material to fabricators creates competitors.</li>
-<li>The company never evaluated which segments are profitable.</li>
-</ul>
-</li>
-<li><strong>Conclusion:</strong> full market coverage without analysing segment attractiveness and fit is not ideal. It needs focused differentiated targeting.</li>
-</ul>
-<p><strong>(b) What target market strategy would you suggest, and why?</strong></p>
-<p>Evaluate each segment on size, growth, profitability, competitive intensity and fit:</p>
-<div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Segment</th>
-<th>Buying criteria</th>
-<th>Attractiveness</th>
-<th>Recommendation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Residential and commercial builders</td>
-<td>Quality, service, brand</td>
-<td>High volume, repeat projects, less price-sensitive</td>
-<td><strong>Primary target</strong>, with Fiberex</td>
-</tr>
-<tr>
-<td>Government (CPWD, MES, railways)</td>
-<td>Lowest price, after-sales service</td>
-<td>Large but low margin, tender-driven</td>
-<td><strong>Secondary target</strong>, with Solidex, selectively</td>
-</tr>
-<tr>
-<td>Institutions (hospitals, schools)</td>
-<td>Hygiene, durability</td>
-<td>Good fit for PVC and FRP</td>
-<td>Target with Solidex or Fiberex</td>
-</tr>
-<tr>
-<td>Individual and replacement buyers</td>
-<td>Low price, availability</td>
-<td>Fragmented, served by dealers, small players compete</td>
-<td>Serve through dealers with Lightex, low priority</td>
-</tr>
-<tr>
-<td>Fabricators</td>
-<td>Raw material price</td>
-<td>Creates competitors</td>
-<td><strong>De-emphasise</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Strategy: selective specialisation (differentiated targeting)</strong>, focused on builders and institutions, with government as a volume base. This plays to quality and brand, protects margins, and avoids head-on price competition with small players.</p>
-<p><strong>(c) How would you build a positioning strategy for GTEX and its sub-brands?</strong></p>
-<ul>
-<li><strong>Umbrella brand GTEX:</strong> "Modern, durable, maintenance-free doors: the smart alternative to wood." The core benefits are termite-proof, water-proof, eco-friendly (no trees cut) and long-lasting.</li>
-<li><strong>Sub-brand positioning (good–better–best ladder):</strong><ul>
-<li><strong>Fiberex (premium):</strong> "Designer strength for premium spaces." High quality and premium price, for builders of premium housing, malls and offices. Use a design catalogue, architect meets and warranties.</li>
-<li><strong>Solidex (value):</strong> "Reliable strength at the right price." Medium quality and price, for government, institutions and homes. Stress certified durability and after-sales service.</li>
-<li><strong>Lightex (economy):</strong> "Affordable, ready-to-fit replacement doors." Low price and wide availability through dealers. It works as a <strong>fighter brand</strong> against small players.</li>
-</ul>
-</li>
-<li>Draw a <strong>perceptual map</strong> with price against quality, and place the three sub-brands so they are clearly separate and don't eat into each other.</li>
-<li><strong>Support the positioning</strong> with certifications (BIS), demos, builder testimonials, dealer display boards, digital catalogues, and consistent packaging with the GTEX logo.</li>
-</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q2. How are new industrial products classified? Briefly explain the main reasons new industrial products fail. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Classification (Booz Allen Hamilton, by newness to the company and to the market):</strong></p>
-<ol>
-<li><strong>New-to-the-world products</strong>, about 10%: they create a new market. Example: industrial 3D printers.</li>
-<li><strong>New product lines</strong>, about 20%: new to the firm, entering an existing market.</li>
-<li><strong>Additions to existing lines</strong>, about 26%.</li>
-<li><strong>Improvements or revisions of existing products</strong>, about 26%.</li>
-<li><strong>Repositionings</strong>, about 7%: new uses or new markets.</li>
-<li><strong>Cost reductions</strong>, about 11%: the same performance at lower cost.</li>
-</ol>
-<p>They can also be classified as incremental, breakthrough or disruptive, or as product versus process innovations.</p>
-<p><strong>Main reasons for failure:</strong></p>
-<ol>
-<li>A poor understanding of customer needs, or no real market need.</li>
-<li>Weak market research and forecasting, which overestimate the market.</li>
-<li>Technical problems: poor design or quality, and too little testing (as with the Air Flow case).</li>
-<li>No meaningful difference from competitors, and no clear unique selling point.</li>
-<li>Wrong timing: too early, too late or seasonal.</li>
-<li>Poor pricing, or a high total cost of ownership.</li>
-<li>Weak launch support: an untrained sales force, poor distribution, little technical help.</li>
-<li>Not reaching every member of the buying centre.</li>
-<li>Underestimating competitors' reactions.</li>
-<li>Poor cooperation between functions (R&amp;D, production and marketing), and no top-management support.</li>
-<li>Cost overruns, or not enough resources.</li>
-</ol></div></div><div class="pcard"><div class="qtext"><p><strong>Q3. What is the SERVQUAL model, and what are its applications? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>SERVQUAL</strong> (Parasuraman, Zeithaml and Berry, 1988) measures <strong>service quality as the gap between customers' expectations (E) and their perceptions (P)</strong>. Service quality = P − E, measured with a 22-item questionnaire on a 7-point scale.</p>
-<p><strong>The five dimensions (RATER):</strong></p>
-<div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Dimension</th>
-<th>Meaning</th>
-<th>B2B example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Reliability</strong></td>
-<td>Delivering the promised service dependably and accurately</td>
-<td>Meeting uptime SLAs</td>
-</tr>
-<tr>
-<td><strong>Assurance</strong></td>
-<td>Staff knowledge and courtesy, which build trust</td>
-<td>Certified engineers</td>
-</tr>
-<tr>
-<td><strong>Tangibles</strong></td>
-<td>Physical facilities, equipment, staff appearance, reports</td>
-<td>A professional service van and tools</td>
-</tr>
-<tr>
-<td><strong>Empathy</strong></td>
-<td>Caring, individual attention</td>
-<td>A dedicated account manager</td>
-</tr>
-<tr>
-<td><strong>Responsiveness</strong></td>
-<td>Willingness to help and give prompt service</td>
-<td>A 4-hour response time</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>The gaps model (five gaps):</strong></p>
-<ol>
-<li><strong>Knowledge gap:</strong> between what customers expect and what managers think they expect.</li>
-<li><strong>Standards gap:</strong> between managers' perceptions and the service standards they set.</li>
-<li><strong>Delivery gap:</strong> between the standards and the service actually delivered.</li>
-<li><strong>Communication gap:</strong> between the service delivered and what was promised externally.</li>
-<li><strong>Customer gap:</strong> between expected and perceived service. This is gaps 1–4 combined.</li>
-</ol>
-<p><strong>Applications:</strong></p>
-<ul>
-<li>Measure and track service quality over time.</li>
-<li>Identify weak dimensions and set priorities for improvement.</li>
-<li>Benchmark against competitors.</li>
-<li>Set service standards and SLAs.</li>
-<li>Train employees and design incentives.</li>
-<li>Segment customers by what they expect.</li>
-<li>Use it in IT services, logistics, banking, hospitals, maintenance contracts and hotels.</li>
-</ul>
-<p><strong>Limitations:</strong> measuring expectations is difficult, it is a generic scale, and SERVPERF (performance only) is sometimes preferred.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q4. What are the unique characteristics of services that differentiate them from goods? (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p>This is the same question as Paper 1, Q5. Cover intangibility, inseparability, variability, perishability and lack of ownership, each with its implication and an example.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q5. Explain the difference between selective and intensive distribution strategies, with examples. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><div class="tw"><table class="nt">
-<thead>
-<tr>
-<th>Basis</th>
-<th>Intensive distribution</th>
-<th>Selective distribution</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Meaning</td>
-<td>Sell through as many outlets or intermediaries as possible</td>
-<td>Sell through a limited number of carefully chosen intermediaries</td>
-</tr>
-<tr>
-<td>Product type</td>
-<td>Low-value, standard, frequently bought (MRO supplies, convenience goods)</td>
-<td>Higher-value, technical, needs some service (accessory equipment, shopping goods)</td>
-</tr>
-<tr>
-<td>Coverage</td>
-<td>Maximum market coverage and availability</td>
-<td>Moderate coverage, better control</td>
-</tr>
-<tr>
-<td>Control over channel</td>
-<td>Low</td>
-<td>Higher</td>
-</tr>
-<tr>
-<td>Channel cost per unit</td>
-<td>Low, but the total is high</td>
-<td>Moderate</td>
-</tr>
-<tr>
-<td>Support from intermediaries</td>
-<td>Little, mainly stocking</td>
-<td>Technical help, demos, service</td>
-</tr>
-<tr>
-<td>Brand image</td>
-<td>Mass availability</td>
-<td>Better image, quality focus</td>
-</tr>
-<tr>
-<td>Channel conflict</td>
-<td>High (price competition between dealers)</td>
-<td>Lower</td>
-</tr>
-<tr>
-<td>B2B examples</td>
-<td>Fasteners (Unbrako), lubricants (Castrol industrial), stationery, welding rods (Ador)</td>
-<td>Bosch power tools dealers, Kirloskar pumps dealers, Godrej forklifts</td>
-</tr>
-<tr>
-<td>B2C examples</td>
-<td>Parle-G, Coca-Cola</td>
-<td>Samsung, Titan, Levi's</td>
-</tr>
-</tbody>
-</table></div>
-<p>There is also <strong>exclusive distribution</strong>: one dealer per territory, as with JCB, Caterpillar and luxury cars.</p>
-<p><strong>How to choose:</strong> consider the nature of the product, the customer's buying habits, the need for service, the control and image the firm wants, the channel cost, and competitors' practice.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q6. Explain the steps in developing an effective communication programme for B2B marketing, with a suitable example. (10 marks)</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Steps (the integrated marketing communication process):</strong></p>
-<ol>
-<li><strong>Identify the target audience:</strong> the buying-centre members in the target accounts (engineers, purchase, finance, CXOs).</li>
-<li><strong>Set the communication objectives:</strong> using AIDA or the hierarchy of effects, such as awareness, lead generation, preference, or retention. Make them SMART.</li>
-<li><strong>Design the message:</strong> what to say (rational appeals: performance, ROI, reliability), how to say it, and who says it (a credible source).</li>
-<li><strong>Choose the communication mix and channels:</strong> personal selling (the core), trade shows, trade journals, digital (website, SEO, LinkedIn, webinars, email), content (white papers, case studies), public relations and sales promotion.</li>
-<li><strong>Set the budget:</strong> objective-and-task (best), percentage of sales, or competitive parity.</li>
-<li><strong>Integrate and schedule:</strong> one consistent message across channels, and a media calendar timed to buying cycles.</li>
-<li><strong>Implement the programme.</strong></li>
-<li><strong>Measure results:</strong> leads, MQL and SQL counts, conversion rates, cost per lead, pipeline and revenue, ROI, and changes in awareness. Then adjust.</li>
-</ol>
-<p><strong>Example: Thermax launching an energy-efficient industrial boiler.</strong></p>
-<ul>
-<li><strong>Audience:</strong> plant heads, energy managers and CFOs in textiles and food processing.</li>
-<li><strong>Objective:</strong> 500 qualified leads and 50 trials in 12 months.</li>
-<li><strong>Message:</strong> "Cut fuel costs by 20% with a 2-year payback."</li>
-<li><strong>Mix:</strong> a white paper and ROI calculator on the website, LinkedIn ads, a webinar with an energy expert, a stall at an industry expo, plant demos, sales follow-up, and customer case studies.</li>
-<li><strong>Budget:</strong> ₹1.2 crore, objective-and-task.</li>
-<li><strong>Measures:</strong> leads, conversion rate, cost per lead, sales and ROI. Update the content each quarter.</li>
-</ul></div></div></div></div></div></div>
-<script>
-const $ = id => document.getElementById(id), KEY = 'nb-b2b';
-const units = [...document.querySelectorAll('section.unit')].map(s => s.id);
-let st = {m: 'basics', u: units[1] || units[0]}; try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
-function setMode(m) { st.m = m; document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + m);
-  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); save(); }
-function setUnit(u) { st.u = u; units.forEach(id => $(id).hidden = id !== u);
-  document.querySelectorAll('#utabs button').forEach(b => b.setAttribute('aria-current', b.dataset.u === u ? 'page' : 'false'));
-  const i = units.indexOf(u), sec = $(u).querySelector('.unav');
-  sec.innerHTML = (i > 0 ? `<button data-u="${units[i - 1]}">← ${document.querySelector(`#utabs [data-u="${units[i - 1]}"] small`).textContent}</button>` : '<span></span>') + (i < units.length - 1 ? `<button class="show" data-u="${units[i + 1]}">${document.querySelector(`#utabs [data-u="${units[i + 1]}"] small`).textContent} →</button>` : '');
-  $('toc').innerHTML = '<b>In this unit</b>' + [...$(u).querySelectorAll('.notes h3')].map(h => `<a href="#${h.id}">${h.textContent.replace('★', '').trim()}</a>`).join('');
-  save(); }
-document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.m) setMode(b.dataset.m);
-  if (b.dataset.goto) { setMode(b.dataset.goto); scrollTo(0, 0); }
-  if (b.dataset.u) { setUnit(b.dataset.u); if (b.closest('.unav')) $('utabs').scrollIntoView({block: 'start'}); }
-  if (b.classList.contains('show') && b.closest('.pcard')) { const a = b.closest('.pcard').querySelector('.ans'), o = a.hidden; a.hidden = !o; b.textContent = o ? 'Hide answer' : 'Show answer'; b.setAttribute('aria-expanded', o); }
-});
-function route() { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return false;
-  const el = document.getElementById(h); if (!el) return false;
-  const sec = el.closest('section.unit'); if (sec) { setMode('notes'); setUnit(sec.id); requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); el.classList.add('flash'); return true; }
-  return false; }
-addEventListener('hashchange', route);
-setUnit(units.includes(st.u) ? st.u : units[0]); if (!route()) setMode(st.m);
-</script></body></html>
+</ul></div></section><div class="pager"><a class="btn" href="index.html">← B2B Marketing</a><a class="btn dark" href="pyq.html">Past papers →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
