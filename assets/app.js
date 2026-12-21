@@ -16,3 +16,4 @@ document.addEventListener('click', e => {
   items.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
 })();
 (function () { const h = decodeURIComponent(location.hash.slice(1)); const el = h && document.getElementById(h); if (el && el.tagName === 'H3') el.classList.add('flash'); })();
+document.addEventListener('click',e=>{const im=e.target.closest('.nbp img');if(!im)return;const z=document.createElement('div');z.className='nbzoom';z.innerHTML='<button aria-label="Close">✕ Close</button><img alt="">';z.querySelector('img').src=im.src;z.addEventListener('click',ev=>{if(ev.target.tagName!=='IMG')z.remove()});document.body.appendChild(z)});
