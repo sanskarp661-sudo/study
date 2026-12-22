@@ -303,3 +303,55 @@ h3.paper{font:600 22px var(--bubble);margin:30px 0 6px;padding:6px 12px;backgrou
 .nbzoom{position:fixed;inset:0;background:rgba(20,30,50,.92);z-index:99;overflow:auto;display:flex;justify-content:center;align-items:flex-start}
 .nbzoom img{width:min(100%,900px);height:auto;margin:10px auto}
 .nbzoom button{position:fixed;top:10px;right:12px;font-size:1.1rem;border:0;border-radius:99px;padding:8px 14px;background:#fff;cursor:pointer}
+
+/* ---------- download button + A4 print layout ---------- */
+.dlbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);font:600 14.5px var(--sys);text-decoration:none;white-space:nowrap}
+.dlbtn:hover{opacity:.9}
+@page{size:A4 portrait;margin:14mm 13mm 15mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+ html,body{background:#fff!important;width:auto!important}
+ body{font-size:11pt;line-height:1.5}
+ .page{background:#fff!important;padding:0!important;min-height:0!important}
+ .wrap,.main,.notes{max-width:none!important;width:auto!important}
+ .top,.side,.toc,.pager,.unav,.pbtn,.utabs,.snav,.dlbtn,.nbzoom,button{display:none!important}
+ .lay,.nlay{display:block!important}
+ .ans[hidden]{display:block!important}
+ .ans{margin-top:6px}
+ .title{margin:0 0 4px}.tape{display:none}
+ .title h1{font-size:24pt}
+ .sub{margin:2px 0 10px;font-size:14pt}
+ h1,h2,h3,h4,h1.uh,h2.uh,h3.paper,.notes h3,.paper,h2.band{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+ h1.uh,h2.uh{font-size:17pt;box-shadow:2px 2px 0 var(--ink);margin-top:4px}
+ h1.uh span,h2.uh span{font-size:13pt}
+ .notes{font-size:11pt}
+ .notes h3{font-size:13pt;margin-top:14px;box-shadow:2px 2px 0 var(--ink)}
+ .notes h4{font-size:12pt;margin-top:10px}
+ .notes p,.notes li{orphans:3;widows:3}
+ main section+section{margin-top:18px}
+ .tw,figure.diagram,.stage{overflow:visible!important}
+ figure.diagram{break-inside:avoid;page-break-inside:avoid;padding:6px;margin:10px 0}
+ figure.diagram .dw{min-width:0!important}
+ figure.diagram svg{max-width:100%!important;max-height:225mm}
+ figure.diagram figcaption{font-size:12pt}
+ table.nt{width:100%;min-width:0!important;font-size:9.5pt;table-layout:auto;border-radius:8px}
+ table.nt th{font-size:10pt;padding:5px 7px}
+ table.nt td{min-width:0!important;padding:5px 7px;overflow-wrap:anywhere}
+ table.m{font-size:10pt}table.m td{min-width:0;padding:5px 4px}table.m th{font-size:9pt}
+ tr,thead{break-inside:avoid;page-break-inside:avoid}
+ thead{display:table-header-group}
+ .notes blockquote,.blk,.memory,.formula,.conn,.tile,.scard,.nbp{break-inside:avoid;page-break-inside:avoid}
+ .notes blockquote,.blk.why,.memory,.paper,h3.paper{transform:none!important}
+ .pcard{box-shadow:none;padding:10px 12px;margin-top:10px}
+ .pcard h3{break-after:avoid}
+ .tile,.scard{box-shadow:none!important;min-height:0!important;padding:10px 12px}
+ .tile .go{display:none}
+ .grid,.hgrid,.cgrid{gap:10px}
+ .g4,.g3,.hgrid{grid-template-columns:repeat(2,1fr)!important}
+ .heroes{margin-top:10px}.intro{margin-top:12px}
+ .nbgrid{grid-template-columns:repeat(2,1fr)!important;gap:8px}
+ .nbp img{max-height:120mm;object-fit:contain}
+ .conn,.links-sec{display:none!important}
+ a{color:inherit;text-decoration:none}
+ .foot{margin-top:16px;padding-top:6px;font-size:12pt}
+}
