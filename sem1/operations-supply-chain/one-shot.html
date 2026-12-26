@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operations &amp; Supply Chain Management: one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/operations-supply-chain/index.html">Operations &amp; Supply Chain Management</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Operations &amp; Supply Chain Management - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Operations &amp; Supply Chain Management</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p><b>Operations</b> turns inputs (material, people, machines, information) into goods and services. The <b>supply chain</b> connects everyone who helps, from the raw material supplier to the final customer. <b>Project management</b> handles one-time jobs with a start and an end.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>A pizza on your table: the farm, the cheese plant and the flour mill are the <b>supply chain</b>. The kitchen turning dough into pizza is <b>operations</b>. Keeping enough cheese but not too much is <b>inventory control</b>. Opening a new outlet by Diwali is a <b>project</b>.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Transformation</dt><dd>Turning inputs into something the customer values.</dd><dt>Bottleneck</dt><dd>The slowest step. It decides the speed of the whole system.</dd><dt>EOQ</dt><dd>The order size that makes ordering plus holding cost lowest.</dd><dt>Lead time</dt><dd>The gap between placing an order and receiving it.</dd><dt>Safety stock</dt><dd>Extra stock kept in case demand or delivery goes wrong.</dd><dt>Critical path</dt><dd>The longest chain of activities. It decides how long a project takes.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Expect one theory answer on quality or SCM and sums on EOQ, ABC analysis and CPM/PERT. Draw a diagram in every answer: the EOQ curve, process matrix, or network. For CPM, always write the critical path and the project length as the last line.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<p>Read this right before the paper.</p>
+<h3 id="s1-1">1. Operations and quality (6 min)</h3>
+<ul>
+<li><strong>Operations</strong> = inputs → transformation → outputs, with feedback.</li>
+<li><strong>Path:</strong> physical distribution → logistics → supply chain management.</li>
+<li><strong>Quality:</strong> customer's view = <em>fitness for use</em>; maker's view = <em>meets the specification</em>.</li>
+<li><strong>Cost of quality:</strong> prevention, appraisal, internal failure, external failure. Spend on prevention and total cost falls.</li>
+<li><strong>Kaizen</strong> = small daily improvements. <strong>Six Sigma</strong> = 3.4 defects per million, using DMAIC.</li>
+<li><strong>Lean</strong> = remove waste. <strong>TQM</strong> = everyone works for quality.</li>
+</ul>
+<h3 id="s1-2">2. Processes and planning (6 min)</h3>
+<ul>
+<li><strong>Job → batch → line → continuous:</strong> volume goes up, variety goes down.</li>
+<li><strong>Process layout</strong> = by function (hospital). <strong>Product layout</strong> = by sequence (car line).</li>
+<li><strong>TOC:</strong> find the bottleneck and run everything at its pace. <strong>DBR</strong> = drum, buffer, rope.</li>
+<li><strong>MTS, ATO, MTO, ETO:</strong> the customer waits longer as you move right.</li>
+<li><strong>Aggregate plan:</strong> level or chase or mixed. Then <strong>MPS</strong> → <strong>MRP</strong>.</li>
+</ul>
+<h3 id="s1-3">3. Inventory (7 min)</h3>
+<ul>
+<li><strong>EOQ</strong> = √(2DS ÷ H). Orders = D ÷ EOQ.</li>
+<li>At EOQ, <strong>ordering cost = holding cost</strong>.</li>
+<li><strong>Re-order point</strong> = daily demand × lead time + safety stock.</li>
+<li><strong>ABC</strong> = by value, <strong>VED</strong> = by importance, <strong>HML</strong> = by unit price, <strong>FSN</strong> = by movement.</li>
+</ul>
+<h3 id="s1-4">4. Supply chain (3 min)</h3>
+<ul>
+<li>Three flows: <strong>material, information, money</strong>.</li>
+<li><strong>Cash-to-cash</strong> = inventory days + receivable days − payable days.</li>
+<li><strong>Bullwhip effect:</strong> small changes in shop demand become big swings for the supplier.</li>
+</ul>
+<h3 id="s1-5">5. Projects (8 min)</h3>
+<ul>
+<li><strong>Life cycle:</strong> initiate → plan → execute → close (monitor all along).</li>
+<li><strong>Triangle:</strong> scope, time, cost, with quality in the middle.</li>
+<li><strong>CPM:</strong> forward pass takes the <strong>largest</strong>, backward pass takes the <strong>smallest</strong>. Slack = LS − ES. Critical = zero slack.</li>
+<li><strong>PERT:</strong> te = (a + 4m + b) ÷ 6; variance = ((b − a) ÷ 6)².</li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Introduction to operations and SCM</h2><div class="notes">
+<h3 id="unit-1-1">1.1 Operations management: concept and functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="30" width="190" height="80" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="105.0" y="58.5" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Inputs</text><text x="105.0" y="79.3" text-anchor="middle" font-size="11.5" fill="#333">material, people, machines,</text><text x="105.0" y="93.7" text-anchor="middle" font-size="11.5" fill="#333">information</text><rect x="265" y="30" width="190" height="80" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="65.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Transformation</text><text x="360.0" y="86.5" text-anchor="middle" font-size="11.5" fill="#333">make, move, serve, check</text><rect x="520" y="30" width="190" height="80" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="615.0" y="65.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Outputs</text><text x="615.0" y="86.5" text-anchor="middle" font-size="11.5" fill="#333">goods and services</text><line x1="200" y1="70" x2="263" y2="70" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="455" y1="70" x2="518" y2="70" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M615,112 L615,142 L105,142 L105,116" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahr)"/><text x="360" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Feedback</text></svg><figcaption>Operations as a transformation process</figcaption></figure>
+
+<p><strong>What it is:</strong> planning, running and controlling the process that turns <strong>inputs into goods and services</strong>.</p>
+<p><strong>Example:</strong> a Domino's kitchen. Inputs: dough, staff, oven, order. Transformation: making and baking. Output: hot pizza. Feedback: ratings.</p>
+<p><strong>Functions:</strong> product design, forecasting, location and layout, process choice, capacity planning, scheduling, quality, inventory, maintenance.</p>
+<p><strong>Significance:</strong> lower cost, better quality, faster delivery, more flexibility. Most of a firm's people and assets sit in operations.</p>
+<h3 id="unit-1-2">1.2 Supply chain management: concept and functions <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> managing the flow of <strong>material, information and money</strong> from the first supplier to the final customer, and back for returns.</p>
+<p><strong>Functions:</strong> purchasing, inbound transport, warehousing, inventory, order handling, outbound transport, returns.</p>
+<p><strong>Example:</strong> Amul collects milk from village societies, processes it at unions, and moves it in chilled vans to shops every day.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Operations management</th>
+<th>Supply chain management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus</td>
+<td>Inside the firm</td>
+<td>Across many firms</td>
+</tr>
+<tr>
+<td>Main work</td>
+<td>Making</td>
+<td>Sourcing, moving, linking</td>
+</tr>
+<tr>
+<td>Aim</td>
+<td>Efficient process</td>
+<td>Lowest total cost with good service</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-3">1.3 Evolution: from manufacturing to operations <span class="star" title="likely to be asked">★</span></h3>
+<ol>
+<li><strong>Craft production:</strong> one skilled worker makes the whole item.</li>
+<li><strong>Industrial revolution:</strong> machines and factories (steam engine).</li>
+<li><strong>Scientific management:</strong> F.W. Taylor's time study, around 1911.</li>
+<li><strong>Mass production:</strong> Henry Ford's moving assembly line, 1913.</li>
+<li><strong>Quality and lean:</strong> Toyota, Deming and Juran, from the 1950s.</li>
+<li><strong>Services added:</strong> banks and hospitals also have processes, so <em>manufacturing</em> became <em>operations</em>.</li>
+<li><strong>Digital:</strong> ERP, robots, AI and sensors (Industry 4.0).</li>
+</ol>
+<h3 id="unit-1-4">1.4 From physical distribution to logistics to SCM <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Covers</th>
+<th>Question asked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical distribution</td>
+<td>Finished goods to customers</td>
+<td>How do we deliver?</td>
+</tr>
+<tr>
+<td>Logistics</td>
+<td>Inbound and outbound movement and storage</td>
+<td>How do we move and store at least cost?</td>
+</tr>
+<tr>
+<td>SCM</td>
+<td>All firms from supplier to customer</td>
+<td>How do we all work as one?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-5">1.5 Goods and services <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Goods</th>
+<th>Services</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Touch</td>
+<td>Tangible</td>
+<td>Intangible</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Can be stored</td>
+<td>Can't be stored</td>
+</tr>
+<tr>
+<td>Customer contact</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Making and using</td>
+<td>Separate</td>
+<td>Together</td>
+</tr>
+<tr>
+<td>Quality check</td>
+<td>Easy to measure</td>
+<td>Hard to measure</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Shoes</td>
+<td>Haircut</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most offers are a <strong>mix</strong>: a restaurant sells food (good) and serving (service).</p>
+<h3 id="unit-1-6">1.6 Quality from different views <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>View</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer's (user)</td>
+<td>Fitness for use (Juran)</td>
+<td>Phone works all day</td>
+</tr>
+<tr>
+<td>Manufacturer's</td>
+<td>Conformance to requirements (Crosby)</td>
+<td>Battery is 5,000 mAh as specified</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>More or better features</td>
+<td>More camera lenses</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Good for the price</td>
+<td>A ₹15,000 phone that does enough</td>
+</tr>
+<tr>
+<td>Transcendent</td>
+<td>You know it when you see it</td>
+<td>A handmade watch</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Garvin's eight dimensions:</strong> performance, features, reliability, conformance, durability, serviceability, aesthetics, perceived quality.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>P</strong>lease <strong>F</strong>ind <strong>R</strong>aju's <strong>C</strong>ar <strong>D</strong>uring <strong>S</strong>aturday's <strong>A</strong>wful <strong>P</strong>arade" = Performance, Features, Reliability, Conformance, Durability, Serviceability, Aesthetics, Perceived quality.</p>
+</blockquote>
+<h3 id="unit-1-7">1.7 Internal customer</h3>
+<p><strong>What it is:</strong> the <strong>next person or department</strong> that uses your work. In a restaurant, the waiter is the chef's internal customer.</p>
+<p><strong>Why it matters:</strong> if each step gives the next one good work, the external customer gets good quality.</p>
+<h3 id="unit-1-8">1.8 Impact of global competition <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li>Customers compare with the world's best, so quality must rise.</li>
+<li>Prices are pushed down, so firms must cut waste.</li>
+<li>Products change faster, so design time must be short.</li>
+<li>Firms source and make in many countries, which adds risk such as shipping delays, currency changes and trade rules.</li>
+<li><strong>Example:</strong> Indian phone assembly grew as global brands wanted a second base besides China.</li>
+</ul>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Quality, TQM and lean</h2><div class="notes">
+<h3 id="unit-2-1">2.1 Cost of quality <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M150,52 L150,270 L578,270" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="304" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Quality level: low to high</text><text x="144" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Cost</text><polyline points="192.0,110.0 198.0,130.1 204.0,145.6 210.1,158.1 216.1,168.3 222.1,176.8 228.1,184.0 234.1,190.1 240.2,195.5 246.2,200.1 252.2,204.2 258.2,207.9 264.2,211.2 270.3,214.1 276.3,216.8 282.3,219.2 288.3,221.4 294.3,223.4 300.4,225.3 306.4,227.0 312.4,228.6 318.4,230.1 324.4,231.5 330.5,232.8 336.5,234.0 342.5,235.1 348.5,236.1 354.5,237.1 360.6,238.1 366.6,239.0 372.6,239.8 378.6,240.6 384.6,241.4 390.7,242.1 396.7,242.8 402.7,243.4 408.7,244.0 414.7,244.6 420.8,245.2 426.8,245.7 432.8,246.2 438.8,246.7 444.8,247.2 450.9,247.7 456.9,248.1 462.9,248.5 468.9,248.9 474.9,249.3 481.0,249.7 487.0,250.1 493.0,250.4 499.0,250.7 505.0,251.1 511.1,251.4 517.1,251.7 523.1,252.0 529.1,252.3 535.1,252.6 541.2,252.8 547.2,253.1 553.2,253.3" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="247" text-anchor="start" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Failure cost</text><polyline points="162.6,266.6 169.1,266.2 175.6,265.7 182.1,265.2 188.6,264.5 195.2,263.9 201.7,263.1 208.2,262.4 214.7,261.5 221.2,260.7 227.7,259.7 234.2,258.8 240.7,257.8 247.2,256.7 253.7,255.6 260.2,254.5 266.8,253.3 273.3,252.1 279.8,250.9 286.3,249.6 292.8,248.3 299.3,247.0 305.8,245.6 312.3,244.2 318.8,242.8 325.4,241.3 331.9,239.9 338.4,238.3 344.9,236.8 351.4,235.2 357.9,233.6 364.4,232.0 370.9,230.3 377.4,228.6 383.9,226.9 390.4,225.1 397.0,223.4 403.5,221.6 410.0,219.8 416.5,217.9 423.0,216.0 429.5,214.2 436.0,212.2 442.5,210.3 449.0,208.3 455.5,206.3 462.1,204.3 468.6,202.3 475.1,200.2 481.6,198.1 488.1,196.0 494.6,193.9 501.1,191.7 507.6,189.6 514.1,187.4 520.6,185.2 527.2,182.9 533.7,180.7 540.2,178.4 546.7,176.1 553.2,173.7" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="174" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Prevention +</text><text x="559" y="190" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">appraisal</text><polyline points="192.0,104.2 198.0,123.6 204.0,138.5 210.1,150.2 216.1,159.7 222.1,167.3 228.1,173.7 234.1,178.9 240.2,183.3 246.2,187.0 252.2,190.1 258.2,192.8 264.2,195.0 270.3,196.8 276.3,198.4 282.3,199.6 288.3,200.7 294.3,201.5 300.4,202.1 306.4,202.5 312.4,202.8 318.4,203.0 324.4,203.0 330.5,202.9 336.5,202.7 342.5,202.4 348.5,202.1 354.5,201.6 360.6,201.0 366.6,200.4 372.6,199.7 378.6,198.9 384.6,198.1 390.7,197.2 396.7,196.2 402.7,195.2 408.7,194.1 414.7,193.0 420.8,191.9 426.8,190.7 432.8,189.4 438.8,188.1 444.8,186.8 450.9,185.4 456.9,184.0 462.9,182.6 468.9,181.1 474.9,179.6 481.0,178.0 487.0,176.4 493.0,174.8 499.0,173.2 505.0,171.5 511.1,169.8 517.1,168.1 523.1,166.3 529.1,164.5 535.1,162.7 541.2,160.8 547.2,159.0 553.2,157.1" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="147" text-anchor="start" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Total cost</text><circle cx="322.2" cy="203.0" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="322" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Lowest total</text><polyline points="322.2,203.0 322.2,270.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/></svg><figcaption>More prevention cuts failure cost, so total cost first falls</figcaption></figure>
+
+<p><strong>What it is:</strong> money spent to <strong>get quality right</strong>, plus money <strong>lost when it goes wrong</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prevention</td>
+<td>Stop defects from happening</td>
+<td>Training, better design</td>
+</tr>
+<tr>
+<td>Appraisal</td>
+<td>Find defects</td>
+<td>Inspection, testing</td>
+</tr>
+<tr>
+<td>Internal failure</td>
+<td>Found before delivery</td>
+<td>Scrap, rework</td>
+</tr>
+<tr>
+<td>External failure</td>
+<td>Found by the customer</td>
+<td>Returns, warranty, lost name</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Link with improvement:</strong> spending a little more on prevention cuts failure cost by much more. Kaizen and Six Sigma both work this way.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>P</strong>retty <strong>A</strong>unties <strong>I</strong>gnore <strong>E</strong>xams" = Prevention, Appraisal, Internal failure, External failure.</p>
+</blockquote>
+<p><strong>Solved:</strong> prevention ₹2 lakh, appraisal ₹3 lakh, internal failure ₹6 lakh, external failure ₹9 lakh. Total = <strong>₹20 lakh</strong>, of which failure is 75%. The firm raises prevention to ₹4 lakh and failure falls to ₹7 lakh. New total = 4 + 3 + 7 = <strong>₹14 lakh</strong>, a saving of ₹6 lakh.</p>
+<h3 id="unit-2-2">2.2 Kaizen <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> Japanese for <em>change for the better</em>: <strong>small, continuous improvements by everyone</strong>.</p>
+<p><strong>Features:</strong> low cost, ideas from workers, daily habit, uses 5S and PDCA.</p>
+<p><strong>5S:</strong> Sort, Set in order, Shine, Standardise, Sustain.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Kaizen</th>
+<th>Innovation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size of change</td>
+<td>Small</td>
+<td>Big</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Everyone</td>
+<td>A few experts</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Moving tools closer</td>
+<td>Buying a robot line</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-3">2.3 Six Sigma <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a data-based method to cut variation and defects to <strong>3.4 per million opportunities</strong>. Motorola started it in 1986 and GE made it famous.</p>
+<p><strong>DMAIC:</strong> Define, Measure, Analyse, Improve, Control.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>D</strong>ad <strong>M</strong>akes <strong>A</strong>mazing <strong>I</strong>ndian <strong>C</strong>urry" = Define, Measure, Analyse, Improve, Control.</p>
+</blockquote>
+<p><strong>DPMO</strong> = defects ÷ (units × opportunities) × 10,00,000.</p>
+<p><strong>Solved:</strong> 1,000 forms, 4 boxes each to fill, 20 errors. DPMO = 20 ÷ 4,000 × 10,00,000 = <strong>5,000</strong>, which is about <strong>4 sigma</strong>.</p>
+<p><strong>Roles:</strong> champion, master black belt, black belt, green belt.</p>
+<h3 id="unit-2-4">2.4 Total Quality Management (TQM) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a way of running the firm where <strong>everyone</strong>, in every process, works to satisfy the customer.</p>
+<p><strong>Principles:</strong> customer focus, leadership commitment, employee involvement, process approach, continuous improvement, decisions based on facts, good supplier relations.</p>
+<p><strong>Steps to put it in place:</strong></p>
+<ol>
+<li>Top management commits and sets a quality policy.</li>
+<li>Learn what customers want.</li>
+<li>Train everyone and form teams or quality circles.</li>
+<li>Fix processes using data.</li>
+<li>Measure, reward and repeat.</li>
+</ol>
+<p><strong>Customer delight</strong> means giving <strong>more than expected</strong>: a hotel that remembers your birthday. Satisfaction only meets expectations.</p>
+<p><strong>Quality gurus:</strong> Deming (14 points, PDCA), Juran (planning, control, improvement), Crosby (zero defects), Ishikawa (fishbone diagram).</p>
+<h3 id="unit-2-5">2.5 Lean management <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> give the customer more value with <strong>less waste (muda)</strong>. It grew from the Toyota Production System.</p>
+<p><strong>Seven wastes:</strong> transport, inventory, motion, waiting, overproduction, over-processing, defects.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>T</strong>all <strong>I</strong>ndians <strong>M</strong>ake <strong>W</strong>onderful <strong>O</strong>melettes <strong>O</strong>ver <strong>D</strong>inner" = Transport, Inventory, Motion, Waiting, Overproduction, Over-processing, Defects.</p>
+</blockquote>
+<p><strong>Tools:</strong> just-in-time, kanban cards, 5S, value stream map, poka-yoke (mistake-proofing), jidoka (stop when wrong).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Lean</th>
+<th>Six Sigma</th>
+<th>TQM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target</td>
+<td>Waste</td>
+<td>Variation</td>
+<td>Overall quality culture</td>
+</tr>
+<tr>
+<td>Main tool</td>
+<td>Value stream map</td>
+<td>DMAIC, statistics</td>
+<td>Teams, PDCA</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>Speed</td>
+<td>Fewer defects</td>
+<td>Customer satisfaction</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-6">2.6 Technological change</h3>
+<p><strong>Examples:</strong> robots, computer-aided design (CAD), RFID tags, ERP, 3D printing, drones, AI for demand forecasts, sensors that warn before a machine fails.</p>
+<p><strong>Good:</strong> speed, accuracy, tracking. <strong>Bad:</strong> high cost, job changes, need for training, cyber risk.</p>
+<h3 id="unit-2-7">2.7 Ethics and environment</h3>
+<p><strong>Ethical issues:</strong> child labour, unsafe factories, late payment to small suppliers, false quality claims, bribery in purchasing.</p>
+<p><strong>Environmental issues:</strong> pollution, packaging waste, transport emissions, unsafe disposal.</p>
+<p><strong>Answers:</strong> supplier code of conduct and audits, ISO 14001, recyclable packing, electric delivery vehicles, reverse logistics, and the 3Rs: reduce, reuse, recycle.</p>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Operations processes</h2><div class="notes">
+<h3 id="unit-3-1">3.1 Types of production process <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Job</th>
+<th>Batch</th>
+<th>Assembly line</th>
+<th>Continuous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume</td>
+<td>One or few</td>
+<td>Medium</td>
+<td>High</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>Variety</td>
+<td>Very high</td>
+<td>High</td>
+<td>Low</td>
+<td>Almost none</td>
+</tr>
+<tr>
+<td>Machines</td>
+<td>General</td>
+<td>General</td>
+<td>Special</td>
+<td>Fully special</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>High</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Watching controls</td>
+</tr>
+<tr>
+<td>Cost per unit</td>
+<td>High</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Lowest</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Wedding dress</td>
+<td>Bakery</td>
+<td>Cars</td>
+<td>Oil refinery</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-2">3.2 Product-process matrix <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,20 L130,270 L690,270" fill="none" stroke="#44546a" stroke-width="2"/><path d="M145,30 L665,258" stroke="#f3c98b" stroke-width="34" stroke-linecap="round" opacity="0.45"/><rect x="142" y="26" width="124" height="48" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="204.0" y="45.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Job</text><text x="204.0" y="66.5" text-anchor="middle" font-size="11.5" fill="#333">wedding dress</text><rect x="276" y="86" width="124" height="48" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="338.0" y="105.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Batch</text><text x="338.0" y="126.5" text-anchor="middle" font-size="11.5" fill="#333">bakery</text><rect x="410" y="146" width="124" height="48" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="472.0" y="165.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Assembly line</text><text x="472.0" y="186.5" text-anchor="middle" font-size="11.5" fill="#333">cars</text><rect x="544" y="206" width="124" height="48" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="606.0" y="225.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Continuous</text><text x="606.0" y="246.5" text-anchor="middle" font-size="11.5" fill="#333">oil refinery</text><text x="410" y="290" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Volume: low to high</text><text x="64" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Variety:</text><text x="64" y="58" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">high at top</text><text x="64" y="262" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">low at bottom</text><text x="560" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Flexible but costly here</text><text x="250" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Machines idle here</text></svg><figcaption>The product-process matrix: match volume and variety along the diagonal</figcaption></figure>
+
+<p><strong>What it is:</strong> Hayes and Wheelwright's grid that matches <strong>volume</strong> with the <strong>right process</strong>. Good firms sit on the <strong>diagonal</strong>.</p>
+<ul>
+<li><strong>Above the diagonal</strong> (flexible process, high volume): cost is too high.</li>
+<li><strong>Below the diagonal</strong> (rigid process, low volume): machines sit idle.</li>
+</ul>
+<h3 id="unit-3-3">3.3 Layouts <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="180" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Process layout (by function)</text><text x="540" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Product layout (by sequence)</text><rect x="20" y="40" width="140" height="54" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="90.0" y="71.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Reception</text><rect x="190" y="40" width="140" height="54" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="260.0" y="71.9" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">X-ray</text><rect x="20" y="130" width="140" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="90.0" y="161.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Lab</text><rect x="190" y="130" width="140" height="54" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="260.0" y="161.9" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Doctor</text><line x1="90" y1="94" x2="90" y2="128" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><line x1="160" y1="157" x2="188" y2="157" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><line x1="260" y1="130" x2="260" y2="96" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><rect x="372" y="85" width="70" height="54" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="407.0" y="116.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Body</text><rect x="460" y="85" width="70" height="54" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="495.0" y="116.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14857a">Engine</text><line x1="442" y1="112" x2="458" y2="112" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><rect x="548" y="85" width="70" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="583.0" y="116.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Wheels</text><line x1="530" y1="112" x2="546" y2="112" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><rect x="636" y="85" width="70" height="54" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="671.0" y="116.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6c4ab6">Paint</text><line x1="618" y1="112" x2="634" y2="112" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><text x="180" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Each patient takes a different route</text><text x="540" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Every car takes the same route</text></svg><figcaption>Process layout and product layout</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Process layout</th>
+<th>Product layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arranged by</td>
+<td>Function</td>
+<td>Sequence of steps</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>Variety</td>
+<td>Volume</td>
+</tr>
+<tr>
+<td>Movement</td>
+<td>Long</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>If a machine fails</td>
+<td>Others go on</td>
+<td>The line stops</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Hospital</td>
+<td>Car assembly</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other layouts:</strong> <strong>fixed position</strong> (the product stays, workers move: ship, building); <strong>cellular</strong> (small groups of machines for a family of parts); <strong>hybrid</strong>.</p>
+<h3 id="unit-3-4">3.4 Theory of Constraints (TOC) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> Eliyahu Goldratt's idea, from the book <em>The Goal</em>: a system is only as fast as its <strong>slowest step (bottleneck)</strong>.</p>
+<p><strong>Example:</strong> cutting makes 50 an hour, stitching 30, packing 45. Output is <strong>30 an hour</strong>. Speeding up cutting only builds piles.</p>
+<p><strong>Five steps:</strong> identify the constraint → exploit it (never let it stand idle) → subordinate everything else to it → elevate it (add capacity) → repeat.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>I</strong> <strong>E</strong>at <strong>S</strong>amosas <strong>E</strong>very <strong>R</strong>ainy-day" = Identify, Exploit, Subordinate, Elevate, Repeat.</p>
+</blockquote>
+<p><strong>Measures:</strong> throughput up, inventory down, operating expense down.</p>
+<h3 id="unit-3-5">3.5 Drum-Buffer-Rope (DBR) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="40" y="60" width="170" height="70" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="125.0" y="90.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Cutting</text><text x="125.0" y="111.5" text-anchor="middle" font-size="11.5" fill="#333">50 an hour</text><rect x="275" y="60" width="170" height="70" rx="10" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/><text x="360.0" y="90.7" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">Stitching</text><text x="360.0" y="111.5" text-anchor="middle" font-size="11.5" fill="#333">30 an hour</text><line x1="210" y1="95" x2="273" y2="95" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="510" y="60" width="170" height="70" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="595.0" y="90.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Packing</text><text x="595.0" y="111.5" text-anchor="middle" font-size="11.5" fill="#333">45 an hour</text><line x1="445" y1="95" x2="508" y2="95" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="360" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">DRUM (bottleneck) sets the beat</text><text x="242" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">BUFFER</text><path d="M360,132 L360,166 L125,166 L125,134" fill="none" stroke="#6c4ab6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="242" y="184" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">ROPE: release cloth at 30 an hour</text><text x="595" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Output: 30 an hour</text></svg><figcaption>Drum-Buffer-Rope: the whole line runs at the speed of the bottleneck</figcaption></figure>
+
+<ul>
+<li><strong>Drum:</strong> the bottleneck. It sets the beat.</li>
+<li><strong>Buffer:</strong> a small stock before it, so it never runs out of work.</li>
+<li><strong>Rope:</strong> a signal that releases new material only at the drum's speed.</li>
+</ul>
+<p><strong>Picture it:</strong> children walking in line. The slowest child is the drum. A rope tied to the first child stops the group from spreading out.</p>
+<h3 id="unit-3-6">3.6 MTS, ATO, MTO and ETO <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="75" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Strategy</text><text x="200" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Design</text><text x="315" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Buy parts</text><text x="430" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Make parts</text><text x="545" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Assemble</text><text x="660" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Deliver</text><text x="75" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">Make to stock</text><rect x="146" y="40" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="200" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="261" y="40" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="315" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="376" y="40" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="430" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="491" y="40" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="545" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="606" y="40" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="660" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><text x="75" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">Assemble to order</text><rect x="146" y="86" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="200" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="261" y="86" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="315" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="376" y="86" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="430" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="491" y="86" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="545" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="606" y="86" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="660" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><text x="75" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">Make to order</text><rect x="146" y="132" width="109" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="200" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">before order</text><rect x="261" y="132" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="315" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="376" y="132" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="430" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="491" y="132" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="545" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="606" y="132" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="660" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><text x="75" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">Engineer to order</text><rect x="146" y="178" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="200" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="261" y="178" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="315" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="376" y="178" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="430" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="491" y="178" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="545" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text><rect x="606" y="178" width="109" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.6"/><text x="660" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">after order</text></svg><figcaption>What is done before the customer orders (blue) and after (orange)</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Customer waits</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make to stock (MTS)</td>
+<td>Made before the order</td>
+<td>No time</td>
+<td>Biscuits</td>
+</tr>
+<tr>
+<td>Assemble to order (ATO)</td>
+<td>Parts ready, assembled later</td>
+<td>Short</td>
+<td>Subway sandwich, custom laptop</td>
+</tr>
+<tr>
+<td>Make to order (MTO)</td>
+<td>Made after the order</td>
+<td>Longer</td>
+<td>Tailored suit</td>
+</tr>
+<tr>
+<td>Engineer to order (ETO)</td>
+<td>Designed and made after the order</td>
+<td>Longest</td>
+<td>Bridge, special machine</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decoupling point:</strong> where forecast work ends and customer orders take over. It moves earlier in the chain from MTS to ETO.</p>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Production planning and control</h2><div class="notes">
+<h3 id="unit-4-1">4.1 PPC: meaning and functions <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> deciding <strong>what, how much, when, where and how</strong> to make, and then checking that it happens.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Step</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning</td>
+<td>Planning</td>
+<td>What and how much</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Routing</td>
+<td>The path of work through machines</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Scheduling</td>
+<td>When each job starts and ends</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Loading</td>
+<td>Work given to each machine</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Dispatching</td>
+<td>Releasing the order to start</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Follow-up (expediting)</td>
+<td>Is it on time?</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Inspection</td>
+<td>Is it good?</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>P</strong>une's <strong>R</strong>ickshaws <strong>S</strong>till <strong>L</strong>ove <strong>D</strong>riving <strong>F</strong>ast <strong>I</strong>nside" = Planning, Routing, Scheduling, Loading, Dispatching, Follow-up, Inspection.</p>
+</blockquote>
+<h3 id="unit-4-2">4.2 PPC for different processes</h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Process</th>
+<th>Planning</th>
+<th>Scheduling and control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job</td>
+<td>After each order</td>
+<td>Job priority rules; track each job</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>Choose batch size</td>
+<td>Sequence the batches, cut set-up time</td>
+</tr>
+<tr>
+<td>Assembly line</td>
+<td>Balance the line</td>
+<td>Set takt time; watch the slowest station</td>
+</tr>
+<tr>
+<td>Continuous</td>
+<td>Long-run plan</td>
+<td>Control flow; plan shutdowns</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Priority rules:</strong> first come first served; shortest processing time (lowest average waiting); earliest due date (fewest late jobs).</p>
+<p><strong>Takt time</strong> = time available ÷ demand. 420 minutes ÷ 210 units = <strong>2 minutes a unit</strong>.</p>
+<h3 id="unit-4-3">4.3 Aggregate production planning <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,230 L578,230" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="264" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Month</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Units</text><rect x="150" y="154" width="60" height="76" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="180" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="180" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><rect x="250" y="154" width="60" height="76" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="280" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="280" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><rect x="350" y="98" width="60" height="132" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="380" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="380" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">700</text><rect x="450" y="136" width="60" height="94" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="480" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="480" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><polyline points="130.0,135.6 550.0,135.6" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linejoin="round"/><text x="556" y="130" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Level: 500</text></svg><figcaption>Demand (bars) against a level plan of 500 a month: build stock in months 1 and 2</figcaption></figure>
+
+<p><strong>What it is:</strong> a plan for total output, workers and stock for the next <strong>3 to 18 months</strong>, by product family and not by item.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td>Same output every month</td>
+<td>Stable jobs</td>
+<td>Stock cost</td>
+</tr>
+<tr>
+<td>Chase</td>
+<td>Output follows demand</td>
+<td>Low stock</td>
+<td>Hiring and firing cost</td>
+</tr>
+<tr>
+<td>Mixed</td>
+<td>A bit of both</td>
+<td>Often cheapest</td>
+<td>Harder to plan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> demand for 4 months is 400, 400, 700, 500 (total 2,000). Holding costs ₹10 a unit a month. Raising output costs ₹40 a unit, cutting it ₹30 a unit.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Month</th>
+<th>Demand</th>
+<th>Level output</th>
+<th>Closing stock</th>
+<th>Chase output</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>400</td>
+<td>500</td>
+<td>100</td>
+<td>400</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>400</td>
+<td>500</td>
+<td>200</td>
+<td>400</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>700</td>
+<td>500</td>
+<td>0</td>
+<td>700</td>
+<td>+300</td>
+</tr>
+<tr>
+<td>4</td>
+<td>500</td>
+<td>500</td>
+<td>0</td>
+<td>500</td>
+<td>−200</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Level cost</strong> = (100 + 200) × 10 = <strong>₹3,000</strong></li>
+<li><strong>Chase cost</strong> = 300 × 40 + 200 × 30 = <strong>₹18,000</strong></li>
+<li><strong>Choose level.</strong> (Output in month 1 is taken as the starting rate for both.)</li>
+</ul>
+<h3 id="unit-4-4">4.4 Managing demand and supply <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Change demand</th>
+<th>Change supply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off-season discounts</td>
+<td>Overtime or short time</td>
+</tr>
+<tr>
+<td>More advertising</td>
+<td>Hire or lay off</td>
+</tr>
+<tr>
+<td>Bookings and backorders</td>
+<td>Build up stock</td>
+</tr>
+<tr>
+<td>Products for the opposite season</td>
+<td>Part-time workers</td>
+</tr>
+<tr>
+<td>Higher prices at peak time</td>
+<td>Subcontracting</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> an AC maker also sells heaters, and gives off-season offers in December.</p>
+<h3 id="unit-4-5">4.5 Master Production Schedule (MPS) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="40.0" y="10" width="640" height="58" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="34.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Aggregate plan</text><text x="360.0" y="55.5" text-anchor="middle" font-size="11.5" fill="#333">3 to 18 months, by product family</text><line x1="360.0" y1="70" x2="360.0" y2="88" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="60.0" y="90" width="600" height="58" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="114.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Master production schedule (MPS)</text><text x="360.0" y="135.5" text-anchor="middle" font-size="11.5" fill="#333">exact products, week by week</text><line x1="360.0" y1="150" x2="360.0" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="80.0" y="170" width="560" height="58" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="194.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Material requirement planning (MRP)</text><text x="360.0" y="215.5" text-anchor="middle" font-size="11.5" fill="#333">parts: what, how many, when</text><line x1="360.0" y1="230" x2="360.0" y2="248" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="100.0" y="250" width="520" height="58" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="274.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Purchase and shop-floor orders</text><text x="360.0" y="295.5" text-anchor="middle" font-size="11.5" fill="#333">daily work</text></svg><figcaption>From the big plan to daily work</figcaption></figure>
+
+<p><strong>What it is:</strong> a week-by-week plan of <strong>exact finished products</strong> to make. It breaks up the aggregate plan and feeds MRP.</p>
+<p><strong>Example:</strong> aggregate plan: 1,000 cycles in June. MPS: week 1: 150 red and 100 blue; week 2: 250 kids' cycles, and so on.</p>
+<p><strong>Time fences:</strong> the near weeks are <strong>frozen</strong>, the middle ones can change a little, and the later ones are open.</p>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Inventory planning and EOQ</h2><div class="notes">
+<h3 id="unit-5-1">5.1 Material Requirement Planning (MRP) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a computer method that works out <strong>which parts, how many and when</strong>, starting from the MPS.</p>
+<p><strong>Three inputs:</strong> master production schedule, bill of materials (list of parts), and inventory records. <strong>Outputs:</strong> planned orders, changes, reports.</p>
+<p><strong>Net requirement = gross requirement − stock on hand − orders already coming.</strong></p>
+<p><strong>Solved:</strong> 100 cycles are due in week 6. Each needs 2 wheels. Stock is 40 wheels. Assembly takes 1 week, and wheels take 2 weeks to arrive.</p>
+<ol>
+<li>Gross need for wheels = 100 × 2 = 200</li>
+<li>Net need = 200 − 40 = <strong>160 wheels</strong></li>
+<li>Wheels must be ready by week 5, so order in <strong>week 3</strong></li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>MRP</th>
+<th>JIT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Push, by plan</td>
+<td>Pull, by demand</td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>Some</td>
+<td>Almost none</td>
+</tr>
+<tr>
+<td>Dependent on</td>
+<td>Accurate data</td>
+<td>Reliable suppliers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MRP II</strong> adds money, people and machines. It later grew into <strong>ERP</strong>.</p>
+<h3 id="unit-5-2">5.2 Distribution Resource Planning (DRP)</h3>
+<p><strong>What it is:</strong> MRP for <strong>warehouses</strong>: it works out when each depot needs stock and adds up the need back to the factory.</p>
+<p><strong>Example:</strong> Pune needs 200 units in week 4 and Nagpur 300. With one week in transit, the factory must send 500 in week 3.</p>
+<h3 id="unit-5-3">5.3 Inventory costs <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Cost</th>
+<th>Meaning</th>
+<th>As order size grows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordering (set-up)</td>
+<td>Paperwork, transport, checking</td>
+<td>Falls</td>
+</tr>
+<tr>
+<td>Carrying (holding)</td>
+<td>Rent, interest, damage, insurance</td>
+<td>Rises</td>
+</tr>
+<tr>
+<td>Shortage (stock-out)</td>
+<td>Lost sales, angry customers</td>
+<td>Falls</td>
+</tr>
+<tr>
+<td>Purchase</td>
+<td>Price paid</td>
+<td>Falls if there is a discount</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-4">5.4 Types of inventory <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>By stage:</strong> raw material, work in progress, finished goods, spare parts (MRO).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>By purpose</th>
+<th>Why kept</th>
+<th>Example</th>
+<th>What it means for control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seasonal (anticipation)</td>
+<td>For a coming peak</td>
+<td>Crackers before Diwali</td>
+<td>Plan early, clear after the season</td>
+</tr>
+<tr>
+<td>Decoupling</td>
+<td>So one machine's stop doesn't stop the next</td>
+<td>Parts between two stations</td>
+<td>Keep only near weak machines</td>
+</tr>
+<tr>
+<td>Cyclic</td>
+<td>Bought in lots</td>
+<td>Monthly rice bag</td>
+<td>Use EOQ</td>
+</tr>
+<tr>
+<td>Pipeline (transit)</td>
+<td>Goods on the way</td>
+<td>Goods on a ship</td>
+<td>Shorten lead time</td>
+</tr>
+<tr>
+<td>Safety (buffer)</td>
+<td>For surprises</td>
+<td>Extra milk</td>
+<td>Set by service level</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>S</strong>leepy <strong>D</strong>ogs <strong>C</strong>hase <strong>P</strong>ink <strong>S</strong>lippers" = Seasonal, Decoupling, Cyclic, Pipeline, Safety.</p>
+</blockquote>
+<h3 id="unit-5-5">5.5 Basic EOQ model <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,290 L578,290" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="324" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Order size (units)</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Yearly cost (₹)</text><polyline points="179.1,70.4 185.3,95.1 191.5,114.9 197.8,131.0 204.0,144.4 210.2,155.7 216.5,165.4 222.7,173.7 228.9,181.1 235.2,187.5 241.4,193.3 247.6,198.4 253.9,203.0 260.1,207.2 266.3,210.9 272.6,214.4 278.8,217.6 285.0,220.5 291.3,223.2 297.5,225.7 303.7,228.0 310.0,230.1 316.2,232.1 322.4,234.0 328.7,235.7 334.9,237.4 341.1,239.0 347.4,240.4 353.6,241.8 359.8,243.1 366.1,244.3 372.3,245.5 378.5,246.6 384.8,247.7 391.0,248.7 397.2,249.7 403.5,250.6 409.7,251.5 415.9,252.3 422.2,253.1 428.4,253.9 434.6,254.6 440.9,255.3 447.1,256.0 453.3,256.7 459.6,257.3 465.8,257.9 472.0,258.5 478.3,259.1 484.5,259.6 490.7,260.1 497.0,260.6 503.2,261.1 509.4,261.6 515.7,262.1 521.9,262.5 528.1,262.9 534.4,263.3 540.6,263.7 546.8,264.1 553.1,264.5" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="269" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Ordering cost</text><polyline points="130.0,290.0 137.1,288.2 144.1,286.3 151.2,284.5 158.2,282.6 165.3,280.8 172.3,278.9 179.4,277.1 186.4,275.3 193.5,273.4 200.5,271.6 207.6,269.7 214.6,267.9 221.7,266.0 228.7,264.2 235.8,262.4 242.8,260.5 249.9,258.7 256.9,256.8 264.0,255.0 271.0,253.1 278.1,251.3 285.1,249.5 292.2,247.6 299.2,245.8 306.3,243.9 313.3,242.1 320.4,240.2 327.4,238.4 334.5,236.6 341.5,234.7 348.6,232.9 355.6,231.0 362.7,229.2 369.7,227.3 376.8,225.5 383.8,223.7 390.9,221.8 397.9,220.0 405.0,218.1 412.1,216.3 419.1,214.4 426.2,212.6 433.2,210.8 440.3,208.9 447.3,207.1 454.4,205.2 461.4,203.4 468.5,201.5 475.5,199.7 482.6,197.9 489.6,196.0 496.7,194.2 503.7,192.3 510.8,190.5 517.8,188.6 524.9,186.8 531.9,185.0 539.0,183.1 546.0,181.3 553.1,179.4" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="183" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Holding cost</text><polyline points="186.9,85.6 193.0,102.4 199.1,115.9 205.2,127.0 211.3,136.1 217.4,143.8 223.5,150.3 229.6,155.7 235.7,160.4 241.8,164.4 247.9,167.8 254.0,170.7 260.1,173.1 266.2,175.3 272.3,177.1 278.4,178.6 284.5,179.9 290.6,180.9 296.7,181.8 302.8,182.5 308.9,183.0 315.0,183.4 321.1,183.7 327.2,183.8 333.3,183.8 339.5,183.8 345.6,183.7 351.7,183.4 357.8,183.1 363.9,182.8 370.0,182.4 376.1,181.9 382.2,181.3 388.3,180.8 394.4,180.1 400.5,179.5 406.6,178.7 412.7,178.0 418.8,177.2 424.9,176.4 431.0,175.5 437.1,174.6 443.2,173.7 449.3,172.8 455.4,171.8 461.5,170.8 467.6,169.8 473.7,168.8 479.8,167.8 485.9,166.7 492.0,165.6 498.1,164.5 504.2,163.4 510.4,162.3 516.5,161.1 522.6,159.9 528.7,158.8 534.8,157.6 540.9,156.4 547.0,155.2 553.1,153.9" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Total cost</text><polyline points="333.1,183.8 333.1,290.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="333" y="306" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">EOQ 600</text><polyline points="333.1,183.8 130.0,183.8" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="124" y="188" text-anchor="end" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2,400</text><circle cx="333.1" cy="183.8" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><circle cx="333.1" cy="236.9" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="343" y="283" text-anchor="start" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Equal: 1,200 each</text></svg><figcaption>The EOQ curve: total cost is lowest where ordering cost equals holding cost</figcaption></figure>
+
+<p><strong>What it is:</strong> the order size where <strong>ordering cost + holding cost is lowest</strong>.</p>
+<p><strong>Formula:</strong> EOQ = √(2DS ÷ H), where D = yearly demand, S = cost per order, H = holding cost per unit per year.</p>
+<p><strong>Assumptions:</strong> demand is known and steady, lead time is fixed, the whole order arrives at once, no shortage, no discount.</p>
+<p><strong>Solved:</strong> D = 3,600 units, S = ₹200, H = ₹4.</p>
+<ol>
+<li><strong>EOQ</strong> = √(2 × 3,600 × 200 ÷ 4) = √3,60,000 = <strong>600 units</strong></li>
+<li>Orders a year = 3,600 ÷ 600 = <strong>6</strong>, one every 2 months</li>
+<li>Ordering cost = 6 × 200 = ₹1,200</li>
+<li>Holding cost = 600 ÷ 2 × 4 = ₹1,200</li>
+<li><strong>Total = ₹2,400</strong></li>
+</ol>
+<p><strong>Check:</strong> at EOQ the two costs are equal ✔</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Order size</th>
+<th>Ordering cost</th>
+<th>Holding cost</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300</td>
+<td>2,400</td>
+<td>600</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td><strong>600</strong></td>
+<td><strong>1,200</strong></td>
+<td><strong>1,200</strong></td>
+<td><strong>2,400</strong></td>
+</tr>
+<tr>
+<td>900</td>
+<td>800</td>
+<td>1,800</td>
+<td>2,600</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-6">5.6 EOQ with quantity discount <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Rule:</strong> compare the <strong>total cost including the purchase price</strong> at the EOQ and at each discount quantity. Choose the lowest.</p>
+<p><strong>Solved:</strong> same data, price ₹20, holding cost 20% of price. The supplier offers <strong>5% off for 1,200 or more</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Order 600 at ₹20</th>
+<th>Order 1,200 at ₹19</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purchase</td>
+<td>72,000</td>
+<td>68,400</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>6 × 200 = 1,200</td>
+<td>3 × 200 = 600</td>
+</tr>
+<tr>
+<td>Holding</td>
+<td>300 × 4 = 1,200</td>
+<td>600 × 3.80 = 2,280</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>74,400</strong></td>
+<td><strong>71,280</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Take the discount:</strong> it saves <strong>₹3,120</strong> a year. Mention also the extra space and risk of old stock.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>Inventory control</h2><div class="notes">
+<h3 id="unit-6-1">6.1 ABC analysis <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,270 L578,270" fill="none" stroke="#44546a" stroke-width="2"/><polygon points="423.5,270.0 423.5,81.4 570.0,81.4 570.0,270.0" fill="#e0f4e8"/><polygon points="276.5,270.0 276.5,81.4 423.5,81.4 423.5,270.0" fill="#fdeed3"/><polygon points="130.0,270.0 130.0,81.4 276.5,81.4 276.5,270.0" fill="#fdeceb"/><text x="570" y="304" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Items: P, Q, R, S, T, U</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Share of value (%)</text><text x="203" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">A</text><text x="350" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B</text><text x="497" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">C</text><polyline points="130.0,270.0 203.5,189.9 276.5,136.5 350.0,118.7 423.5,104.5 496.5,97.4 570.0,92.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><circle cx="203.5" cy="189.9" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="199" y="180" text-anchor="end" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">45%</text><circle cx="276.5" cy="136.5" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="273" y="127" text-anchor="end" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">75%</text><circle cx="350.0" cy="118.7" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="346" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">85%</text><circle cx="423.5" cy="104.5" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="419" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">93%</text><circle cx="496.5" cy="97.4" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="493" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">97%</text><circle cx="570.0" cy="92.0" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="566" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">100%</text></svg><figcaption>ABC analysis of the solved example: P and Q make 75% of the value</figcaption></figure>
+
+<p><strong>What it is:</strong> sort items by <strong>yearly value</strong> (units × price). It follows Pareto's 80/20 rule.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Class</th>
+<th>Items</th>
+<th>Value</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>About 10–20%</td>
+<td>About 70–80%</td>
+<td>Tight, frequent checks, top managers</td>
+</tr>
+<tr>
+<td>B</td>
+<td>About 30%</td>
+<td>About 15–20%</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>C</td>
+<td>About 50–60%</td>
+<td>About 5–10%</td>
+<td>Simple, bulk buying</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Item</th>
+<th>Units</th>
+<th>Price</th>
+<th>Value</th>
+<th>Share</th>
+<th>Running share</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>100</td>
+<td>450</td>
+<td>45,000</td>
+<td>45%</td>
+<td>45%</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>50</td>
+<td>600</td>
+<td>30,000</td>
+<td>30%</td>
+<td>75%</td>
+<td>A</td>
+</tr>
+<tr>
+<td>R</td>
+<td>200</td>
+<td>50</td>
+<td>10,000</td>
+<td>10%</td>
+<td>85%</td>
+<td>B</td>
+</tr>
+<tr>
+<td>S</td>
+<td>400</td>
+<td>20</td>
+<td>8,000</td>
+<td>8%</td>
+<td>93%</td>
+<td>B</td>
+</tr>
+<tr>
+<td>T</td>
+<td>500</td>
+<td>8</td>
+<td>4,000</td>
+<td>4%</td>
+<td>97%</td>
+<td>C</td>
+</tr>
+<tr>
+<td>U</td>
+<td>1,000</td>
+<td>3</td>
+<td>3,000</td>
+<td>3%</td>
+<td>100%</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p>P and Q are only 7% of the units (150 of 2,250) but <strong>75% of the money</strong>.</p>
+<h3 id="unit-6-2">6.2 VED, HML and FSN <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Based on</th>
+<th>Classes</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABC</td>
+<td>Yearly value</td>
+<td>A, B, C</td>
+<td>Any store</td>
+</tr>
+<tr>
+<td>VED</td>
+<td>How critical</td>
+<td>Vital, Essential, Desirable</td>
+<td>Hospitals, spare parts</td>
+</tr>
+<tr>
+<td>HML</td>
+<td>Price per unit</td>
+<td>High, Medium, Low</td>
+<td>Purchase approval, safe storage</td>
+</tr>
+<tr>
+<td>FSN</td>
+<td>Movement</td>
+<td>Fast, Slow, Non-moving</td>
+<td>Finding dead stock</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example (VED):</strong> in a hospital, oxygen is <strong>vital</strong>, common antibiotics <strong>essential</strong>, vitamin syrup <strong>desirable</strong>.</p>
+<p><strong>Use together:</strong> a cheap but vital item (C in ABC, V in VED) still needs safety stock.</p>
+<h3 id="unit-6-3">6.3 Fixed order quantity model and re-order point <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M110,52 L110,270 L618,270" fill="none" stroke="#44546a" stroke-width="2"/><text x="610" y="304" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Days</text><text x="104" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Stock (units)</text><polyline points="110.0,108.7 310.0,262.3 310.0,108.7 510.0,262.3 510.0,108.7 603.3,180.4" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><polyline points="110.0,241.8 610.0,241.8" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="612" y="238" text-anchor="start" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Re-order 110</text><polyline points="110.0,262.3 610.0,262.3" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="612" y="264" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Safety 30</text><circle cx="283.3" cy="241.8" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><polyline points="283.3,241.8 283.3,270.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="297" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Lead time 8 days</text><text x="316" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Order of 600 arrives</text></svg><figcaption>Fixed order quantity: order 600 each time stock falls to 110</figcaption></figure>
+
+<p><strong>What it is (Q system):</strong> order the <strong>same quantity</strong> each time stock falls to the <strong>re-order point</strong>. The time between orders changes.</p>
+<p><strong>Formula:</strong> ROP = daily demand × lead time + safety stock.</p>
+<p><strong>Solved:</strong> 10 units a day, lead time 8 days, safety stock 30. <strong>ROP = 80 + 30 = 110 units.</strong> Order 600 whenever stock reaches 110.</p>
+<p><strong>Safety stock</strong> = Z × SD of daily demand × √lead time. For 95% service (Z = 1.65), SD 4, lead time 9 days: 1.65 × 4 × 3 = 19.8, about <strong>20 units</strong>.</p>
+<h3 id="unit-6-4">6.4 Periodic review model <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is (P system):</strong> check stock at <strong>fixed times</strong>, and order enough to reach a target level. The quantity changes.</p>
+<p><strong>Formula:</strong> Order = daily demand × (review period + lead time) + safety stock − stock on hand.</p>
+<p><strong>Solved:</strong> 10 a day, review every 30 days, lead time 8 days, safety stock 50, stock on hand 120. Order = 10 × 38 + 50 − 120 = <strong>310 units</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Fixed quantity (Q)</th>
+<th>Fixed period (P)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantity</td>
+<td>Same</td>
+<td>Changes</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Changes</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Checking</td>
+<td>All the time</td>
+<td>At set dates</td>
+</tr>
+<tr>
+<td>Safety stock</td>
+<td>Less</td>
+<td>More</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>A items</td>
+<td>C items, many from one supplier</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two-bin system:</strong> a simple Q system: when the first bin is empty, order and use the second.</p>
+<h3 id="unit-6-5">6.5 Measuring inventory</h3>
+<ul>
+<li><strong>Inventory turnover</strong> = cost of goods sold ÷ average inventory. ₹60 lakh ÷ ₹10 lakh = <strong>6 times</strong></li>
+<li><strong>Days of stock</strong> = 365 ÷ 6 = <strong>61 days</strong></li>
+<li>Higher turnover usually means less money stuck, but too high can cause stock-outs.</li>
+</ul>
+</div></section><section id="unit-7"><h2 class="uh"><span>Unit 7</span>Supply chain management</h2><div class="notes">
+<h3 id="unit-7-1">7.1 The general supply chain model <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="8" y="60" width="118" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="67.0" y="85.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Supplier</text><text x="67.0" y="104.2" text-anchor="middle" font-size="11.5" fill="#333">cotton</text><rect x="151" y="60" width="118" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="210.0" y="85.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14857a">Manufacturer</text><text x="210.0" y="104.2" text-anchor="middle" font-size="11.5" fill="#333">shirts</text><rect x="294" y="60" width="118" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="353.0" y="85.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Distributor</text><text x="353.0" y="104.2" text-anchor="middle" font-size="11.5" fill="#333">warehouse</text><rect x="437" y="60" width="118" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="496.0" y="85.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6c4ab6">Retailer</text><text x="496.0" y="104.2" text-anchor="middle" font-size="11.5" fill="#333">shop</text><rect x="580" y="60" width="118" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="639.0" y="85.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57">Customer</text><text x="639.0" y="104.2" text-anchor="middle" font-size="11.5" fill="#333">you</text><line x1="126" y1="90" x2="149" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="269" y1="90" x2="292" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="412" y1="90" x2="435" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="555" y1="90" x2="578" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="60" y1="36" x2="660" y2="36" stroke="#2f6db5" stroke-width="2" marker-end="url(#ah)"/><text x="360" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Goods move forward</text><line x1="660" y1="146" x2="60" y2="146" stroke="#2e8b57" stroke-width="2" marker-end="url(#ah)"/><text x="360" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Money moves back; information moves both ways; returns move back</text></svg><figcaption>The general supply chain and its flows</figcaption></figure>
+
+<p><strong>Members:</strong> supplier → manufacturer → distributor → retailer → customer.</p>
+<p><strong>Flows:</strong> goods move forward, money moves back, and information moves both ways.</p>
+<p><strong>SCOR model:</strong> plan, source, make, deliver, return (newer versions add <em>enable</em> and other changes).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Push</th>
+<th>Pull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts with</td>
+<td>Forecast</td>
+<td>Customer order</td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Soap</td>
+<td>Custom-made laptop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-2">7.2 Key issues in SCM <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M20,52 L20,150 L174,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="166" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time</text><text x="14" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="93" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Shop sales</text><polyline points="20.0,105.0 34.6,102.3 49.2,106.4 63.8,101.0 78.4,108.6 93.0,100.5 107.6,107.7 122.2,103.2 136.8,109.0 151.4,102.8 166.0,105.0" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linejoin="round"/><path d="M198,52 L198,150 L352,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="344" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time</text><text x="192" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="271" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Retailer orders</text><polyline points="198.0,105.0 212.6,98.5 227.2,108.2 241.8,95.3 256.4,113.6 271.0,94.2 285.6,111.5 300.2,100.7 314.8,114.7 329.4,99.6 344.0,105.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><path d="M376,52 L376,150 L530,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="522" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time</text><text x="370" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="449" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Distributor orders</text><polyline points="376.0,105.0 390.6,92.0 405.2,111.5 419.8,85.6 434.4,122.3 449.0,83.4 463.6,118.0 478.2,96.4 492.8,124.4 507.4,94.2 522.0,105.0" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/><path d="M554,52 L554,150 L708,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="700" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time</text><text x="548" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="627" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Factory orders</text><polyline points="554.0,105.0 568.6,83.4 583.2,115.8 597.8,72.6 612.4,133.8 627.0,69.0 641.6,126.6 656.2,90.6 670.8,137.4 685.4,87.0 700.0,105.0" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/></svg><figcaption>The bullwhip effect: swings grow as orders move up the chain</figcaption></figure>
+
+<ul>
+<li>Network design: how many warehouses, and where?</li>
+<li>Stock: how much, and at which point?</li>
+<li>Sourcing: one supplier or many, near or far?</li>
+<li>Transport: fast or cheap?</li>
+<li>Information sharing and technology</li>
+<li>Risk: strikes, floods, wars, a single supplier</li>
+<li>Sustainability and returns</li>
+</ul>
+<p><strong>Bullwhip effect:</strong> a small rise in shop sales grows into huge orders at the factory, as each level adds its own extra. <strong>Cure:</strong> share real sales data, order in smaller lots, keep prices steady, shorten lead time.</p>
+<h3 id="unit-7-3">7.3 Collaboration and enterprise extension <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Collaboration:</strong> partners plan together. <strong>CPFR</strong> = collaborative planning, forecasting and replenishment. <strong>VMI</strong> = the vendor manages the retailer's stock.</p>
+<p><strong>Example:</strong> Walmart and P&amp;G shared sales data so P&amp;G could refill stock by itself.</p>
+<p><strong>Enterprise extension (extended enterprise):</strong> treat suppliers and dealers as <strong>part of your own firm</strong>, with linked systems. Maruti Suzuki works closely with suppliers located near its plants.</p>
+<p><strong>Needs:</strong> trust, shared goals, linked IT, fair sharing of gains.</p>
+<h3 id="unit-7-4">7.4 Responsiveness <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> how quickly the chain reacts to changes in demand.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Efficient chain</th>
+<th>Responsive chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aim</td>
+<td>Lowest cost</td>
+<td>Speed</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>Steady products (salt)</td>
+<td>Uncertain products (fashion)</td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>Low</td>
+<td>Some buffer</td>
+</tr>
+<tr>
+<td>Supplier chosen by</td>
+<td>Cost</td>
+<td>Speed and flexibility</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Tata Salt</td>
+<td>Zara</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ways to be responsive:</strong> postponement (finish late), spare capacity, near suppliers, real-time data.</p>
+<h3 id="unit-7-5">7.5 Cash-to-cash conversion <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60" y="40" width="343" height="34" rx="6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.8"/><text x="231" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Stock held: 40 days</text><rect x="403" y="40" width="257" height="34" rx="6" fill="#fdeed3" stroke="#d9822b" stroke-width="1.8"/><text x="531" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#9a5a12" paint-order="stroke" stroke="#fff" stroke-width="3">Customer pays: 30 days</text><rect x="60" y="90" width="386" height="34" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.8"/><text x="253" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Supplier&#x27;s credit: 45 days</text><rect x="446" y="90" width="214" height="34" rx="6" fill="#fdeceb" stroke="#c0392b" stroke-width="1.8"/><text x="553" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Your cash is stuck: 25 days</text></svg><figcaption>Cash-to-cash cycle = 40 + 30 − 45 = 25 days</figcaption></figure>
+
+<p><strong>What it is:</strong> days between <strong>paying suppliers</strong> and <strong>getting money from customers</strong>.</p>
+<p><strong>Formula:</strong> inventory days + receivable days − payable days.</p>
+<p><strong>Solved:</strong> 40 + 30 − 45 = <strong>25 days</strong>. Shorter is better. It can even be <strong>negative</strong>: a company that sells fast and pays suppliers later uses their money to run.</p>
+<p><strong>To cut it:</strong> hold less stock, collect faster, agree longer credit fairly.</p>
+</div></section><section id="unit-8"><h2 class="uh"><span>Unit 8</span>Project management basics</h2><div class="notes">
+<h3 id="unit-8-1">8.1 Project and project management <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Project:</strong> a <strong>temporary</strong> effort to create a <strong>unique</strong> result, with a start, an end and a budget.</p>
+<p><strong>Project management:</strong> using knowledge, skills and tools to meet the project's goals within scope, time and cost.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Project</th>
+<th>Routine operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td>Temporary</td>
+<td>Goes on</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Unique</td>
+<td>Repeated</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>Formed for the job</td>
+<td>Permanent</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Building a metro line</td>
+<td>Running the metro</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters:</strong> scope, time, cost, quality, resources, risk.</p>
+<h3 id="unit-8-2">8.2 Systems view of a project</h3>
+<p><strong>What it is:</strong> see the project as a <strong>system</strong> with inputs, process, outputs and feedback, sitting inside a bigger system (the company and society). A change in one part affects the others.</p>
+<p><strong>Example:</strong> a new hospital wing needs money and doctors (inputs), building work (process), beds (output), and rules from the city (environment).</p>
+<h3 id="unit-8-3">8.3 Types of projects <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>By output:</strong> construction (bridge), manufacturing (new car), IT (app), research (vaccine), event (wedding, IPL), social (vaccination drive).</p>
+<p><strong>Other classes:</strong> by size (small, major, mega), by ownership (public, private, public-private), by speed (normal, crash), by location (national, international).</p>
+<h3 id="unit-8-4">8.4 Project life cycle <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M110,52 L110,230 L618,230" fill="none" stroke="#44546a" stroke-width="2"/><polygon points="510.0,230.0 510.0,66.2 610.0,66.2 610.0,230.0" fill="#ece4fb"/><polygon points="310.0,230.0 310.0,66.2 510.0,66.2 510.0,230.0" fill="#fdeed3"/><polygon points="190.0,230.0 190.0,66.2 310.0,66.2 310.0,230.0" fill="#e0f4e8"/><polygon points="110.0,230.0 110.0,66.2 190.0,66.2 190.0,230.0" fill="#e8f0fb"/><text x="610" y="264" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time</text><text x="104" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Effort</text><text x="150" y="247" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Initiate</text><text x="250" y="247" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Plan</text><text x="410" y="247" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Execute</text><text x="560" y="247" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Close</text><polyline points="110.0,230.0 118.3,229.8 126.7,229.2 135.0,228.0 143.3,226.3 151.7,224.0 160.0,221.2 168.3,217.7 176.7,213.8 185.0,209.3 193.3,204.4 201.7,199.0 210.0,193.2 218.3,187.1 226.7,180.7 235.0,174.1 243.3,167.4 251.7,160.6 260.0,153.8 268.3,147.0 276.7,140.3 285.0,133.8 293.3,127.5 301.7,121.5 310.0,115.8 318.3,110.5 326.7,105.6 335.0,101.2 343.3,97.3 351.7,93.9 360.0,91.0 368.3,88.6 376.7,86.8 385.0,85.6 393.3,84.9 401.7,84.7 410.0,85.1 418.3,86.0 426.7,87.3 435.0,89.1 443.3,91.4 451.7,94.0 460.0,97.0 468.3,100.4 476.7,104.0 485.0,107.9 493.3,112.0 501.7,116.3 510.0,120.8 518.3,125.4 526.7,130.0 535.0,134.7 543.3,139.4 551.7,144.1 560.0,148.8 568.3,153.4 576.7,158.0 585.0,162.4 593.3,166.8 601.7,171.0 610.0,175.0" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/></svg><figcaption>Project life cycle: effort is highest during execution</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Work</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Initiation (concept)</td>
+<td>Idea, feasibility, charter</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>2. Planning</td>
+<td>WBS, schedule, budget, risks</td>
+<td>Rising</td>
+</tr>
+<tr>
+<td>3. Execution</td>
+<td>Do the work; monitor and control</td>
+<td>Highest</td>
+</tr>
+<tr>
+<td>4. Closure</td>
+<td>Handover, payment, lessons</td>
+<td>Falling</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Characteristics:</strong> effort is highest in execution; uncertainty is highest at the start; the cost of a change rises with time.</p>
+<p><strong>Use:</strong> checkpoints between phases let managers stop a bad project early.</p>
+<h3 id="unit-8-5">8.5 Risk, environment and complexity <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Sources of risk:</strong> technical, market, financial, people, legal, environmental (weather), supplier.</p>
+<p><strong>Handling risk:</strong> avoid, reduce, transfer (insurance), accept.</p>
+<p><strong>Project environment:</strong> internal (culture, skills, structure) and external (government, economy, technology, community).</p>
+<p><strong>Complexity</strong> comes from size, number of links, new technology, many stakeholders and unclear goals.</p>
+<h3 id="unit-8-6">8.6 PDCA cycle <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="100%" style="max-width:460px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M307.7,59.7 A145.0,107.0 0 0 1 352.4,92.7" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M352.4,207.3 A145.0,107.0 0 0 1 307.7,240.3" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M152.3,240.3 A145.0,107.0 0 0 1 107.6,207.3" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M107.6,92.7 A145.0,107.0 0 0 1 152.3,59.7" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.0" y="12.0" width="150" height="62" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="230.0" y="39.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Plan</text><text x="230.0" y="58.6" text-anchor="middle" font-size="10.5" fill="#333">find the problem</text><rect x="300.0" y="119.0" width="150" height="62" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="375.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Do</text><text x="375.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">try it small</text><rect x="155.00000000000003" y="226.0" width="150" height="62" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="230.00000000000003" y="253.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Check</text><text x="230.00000000000003" y="272.6" text-anchor="middle" font-size="10.5" fill="#333">compare results</text><rect x="10.0" y="119.00000000000003" width="150" height="62" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="85.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Act</text><text x="85.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">make it standard</text><circle cx="230.0" cy="150.0" r="64" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2.5"/><text x="230.0" y="155.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Improve</text></svg><figcaption>The PDCA cycle</figcaption></figure>
+
+<p><strong>What it is:</strong> Deming's loop for continuous improvement.</p>
+<ul>
+<li><strong>Plan:</strong> find the problem and plan the change</li>
+<li><strong>Do:</strong> try it on a small scale</li>
+<li><strong>Check:</strong> compare the result with the target</li>
+<li><strong>Act:</strong> make it standard, or try again</li>
+</ul>
+<p><strong>Example:</strong> site work is always late on Mondays. Plan: order material on Friday. Do: try for 3 weeks. Check: delay falls from 3 hours to 30 minutes. Act: make it the rule on all sites.</p>
+<h3 id="unit-8-7">8.7 Success, failure and trade-offs <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M360,40 L540,200 L180,200 Z" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2.4"/><text x="360" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Scope: how much work</text><text x="180" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time: how fast</text><text x="540" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Cost: how much money</text><text x="360" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Quality</text><text x="360" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">suffers if you squeeze all three</text></svg><figcaption>The triple constraint</figcaption></figure>
+
+<p><strong>Success criteria:</strong> on time, within budget, right scope and quality, customer satisfied, team and business benefit.</p>
+<p><strong>Causes of failure:</strong> unclear goals, weak support from the top, poor planning, scope creep (extra work slowly added), poor communication, ignored risks.</p>
+<p><strong>Trade-offs (triple constraint):</strong> scope, time and cost pull on each other. Finish faster → cost rises or scope falls. <strong>Example:</strong> for a wedding on a fixed date, time is fixed, so you trade cost against scope.</p>
+</div></section><section id="unit-9"><h2 class="uh"><span>Unit 9</span>Planning the project</h2><div class="notes">
+<h3 id="unit-9-1">9.1 Work Breakdown Structure (WBS) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="260" y="10" width="200" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="39.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">College fest</text><line x1="360" y1="60" x2="120" y2="92" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="94" width="200" height="46" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="120.0" y="121.9" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Finance</text><line x1="120" y1="140" x2="67" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="170" width="94" height="42" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="67.0" y="195.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14857a">Budget</text><line x1="120" y1="140" x2="173" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="126" y="170" width="94" height="42" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="173.0" y="195.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14857a">Sponsors</text><line x1="360" y1="60" x2="360" y2="92" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="260" y="94" width="200" height="46" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="121.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Events</text><line x1="360" y1="140" x2="307" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="260" y="170" width="94" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="307.0" y="195.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Dance</text><line x1="360" y1="140" x2="413" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="366" y="170" width="94" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="413.0" y="195.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Quiz</text><line x1="360" y1="60" x2="600" y2="92" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="94" width="200" height="46" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="600.0" y="121.9" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Venue</text><line x1="600" y1="140" x2="547" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="170" width="94" height="42" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="547.0" y="195.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6c4ab6">Stage</text><line x1="600" y1="140" x2="653" y2="168" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="606" y="170" width="94" height="42" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="653.0" y="195.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6c4ab6">Food stalls</text></svg><figcaption>A work breakdown structure: the lowest boxes are work packages</figcaption></figure>
+
+<p><strong>What it is:</strong> breaking the project into <strong>smaller and smaller deliverables</strong> until each one can be planned, costed and given to someone. The smallest box is a <strong>work package</strong>.</p>
+<p><strong>Rules:</strong> the 100% rule (the parts add up to the whole), no overlap, about 8 to 80 hours for each work package.</p>
+<p><strong>Uses:</strong> base for cost, schedule, responsibility and control.</p>
+<h3 id="unit-9-2">9.2 Responsibility matrix (RACI) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a table of tasks against people. <strong>R</strong> = does it, <strong>A</strong> = answers for it (only one), <strong>C</strong> = is consulted, <strong>I</strong> = is informed.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Task (college fest)</th>
+<th>Head</th>
+<th>Finance</th>
+<th>Marketing</th>
+<th>Volunteers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budget</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Sponsors</td>
+<td>A</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Stage set-up</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-9-3">9.3 Goals, objectives and views of a project <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Goal</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature</td>
+<td>Broad</td>
+<td>Specific</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Run a great fest</td>
+<td>2,000 visitors by 15 February within ₹5 lakh</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Developing goals:</strong> ask stakeholders → write them → make them <strong>SMART</strong> (specific, measurable, achievable, relevant, time-bound) → rank → get approval.</p>
+<p><strong>Multiple views:</strong> the <strong>client</strong> looks at benefit, the <strong>manager</strong> at time and cost, the <strong>team</strong> at tasks, <strong>finance</strong> at cash flow, and the <strong>public</strong> at impact. Settle differences early.</p>
+<h3 id="unit-9-4">9.4 Project charter <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a short document that <strong>officially starts</strong> the project and gives the manager authority.</p>
+<p><strong>Contents:</strong> title and purpose, objectives, scope (in and out), milestones, budget, manager and authority, stakeholders, main risks, sponsor's signature.</p>
+<h3 id="unit-9-5">9.5 Project management methodologies <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+<th>Suits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waterfall</td>
+<td>One phase after another</td>
+<td>Construction, fixed needs</td>
+</tr>
+<tr>
+<td>Agile (Scrum)</td>
+<td>Short cycles called sprints, with feedback</td>
+<td>Software, changing needs</td>
+</tr>
+<tr>
+<td>Critical path (CPM)</td>
+<td>Focus on the longest path</td>
+<td>Many linked tasks</td>
+</tr>
+<tr>
+<td>PRINCE2</td>
+<td>Stages, roles and a business case</td>
+<td>Government, large firms</td>
+</tr>
+<tr>
+<td>Lean and Six Sigma</td>
+<td>Cut waste and defects</td>
+<td>Process improvement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-9-6">9.6 Knowledge areas and processes <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Ten knowledge areas</strong> (PMI's PMBOK Guide, 6th edition): integration, scope, schedule, cost, quality, resource, communications, risk, procurement, stakeholder.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>I</strong> <strong>S</strong>aw <strong>S</strong>ix <strong>C</strong>ute <strong>Q</strong>uails <strong>R</strong>unning <strong>C</strong>arelessly <strong>R</strong>ound <strong>P</strong>une <strong>S</strong>tation" = Integration, Scope, Schedule, Cost, Quality, Resource, Communications, Risk, Procurement, Stakeholder.</p>
+</blockquote>
+<p><strong>Five process groups:</strong> initiating, planning, executing, monitoring and controlling, closing.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>I</strong> <strong>P</strong>lay <strong>E</strong>very <strong>M</strong>onday <strong>C</strong>arefully" = Initiating, Planning, Executing, Monitoring and controlling, Closing.</p>
+</blockquote>
+<p>Later editions of the guide arrange these differently, but exam books mostly use this list.</p>
+</div></section><section id="unit-10"><h2 class="uh"><span>Unit 10</span>Cost, scheduling and networks</h2><div class="notes">
+<h3 id="unit-10-1">10.1 Cost estimation and its types <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> forecasting the money needed for the project.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>When (phase)</th>
+<th>Usual accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rough order of magnitude</td>
+<td>Concept</td>
+<td>−25% to +75%</td>
+</tr>
+<tr>
+<td>Budget estimate</td>
+<td>Planning</td>
+<td>−10% to +25%</td>
+</tr>
+<tr>
+<td>Definitive estimate</td>
+<td>Before execution</td>
+<td>−5% to +10%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cost elements at activity level:</strong> direct labour, direct material, equipment, subcontract, travel, overheads, contingency.</p>
+<h3 id="unit-10-2">10.2 Estimation methods: top-down and bottom-up <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Top-down</th>
+<th>Bottom-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts from</td>
+<td>Total, by senior managers</td>
+<td>Work packages, by the team</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Fast</td>
+<td>Slow</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Used</td>
+<td>Early</td>
+<td>In detailed planning</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other methods:</strong> <strong>analogous</strong> (from a similar past project), <strong>parametric</strong> (rate × quantity: ₹2,000 per sq ft × 1,500 sq ft = ₹30 lakh), <strong>three-point</strong> (a + 4m + b) ÷ 6, <strong>expert judgement</strong>.</p>
+<p><strong>Costing proposal:</strong> the document sent to the client with scope, cost break-up, assumptions, payment terms, validity and profit.</p>
+<h3 id="unit-10-3">10.3 Cost escalation and economic analysis <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Cost escalation:</strong> the rise in cost over time due to inflation, delay, scope changes or poor estimates.</p>
+<p><strong>Solved:</strong> a job costs ₹10 lakh today. Prices rise 6% a year, and it starts in 2 years: 10 × 1.06² = <strong>₹11.24 lakh</strong>.</p>
+<p><strong>Economic analysis:</strong> payback period, net present value (NPV), internal rate of return, benefit-cost ratio.</p>
+<p><strong>Solved:</strong> invest ₹1,00,000, get ₹45,000 a year for 3 years, rate 10%.</p>
+<ul>
+<li><strong>Payback</strong> = 1,00,000 ÷ 45,000 = <strong>2.2 years</strong></li>
+<li><strong>NPV</strong> = 40,909 + 37,190 + 33,809 − 1,00,000 = <strong>₹11,908</strong>. Positive, so accept.</li>
+</ul>
+<h3 id="unit-10-4">10.4 Scheduling and Gantt chart <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="80" y1="24" x2="80" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="80" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><line x1="122" y1="24" x2="122" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="122" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><line x1="164" y1="24" x2="164" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="164" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><line x1="206" y1="24" x2="206" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="206" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><line x1="248" y1="24" x2="248" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="248" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><line x1="290" y1="24" x2="290" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="290" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><line x1="332" y1="24" x2="332" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="332" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><line x1="374" y1="24" x2="374" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="374" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><line x1="416" y1="24" x2="416" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="416" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">8</text><line x1="458" y1="24" x2="458" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="458" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">9</text><line x1="500" y1="24" x2="500" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="500" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">10</text><line x1="542" y1="24" x2="542" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="542" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">11</text><line x1="584" y1="24" x2="584" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="584" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><line x1="626" y1="24" x2="626" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="626" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">13</text><line x1="668" y1="24" x2="668" y2="216" stroke="#d9e1ec" stroke-width="1"/><text x="668" y="234" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">14</text><text x="56" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">A</text><rect x="80" y="28" width="126" height="24" rx="5" fill="#fdeceb" stroke="#c0392b" stroke-width="1.8"/><text x="143" y="45" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">3 days</text><text x="56" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">B</text><rect x="206" y="60" width="168" height="24" rx="5" fill="#fdeceb" stroke="#c0392b" stroke-width="1.8"/><text x="290" y="77" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">4 days</text><text x="56" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">C</text><rect x="206" y="92" width="84" height="24" rx="5" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.8"/><text x="248" y="109" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">2 days</text><text x="56" y="141" text-anchor="middle" font-size="13" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">D</text><rect x="374" y="124" width="210" height="24" rx="5" fill="#fdeceb" stroke="#c0392b" stroke-width="1.8"/><text x="479" y="141" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">5 days</text><text x="56" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">E</text><rect x="290" y="156" width="252" height="24" rx="5" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.8"/><text x="416" y="173" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">6 days</text><text x="56" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">F</text><rect x="584" y="188" width="84" height="24" rx="5" fill="#fdeceb" stroke="#c0392b" stroke-width="1.8"/><text x="626" y="205" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2 days</text><text x="374" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Day</text></svg><figcaption>Gantt chart of the solved project (red = critical)</figcaption></figure>
+
+<p><strong>Planning sequence:</strong> list activities (from WBS) → find the order → estimate time → assign resources → draw the schedule → review.</p>
+<p><strong>Gantt chart:</strong> a bar for each activity on a time scale. Easy to read and good for tracking, but it doesn't show links between tasks clearly in big projects.</p>
+<h3 id="unit-10-5">10.5 Network diagrams: AOA and AON <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><circle cx="60" cy="105" r="17" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="60" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><circle cx="210" cy="105" r="17" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="210" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><circle cx="370" cy="40" r="17" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="370" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><circle cx="370" cy="170" r="17" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="370" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><circle cx="520" cy="105" r="17" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="520" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><circle cx="670" cy="105" r="17" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="670" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><line x1="77" y1="105" x2="191" y2="105" stroke="#c0392b" stroke-width="2" marker-end="url(#ah)"/><line x1="226" y1="98" x2="353" y2="47" stroke="#c0392b" stroke-width="2" marker-end="url(#ah)"/><line x1="226" y1="112" x2="353" y2="163" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="387" y1="47" x2="505" y2="96" stroke="#c0392b" stroke-width="2" marker-end="url(#ah)"/><line x1="387" y1="163" x2="505" y2="114" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="537" y1="105" x2="651" y2="105" stroke="#c0392b" stroke-width="2" marker-end="url(#ah)"/><text x="134" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">A 3</text><text x="282" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">B 4</text><text x="282" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">C 2</text><text x="456" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">D 5</text><text x="456" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">E 6</text><text x="594" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">F 2</text></svg><figcaption>The same project drawn as activity on arrow (circles are events)</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Activity on arrow (AOA)</th>
+<th>Activity on node (AON)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity shown by</td>
+<td>Arrow</td>
+<td>Box</td>
+</tr>
+<tr>
+<td>Circle or box means</td>
+<td>Event (start or finish)</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td>Dummy activities</td>
+<td>Sometimes needed</td>
+<td>Not needed</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>Older CPM and PERT</td>
+<td>Most software today</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules (AOA):</strong> one start and one end, no loops, no two activities with the same pair of events, arrows go left to right. A <strong>dummy</strong> (dotted arrow) takes zero time and only shows an order.</p>
+<h3 id="unit-10-6">10.6 Critical Path Method (CPM) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="114" y1="128.0" x2="188" y2="58.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><line x1="114" y1="128.0" x2="188" y2="198.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="294" y1="58.0" x2="388" y2="58.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><line x1="294" y1="198.0" x2="388" y2="198.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="494" y1="58.0" x2="588" y2="128.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ahr)"/><line x1="494" y1="198.0" x2="588" y2="128.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10" y="95" width="104" height="66" rx="8" fill="#fdeceb" stroke="#c0392b" stroke-width="2.2"/><text x="26" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="98" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="26" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="98" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="62" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">A (3)</text><rect x="190" y="25" width="104" height="66" rx="8" fill="#fdeceb" stroke="#c0392b" stroke-width="2.2"/><text x="206" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="278" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="206" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="278" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="242" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">B (4)</text><rect x="190" y="165" width="104" height="66" rx="8" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2.2"/><text x="206" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="278" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="206" y="223" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="278" y="223" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="242" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">C (2)</text><rect x="390" y="25" width="104" height="66" rx="8" fill="#fdeceb" stroke="#c0392b" stroke-width="2.2"/><text x="406" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="478" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="406" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="478" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="442" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">D (5)</text><rect x="390" y="165" width="104" height="66" rx="8" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2.2"/><text x="406" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="478" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">11</text><text x="406" y="223" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="478" y="223" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="442" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">E (6)</text><rect x="590" y="95" width="104" height="66" rx="8" fill="#fdeceb" stroke="#c0392b" stroke-width="2.2"/><text x="606" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="678" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">14</text><text x="606" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="678" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">14</text><text x="642" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">F (2)</text><text x="645" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Top: ES, EF</text><text x="645" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Bottom: LS, LF</text><text x="360" y="258" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Critical path A–B–D–F = 14 days</text></svg><figcaption>Activity on node network with the critical path in red</figcaption></figure>
+
+<p><strong>What it is:</strong> finds the <strong>longest path</strong>, which decides the project length. Activities on it have <strong>no slack</strong>.</p>
+<p><strong>Solved:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Activity</th>
+<th>After</th>
+<th>Days</th>
+<th>ES</th>
+<th>EF</th>
+<th>LS</th>
+<th>LF</th>
+<th>Slack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>–</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>A</td>
+<td>4</td>
+<td>3</td>
+<td>7</td>
+<td>3</td>
+<td>7</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>B</td>
+<td>5</td>
+<td>7</td>
+<td>12</td>
+<td>7</td>
+<td>12</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>E</td>
+<td>C</td>
+<td>6</td>
+<td>5</td>
+<td>11</td>
+<td>6</td>
+<td>12</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>D, E</td>
+<td>2</td>
+<td>12</td>
+<td>14</td>
+<td>12</td>
+<td>14</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Forward pass:</strong> EF = ES + time. At F take the <strong>larger</strong> of 12 and 11.</li>
+<li><strong>Backward pass:</strong> LS = LF − time. At A take the <strong>smaller</strong> of 3 and 4.</li>
+<li><strong>Slack</strong> = LS − ES.</li>
+<li><strong>Paths:</strong> A–B–D–F = 14, A–C–E–F = 13.</li>
+</ol>
+<p><strong>Critical path: A–B–D–F. Project length: 14 days.</strong></p>
+<h3 id="unit-10-7">10.7 PERT and uncertainty <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> used when times are <strong>uncertain</strong>. Each activity has three times: optimistic (a), most likely (m), pessimistic (b).</p>
+<p><strong>Formulas:</strong> te = (a + 4m + b) ÷ 6. Variance = ((b − a) ÷ 6)².</p>
+<p><strong>Solved (critical path of the same project):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Activity</th>
+<th>a</th>
+<th>m</th>
+<th>b</th>
+<th>te</th>
+<th>Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>3</td>
+<td>0.444</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>4</td>
+<td>0.444</td>
+</tr>
+<tr>
+<td>D</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+<td>5</td>
+<td>0.444</td>
+</tr>
+<tr>
+<td>F</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>0.111</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>14</strong></td>
+<td><strong>1.444</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>SD = √1.444 = 1.20. <strong>Chance of finishing in 16 days:</strong> Z = (16 − 14) ÷ 1.20 = 1.66, so probability = 0.5 + 0.4515 = <strong>95.15%</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>CPM</th>
+<th>PERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Times</td>
+<td>One, certain</td>
+<td>Three, uncertain</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Activity</td>
+<td>Event</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>Construction</td>
+<td>Research</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>Fixed length, cost trade-off</td>
+<td>Probability of finishing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-10-8">10.8 Network updating <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> redrawing the plan during the project with <strong>actual</strong> progress.</p>
+<p><strong>Solved:</strong> at the end of day 7, A, B and C are done, and E has 4 days left. D will now need 7 days in place of 5. D ends on day 14, E on day 11, and F on day 16. <strong>New length: 16 days, 2 days late.</strong> To recover, crash D or F (add people at extra cost), since only the critical path matters.</p></div></section><div class="pager"><a class="btn" href="index.html">← Operations &amp; Supply Chain Management</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

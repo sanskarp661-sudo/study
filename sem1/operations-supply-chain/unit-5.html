@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 5: Inventory planning and EOQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/operations-supply-chain/index.html">Operations &amp; Supply Chain Management</a><span>›</span><b>Unit 5</b></nav><a class="dlbtn" href="unit-5.pdf" download="Operations &amp; Supply Chain Management - Unit 5 - Inventory planning and EOQ.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 5 · Operations &amp; Supply Chain Management</span>Inventory planning and EOQ</h1><div class="notes">
+<h3 id="unit-5-1">5.1 Material Requirement Planning (MRP) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a computer method that works out <strong>which parts, how many and when</strong>, starting from the MPS.</p>
+<p><strong>Three inputs:</strong> master production schedule, bill of materials (list of parts), and inventory records. <strong>Outputs:</strong> planned orders, changes, reports.</p>
+<p><strong>Net requirement = gross requirement − stock on hand − orders already coming.</strong></p>
+<p><strong>Solved:</strong> 100 cycles are due in week 6. Each needs 2 wheels. Stock is 40 wheels. Assembly takes 1 week, and wheels take 2 weeks to arrive.</p>
+<ol>
+<li>Gross need for wheels = 100 × 2 = 200</li>
+<li>Net need = 200 − 40 = <strong>160 wheels</strong></li>
+<li>Wheels must be ready by week 5, so order in <strong>week 3</strong></li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>MRP</th>
+<th>JIT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Push, by plan</td>
+<td>Pull, by demand</td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>Some</td>
+<td>Almost none</td>
+</tr>
+<tr>
+<td>Dependent on</td>
+<td>Accurate data</td>
+<td>Reliable suppliers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MRP II</strong> adds money, people and machines. It later grew into <strong>ERP</strong>.</p>
+<h3 id="unit-5-2">5.2 Distribution Resource Planning (DRP)</h3>
+<p><strong>What it is:</strong> MRP for <strong>warehouses</strong>: it works out when each depot needs stock and adds up the need back to the factory.</p>
+<p><strong>Example:</strong> Pune needs 200 units in week 4 and Nagpur 300. With one week in transit, the factory must send 500 in week 3.</p>
+<h3 id="unit-5-3">5.3 Inventory costs <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Cost</th>
+<th>Meaning</th>
+<th>As order size grows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordering (set-up)</td>
+<td>Paperwork, transport, checking</td>
+<td>Falls</td>
+</tr>
+<tr>
+<td>Carrying (holding)</td>
+<td>Rent, interest, damage, insurance</td>
+<td>Rises</td>
+</tr>
+<tr>
+<td>Shortage (stock-out)</td>
+<td>Lost sales, angry customers</td>
+<td>Falls</td>
+</tr>
+<tr>
+<td>Purchase</td>
+<td>Price paid</td>
+<td>Falls if there is a discount</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-4">5.4 Types of inventory <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>By stage:</strong> raw material, work in progress, finished goods, spare parts (MRO).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>By purpose</th>
+<th>Why kept</th>
+<th>Example</th>
+<th>What it means for control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seasonal (anticipation)</td>
+<td>For a coming peak</td>
+<td>Crackers before Diwali</td>
+<td>Plan early, clear after the season</td>
+</tr>
+<tr>
+<td>Decoupling</td>
+<td>So one machine's stop doesn't stop the next</td>
+<td>Parts between two stations</td>
+<td>Keep only near weak machines</td>
+</tr>
+<tr>
+<td>Cyclic</td>
+<td>Bought in lots</td>
+<td>Monthly rice bag</td>
+<td>Use EOQ</td>
+</tr>
+<tr>
+<td>Pipeline (transit)</td>
+<td>Goods on the way</td>
+<td>Goods on a ship</td>
+<td>Shorten lead time</td>
+</tr>
+<tr>
+<td>Safety (buffer)</td>
+<td>For surprises</td>
+<td>Extra milk</td>
+<td>Set by service level</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>S</strong>leepy <strong>D</strong>ogs <strong>C</strong>hase <strong>P</strong>ink <strong>S</strong>lippers" = Seasonal, Decoupling, Cyclic, Pipeline, Safety.</p>
+</blockquote>
+<h3 id="unit-5-5">5.5 Basic EOQ model <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,290 L578,290" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="324" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Order size (units)</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Yearly cost (₹)</text><polyline points="179.1,70.4 185.3,95.1 191.5,114.9 197.8,131.0 204.0,144.4 210.2,155.7 216.5,165.4 222.7,173.7 228.9,181.1 235.2,187.5 241.4,193.3 247.6,198.4 253.9,203.0 260.1,207.2 266.3,210.9 272.6,214.4 278.8,217.6 285.0,220.5 291.3,223.2 297.5,225.7 303.7,228.0 310.0,230.1 316.2,232.1 322.4,234.0 328.7,235.7 334.9,237.4 341.1,239.0 347.4,240.4 353.6,241.8 359.8,243.1 366.1,244.3 372.3,245.5 378.5,246.6 384.8,247.7 391.0,248.7 397.2,249.7 403.5,250.6 409.7,251.5 415.9,252.3 422.2,253.1 428.4,253.9 434.6,254.6 440.9,255.3 447.1,256.0 453.3,256.7 459.6,257.3 465.8,257.9 472.0,258.5 478.3,259.1 484.5,259.6 490.7,260.1 497.0,260.6 503.2,261.1 509.4,261.6 515.7,262.1 521.9,262.5 528.1,262.9 534.4,263.3 540.6,263.7 546.8,264.1 553.1,264.5" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="269" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Ordering cost</text><polyline points="130.0,290.0 137.1,288.2 144.1,286.3 151.2,284.5 158.2,282.6 165.3,280.8 172.3,278.9 179.4,277.1 186.4,275.3 193.5,273.4 200.5,271.6 207.6,269.7 214.6,267.9 221.7,266.0 228.7,264.2 235.8,262.4 242.8,260.5 249.9,258.7 256.9,256.8 264.0,255.0 271.0,253.1 278.1,251.3 285.1,249.5 292.2,247.6 299.2,245.8 306.3,243.9 313.3,242.1 320.4,240.2 327.4,238.4 334.5,236.6 341.5,234.7 348.6,232.9 355.6,231.0 362.7,229.2 369.7,227.3 376.8,225.5 383.8,223.7 390.9,221.8 397.9,220.0 405.0,218.1 412.1,216.3 419.1,214.4 426.2,212.6 433.2,210.8 440.3,208.9 447.3,207.1 454.4,205.2 461.4,203.4 468.5,201.5 475.5,199.7 482.6,197.9 489.6,196.0 496.7,194.2 503.7,192.3 510.8,190.5 517.8,188.6 524.9,186.8 531.9,185.0 539.0,183.1 546.0,181.3 553.1,179.4" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="183" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Holding cost</text><polyline points="186.9,85.6 193.0,102.4 199.1,115.9 205.2,127.0 211.3,136.1 217.4,143.8 223.5,150.3 229.6,155.7 235.7,160.4 241.8,164.4 247.9,167.8 254.0,170.7 260.1,173.1 266.2,175.3 272.3,177.1 278.4,178.6 284.5,179.9 290.6,180.9 296.7,181.8 302.8,182.5 308.9,183.0 315.0,183.4 321.1,183.7 327.2,183.8 333.3,183.8 339.5,183.8 345.6,183.7 351.7,183.4 357.8,183.1 363.9,182.8 370.0,182.4 376.1,181.9 382.2,181.3 388.3,180.8 394.4,180.1 400.5,179.5 406.6,178.7 412.7,178.0 418.8,177.2 424.9,176.4 431.0,175.5 437.1,174.6 443.2,173.7 449.3,172.8 455.4,171.8 461.5,170.8 467.6,169.8 473.7,168.8 479.8,167.8 485.9,166.7 492.0,165.6 498.1,164.5 504.2,163.4 510.4,162.3 516.5,161.1 522.6,159.9 528.7,158.8 534.8,157.6 540.9,156.4 547.0,155.2 553.1,153.9" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><text x="559" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Total cost</text><polyline points="333.1,183.8 333.1,290.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="333" y="306" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">EOQ 600</text><polyline points="333.1,183.8 130.0,183.8" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="124" y="188" text-anchor="end" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2,400</text><circle cx="333.1" cy="183.8" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><circle cx="333.1" cy="236.9" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="343" y="283" text-anchor="start" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Equal: 1,200 each</text></svg><figcaption>The EOQ curve: total cost is lowest where ordering cost equals holding cost</figcaption></figure>
+
+<p><strong>What it is:</strong> the order size where <strong>ordering cost + holding cost is lowest</strong>.</p>
+<p><strong>Formula:</strong> EOQ = √(2DS ÷ H), where D = yearly demand, S = cost per order, H = holding cost per unit per year.</p>
+<p><strong>Assumptions:</strong> demand is known and steady, lead time is fixed, the whole order arrives at once, no shortage, no discount.</p>
+<p><strong>Solved:</strong> D = 3,600 units, S = ₹200, H = ₹4.</p>
+<ol>
+<li><strong>EOQ</strong> = √(2 × 3,600 × 200 ÷ 4) = √3,60,000 = <strong>600 units</strong></li>
+<li>Orders a year = 3,600 ÷ 600 = <strong>6</strong>, one every 2 months</li>
+<li>Ordering cost = 6 × 200 = ₹1,200</li>
+<li>Holding cost = 600 ÷ 2 × 4 = ₹1,200</li>
+<li><strong>Total = ₹2,400</strong></li>
+</ol>
+<p><strong>Check:</strong> at EOQ the two costs are equal ✔</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Order size</th>
+<th>Ordering cost</th>
+<th>Holding cost</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300</td>
+<td>2,400</td>
+<td>600</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td><strong>600</strong></td>
+<td><strong>1,200</strong></td>
+<td><strong>1,200</strong></td>
+<td><strong>2,400</strong></td>
+</tr>
+<tr>
+<td>900</td>
+<td>800</td>
+<td>1,800</td>
+<td>2,600</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-6">5.6 EOQ with quantity discount <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Rule:</strong> compare the <strong>total cost including the purchase price</strong> at the EOQ and at each discount quantity. Choose the lowest.</p>
+<p><strong>Solved:</strong> same data, price ₹20, holding cost 20% of price. The supplier offers <strong>5% off for 1,200 or more</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Order 600 at ₹20</th>
+<th>Order 1,200 at ₹19</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purchase</td>
+<td>72,000</td>
+<td>68,400</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>6 × 200 = 1,200</td>
+<td>3 × 200 = 600</td>
+</tr>
+<tr>
+<td>Holding</td>
+<td>300 × 4 = 1,200</td>
+<td>600 × 3.80 = 2,280</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>74,400</strong></td>
+<td><strong>71,280</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Take the discount:</strong> it saves <strong>₹3,120</strong> a year. Mention also the extra space and risk of old stock.</p>
+</div><div class="pager"><a class="btn" href="unit-4.html">← Unit 4</a><a class="btn dark" href="unit-6.html">Unit 6 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
