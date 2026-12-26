@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advanced Excel: past papers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/advanced-excel/index.html">Advanced Excel</a><span>›</span><b>Important questions</b></nav><a class="dlbtn" href="pyq.pdf" download="Advanced Excel - past papers.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>✏️ Important questions · Advanced Excel</span>Likely exam questions with answers</h1><p class="pintro">12 questions. Write your answer in points first, then tap <b>Show answer</b>.</p><h2 class="band">Important questions</h2><p>These are <strong>likely questions made from the syllabus</strong>, not real past papers.</p><h3 class="paper" id="p137">Theory questions</h3><div class="pcard"><div class="qtext"><p><strong>Q1. Compare Goal Seek, Scenario Manager, Data Table and Solver.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>Use the table in 1.8 and give one example of each: units for a target profit, best and worst case, EMI grid, best product mix.</li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q2. Why is INDEX with MATCH better than VLOOKUP?</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>It looks <strong>left</strong>, doesn't break when a column is added, and only reads the two columns it needs.</li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q3. Give the difference between consolidation and a 3-D reference.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>Consolidation matches by <strong>name</strong>; 3-D matches by <strong>position</strong> and needs the same layout. 3-D always updates.</li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q4. What is a macro? Write the steps to record one.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>A saved set of steps in VBA. Then the 5 steps in 6.2. Add: save as .xlsm.</li>
+</ul></div></div><h3 class="paper" id="p1826">Practical questions</h3><div class="pcard"><div class="qtext"><p><strong>Q5. A2 has "INV/2026/PUNE/045". Get the city, if it always starts at letter 10 and has 4 letters. Then get the last three letters.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li><code>=MID(A2,10,4)</code> → <strong>PUNE</strong>. <code>=RIGHT(A2,3)</code> → <strong>045</strong></li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q6. Find the EMI for ₹2,40,000 at 12% a year for 2 years, and the total interest.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li><code>=PMT(1%,24,-240000)</code> = <strong>₹11,297.63</strong></li>
+<li>Total paid = 11,297.63 × 24 = ₹2,71,143</li>
+<li>Interest = <strong>₹31,143</strong></li>
+</ol></div></div><div class="pcard"><div class="qtext"><p><strong>Q7. A machine costs ₹80,000, scrap ₹8,000, life 4 years. Find first-year depreciation by SLN and DB.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li><code>=SLN(80000,8000,4)</code> = <strong>₹18,000</strong></li>
+<li><code>=DB(80000,8000,4,1)</code> = <strong>₹35,040</strong></li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q8. Colour the whole row red where the amount in column F is less than 1,500 (data from A2 to F9).</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>Select A2:F9 → New Rule → formula <code>=$F2&lt;1500</code> → red. In our sheet only <strong>row 2</strong> (₹1,000) changes.</li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q9. Allow only dates from 1 January 2026 to today in column A. Show a clear error.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>Data Validation → Date → between <code>=DATE(2026,1,1)</code> and <code>=TODAY()</code>. Error alert: Stop, "Enter a date from 1-Jan-2026 to today".</li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q10. Using the Sales sheet, find (a) total of Books, (b) North sales of Bags, (c) number of sales above ₹2,000.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ul>
+<li>(a) <code>=SUMIFS(F2:F9,C2:C9,"Book")</code> = <strong>6,500</strong></li>
+<li>(b) <code>=SUMIFS(F2:F9,B2:B9,"North",C2:C9,"Bag")</code> = <strong>4,000</strong></li>
+<li>(c) <code>=COUNTIF(F2:F9,"&gt;2000")</code> = <strong>3</strong></li>
+</ul></div></div><div class="pcard"><div class="qtext"><p><strong>Q11. Write a VBA function that gives a 10% discount when the amount is ₹1,000 or more.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Solution:</strong></p>
+<pre><code>Function Discount(amount As Double) As Double
+    If amount &gt;= 1000 Then
+        Discount = amount * 0.1
+    Else
+        Discount = 0
+    End If
+End Function
+</code></pre>
+<p><code>=Discount(1500)</code> gives <strong>150</strong>, and <code>=Discount(800)</code> gives <strong>0</strong>.</p></div></div><h3 class="paper" id="p5474">Case question</h3><div class="pcard"><div class="qtext"><p><strong>Q12. A shop has three branch sheets with the same layout, a price list, and daily bills. Plan a monthly report in Excel.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li><strong>Entry:</strong> drop-down for branch and item; validation for quantity</li>
+<li><strong>Price:</strong> INDEX and MATCH from the price list</li>
+<li><strong>Clean:</strong> TRIM and PROPER for names</li>
+<li><strong>Total:</strong> 3-D sum of the three branches</li>
+<li><strong>Summary:</strong> pivot table by month and item, with a slicer</li>
+<li><strong>Warning:</strong> red rows for low stock</li>
+<li><strong>Repeat:</strong> a macro on a button that refreshes and prints</li>
+</ol></div></div><div class="pager"><a class="btn" href="index.html">← Advanced Excel</a><a class="btn dark" href="one-shot.html">One-shot revision →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advanced Excel: one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/advanced-excel/index.html">Advanced Excel</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Advanced Excel - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Advanced Excel</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p>Sem 1 Excel taught you to <b>calculate</b>. This paper teaches Excel to <b>decide, search, warn and repeat</b> work for you. Open Excel, type the small sheets, and check that you get the same answers.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>A shop owner types an item code on a bill. The name and price fill in on their own (<b>lookup</b>), a wrong code shows a warning (<b>validation</b>), low stock turns red (<b>conditional format</b>), and one button prints the bill (<b>macro</b>). You'll know all four after these notes.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Argument</dt><dd>A value you give to a function, inside the brackets.</dd><dt>Absolute reference</dt><dd>A cell with $ signs that doesn't move when copied.</dd><dt>Array formula</dt><dd>One formula that works on many cells together.</dd><dt>Pivot table</dt><dd>A quick summary table made by dragging fields.</dd><dt>Macro</dt><dd>A saved set of steps that Excel repeats.</dd><dt>VBA</dt><dd>The programming language inside Excel.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>In a practical exam, write the formula first, press Enter, then check one row by hand. If you get #N/A, look for extra spaces or a missing FALSE in VLOOKUP.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<h3 id="s1-1">1. Formats and validation (5 min)</h3>
+<ul>
+<li><strong>Custom format order:</strong> positive ; negative ; zero ; text.</li>
+<li><strong>Condition inside a format:</strong> <code>[&gt;=60]"Pass";[&lt;35]"Fail";"Average"</code></li>
+<li><strong>Colour a whole row:</strong> new rule → formula → <code>=$D2&lt;50</code> (lock the <strong>column</strong> only).</li>
+<li><strong>Second drop-down:</strong> <code>=INDIRECT(A2)</code> with named ranges.</li>
+</ul>
+<h3 id="s1-2">2. What-if (4 min)</h3>
+<ul>
+<li><strong>Goal Seek</strong> = one input. <strong>Scenario</strong> = sets of inputs. <strong>Data table</strong> = many answers. <strong>Solver</strong> = best answer with limits.</li>
+</ul>
+<h3 id="s1-3">3. Functions (10 min)</h3>
+<ul>
+<li><strong>VLOOKUP</strong>(what, table, column no., FALSE)</li>
+<li><strong>INDEX</strong>(answer range, <strong>MATCH</strong>(what, search range, 0))</li>
+<li><strong>PMT</strong>(rate/12, months, −loan)</li>
+<li><strong>DATEDIF</strong>(start, end, "Y")</li>
+<li><strong>NETWORKDAYS</strong> counts days; <strong>WORKDAY</strong> gives a date.</li>
+<li><strong>SUMPRODUCT</strong>(qty, price)</li>
+</ul>
+<h3 id="s1-4">4. Data tools (4 min)</h3>
+<ul>
+<li><strong>Text to columns</strong> splits; <strong>consolidate</strong> combines; <strong>3-D</strong>: <code>=SUM(Jan:Mar!B2)</code>.</li>
+<li><strong>Sort before Subtotal.</strong></li>
+</ul>
+<h3 id="s1-5">5. Pivot, array, VBA (7 min)</h3>
+<ul>
+<li><strong>Pivot:</strong> rows, columns, values, filters. <strong>Refresh</strong> after a change.</li>
+<li><strong>Array:</strong> Ctrl + Shift + Enter.</li>
+<li><strong>Sub</strong> does something; <strong>Function</strong> gives back a value. Save as <strong>.xlsm</strong>.</li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Formats, validation and what-if</h2><div class="notes">
+<h3 id="unit-1-1">1.1 Advanced custom number formats <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20.0" y="14.0" width="160.0" height="44.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="100" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">positive</text><text x="186" y="44" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">;</text><text x="100" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2500 shows</text><text x="100" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">2,500</text><rect x="192.0" y="14.0" width="160.0" height="44.0" rx="6" fill="#fdeceb" stroke="#c0392b" stroke-width="1.7"/><text x="272" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">negative</text><text x="358" y="44" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">;</text><text x="272" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">-2500 shows</text><text x="272" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">-2,500 in red</text><rect x="364.0" y="14.0" width="160.0" height="44.0" rx="6" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="444" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">zero</text><text x="530" y="44" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">;</text><text x="444" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">0 shows</text><text x="444" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Nil</text><rect x="536.0" y="14.0" width="160.0" height="44.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="616" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">text</text><text x="616" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">“pen” shows</text><text x="616" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">pen</text></svg><figcaption>The four parts of a custom format</figcaption></figure>
+
+<p><strong>Where:</strong> Ctrl + 1 → Number → Custom. The <strong>value stays the same</strong>; only the look changes.</p>
+<p><strong>Four parts:</strong> <code>positive ; negative ; zero ; text</code></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Format</th>
+<th>Type</th>
+<th>You see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>000</code></td>
+<td>7</td>
+<td>007</td>
+</tr>
+<tr>
+<td><code>#,##0</code></td>
+<td>12500</td>
+<td>12,500</td>
+</tr>
+<tr>
+<td><code>0.0,," M"</code></td>
+<td>1250000</td>
+<td>1.3 M</td>
+</tr>
+<tr>
+<td><code>0" kg"</code></td>
+<td>25</td>
+<td>25 kg</td>
+</tr>
+<tr>
+<td><code>dd-mmm-yy</code></td>
+<td>26/12/2026</td>
+<td>26-Dec-26</td>
+</tr>
+<tr>
+<td><code>#,##0;[Red]-#,##0;"Nil"</code></td>
+<td>0</td>
+<td>Nil</td>
+</tr>
+<tr>
+<td><code>;;;</code></td>
+<td>any</td>
+<td>(hidden)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>With conditions:</strong> <code>[&gt;=60]"Pass";[&lt;35]"Fail";"Average"</code> → 82 shows <strong>Pass</strong>, 30 shows <strong>Fail</strong>, 50 shows <strong>Average</strong>.</p>
+<p><strong>With colour:</strong> <code>[Green][&gt;=60]0;[Red][&lt;35]0;0</code></p>
+<p><strong>Limit:</strong> only <strong>two</strong> conditions plus "everything else".</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Custom format</th>
+<th>IF formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes the value?</td>
+<td>No</td>
+<td>Gives a new value</td>
+</tr>
+<tr>
+<td>Can add it up?</td>
+<td>Yes, still a number</td>
+<td>No, it's text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-2">1.2 Advanced conditional formatting <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">A2:D4</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=$D2&lt;50</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="132" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="298" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="462" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="628" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Code</text><rect x="215.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="223" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Item</text><rect x="380.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="388" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Price</text><rect x="545.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="553" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Stock</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">P01</text><rect x="215.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Pen</text><rect x="380.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="537" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">10</text><rect x="545.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">400</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">B01</text><rect x="215.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Book</text><rect x="380.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="537" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">50</text><rect x="545.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">120</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">G01</text><rect x="215.0" y="154" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="223" y="173" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Bag</text><rect x="380.0" y="154" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="537" y="173" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">500</text><rect x="545.0" y="154" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="173" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">30</text></svg><figcaption>Rule =$D2&lt;50 colours the whole row where stock is low</figcaption></figure>
+
+<p><strong>Aim:</strong> colour one column depending on <strong>another</strong> column.</p>
+<p><strong>Example:</strong> colour the item name when its stock (column D) is below 50.</p>
+<ol>
+<li>Select <strong>A2:D4</strong></li>
+<li>Home → Conditional Formatting → <strong>New Rule</strong></li>
+<li>"<strong>Use a formula</strong> to determine which cells to format"</li>
+<li>Type <code>=$D2&lt;50</code></li>
+<li>Format → Fill → light red → OK</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=$D2&lt;50</code></td>
+<td>Whole <strong>row</strong> is coloured</td>
+</tr>
+<tr>
+<td><code>=$A2=TODAY()</code></td>
+<td>Today's row</td>
+</tr>
+<tr>
+<td><code>=COUNTIF($A$2:$A$9,$A2)&gt;1</code></td>
+<td>Repeated values</td>
+</tr>
+<tr>
+<td><code>=MOD(ROW(),2)=0</code></td>
+<td>Every second row</td>
+</tr>
+<tr>
+<td><code>=AND($B2="West",$F2&gt;2000)</code></td>
+<td>Two conditions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The $ matters:</strong> <code>$D2</code> locks the column so that every cell in the row looks at D.</p>
+<h3 id="unit-1-3">1.3 Advanced data validation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Where:</strong> Data → Data Validation → <strong>Custom</strong> → type a formula that gives TRUE.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Formula (first cell A2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No duplicates</td>
+<td><code>=COUNTIF($A$2:$A$100,A2)=1</code></td>
+</tr>
+<tr>
+<td>Only text</td>
+<td><code>=ISTEXT(A2)</code></td>
+</tr>
+<tr>
+<td>10-digit phone</td>
+<td><code>=AND(ISNUMBER(A2),LEN(A2)=10)</code></td>
+</tr>
+<tr>
+<td>Must start with INV</td>
+<td><code>=LEFT(A2,3)="INV"</code></td>
+</tr>
+<tr>
+<td>Not a Sunday</td>
+<td><code>=WEEKDAY(A2)&lt;&gt;1</code></td>
+</tr>
+<tr>
+<td>Total within ₹50,000</td>
+<td><code>=SUM($A$2:$A$100)&lt;=50000</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Input message</strong> tab: a tip shown when the cell is clicked.</p>
+<p><strong>Error alert</strong> tab:</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Style</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stop</strong></td>
+<td>Not allowed</td>
+</tr>
+<tr>
+<td><strong>Warning</strong></td>
+<td>Asks "Continue?"</td>
+</tr>
+<tr>
+<td><strong>Information</strong></td>
+<td>Only tells</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-4">1.4 Dynamic and dependent drop-down lists <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">B2</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">List source:  =INDIRECT(A2)</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="132" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="291" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="387" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="490" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="641" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">State</text><rect x="215.0" y="70" width="151.2" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="223" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">City</text><rect x="366.2" y="70" width="41.2" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="374" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f"></text><rect x="407.5" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="416" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Maharashtra</text><rect x="572.5" y="70" width="137.5" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="580" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Gujarat</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Maharashtra</text><rect x="215.0" y="98" width="151.2" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="223" y="117" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Pune  ▼</text><rect x="366.2" y="98" width="41.2" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="374" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="407.5" y="98" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="416" y="117" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Pune</text><rect x="572.5" y="98" width="137.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="580" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Surat</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Gujarat</text><rect x="215.0" y="126" width="151.2" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Surat  ▼</text><rect x="366.2" y="126" width="41.2" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="374" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="407.5" y="126" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="416" y="145" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Nashik</text><rect x="572.5" y="126" width="137.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="580" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Vadodara</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="215.0" y="154" width="151.2" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="366.2" y="154" width="41.2" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="374" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="407.5" y="154" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="416" y="173" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Nagpur</text><rect x="572.5" y="154" width="137.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="580" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Rajkot</text></svg><figcaption>The second list depends on the first: INDIRECT(A2) reads the range named Maharashtra</figcaption></figure>
+
+<p><strong>Simple list:</strong> Validation → List → Source <code>=$H$2:$H$5</code>.</p>
+<p><strong>Dynamic (grows by itself):</strong> make the list a <strong>Table</strong> (Ctrl + T), or use <code>=OFFSET($H$2,0,0,COUNTA($H$2:$H$100),1)</code>.</p>
+<p><strong>Dependent:</strong> choose a state, and the second list shows only its cities.</p>
+<ol>
+<li>Type cities under headings <strong>Maharashtra</strong> and <strong>Gujarat</strong></li>
+<li>Select them → Formulas → <strong>Create from Selection</strong> → Top row</li>
+<li>A2: list <code>Maharashtra,Gujarat</code></li>
+<li>B2: list <code>=INDIRECT(A2)</code></li>
+</ol>
+<p><strong>Spaces in a name?</strong> Named ranges use <code>_</code>, so write <code>=INDIRECT(SUBSTITUTE(A2," ","_"))</code>.</p>
+<h3 id="unit-1-5">1.5 Goal Seek <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 100" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="190" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="105.0" y="45.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Quantity = ?</text><text x="105.0" y="66.5" text-anchor="middle" font-size="11.5" fill="#333">Excel changes this</text><line x1="200" y1="50" x2="262" y2="50" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="264" y="20" width="210" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="369.0" y="45.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">× 20 − 8,000</text><text x="369.0" y="66.5" text-anchor="middle" font-size="11.5" fill="#333">your formula</text><line x1="474" y1="50" x2="536" y2="50" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="538" y="20" width="170" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="623.0" y="45.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Profit 10,000</text><text x="623.0" y="66.5" text-anchor="middle" font-size="11.5" fill="#333">your target</text></svg><figcaption>Goal Seek works backwards: the answer is 900</figcaption></figure>
+
+<p><strong>Question it answers:</strong> which <strong>one</strong> input gives the answer I want?</p>
+<p><strong>Solved:</strong> profit = quantity × (50 − 30) − 8,000. How many pieces for a profit of ₹10,000?</p>
+<ol>
+<li>B1 quantity 500; B2 <code>=B1*(50-30)-8000</code></li>
+<li>Data → What-If → <strong>Goal Seek</strong></li>
+<li>Set cell <strong>B2</strong>, to value <strong>10000</strong>, by changing <strong>B1</strong></li>
+<li>Answer: <strong>900</strong>. Check: 900 × 20 − 8,000 = 10,000 ✓</li>
+</ol>
+<h3 id="unit-1-6">1.6 Scenario Manager <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Question:</strong> what if <strong>several</strong> inputs change together?</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Worst</th>
+<th>Normal</th>
+<th>Best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantity</td>
+<td>500</td>
+<td>700</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>Price ₹</td>
+<td>45</td>
+<td>50</td>
+<td>52</td>
+</tr>
+<tr>
+<td><strong>Profit</strong> (cost ₹30, fixed ₹8,000)</td>
+<td><strong>−500</strong></td>
+<td><strong>6,000</strong></td>
+<td><strong>14,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps:</strong> What-If → Scenario Manager → Add → name, changing cells, values → <strong>Summary</strong> (choose the profit cell).</p>
+<h3 id="unit-1-7">1.7 Data tables with PMT <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>EMI:</strong> <code>=PMT(rate/12, months, -loan)</code></p>
+<p><strong>Solved:</strong> loan ₹5,00,000 at 10% for 5 years: <code>=PMT(10%/12,60,-500000)</code> = <strong>₹10,623.52</strong>.</p>
+<p><strong>Two-variable table:</strong> what if both rate and months change?</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>EMI ₹</th>
+<th>36 months</th>
+<th>48 months</th>
+<th>60 months</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>9%</strong></td>
+<td>15,899.87</td>
+<td>12,442.52</td>
+<td>10,379.18</td>
+</tr>
+<tr>
+<td><strong>10%</strong></td>
+<td>16,133.59</td>
+<td>12,681.29</td>
+<td>10,623.52</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps:</strong> put the EMI formula in the <strong>top-left</strong> cell, months across, rates down → select all → What-If → <strong>Data Table</strong> → row input = months cell, column input = rate cell.</p>
+<h3 id="unit-1-8">1.8 Solver <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M90,250 L315,250 L225,162 L90,96 Z" fill="#e0f4e8"/><path d="M90,12 L90,250 L468,250" fill="none" stroke="#5f6b7a" stroke-width="1.5"/><path d="M90,30 L315,250" fill="none" stroke="#2b6cb0" stroke-width="2.4"/><path d="M90,96 L405,250" fill="none" stroke="#d9822b" stroke-width="2.4"/><circle cx="225" cy="162" r="7" fill="#fff" stroke="#c0392b" stroke-width="3"/><text x="330" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">15 tables, 20 chairs</text><text x="330" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">₹13,500</text><text x="150" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">wood 100</text><text x="430" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">70 hours</text><text x="280" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tables</text><text x="60" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Chairs</text><text x="140" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">allowed</text><text x="590" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">corner profits</text><text x="590" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">(25, 0) = 12,500</text><text x="590" y="136" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">(0, 35) = 10,500</text></svg><figcaption>Solver checks the allowed area and finds the best corner</figcaption></figure>
+
+<p><strong>Question:</strong> what is the <strong>best</strong> answer when there are limits?</p>
+<p><strong>Switch on:</strong> File → Options → Add-ins → Excel Add-ins → Go → tick <strong>Solver</strong>.</p>
+<p><strong>Solved:</strong> a table gives ₹500 profit and a chair ₹300. A table uses 4 units of wood and 2 hours; a chair 2 and 2. We have 100 wood and 70 hours.</p>
+<ol>
+<li>B2 tables, B3 chairs (start with 0)</li>
+<li>Profit: <code>=500*B2+300*B3</code>. Wood: <code>=4*B2+2*B3</code>. Hours: <code>=2*B2+2*B3</code></li>
+<li>Solver: objective = profit, <strong>Max</strong>, by changing B2:B3</li>
+<li>Add limits: wood &lt;= 100, hours &lt;= 70. Tick "non-negative". Method: <strong>Simplex LP</strong></li>
+<li>Answer: <strong>15 tables, 20 chairs, profit ₹13,500</strong></li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Inputs changed</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal Seek</td>
+<td>One</td>
+<td>The input for a target</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>Many, in sets</td>
+<td>Results side by side</td>
+</tr>
+<tr>
+<td>Data table</td>
+<td>One or two</td>
+<td>A grid of answers</td>
+</tr>
+<tr>
+<td>Solver</td>
+<td>Many, with limits</td>
+<td>The best answer</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "Good Students Do Sums" = Goal Seek, Scenario, Data table, Solver.</p>
+</blockquote>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Functions</h2><div class="notes">
+<h3 id="unit-2-1">2.1 Text functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="83" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">I</text><text x="83" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><rect x="110.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="133" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">N</text><text x="133" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><rect x="160.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="183" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">V</text><text x="183" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><rect x="210.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#fff" stroke="#9fb0c6" stroke-width="1.7"/><text x="233" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">-</text><text x="233" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><rect x="260.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="283" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="283" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><rect x="310.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="333" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="333" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><rect x="360.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="383" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="383" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><rect x="410.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="433" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="433" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">8</text><rect x="460.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#fff" stroke="#9fb0c6" stroke-width="1.7"/><text x="483" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">-</text><text x="483" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">9</text><rect x="510.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="533" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="533" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">10</text><rect x="560.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="583" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="583" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">11</text><rect x="610.0" y="34.0" width="46.0" height="38.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="633" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="633" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="133" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">LEFT(A2,3)</text><text x="358" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">MID(A2,5,4)</text><text x="583" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">RIGHT(A2,3)</text></svg><figcaption>Counting letters for LEFT, MID and RIGHT</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=UPPER("pune")</code></td>
+<td>PUNE</td>
+</tr>
+<tr>
+<td><code>=LOWER("PUNE")</code></td>
+<td>pune</td>
+</tr>
+<tr>
+<td><code>=PROPER("asha rao")</code></td>
+<td>Asha Rao</td>
+</tr>
+<tr>
+<td><code>=EXACT("Pune","pune")</code></td>
+<td>FALSE (capitals matter)</td>
+</tr>
+<tr>
+<td><code>=LEFT("INV-2026-045",3)</code></td>
+<td>INV</td>
+</tr>
+<tr>
+<td><code>=MID("INV-2026-045",5,4)</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>=RIGHT("INV-2026-045",3)</code></td>
+<td>045</td>
+</tr>
+<tr>
+<td><code>=LEN("INV-2026-045")</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>=TRIM("  asha   rao ")</code></td>
+<td>asha rao</td>
+</tr>
+<tr>
+<td><code>=CONCATENATE("Asha"," ","Rao")</code></td>
+<td>Asha Rao</td>
+</tr>
+<tr>
+<td><code>=FIND("@","asha@mail.com")</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>=SUBSTITUTE("98-76-54","-","")</code></td>
+<td>987654</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two together:</strong> user name from an email: <code>=LEFT(A2,FIND("@",A2)-1)</code> → <strong>asha</strong>.</p>
+<p><strong>Count items in a list:</strong> <code>=LEN(A2)-LEN(SUBSTITUTE(A2,",",""))+1</code>. For "a,b,c" → <strong>3</strong>.</p>
+<h3 id="unit-2-2">2.2 Information functions <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>They answer TRUE or FALSE.</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=ISNUMBER(25)</code></td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td><code>=ISNUMBER("25")</code></td>
+<td>FALSE (it's text)</td>
+</tr>
+<tr>
+<td><code>=ISTEXT("Pune")</code></td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td><code>=ISBLANK(A1)</code></td>
+<td>TRUE if empty</td>
+</tr>
+<tr>
+<td><code>=ISERROR(1/0)</code></td>
+<td>TRUE</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Use:</strong> <code>=IF(ISNUMBER(A2),A2*18%,"Check")</code></p>
+<h3 id="unit-2-3">2.3 Date functions <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Answer</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=DATEDIF(A2,B2,"Y")</code></td>
+<td>23</td>
+<td>Full years</td>
+</tr>
+<tr>
+<td><code>=DATEDIF(A2,B2,"YM")</code></td>
+<td>4</td>
+<td>Extra months</td>
+</tr>
+<tr>
+<td><code>=DATEDIF(A2,B2,"MD")</code></td>
+<td>11</td>
+<td>Extra days</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(A2 = 15-08-2003, B2 = 26-12-2026: the age is 23 years, 4 months, 11 days.)</em></p>
+<p><strong>Working days:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=NETWORKDAYS("1-Dec-2026","31-Dec-2026")</code></td>
+<td>23 days</td>
+</tr>
+<tr>
+<td>Same, with 25 Dec as a holiday</td>
+<td>22 days</td>
+</tr>
+<tr>
+<td><code>=NETWORKDAYS.INTL("1-Dec-2026","31-Dec-2026",11)</code></td>
+<td>27 (only Sunday off)</td>
+</tr>
+<tr>
+<td><code>=WORKDAY("1-Dec-2026",10)</code></td>
+<td>15-12-2026</td>
+</tr>
+<tr>
+<td><code>=WORKDAY.INTL("1-Dec-2026",10,11)</code></td>
+<td>12-12-2026</td>
+</tr>
+<tr>
+<td><code>=YEARFRAC("1-Jan-2026","1-Jul-2026")</code></td>
+<td>0.5 year</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>NETWORKDAYS</th>
+<th>WORKDAY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You give</td>
+<td>Two dates</td>
+<td>A date and a number of days</td>
+</tr>
+<tr>
+<td>You get</td>
+<td><strong>Count</strong></td>
+<td><strong>Date</strong></td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Salary days</td>
+<td>Delivery date</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Weekend codes in .INTL:</strong> 1 = Sat and Sun, 11 = only Sunday, 17 = only Saturday.</p>
+<h3 id="unit-2-4">2.4 VLOOKUP and HLOOKUP <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">F2</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=VLOOKUP(&quot;B01&quot;,A2:D4,3,FALSE)</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="132" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="298" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="462" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="628" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Code</text><rect x="215.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="223" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Item</text><rect x="380.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="388" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Price</text><rect x="545.0" y="70" width="165.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="553" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Stock</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">P01</text><rect x="215.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Pen</text><rect x="380.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="537" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">10</text><rect x="545.0" y="98" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">400</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">B01</text><rect x="215.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Book</text><rect x="380.0" y="126" width="165.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="537" y="145" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">50</text><rect x="545.0" y="126" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">120</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">G01</text><rect x="215.0" y="154" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="223" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bag</text><rect x="380.0" y="154" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="537" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">500</text><rect x="545.0" y="154" width="165.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">30</text></svg><figcaption>VLOOKUP: find B01 in the first column, then go right to column 3</figcaption></figure>
+
+<p><strong>Sheet "Stock" for the next topics:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Code</td>
+<td>Item</td>
+<td>Price</td>
+<td>Stock</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P01</td>
+<td>Pen</td>
+<td>10</td>
+<td>400</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B01</td>
+<td>Book</td>
+<td>50</td>
+<td>120</td>
+</tr>
+<tr>
+<td>4</td>
+<td>G01</td>
+<td>Bag</td>
+<td>500</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Price of B01:</strong> <code>=VLOOKUP("B01",A2:D4,3,FALSE)</code> = <strong>50</strong></p>
+<p><strong>Say it:</strong> find B01 in the <strong>first</strong> column, go to column <strong>3</strong>, exact match.</p>
+<p><strong>Match type:</strong> FALSE = exact. TRUE = nearest lower (for slabs; the first column must be sorted).</p>
+<p><strong>HLOOKUP</strong> does the same when headings are in the first <strong>column</strong> and data runs across: <code>=HLOOKUP("Feb",A1:D3,2,FALSE)</code>.</p>
+<p><strong>Smooth user interface:</strong> a drop-down for the code (1.4) and hidden errors:</p>
+<pre><code>=IFERROR(VLOOKUP($A2,Stock!$A$2:$D$4,3,FALSE),"")
+</code></pre>
+<p><strong>MATCH for the column number</strong>, so that one formula fills all columns:</p>
+<pre><code>=VLOOKUP($A2,Stock!$A$2:$D$4,MATCH(B$1,Stock!$A$1:$D$1,0),FALSE)
+</code></pre>
+<h3 id="unit-2-5">2.5 INDEX and MATCH <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 110" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="200" height="64" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="110.0" y="47.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">MATCH “Bag” in B</text><text x="110.0" y="68.5" text-anchor="middle" font-size="11.5" fill="#333">position 3</text><line x1="210" y1="52" x2="258" y2="52" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="260" y="20" width="200" height="64" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="47.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">INDEX column A</text><text x="360.0" y="68.5" text-anchor="middle" font-size="11.5" fill="#333">3rd value</text><line x1="460" y1="52" x2="508" y2="52" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="510" y="20" width="200" height="64" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="610.0" y="47.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">G01</text><text x="610.0" y="68.5" text-anchor="middle" font-size="11.5" fill="#333">looked left</text></svg><figcaption>INDEX and MATCH work as a team</figcaption></figure>
+
+<p><strong>MATCH</strong> gives the <strong>position</strong>; <strong>INDEX</strong> gives the <strong>value</strong> there.</p>
+<p><strong>Code of the Bag (looking left):</strong> <code>=INDEX(A2:A4,MATCH("Bag",B2:B4,0))</code> = <strong>G01</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>VLOOKUP</th>
+<th>INDEX + MATCH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Looks left?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>New column added</td>
+<td>May break</td>
+<td>Safe</td>
+</tr>
+<tr>
+<td>Easy to learn</td>
+<td>Yes</td>
+<td>Needs practice</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In Excel 2021 and 365:</strong> <code>=XLOOKUP("Bag",B2:B4,A2:A4)</code> does the same.</p>
+<h3 id="unit-2-6">2.6 Nested, reverse and helper lookups <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Nested VLOOKUP:</strong> the answer of one lookup feeds another. Code → item name (sheet Stock) → amount (sheet Sales):</p>
+<pre><code>=VLOOKUP(VLOOKUP("G01",Stock!A2:B4,2,FALSE),Sales!C2:F9,4,FALSE)
+</code></pre>
+<p>Inner = "Bag". Outer = first Bag sale = <strong>2,500</strong>.</p>
+<p><strong>Reverse lookup with CHOOSE:</strong> CHOOSE swaps the columns in memory.</p>
+<pre><code>=VLOOKUP("Book",CHOOSE({1,2},B2:B4,A2:A4),2,FALSE)
+</code></pre>
+<p>Answer: <strong>B01</strong>.</p>
+<p><strong>Helper column (two conditions):</strong> first and last names repeat, so make a key.</p>
+<ol>
+<li>New column A: <code>=B2&amp;"-"&amp;C2</code> → West-Pen</li>
+<li><code>=VLOOKUP("West-Pen",A2:F9,6,FALSE)</code></li>
+</ol>
+<p><strong>VLOOKUP finds only the first match.</strong> To add up all matches, use SUMIFS.</p>
+<h3 id="unit-2-7">2.7 INDIRECT: linking worksheets <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="34" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="59.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">A2 = Pune</text><text x="95.0" y="80.5" text-anchor="middle" font-size="11.5" fill="#333">text you type</text><line x1="180" y1="64" x2="228" y2="64" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="34" width="220" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="340.0" y="59.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">INDIRECT</text><text x="340.0" y="80.5" text-anchor="middle" font-size="11.5" fill="#333">&#x27;Pune&#x27;!B1 becomes real</text><line x1="450" y1="54" x2="518" y2="30" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="450" y1="74" x2="518" y2="100" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="520" y="4" width="190" height="48" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="615.0" y="32.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Sheet Pune: 300</text><rect x="520" y="76" width="190" height="48" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="615.0" y="104.9" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">Sheet Nashik: 250</text></svg><figcaption>INDIRECT chooses the sheet from the text in A2</figcaption></figure>
+
+<p><strong>What it does:</strong> turns <strong>text</strong> into a real cell address.</p>
+<p><strong>Example:</strong> sheets named <strong>Pune</strong> (B1 = 300) and <strong>Nashik</strong> (B1 = 250). In the summary, A2 = Pune.</p>
+<pre><code>=INDIRECT("'"&amp;A2&amp;"'!B1")
+</code></pre>
+<p>Answer: <strong>300</strong>. Type Nashik in A2 and it becomes <strong>250</strong>.</p>
+<p><strong>Careful:</strong> it doesn't work for a closed file, and it makes big sheets slow.</p>
+<h3 id="unit-2-8">2.8 SUMPRODUCT <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it does:</strong> multiplies in pairs, then adds.</p>
+<p><strong>Sheet "Sales" (used in the rest of the notes):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>A Date</th>
+<th>B Region</th>
+<th>C Item</th>
+<th>D Qty</th>
+<th>E Price</th>
+<th>F Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>05-Jan-26</td>
+<td>West</td>
+<td>Pen</td>
+<td>100</td>
+<td>10</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12-Jan-26</td>
+<td>North</td>
+<td>Book</td>
+<td>40</td>
+<td>50</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20-Jan-26</td>
+<td>West</td>
+<td>Bag</td>
+<td>5</td>
+<td>500</td>
+<td>2,500</td>
+</tr>
+<tr>
+<td>5</td>
+<td>03-Feb-26</td>
+<td>South</td>
+<td>Pen</td>
+<td>200</td>
+<td>10</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15-Feb-26</td>
+<td>North</td>
+<td>Bag</td>
+<td>8</td>
+<td>500</td>
+<td>4,000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>22-Feb-26</td>
+<td>West</td>
+<td>Book</td>
+<td>60</td>
+<td>50</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>8</td>
+<td>08-Mar-26</td>
+<td>South</td>
+<td>Book</td>
+<td>30</td>
+<td>50</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td>9</td>
+<td>18-Mar-26</td>
+<td>West</td>
+<td>Pen</td>
+<td>150</td>
+<td>10</td>
+<td>1,500</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Total sales: <code>=SUMPRODUCT(D2:D9,E2:E9)</code> = <strong>17,500</strong></li>
+<li>West <strong>and</strong> Pen: <code>=SUMPRODUCT((B2:B9="West")*(C2:C9="Pen")*F2:F9)</code> = <strong>2,500</strong></li>
+</ul>
+<p><strong>How:</strong> TRUE = 1 and FALSE = 0, so rows that don't match become 0.</p>
+<h3 id="unit-2-9">2.9 Financial functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M80,90 L660,90" stroke="#5f6b7a" stroke-width="2"/><path d="M120,90 L120,134" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)"/><text x="120" y="160" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">−1,00,000</text><text x="120" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 0</text><path d="M290,90 L290,56" stroke="#2e8b57" stroke-width="4" marker-end="url(#ah)"/><text x="290" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">+40,000</text><text x="290" y="110" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 1</text><path d="M460,90 L460,46" stroke="#2e8b57" stroke-width="4" marker-end="url(#ah)"/><text x="460" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">+50,000</text><text x="460" y="110" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 2</text><path d="M630,90 L630,36" stroke="#2e8b57" stroke-width="4" marker-end="url(#ah)"/><text x="630" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">+60,000</text><text x="630" y="110" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 3</text></svg><figcaption>Cash flows: NPV at 10% = ₹22,765, IRR = 21.6%</figcaption></figure>
+
+<p><strong>Sign rule:</strong> money going out is <strong>minus</strong>; money coming in is plus. <strong>Rate and periods must match</strong> (monthly rate with months).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Question</th>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PMT</td>
+<td>EMI?</td>
+<td><code>=PMT(12%/12,12,-100000)</code></td>
+<td>₹8,884.88</td>
+</tr>
+<tr>
+<td>RATE</td>
+<td>Interest rate?</td>
+<td><code>=RATE(12,-9000,100000)*12</code></td>
+<td>14.6% a year</td>
+</tr>
+<tr>
+<td>NPER</td>
+<td>How many months?</td>
+<td><code>=NPER(1%,-9000,100000)</code></td>
+<td>11.8 months</td>
+</tr>
+<tr>
+<td>PV</td>
+<td>Worth today?</td>
+<td><code>=PV(10%,3,-10000)</code></td>
+<td>₹24,868.52</td>
+</tr>
+<tr>
+<td>FV</td>
+<td>Worth later?</td>
+<td><code>=FV(8%/12,120,-2000)</code></td>
+<td>₹3,65,892</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Projects:</strong> B1 = −1,00,000; B2:B4 = 40,000, 50,000, 60,000.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Formula</th>
+<th>Answer</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPV</td>
+<td><code>=NPV(10%,B2:B4)+B1</code></td>
+<td>₹22,764.84</td>
+<td>Positive → accept</td>
+</tr>
+<tr>
+<td>IRR</td>
+<td><code>=IRR(B1:B4)</code></td>
+<td>21.6%</td>
+<td>More than 10% → accept</td>
+</tr>
+<tr>
+<td>MIRR</td>
+<td><code>=MIRR(B1:B4,10%,12%)</code></td>
+<td>18.3%</td>
+<td>More than 10% → accept</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Common mistake:</strong> the first cost is <strong>outside</strong> NPV, because NPV starts from the end of year 1.</p>
+<p><strong>IRR and MIRR:</strong> IRR assumes that yearly cash earns the IRR itself. MIRR uses a <strong>realistic</strong> rate (12% here).</p>
+<h3 id="unit-2-10">2.10 Depreciation functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M70,20 L70,190 L700,190" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><rect x="95.0" y="131.5" width="42.0" height="58.5" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="116" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">18</text><rect x="141.0" y="60.0" width="42.0" height="130.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="162" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">40</text><text x="140" y="208" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 1</text><rect x="217.0" y="131.5" width="42.0" height="58.5" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="238" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">18</text><rect x="263.0" y="112.0" width="42.0" height="78.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="284" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">24</text><text x="262" y="208" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 2</text><rect x="339.0" y="131.5" width="42.0" height="58.5" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="360" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">18</text><rect x="385.0" y="143.2" width="42.0" height="46.8" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="406" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">14.4</text><text x="384" y="208" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 3</text><rect x="461.0" y="131.5" width="42.0" height="58.5" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="482" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">18</text><rect x="507.0" y="161.9" width="42.0" height="28.1" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="528" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">8.64</text><text x="506" y="208" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 4</text><rect x="583.0" y="131.5" width="42.0" height="58.5" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="604" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">18</text><rect x="629.0" y="180.4" width="42.0" height="9.6" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="650" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">2.96</text><text x="628" y="208" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Year 5</text><text x="470" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">SLN: same each year</text><text x="470" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">DDB: big first, then small</text></svg><figcaption>Depreciation in ₹ &#x27;000: both add up to 90</figcaption></figure>
+
+<p><strong>Solved:</strong> machine ₹1,00,000, scrap value ₹10,000, life 5 years.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Formula</th>
+<th>Year 1</th>
+<th>Year 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight line</td>
+<td><code>=SLN(100000,10000,5)</code></td>
+<td>18,000</td>
+<td>18,000</td>
+</tr>
+<tr>
+<td>Declining balance</td>
+<td><code>=DB(100000,10000,5,1)</code></td>
+<td>36,900</td>
+<td>23,283.90</td>
+</tr>
+<tr>
+<td>Double declining</td>
+<td><code>=DDB(100000,10000,5,1)</code></td>
+<td>40,000</td>
+<td>24,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For year 2</strong> change the last number to 2.</p>
+<p><strong>Use:</strong> SLN when use is equal each year (furniture). DB and DDB when value falls fast at first (computers, cars).</p>
+<h3 id="unit-2-11">2.11 Frequency distribution <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M150,20 L150,150 L580,150" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><rect x="160.0" y="122.0" width="98.0" height="28.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="209" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="209" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">to 40</text><rect x="264.0" y="38.0" width="98.0" height="112.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="313" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="313" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">41–60</text><rect x="368.0" y="38.0" width="98.0" height="112.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="417" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="417" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">61–80</text><rect x="472.0" y="122.0" width="98.0" height="28.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="521" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="521" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">above 80</text></svg><figcaption>Frequency distribution of 10 marks</figcaption></figure>
+
+<p><strong>Marks:</strong> 35, 42, 48, 55, 58, 63, 67, 71, 78, 92 in A2:A11. <strong>Bins</strong> (upper limits) 40, 60, 80 in C2:C4.</p>
+<ol>
+<li>Select <strong>D2:D5</strong> (one cell more than the bins)</li>
+<li>Type <code>=FREQUENCY(A2:A11,C2:C4)</code></li>
+<li>Press <strong>Ctrl + Shift + Enter</strong></li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Group</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up to 40</td>
+<td>1</td>
+</tr>
+<tr>
+<td>41–60</td>
+<td>4</td>
+</tr>
+<tr>
+<td>61–80</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Above 80</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other ways:</strong> COUNTIFS, a grouped pivot table, or the Histogram chart.</p>
+<h3 id="unit-2-12">2.12 Hyperlinks, OLE and drawing objects <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Hyperlink:</strong> Ctrl + K, or <code>=HYPERLINK("#Stock!A1","Go to stock")</code>.</p>
+<p><strong>OLE (Object Linking and Embedding):</strong> Insert → Object.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Linking</th>
+<th>Embedding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data is stored</td>
+<td>In the first file</td>
+<td>Inside this file</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Yes, by itself</td>
+<td>No</td>
+</tr>
+<tr>
+<td>File size</td>
+<td>Small</td>
+<td>Big</td>
+</tr>
+<tr>
+<td>If the first file moves</td>
+<td>Link breaks</td>
+<td>No problem</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Drawing objects:</strong> Insert → Shapes, SmartArt, Icons, Text Box. Hold <strong>Shift</strong> for a perfect circle. A shape can run a macro.</p>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Text to columns and consolidation</h2><div class="notes">
+<h3 id="unit-3-1">3.1 Text to columns <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 122" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="158" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="286" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="373" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="508" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="643" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><rect x="10" y="30" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="30" width="215.5" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Before</text><rect x="265.5" y="30" width="40.4" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="274" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f"></text><rect x="305.9" y="30" width="134.7" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="314" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Name</text><rect x="440.6" y="30" width="134.7" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="449" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">City</text><rect x="575.3" y="30" width="134.7" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="583" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Marks</text><rect x="10" y="58" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="58" width="215.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="77" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Asha,Pune,82</text><rect x="265.5" y="58" width="40.4" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="274" y="77" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="305.9" y="58" width="134.7" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="314" y="77" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Asha</text><rect x="440.6" y="58" width="134.7" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="449" y="77" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Pune</text><rect x="575.3" y="58" width="134.7" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="77" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">82</text><rect x="10" y="86" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="86" width="215.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bilal,Nashik,75</text><rect x="265.5" y="86" width="40.4" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="274" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="305.9" y="86" width="134.7" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="314" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bilal</text><rect x="440.6" y="86" width="134.7" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="449" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Nashik</text><rect x="575.3" y="86" width="134.7" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="105" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">75</text></svg><figcaption>Text to columns splits at each comma</figcaption></figure>
+
+<p><strong>Use:</strong> split "Asha,Pune,82" into three columns.</p>
+<p><strong>Steps:</strong> select → Data → <strong>Text to Columns</strong> → <strong>Delimited</strong> → Comma → Next → choose the type → Finish.</p>
+<p><strong>Fixed width:</strong> when each part has the same number of letters.</p>
+<p><strong>Tip:</strong> keep empty columns on the right, or old data gets replaced. It also turns text dates into real dates (choose DMY).</p>
+<h3 id="unit-3-2">3.2 Flash Fill and Text to columns <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Flash Fill (Ctrl + E):</strong> type one or two examples, and Excel copies the pattern.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Flash Fill</th>
+<th>Text to columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How</td>
+<td>Learns from your example</td>
+<td>You give the separator</td>
+</tr>
+<tr>
+<td>Can join text?</td>
+<td>Yes</td>
+<td>No, only splits</td>
+</tr>
+<tr>
+<td>Rule needed</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>May guess wrong</td>
+<td>Follows the rule</td>
+</tr>
+<tr>
+<td>Updates later</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> "Rao, Asha" → "Asha Rao" needs Flash Fill (or a formula).</p>
+<h3 id="unit-3-3">3.3 Consolidate <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use:</strong> combine the same kind of table from many sheets.</p>
+<p><strong>Example:</strong> Pune: Pen 300. Nashik: Pen 250. Total = <strong>550</strong>.</p>
+<p><strong>Steps:</strong> empty sheet → Data → <strong>Consolidate</strong> → Sum → add each range → tick <strong>Top row</strong> and <strong>Left column</strong> → tick "Create links" if you want updates → OK.</p>
+<p><strong>It matches by name,</strong> so the order of items can differ.</p>
+<h3 id="unit-3-4">3.4 3-D cell reference <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="20.0" width="180.0" height="90.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="100" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="200" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B2: 100</text><rect x="120.0" y="46.0" width="180.0" height="90.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="160" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="260" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B2: 120</text><rect x="180.0" y="72.0" width="180.0" height="90.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="220" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="320" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B2: 90</text><line x1="370" y1="90" x2="446" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="450" y="58" width="250" height="64" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="575.0" y="86.1" text-anchor="middle" font-size="15" font-weight="700" fill="#6c4ab6">=SUM(Jan:Mar!B2)</text><text x="575.0" y="108.1" text-anchor="middle" font-size="11.5" fill="#333">310</text></svg><figcaption>A 3-D reference goes through the sheets</figcaption></figure>
+
+<p><strong>One formula through many sheets:</strong> <code>=SUM(Jan:Mar!B2)</code> adds B2 of Jan, Feb and Mar.</p>
+<p><strong>Steps:</strong> type <code>=SUM(</code> → click the first sheet → hold <strong>Shift</strong> → click the last sheet → click the cell → Enter.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Consolidate</th>
+<th>3-D reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Can differ</td>
+<td>Must be <strong>the same</strong></td>
+</tr>
+<tr>
+<td>Matches by</td>
+<td>Name</td>
+<td>Cell position</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Only with links</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>New sheet in between</td>
+<td>Add its range</td>
+<td>Counted by itself</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-5">3.5 Subtotal: group and category wise <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Rule: sort first!</strong> Then Data → <strong>Subtotal</strong> → at each change in <strong>Region</strong> → Sum → Amount.</p>
+<p><strong>Our sales give:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Region</th>
+<th>Subtotal ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td>6,000</td>
+</tr>
+<tr>
+<td>South</td>
+<td>3,500</td>
+</tr>
+<tr>
+<td>West</td>
+<td>8,000</td>
+</tr>
+<tr>
+<td><strong>Grand total</strong></td>
+<td><strong>17,500</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Buttons 1, 2, 3</strong> on the left: only total, subtotals, all rows.</p>
+<p><strong>Two levels (region, then item):</strong> sort by both, run Subtotal for region, then again for item with "<strong>Replace current subtotals</strong>" <strong>not</strong> ticked.</p>
+<p><strong>Formula:</strong> <code>=SUBTOTAL(9,F2:F9)</code> adds only the <strong>filtered</strong> rows. 9 = sum, 1 = average, 2 = count.</p>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Pivot tables</h2><div class="notes">
+<h3 id="unit-4-1">4.1 Simple pivot table <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20.0" y="14.0" width="250.0" height="180.0" rx="8" fill="#f7fbff" stroke="#5f6b7a" stroke-width="1.7"/><text x="145" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">PivotTable fields</text><rect x="32" y="46" width="110" height="62" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.0" y="72.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Filters</text><text x="87.0" y="93.5" text-anchor="middle" font-size="11.5" fill="#333">Date</text><rect x="150" y="46" width="110" height="62" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="205.0" y="72.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Columns</text><text x="205.0" y="93.5" text-anchor="middle" font-size="11.5" fill="#333">Item</text><rect x="32" y="118" width="110" height="62" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="87.0" y="144.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Rows</text><text x="87.0" y="165.5" text-anchor="middle" font-size="11.5" fill="#333">Region</text><rect x="150" y="118" width="110" height="62" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="205.0" y="144.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Values</text><text x="205.0" y="165.5" text-anchor="middle" font-size="11.5" fill="#333">Sum of Amount</text><line x1="276" y1="104" x2="336" y2="104" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="346.0" y="44.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="382" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><rect x="418.0" y="44.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="454" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Bag</text><rect x="490.0" y="44.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="526" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Book</text><rect x="562.0" y="44.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="598" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Pen</text><rect x="634.0" y="44.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="670" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Total</text><rect x="346.0" y="74.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="382" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="418.0" y="74.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="454" y="94" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">4,000</text><rect x="490.0" y="74.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="526" y="94" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="562.0" y="74.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="598" y="94" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><rect x="634.0" y="74.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="670" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">6,000</text><rect x="346.0" y="104.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="382" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="418.0" y="104.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="454" y="124" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><rect x="490.0" y="104.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="526" y="124" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,500</text><rect x="562.0" y="104.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="598" y="124" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="634.0" y="104.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="670" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">3,500</text><rect x="346.0" y="134.0" width="72.0" height="30.0" rx="0" fill="#dff3e6" stroke="#b9c6d8" stroke-width="1.7"/><text x="382" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="418.0" y="134.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="454" y="154" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,500</text><rect x="490.0" y="134.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="526" y="154" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">3,000</text><rect x="562.0" y="134.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="598" y="154" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,500</text><rect x="634.0" y="134.0" width="72.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.7"/><text x="670" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">8,000</text></svg><figcaption>Drag fields into four boxes, and the table appears</figcaption></figure>
+
+<p><strong>What it is:</strong> a summary made by <strong>dragging</strong>, without formulas.</p>
+<p><strong>Steps:</strong> click in the data → Insert → <strong>PivotTable</strong> → OK → drag: Region to <strong>Rows</strong>, Item to <strong>Columns</strong>, Amount to <strong>Values</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Bag</th>
+<th>Book</th>
+<th>Pen</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td>4,000</td>
+<td>2,000</td>
+<td></td>
+<td><strong>6,000</strong></td>
+</tr>
+<tr>
+<td>South</td>
+<td></td>
+<td>1,500</td>
+<td>2,000</td>
+<td><strong>3,500</strong></td>
+</tr>
+<tr>
+<td>West</td>
+<td>2,500</td>
+<td>3,000</td>
+<td>2,500</td>
+<td><strong>8,000</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>6,500</strong></td>
+<td><strong>6,500</strong></td>
+<td><strong>4,500</strong></td>
+<td><strong>17,500</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "Friendly Cats Remember Visitors" = Filters, Columns, Rows, Values (the four boxes, in screen order).</p>
+</blockquote>
+<p><strong>Clean data first:</strong> one heading row, no empty rows, no merged cells.</p>
+<h3 id="unit-4-2">4.2 Value field settings: basic and advanced <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Right-click a value → Value Field Settings.</strong></p>
+<p><strong>Basic (Summarize by):</strong> sum, count, average, max, min.</p>
+<p><strong>Advanced (Show values as):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Option</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>% of Grand Total</td>
+<td>West = 8,000 ÷ 17,500 = <strong>45.7%</strong></td>
+</tr>
+<tr>
+<td>% of Column / Row Total</td>
+<td>Share inside a column or row</td>
+</tr>
+<tr>
+<td>Difference From</td>
+<td>February − January = <strong>+3,500</strong></td>
+</tr>
+<tr>
+<td>% Difference From</td>
+<td>3,500 ÷ 5,500 = <strong>+63.6%</strong></td>
+</tr>
+<tr>
+<td>Running Total In</td>
+<td>5,500 → 14,500 → 17,500</td>
+</tr>
+<tr>
+<td>Rank</td>
+<td>West 1, North 2, South 3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-3">4.3 Filtering <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Report filter:</strong> one page for one item</li>
+<li><strong>Label filter:</strong> names that begin with "B"</li>
+<li><strong>Value filter:</strong> Top 10, greater than 5,000 → West, North</li>
+<li><strong>Slicer:</strong> buttons to click</li>
+<li><strong>Timeline:</strong> slider for dates</li>
+</ul>
+<p><strong>One slicer for many pivots:</strong> right-click the slicer → Report Connections.</p>
+<h3 id="unit-4-4">4.4 Modifying pivot data <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li>Source changed? Right-click → <strong>Refresh</strong> (it isn't automatic)</li>
+<li>New rows? <strong>Change Data Source</strong>, or use a <strong>Table</strong> as the source</li>
+<li><strong>Double-click</strong> a number → a new sheet shows the rows behind it</li>
+<li>Design → Report Layout → <strong>Tabular</strong></li>
+<li><code>=GETPIVOTDATA("Amount",$A$3,"Region","West")</code> = <strong>8,000</strong></li>
+</ul>
+<h3 id="unit-4-5">4.5 Grouping numbers and dates <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Dates:</strong> right-click a date → <strong>Group</strong> → Months.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Month</th>
+<th>Amount ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan</td>
+<td>5,500</td>
+</tr>
+<tr>
+<td>Feb</td>
+<td>9,000</td>
+</tr>
+<tr>
+<td>Mar</td>
+<td>3,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Numbers:</strong> group Qty from 1 by 50 → 1–50, 51–100, 101–150 …</p>
+<p><strong>"Cannot group that selection"</strong> = there is a blank or a text date in the column.</p>
+<h3 id="unit-4-6">4.6 Calculated field and calculated item <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Where:</strong> PivotTable Analyze → Fields, Items &amp; Sets.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Calculated field</th>
+<th>Calculated item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Makes</td>
+<td>A new <strong>column</strong> of values</td>
+<td>A new <strong>row</strong> inside a field</td>
+</tr>
+<tr>
+<td>Uses</td>
+<td>Other fields</td>
+<td>Items of one field</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Tax <code>=Amount*5%</code></td>
+<td>Stationery <code>=Pen+Book</code></td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>West = 400</td>
+<td>4,500 + 6,500 = 11,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Careful:</strong> a calculated field works on the <strong>sum</strong>, not on each row. After adding a calculated item, the grand total counts those items <strong>twice</strong>, so hide the old ones.</p>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Array functions</h2><div class="notes">
+<h3 id="unit-5-1">5.1 What are array formulas? <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="14.0" width="80.0" height="30.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="100" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">100</text><text x="158" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">×</text><rect x="176.0" y="14.0" width="80.0" height="30.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="216" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">10</text><line x1="262" y1="29" x2="306" y2="29" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="312.0" y="14.0" width="90.0" height="30.0" rx="0" fill="#fff" stroke="#5f6b7a" stroke-width="1.7"/><text x="357" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,000</text><rect x="60.0" y="44.0" width="80.0" height="30.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="100" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">40</text><text x="158" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">×</text><rect x="176.0" y="44.0" width="80.0" height="30.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="216" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">50</text><line x1="262" y1="59" x2="306" y2="59" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="312.0" y="44.0" width="90.0" height="30.0" rx="0" fill="#fff" stroke="#5f6b7a" stroke-width="1.7"/><text x="357" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="60.0" y="74.0" width="80.0" height="30.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="100" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="158" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">×</text><rect x="176.0" y="74.0" width="80.0" height="30.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="216" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><line x1="262" y1="89" x2="306" y2="89" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="312.0" y="74.0" width="90.0" height="30.0" rx="0" fill="#fff" stroke="#5f6b7a" stroke-width="1.7"/><text x="357" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,500</text><rect x="60.0" y="104.0" width="80.0" height="30.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="100" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">…</text><text x="158" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">×</text><rect x="176.0" y="104.0" width="80.0" height="30.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="216" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">…</text><line x1="262" y1="119" x2="306" y2="119" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="312.0" y="104.0" width="90.0" height="30.0" rx="0" fill="#fff" stroke="#5f6b7a" stroke-width="1.7"/><text x="357" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">…</text><text x="357" y="156" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">kept in memory</text><line x1="410" y1="74" x2="476" y2="74" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="480" y="40" width="220" height="68" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="590.0" y="69.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">SUM = 17,500</text><text x="590.0" y="90.5" text-anchor="middle" font-size="11.5" fill="#333">one cell, one formula</text></svg><figcaption>An array formula multiplies whole lists at once</figcaption></figure>
+
+<p><strong>In simple words:</strong> a normal formula takes one value at a time. An <strong>array formula</strong> takes a <strong>whole list</strong> in one go.</p>
+<p><strong>Without array:</strong> make a column Qty × Price, then add. <strong>With array:</strong> <code>=SUM(D2:D9*E2:E9)</code> = <strong>17,500</strong>, in one cell.</p>
+<p><strong>Enter with Ctrl + Shift + Enter.</strong> Excel shows <code>{=SUM(D2:D9*E2:E9)}</code>. Don't type the curly brackets yourself.</p>
+<p><strong>Excel 365:</strong> just press Enter; answers "spill" into the cells below.</p>
+<p><strong>Good:</strong> fewer columns, strong. <strong>Bad:</strong> slow on big data, hard for others to read, and you can't change one part of it.</p>
+<h3 id="unit-5-2">5.2 Basic examples <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Array formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total sales</td>
+<td><code>=SUM(D2:D9*E2:E9)</code></td>
+<td>17,500</td>
+</tr>
+<tr>
+<td>Turn rows into columns</td>
+<td><code>=TRANSPOSE(A1:C2)</code></td>
+<td>Select the shape first</td>
+</tr>
+<tr>
+<td>Sum of the 3 biggest</td>
+<td><code>=SUM(LARGE(F2:F9,{1,2,3}))</code></td>
+<td>9,500</td>
+</tr>
+<tr>
+<td>Different regions</td>
+<td><code>=SUM(1/COUNTIF(B2:B9,B2:B9))</code></td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-3">5.3 Array with IF <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="70" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="70" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,000</text><rect x="34.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="70" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,000</text><text x="152" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="152" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="116.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#eceff3" stroke="#b9c6d8" stroke-width="1.7"/><text x="152" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">FALSE</text><text x="234" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="234" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,500</text><rect x="198.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="234" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">2,500</text><text x="316" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="316" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="280.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#eceff3" stroke="#b9c6d8" stroke-width="1.7"/><text x="316" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">FALSE</text><text x="398" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="398" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">4,000</text><rect x="362.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#eceff3" stroke="#b9c6d8" stroke-width="1.7"/><text x="398" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">FALSE</text><text x="480" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="480" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">3,000</text><rect x="444.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="480" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">3,000</text><text x="562" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="562" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,500</text><rect x="526.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#eceff3" stroke="#b9c6d8" stroke-width="1.7"/><text x="562" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">FALSE</text><text x="644" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="644" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,500</text><rect x="608.0" y="72.0" width="72.0" height="32.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="644" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,500</text><text x="360" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">MAX of what is left = 3,000</text></svg><figcaption>MAX(IF(…)): IF keeps the West sales, MAX picks the biggest</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biggest West sale</td>
+<td><code>=MAX(IF(B2:B9="West",F2:F9))</code></td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>Smallest West sale</td>
+<td><code>=MIN(IF(B2:B9="West",F2:F9))</code></td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>Average of sales above 2,000</td>
+<td><code>=AVERAGE(IF(F2:F9&gt;2000,F2:F9))</code></td>
+<td>3,166.67</td>
+</tr>
+<tr>
+<td>West <strong>and</strong> Pen</td>
+<td><code>=SUM(IF((B2:B9="West")*(C2:C9="Pen"),F2:F9))</code></td>
+<td>2,500</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In arrays,</strong> <code>*</code> means AND, and <code>+</code> means OR.</p>
+<h3 id="unit-5-4">5.4 Array with LEN and MID <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Total letters in a range:</strong> <code>=SUM(LEN(A2:A4))</code>. For Pen, Book, Bag = 3 + 4 + 3 = <strong>10</strong>.</p>
+<p><strong>Add the digits of 4725</strong> (in A2): <code>=SUM(MID(A2,{1,2,3,4},1)*1)</code> = 4 + 7 + 2 + 5 = <strong>18</strong>.</p>
+<p><strong>For any length:</strong></p>
+<pre><code>=SUM(MID(A2,ROW(INDIRECT("1:"&amp;LEN(A2))),1)*1)
+</code></pre>
+<p><strong>How it works:</strong> ROW makes 1, 2, 3, 4 → MID picks each letter → <code>*1</code> turns text into a number → SUM adds.</p>
+<p><strong>Longest name:</strong> <code>=MAX(LEN(A2:A4))</code> = <strong>4</strong>.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>VBA and macros</h2><div class="notes">
+<h3 id="unit-6-1">6.1 What is VBA, and what can it do? <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>VBA = Visual Basic for Applications,</strong> the language inside Excel. A <strong>macro</strong> is a set of steps written in VBA.</p>
+<p><strong>Uses:</strong> repeat a daily report, format 50 sheets, make your own functions, show forms, send data to Word or Outlook.</p>
+<p><strong>Open the editor:</strong> Alt + F11. <strong>Show the tab:</strong> File → Options → Customize Ribbon → tick <strong>Developer</strong>.</p>
+<p><strong>Save as .xlsm.</strong> An .xlsx file <strong>loses</strong> its macros.</p>
+<p><strong>Safety:</strong> run macros only from people you trust; macros can carry a virus.</p>
+<h3 id="unit-6-2">6.2 Recording a macro <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Record</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">name it</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Do the steps</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">format, sort</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="62.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Stop</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Run</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Alt + F8 or button</text></svg><figcaption>Recording a macro</figcaption></figure>
+
+<ol>
+<li>Developer → <strong>Record Macro</strong></li>
+<li>Name (no spaces), shortcut, where to store</li>
+<li>Do the steps: bold the heading, colour it, fit the columns</li>
+<li><strong>Stop Recording</strong></li>
+<li>Run: Alt + F8, or link it to a shape</li>
+</ol>
+<p><strong>Use Relative References:</strong> on = works from wherever you stand. Off = always the same cells.</p>
+<p><strong>What Excel writes:</strong></p>
+<pre><code>Sub FormatHeading()
+    Range("A1:F1").Font.Bold = True
+    Range("A1:F1").Interior.Color = vbYellow
+    Columns("A:F").AutoFit
+End Sub
+</code></pre>
+<h3 id="unit-6-3">6.3 Procedure and function <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20" y="16" width="150" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Click a button</text><line x1="170" y1="41" x2="238" y2="41" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="240" y="16" width="190" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="335.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Sub FormatHeading</text><line x1="430" y1="41" x2="498" y2="41" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="16" width="200" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="600.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Sheet is formatted</text><rect x="20" y="86" width="150" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="115.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">=GST(1000)</text><line x1="170" y1="111" x2="238" y2="111" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="240" y="86" width="190" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="335.0" y="115.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Function GST</text><line x1="430" y1="111" x2="498" y2="111" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="86" width="200" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="600.0" y="115.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Cell shows 180</text></svg><figcaption>Sub does an action; Function gives back a value</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Sub procedure</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does</td>
+<td>An action</td>
+<td>Gives back a value</td>
+</tr>
+<tr>
+<td>Run by</td>
+<td>Button, Alt + F8</td>
+<td>Used in a cell</td>
+</tr>
+<tr>
+<td>Ends with</td>
+<td>End Sub</td>
+<td>End Function</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Format a report</td>
+<td><code>=GST(1000)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Your own function:</strong></p>
+<pre><code>Function GST(amount As Double, Optional rate As Double = 0.18) As Double
+    GST = amount * rate
+End Function
+</code></pre>
+<p>In a cell: <code>=GST(1000)</code> → <strong>180</strong>. <code>=GST(1000,0.05)</code> → <strong>50</strong>.</p>
+<h3 id="unit-6-4">6.4 Building blocks of VBA <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write in a cell</td>
+<td><code>Range("A1").Value = "Hello"</code></td>
+</tr>
+<tr>
+<td>Row 2, column 3</td>
+<td><code>Cells(2, 3).Value</code></td>
+</tr>
+<tr>
+<td>Message</td>
+<td><code>MsgBox "Done"</code></td>
+</tr>
+<tr>
+<td>Ask the user</td>
+<td><code>x = InputBox("Your marks?")</code></td>
+</tr>
+<tr>
+<td>Variable</td>
+<td><code>Dim total As Double</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>IF example:</strong></p>
+<pre><code>Sub CheckMarks()
+    Dim m As Double
+    m = Range("A2").Value
+    If m &gt;= 40 Then
+        Range("B2").Value = "Pass"
+    Else
+        Range("B2").Value = "Fail"
+    End If
+End Sub
+</code></pre>
+<p><strong>Loop example:</strong> mark every row from 2 to 9.</p>
+<pre><code>Sub MarkBigSales()
+    Dim r As Long
+    For r = 2 To 9
+        If Cells(r, 6).Value &gt; 2000 Then
+            Cells(r, 6).Interior.Color = vbGreen
+        End If
+    Next r
+End Sub
+</code></pre>
+<p><strong>It colours</strong> 2,500, 4,000 and 3,000: <strong>3 cells</strong>.</p>
+<h3 id="unit-6-5">6.5 Advanced uses of macros <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Event macro:</strong> runs by itself, such as when the file opens (<code>Workbook_Open</code>)</li>
+<li><strong>UserForm:</strong> your own entry screen</li>
+<li><strong>Loop through sheets:</strong> the same format on all</li>
+<li><strong>Add-in:</strong> use your functions in every file</li>
+<li><strong>Combine files</strong> from a folder</li>
+</ul>
+<p><strong>Loop through sheets:</strong></p>
+<pre><code>Sub BoldAllSheets()
+    Dim ws As Worksheet
+    For Each ws In Worksheets
+        ws.Range("A1:F1").Font.Bold = True
+    Next ws
+End Sub
+</code></pre>
+<p><strong>Find mistakes:</strong> F8 runs one line at a time. F9 sets a stop point.</p>
+<p><strong>A macro can't be undone</strong> with Ctrl + Z, so keep a copy first.</p></div></section><div class="pager"><a class="btn" href="index.html">← Advanced Excel</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

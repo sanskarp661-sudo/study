@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: VBA and macros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/advanced-excel/index.html">Advanced Excel</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Advanced Excel - Unit 6 - VBA and macros.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Advanced Excel</span>VBA and macros</h1><div class="notes">
+<h3 id="unit-6-1">6.1 What is VBA, and what can it do? <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>VBA = Visual Basic for Applications,</strong> the language inside Excel. A <strong>macro</strong> is a set of steps written in VBA.</p>
+<p><strong>Uses:</strong> repeat a daily report, format 50 sheets, make your own functions, show forms, send data to Word or Outlook.</p>
+<p><strong>Open the editor:</strong> Alt + F11. <strong>Show the tab:</strong> File → Options → Customize Ribbon → tick <strong>Developer</strong>.</p>
+<p><strong>Save as .xlsm.</strong> An .xlsx file <strong>loses</strong> its macros.</p>
+<p><strong>Safety:</strong> run macros only from people you trust; macros can carry a virus.</p>
+<h3 id="unit-6-2">6.2 Recording a macro <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Record</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">name it</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Do the steps</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">format, sort</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="62.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Stop</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Run</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">Alt + F8 or button</text></svg><figcaption>Recording a macro</figcaption></figure>
+
+<ol>
+<li>Developer → <strong>Record Macro</strong></li>
+<li>Name (no spaces), shortcut, where to store</li>
+<li>Do the steps: bold the heading, colour it, fit the columns</li>
+<li><strong>Stop Recording</strong></li>
+<li>Run: Alt + F8, or link it to a shape</li>
+</ol>
+<p><strong>Use Relative References:</strong> on = works from wherever you stand. Off = always the same cells.</p>
+<p><strong>What Excel writes:</strong></p>
+<pre><code>Sub FormatHeading()
+    Range("A1:F1").Font.Bold = True
+    Range("A1:F1").Interior.Color = vbYellow
+    Columns("A:F").AutoFit
+End Sub
+</code></pre>
+<h3 id="unit-6-3">6.3 Procedure and function <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20" y="16" width="150" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Click a button</text><line x1="170" y1="41" x2="238" y2="41" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="240" y="16" width="190" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="335.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Sub FormatHeading</text><line x1="430" y1="41" x2="498" y2="41" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="16" width="200" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="600.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Sheet is formatted</text><rect x="20" y="86" width="150" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="115.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">=GST(1000)</text><line x1="170" y1="111" x2="238" y2="111" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="240" y="86" width="190" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="335.0" y="115.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Function GST</text><line x1="430" y1="111" x2="498" y2="111" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="86" width="200" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="600.0" y="115.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Cell shows 180</text></svg><figcaption>Sub does an action; Function gives back a value</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Sub procedure</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does</td>
+<td>An action</td>
+<td>Gives back a value</td>
+</tr>
+<tr>
+<td>Run by</td>
+<td>Button, Alt + F8</td>
+<td>Used in a cell</td>
+</tr>
+<tr>
+<td>Ends with</td>
+<td>End Sub</td>
+<td>End Function</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Format a report</td>
+<td><code>=GST(1000)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Your own function:</strong></p>
+<pre><code>Function GST(amount As Double, Optional rate As Double = 0.18) As Double
+    GST = amount * rate
+End Function
+</code></pre>
+<p>In a cell: <code>=GST(1000)</code> → <strong>180</strong>. <code>=GST(1000,0.05)</code> → <strong>50</strong>.</p>
+<h3 id="unit-6-4">6.4 Building blocks of VBA <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write in a cell</td>
+<td><code>Range("A1").Value = "Hello"</code></td>
+</tr>
+<tr>
+<td>Row 2, column 3</td>
+<td><code>Cells(2, 3).Value</code></td>
+</tr>
+<tr>
+<td>Message</td>
+<td><code>MsgBox "Done"</code></td>
+</tr>
+<tr>
+<td>Ask the user</td>
+<td><code>x = InputBox("Your marks?")</code></td>
+</tr>
+<tr>
+<td>Variable</td>
+<td><code>Dim total As Double</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>IF example:</strong></p>
+<pre><code>Sub CheckMarks()
+    Dim m As Double
+    m = Range("A2").Value
+    If m &gt;= 40 Then
+        Range("B2").Value = "Pass"
+    Else
+        Range("B2").Value = "Fail"
+    End If
+End Sub
+</code></pre>
+<p><strong>Loop example:</strong> mark every row from 2 to 9.</p>
+<pre><code>Sub MarkBigSales()
+    Dim r As Long
+    For r = 2 To 9
+        If Cells(r, 6).Value &gt; 2000 Then
+            Cells(r, 6).Interior.Color = vbGreen
+        End If
+    Next r
+End Sub
+</code></pre>
+<p><strong>It colours</strong> 2,500, 4,000 and 3,000: <strong>3 cells</strong>.</p>
+<h3 id="unit-6-5">6.5 Advanced uses of macros <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Event macro:</strong> runs by itself, such as when the file opens (<code>Workbook_Open</code>)</li>
+<li><strong>UserForm:</strong> your own entry screen</li>
+<li><strong>Loop through sheets:</strong> the same format on all</li>
+<li><strong>Add-in:</strong> use your functions in every file</li>
+<li><strong>Combine files</strong> from a folder</li>
+</ul>
+<p><strong>Loop through sheets:</strong></p>
+<pre><code>Sub BoldAllSheets()
+    Dim ws As Worksheet
+    For Each ws In Worksheets
+        ws.Range("A1:F1").Font.Bold = True
+    Next ws
+End Sub
+</code></pre>
+<p><strong>Find mistakes:</strong> F8 runs one line at a time. F9 sets a stop point.</p>
+<p><strong>A macro can't be undone</strong> with Ctrl + Z, so keep a copy first.</p></div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

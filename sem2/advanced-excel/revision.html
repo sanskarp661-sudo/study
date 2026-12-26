@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advanced Excel: 30-minute revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/advanced-excel/index.html">Advanced Excel</a><span>›</span><b>30-minute revision</b></nav><a class="dlbtn" href="revision.pdf" download="Advanced Excel - 30-minute revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⏱️ 30-minute revision · Advanced Excel</span>Just the pointers</h1><div class="notes">
+<h3 id="s1-1">1. Formats and validation (5 min)</h3>
+<ul>
+<li><strong>Custom format order:</strong> positive ; negative ; zero ; text.</li>
+<li><strong>Condition inside a format:</strong> <code>[&gt;=60]"Pass";[&lt;35]"Fail";"Average"</code></li>
+<li><strong>Colour a whole row:</strong> new rule → formula → <code>=$D2&lt;50</code> (lock the <strong>column</strong> only).</li>
+<li><strong>Second drop-down:</strong> <code>=INDIRECT(A2)</code> with named ranges.</li>
+</ul>
+<h3 id="s1-2">2. What-if (4 min)</h3>
+<ul>
+<li><strong>Goal Seek</strong> = one input. <strong>Scenario</strong> = sets of inputs. <strong>Data table</strong> = many answers. <strong>Solver</strong> = best answer with limits.</li>
+</ul>
+<h3 id="s1-3">3. Functions (10 min)</h3>
+<ul>
+<li><strong>VLOOKUP</strong>(what, table, column no., FALSE)</li>
+<li><strong>INDEX</strong>(answer range, <strong>MATCH</strong>(what, search range, 0))</li>
+<li><strong>PMT</strong>(rate/12, months, −loan)</li>
+<li><strong>DATEDIF</strong>(start, end, "Y")</li>
+<li><strong>NETWORKDAYS</strong> counts days; <strong>WORKDAY</strong> gives a date.</li>
+<li><strong>SUMPRODUCT</strong>(qty, price)</li>
+</ul>
+<h3 id="s1-4">4. Data tools (4 min)</h3>
+<ul>
+<li><strong>Text to columns</strong> splits; <strong>consolidate</strong> combines; <strong>3-D</strong>: <code>=SUM(Jan:Mar!B2)</code>.</li>
+<li><strong>Sort before Subtotal.</strong></li>
+</ul>
+<h3 id="s1-5">5. Pivot, array, VBA (7 min)</h3>
+<ul>
+<li><strong>Pivot:</strong> rows, columns, values, filters. <strong>Refresh</strong> after a change.</li>
+<li><strong>Array:</strong> Ctrl + Shift + Enter.</li>
+<li><strong>Sub</strong> does something; <strong>Function</strong> gives back a value. Save as <strong>.xlsm</strong>.</li>
+</ul>
+</div><div class="pager"><a class="btn" href="index.html">← Advanced Excel</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
