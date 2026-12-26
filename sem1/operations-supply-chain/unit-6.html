@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Inventory control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/operations-supply-chain/index.html">Operations &amp; Supply Chain Management</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Operations &amp; Supply Chain Management - Unit 6 - Inventory control.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Operations &amp; Supply Chain Management</span>Inventory control</h1><div class="notes">
+<h3 id="unit-6-1">6.1 ABC analysis <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,270 L578,270" fill="none" stroke="#44546a" stroke-width="2"/><polygon points="423.5,270.0 423.5,81.4 570.0,81.4 570.0,270.0" fill="#e0f4e8"/><polygon points="276.5,270.0 276.5,81.4 423.5,81.4 423.5,270.0" fill="#fdeed3"/><polygon points="130.0,270.0 130.0,81.4 276.5,81.4 276.5,270.0" fill="#fdeceb"/><text x="570" y="304" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Items: P, Q, R, S, T, U</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Share of value (%)</text><text x="203" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">A</text><text x="350" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B</text><text x="497" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">C</text><polyline points="130.0,270.0 203.5,189.9 276.5,136.5 350.0,118.7 423.5,104.5 496.5,97.4 570.0,92.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><circle cx="203.5" cy="189.9" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="199" y="180" text-anchor="end" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">45%</text><circle cx="276.5" cy="136.5" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="273" y="127" text-anchor="end" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">75%</text><circle cx="350.0" cy="118.7" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="346" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">85%</text><circle cx="423.5" cy="104.5" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="419" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">93%</text><circle cx="496.5" cy="97.4" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="493" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">97%</text><circle cx="570.0" cy="92.0" r="4.5" fill="#fff" stroke="#2f6db5" stroke-width="2.5"/><text x="566" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">100%</text></svg><figcaption>ABC analysis of the solved example: P and Q make 75% of the value</figcaption></figure>
+
+<p><strong>What it is:</strong> sort items by <strong>yearly value</strong> (units × price). It follows Pareto's 80/20 rule.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Class</th>
+<th>Items</th>
+<th>Value</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>About 10–20%</td>
+<td>About 70–80%</td>
+<td>Tight, frequent checks, top managers</td>
+</tr>
+<tr>
+<td>B</td>
+<td>About 30%</td>
+<td>About 15–20%</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>C</td>
+<td>About 50–60%</td>
+<td>About 5–10%</td>
+<td>Simple, bulk buying</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Item</th>
+<th>Units</th>
+<th>Price</th>
+<th>Value</th>
+<th>Share</th>
+<th>Running share</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>100</td>
+<td>450</td>
+<td>45,000</td>
+<td>45%</td>
+<td>45%</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>50</td>
+<td>600</td>
+<td>30,000</td>
+<td>30%</td>
+<td>75%</td>
+<td>A</td>
+</tr>
+<tr>
+<td>R</td>
+<td>200</td>
+<td>50</td>
+<td>10,000</td>
+<td>10%</td>
+<td>85%</td>
+<td>B</td>
+</tr>
+<tr>
+<td>S</td>
+<td>400</td>
+<td>20</td>
+<td>8,000</td>
+<td>8%</td>
+<td>93%</td>
+<td>B</td>
+</tr>
+<tr>
+<td>T</td>
+<td>500</td>
+<td>8</td>
+<td>4,000</td>
+<td>4%</td>
+<td>97%</td>
+<td>C</td>
+</tr>
+<tr>
+<td>U</td>
+<td>1,000</td>
+<td>3</td>
+<td>3,000</td>
+<td>3%</td>
+<td>100%</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p>P and Q are only 7% of the units (150 of 2,250) but <strong>75% of the money</strong>.</p>
+<h3 id="unit-6-2">6.2 VED, HML and FSN <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Based on</th>
+<th>Classes</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABC</td>
+<td>Yearly value</td>
+<td>A, B, C</td>
+<td>Any store</td>
+</tr>
+<tr>
+<td>VED</td>
+<td>How critical</td>
+<td>Vital, Essential, Desirable</td>
+<td>Hospitals, spare parts</td>
+</tr>
+<tr>
+<td>HML</td>
+<td>Price per unit</td>
+<td>High, Medium, Low</td>
+<td>Purchase approval, safe storage</td>
+</tr>
+<tr>
+<td>FSN</td>
+<td>Movement</td>
+<td>Fast, Slow, Non-moving</td>
+<td>Finding dead stock</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example (VED):</strong> in a hospital, oxygen is <strong>vital</strong>, common antibiotics <strong>essential</strong>, vitamin syrup <strong>desirable</strong>.</p>
+<p><strong>Use together:</strong> a cheap but vital item (C in ABC, V in VED) still needs safety stock.</p>
+<h3 id="unit-6-3">6.3 Fixed order quantity model and re-order point <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M110,52 L110,270 L618,270" fill="none" stroke="#44546a" stroke-width="2"/><text x="610" y="304" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Days</text><text x="104" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Stock (units)</text><polyline points="110.0,108.7 310.0,262.3 310.0,108.7 510.0,262.3 510.0,108.7 603.3,180.4" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><polyline points="110.0,241.8 610.0,241.8" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="612" y="238" text-anchor="start" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Re-order 110</text><polyline points="110.0,262.3 610.0,262.3" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="612" y="264" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Safety 30</text><circle cx="283.3" cy="241.8" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><polyline points="283.3,241.8 283.3,270.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="297" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Lead time 8 days</text><text x="316" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Order of 600 arrives</text></svg><figcaption>Fixed order quantity: order 600 each time stock falls to 110</figcaption></figure>
+
+<p><strong>What it is (Q system):</strong> order the <strong>same quantity</strong> each time stock falls to the <strong>re-order point</strong>. The time between orders changes.</p>
+<p><strong>Formula:</strong> ROP = daily demand × lead time + safety stock.</p>
+<p><strong>Solved:</strong> 10 units a day, lead time 8 days, safety stock 30. <strong>ROP = 80 + 30 = 110 units.</strong> Order 600 whenever stock reaches 110.</p>
+<p><strong>Safety stock</strong> = Z × SD of daily demand × √lead time. For 95% service (Z = 1.65), SD 4, lead time 9 days: 1.65 × 4 × 3 = 19.8, about <strong>20 units</strong>.</p>
+<h3 id="unit-6-4">6.4 Periodic review model <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is (P system):</strong> check stock at <strong>fixed times</strong>, and order enough to reach a target level. The quantity changes.</p>
+<p><strong>Formula:</strong> Order = daily demand × (review period + lead time) + safety stock − stock on hand.</p>
+<p><strong>Solved:</strong> 10 a day, review every 30 days, lead time 8 days, safety stock 50, stock on hand 120. Order = 10 × 38 + 50 − 120 = <strong>310 units</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Fixed quantity (Q)</th>
+<th>Fixed period (P)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantity</td>
+<td>Same</td>
+<td>Changes</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Changes</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Checking</td>
+<td>All the time</td>
+<td>At set dates</td>
+</tr>
+<tr>
+<td>Safety stock</td>
+<td>Less</td>
+<td>More</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>A items</td>
+<td>C items, many from one supplier</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two-bin system:</strong> a simple Q system: when the first bin is empty, order and use the second.</p>
+<h3 id="unit-6-5">6.5 Measuring inventory</h3>
+<ul>
+<li><strong>Inventory turnover</strong> = cost of goods sold ÷ average inventory. ₹60 lakh ÷ ₹10 lakh = <strong>6 times</strong></li>
+<li><strong>Days of stock</strong> = 365 ÷ 6 = <strong>61 days</strong></li>
+<li>Higher turnover usually means less money stuck, but too high can cause stock-outs.</li>
+</ul>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
