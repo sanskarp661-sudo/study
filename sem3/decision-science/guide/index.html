@@ -1194,5 +1194,6 @@ $('basics').onclick = e => { if (e.target.closest('[data-go-steps]')) { saved = 
 if (TOP[location.hash.slice(1).split('/')[0]]) route(); else { const t = TOP[saved.t] ? saved.t : 'assignment'; load(t, TOP[saved.t] ? Math.min(saved.q || 0, TOP[t].qs.length - 1) : 0, saved.f || 0, ['practice', 'basics', 'learn'].includes(saved.m) ? saved.m : 'basics'); saved = {}; }
 }
 </script>
+<script src="../../../assets/meaning.js"></script>
 </body>
 </html>

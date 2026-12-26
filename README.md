@@ -10,3 +10,5 @@ PGDM exam notes as a static website (works on GitHub Pages).
   - `pyq.html`: previous-year questions with show-and-hide answers
 - `sem3/decision-science/guide/`: step-by-step solver for Decision Science numericals, with practice questions
 - `assets/`: shared stylesheet and script
+  - `meaning.js`, `meaning.css`: select any word or sentence to see its meaning in a panel on the same page
+  - `meaning-data.js`: the word list behind that panel (built from the notes and WordNet 3.0)
