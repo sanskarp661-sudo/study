@@ -17,4 +17,4 @@ document.addEventListener('click', e => {
 })();
 (function () { const h = decodeURIComponent(location.hash.slice(1)); const el = h && document.getElementById(h); if (el && el.tagName === 'H3') el.classList.add('flash'); })();
 document.addEventListener('click',e=>{const im=e.target.closest('.nbp img');if(!im)return;const z=document.createElement('div');z.className='nbzoom';z.innerHTML='<button aria-label="Close">✕ Close</button><img alt="">';z.querySelector('img').src=im.src;z.addEventListener('click',ev=>{if(ev.target.tagName!=='IMG')z.remove()});document.body.appendChild(z)});
-(function () { const s = document.createElement('script'); s.src = document.currentScript.src.replace(/app\.js.*$/, 'meaning.js?v=720d8b72'); document.body.appendChild(s); })();
+(function () { const s = document.createElement('script'); s.src = document.currentScript.src.replace(/app\.js.*$/, 'meaning.js?v=fe323e08'); document.body.appendChild(s); })();
