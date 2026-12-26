@@ -45,7 +45,7 @@
   }
   const path = decodeURIComponent(location.href.slice(root.length)).split(/[?#]/)[0];
   const folder = path.split('/').length > 2 ? path.split('/')[1] : '', here = path.split('/').slice(0, 2).join('/') + '/';
-  const NAMES = {'service-marketing': 'Service Marketing', 'b2b-marketing': 'B2B Marketing', 'decision-science': 'Decision Science', 'entrepreneurship-development': 'Entrepreneurship Development', imc: 'Integrated Marketing Communication', 'product-brand-management': 'Product & Brand Management', 'retail-management': 'Retail Management', 'rural-marketing': 'Rural Marketing', 'management-principles-ob': 'Management Principles & Organisational Behaviour', 'accounting-managerial-decisions': 'Accounting for Managerial Decisions'};
+  const NAMES = {'service-marketing': 'Service Marketing', 'b2b-marketing': 'B2B Marketing', 'decision-science': 'Decision Science', 'entrepreneurship-development': 'Entrepreneurship Development', imc: 'Integrated Marketing Communication', 'product-brand-management': 'Product & Brand Management', 'retail-management': 'Retail Management', 'rural-marketing': 'Rural Marketing', 'management-principles-ob': 'Management Principles & Organisational Behaviour', 'accounting-managerial-decisions': 'Accounting for Managerial Decisions', 'managerial-economics': 'Managerial Economics'};
   // meanings written for this subject, and for the other subjects
   function meanings(k) {
     const all = written.get(k) || written.get(singular(k)) || written.get(plural(k)) || written.get('~' + stem(k)) || [];
