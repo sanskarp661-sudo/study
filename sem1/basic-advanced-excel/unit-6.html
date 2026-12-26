@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Conditional logic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/basic-advanced-excel/index.html">Basic &amp; Advanced Excel</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Basic &amp; Advanced Excel - Unit 6 - Conditional logic.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Basic &amp; Advanced Excel</span>Conditional logic</h1><div class="notes">
+<h3 id="unit-6-1">6.1 IF function <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="74" width="150" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="85.0" y="97.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Average</text><text x="85.0" y="118.5" text-anchor="middle" font-size="11.5" fill="#333">72.67</text><rect x="230" y="74" width="170" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="315.0" y="97.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Is it 40 or more?</text><text x="315.0" y="118.5" text-anchor="middle" font-size="11.5" fill="#333">the test</text><rect x="500" y="14" width="180" height="56" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="590.0" y="37.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Pass</text><text x="590.0" y="58.5" text-anchor="middle" font-size="11.5" fill="#333">value if true</text><rect x="500" y="134" width="180" height="56" rx="10" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/><text x="590.0" y="157.7" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">Fail</text><text x="590.0" y="178.5" text-anchor="middle" font-size="11.5" fill="#333">value if false</text><line x1="160" y1="102" x2="228" y2="102" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="90" x2="498" y2="46" stroke="#2e8b57" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="114" x2="498" y2="158" stroke="#c0392b" stroke-width="2" marker-end="url(#ah)"/><text x="448" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Yes</text><text x="448" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">No</text></svg><figcaption>How =IF(F2&gt;=40,&quot;Pass&quot;,&quot;Fail&quot;) thinks</figcaption></figure>
+
+<p><strong>Syntax:</strong> <code>=IF(test, value_if_true, value_if_false)</code></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Result for Asha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=IF(F2&gt;=40,"Pass","Fail")</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td><code>=IF(F2&gt;=75,"A",IF(F2&gt;=60,"B",IF(F2&gt;=40,"C","F")))</code></td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Order matters</strong> in a nested IF: test the highest mark first.</p>
+<p><strong>With AND, OR:</strong> <code>=IF(AND(B6&gt;=40,C6&gt;=40,D6&gt;=40),"Pass","Fail")</code> gives <strong>Fail</strong> for Esha, who has 33 in English.</p>
+<h3 id="unit-6-2">6.2 Conditional formatting <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 246" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">A2:F6</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=$F2&lt;40</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="105" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="215" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="325" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="435" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="545" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><text x="655" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">F</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Name</text><rect x="160.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="168" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">English</text><rect x="270.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="278" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Maths</text><rect x="380.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="388" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Stats</text><rect x="490.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="498" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Total</text><rect x="600.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="608" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Average</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Asha</text><rect x="160.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">72</text><rect x="270.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">65</text><rect x="380.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">81</text><rect x="490.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">218</text><rect x="600.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">72.67</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bilal</text><rect x="160.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">45</text><rect x="270.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">38</text><rect x="380.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">52</text><rect x="490.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">135</text><rect x="600.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">45.00</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Chitra</text><rect x="160.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">90</text><rect x="270.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">88</text><rect x="380.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">95</text><rect x="490.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">273</text><rect x="600.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">91.00</text><rect x="10" y="182" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">5</text><rect x="50.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Dev</text><rect x="160.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">60</text><rect x="270.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">72</text><rect x="380.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">66</text><rect x="490.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">198</text><rect x="600.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">66.00</text><rect x="10" y="210" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">6</text><rect x="50.0" y="210" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="58" y="229" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Esha</text><rect x="160.0" y="210" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="262" y="229" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">33</text><rect x="270.0" y="210" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="372" y="229" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">41</text><rect x="380.0" y="210" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="482" y="229" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">39</text><rect x="490.0" y="210" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="592" y="229" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">113</text><rect x="600.0" y="210" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="229" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">37.67</text></svg><figcaption>Conditional formatting with the rule =$F2&lt;40 colours the whole row of Esha</figcaption></figure>
+
+<p><strong>What it is:</strong> the cell's colour changes by rule. Home &gt; Conditional Formatting.</p>
+<p><strong>Types:</strong> highlight rules (less than 40 in red), top and bottom rules, data bars, colour scales, icon sets, or your own formula.</p>
+<p><strong>Whole row:</strong> select A2:F6, New Rule &gt; Use a formula: <code>=$F2&lt;40</code>. The $ before F makes every cell in the row look at column F.</p>
+<h3 id="unit-6-3">6.3 COUNTIF and COUNTIFS <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>The second sheet (named Sales):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Region</td>
+<td>Product</td>
+<td>Units</td>
+<td>Price</td>
+<td>Sales</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>North</td>
+<td>Pen</td>
+<td>100</td>
+<td>10</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>South</td>
+<td>Pen</td>
+<td>150</td>
+<td>10</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>North</td>
+<td>Book</td>
+<td>40</td>
+<td>50</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>West</td>
+<td>Book</td>
+<td>30</td>
+<td>50</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>South</td>
+<td>Book</td>
+<td>60</td>
+<td>50</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>North</td>
+<td>Bag</td>
+<td>5</td>
+<td>500</td>
+<td>2,500</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>=COUNTIF(A2:A7,"North")</code> = <strong>3</strong></li>
+<li><code>=COUNTIFS(A2:A7,"North",B2:B7,"Book")</code> = <strong>1</strong> (both must be true)</li>
+</ul>
+<h3 id="unit-6-4">6.4 SUMIF and SUMIFS <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">G2</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=SUMIF(A2:A7,&quot;North&quot;,E2:E7)</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="116" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="248" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="380" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="512" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="644" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="132.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Region</text><rect x="182.0" y="70" width="132.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="190" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Product</text><rect x="314.0" y="70" width="132.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="322" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Units</text><rect x="446.0" y="70" width="132.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="454" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Price</text><rect x="578.0" y="70" width="132.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="586" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Sales</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="132.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">North</text><rect x="182.0" y="98" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="190" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Pen</text><rect x="314.0" y="98" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="438" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">100</text><rect x="446.0" y="98" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="570" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">10</text><rect x="578.0" y="98" width="132.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">1,000</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">South</text><rect x="182.0" y="126" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="190" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Pen</text><rect x="314.0" y="126" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="438" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">150</text><rect x="446.0" y="126" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="570" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">10</text><rect x="578.0" y="126" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">1,500</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="132.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">North</text><rect x="182.0" y="154" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="190" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Book</text><rect x="314.0" y="154" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="438" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">40</text><rect x="446.0" y="154" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="570" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">50</text><rect x="578.0" y="154" width="132.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="173" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">2,000</text><rect x="10" y="182" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">5</text><rect x="50.0" y="182" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">West</text><rect x="182.0" y="182" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="190" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Book</text><rect x="314.0" y="182" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="438" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">30</text><rect x="446.0" y="182" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="570" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">50</text><rect x="578.0" y="182" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">1,500</text><rect x="10" y="210" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">6</text><rect x="50.0" y="210" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="229" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">South</text><rect x="182.0" y="210" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="190" y="229" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Book</text><rect x="314.0" y="210" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="438" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">60</text><rect x="446.0" y="210" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="570" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">50</text><rect x="578.0" y="210" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">3,000</text><rect x="10" y="238" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">7</text><rect x="50.0" y="238" width="132.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="58" y="257" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">North</text><rect x="182.0" y="238" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="190" y="257" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bag</text><rect x="314.0" y="238" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="438" y="257" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">5</text><rect x="446.0" y="238" width="132.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="570" y="257" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">500</text><rect x="578.0" y="238" width="132.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="257" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">2,500</text></svg><figcaption>SUMIF adds only the North rows: 1,000 + 2,000 + 2,500 = 5,500</figcaption></figure>
+
+<ul>
+<li><code>=SUMIF(A2:A7,"North",E2:E7)</code> = <strong>5,500</strong></li>
+<li><code>=SUMIFS(E2:E7,A2:A7,"South",B2:B7,"Pen")</code> = <strong>1,500</strong></li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>SUMIF</th>
+<th>SUMIFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conditions</td>
+<td>One</td>
+<td>One or many</td>
+</tr>
+<tr>
+<td>Sum range</td>
+<td><strong>Last</strong></td>
+<td><strong>First</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Writing criteria:</strong> text and signs go in quotes: <code>"&gt;=60"</code>. To use a cell: <code>"&gt;="&amp;H1</code>. Star means anything: <code>"B*"</code>.</p>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
