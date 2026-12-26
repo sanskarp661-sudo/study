@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 12: Set theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/aptitude-training-2/index.html">Aptitude Training-II</a><span>›</span><b>Unit 12</b></nav><a class="dlbtn" href="unit-12.pdf" download="Aptitude Training-II - Unit 12 - Set theory.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 12 · Aptitude Training-II</span>Set theory</h1><div class="notes">
+<h3 id="unit-12-1">12.1 Sets and Venn diagrams <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="170.0" y="6.0" width="380.0" height="196.0" rx="4" fill="#fbfcfe" stroke="#5f6b7a" stroke-width="1.7"/><circle cx="310" cy="104" r="78" fill="#e6effb" fill-opacity="0.75" stroke="#2b6cb0" stroke-width="2"/><circle cx="410" cy="104" r="78" fill="#fef3e2" fill-opacity="0.65" stroke="#d9822b" stroke-width="2"/><text x="275" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">70</text><text x="360" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">50</text><text x="445" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">40</text><text x="505" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">40 neither</text><text x="256" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Tea 120</text><text x="470" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee 90</text></svg><figcaption>Tea and coffee: 200 students</figcaption></figure>
+
+<p><strong>Union (∪)</strong> = in A or B or both. <strong>Intersection (∩)</strong> = in both. <strong>Complement</strong> = not in A.</p>
+<p><strong>Formula:</strong> n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</p>
+<p><strong>Solved:</strong> 200 students: 120 like tea, 90 coffee, 50 both.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Find</th>
+<th>Working</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At least one</td>
+<td>120 + 90 − 50</td>
+<td><strong>160</strong></td>
+</tr>
+<tr>
+<td>Neither</td>
+<td>200 − 160</td>
+<td><strong>40</strong></td>
+</tr>
+<tr>
+<td>Only tea</td>
+<td>120 − 50</td>
+<td><strong>70</strong></td>
+</tr>
+<tr>
+<td>Only coffee</td>
+<td>90 − 50</td>
+<td><strong>40</strong></td>
+</tr>
+<tr>
+<td>Exactly one</td>
+<td>70 + 40</td>
+<td><strong>110</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-12-2">12.2 Three sets <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><circle cx="310" cy="108" r="88" fill="#e6effb" fill-opacity="0.7" stroke="#2b6cb0" stroke-width="2"/><circle cx="410" cy="108" r="88" fill="#fef3e2" fill-opacity="0.6" stroke="#d9822b" stroke-width="2"/><circle cx="360" cy="188" r="88" fill="#e0f4e8" fill-opacity="0.55" stroke="#2e8b57" stroke-width="2"/><text x="272" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">20</text><text x="448" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">20</text><text x="360" y="240" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">20</text><text x="360" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">15</text><text x="302" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">10</text><text x="418" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="360" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="196" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">A 50</text><text x="524" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">B 45</text><text x="478" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">C 40</text><text x="580" y="200" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">none: 5</text><text x="110" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">fill the middle first</text></svg><figcaption>Three newspapers: the middle 5 read all three</figcaption></figure>
+
+<p><strong>n(A ∪ B ∪ C) = A + B + C − AB − BC − AC + ABC</strong></p>
+<p><strong>Solved:</strong> 100 people read papers A 50, B 45, C 40; A and B 20, A and C 15, B and C 10; all three 5.</p>
+<ol>
+<li>At least one = 135 − 45 + 5 = <strong>95</strong>. None = <strong>5</strong></li>
+<li>Only A = 50 − 20 − 15 + 5 = <strong>20</strong>. Only B = <strong>20</strong>. Only C = <strong>20</strong></li>
+<li>Exactly two = (20 + 15 + 10) − 3 × 5 = <strong>30</strong></li>
+<li>Check: 60 + 30 + 5 = 95 ✓</li>
+</ol>
+<p><strong>Trick:</strong> fill the diagram <strong>from the middle outwards</strong>.</p>
+</div><div class="pager"><a class="btn" href="unit-11.html">← Unit 11</a><a class="btn dark" href="unit-13.html">Unit 13 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

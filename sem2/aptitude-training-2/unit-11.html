@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 11: Probability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/aptitude-training-2/index.html">Aptitude Training-II</a><span>›</span><b>Unit 11</b></nav><a class="dlbtn" href="unit-11.pdf" download="Aptitude Training-II - Unit 11 - Probability.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 11 · Aptitude Training-II</span>Probability</h1><div class="notes">
+<h3 id="unit-11-1">11.1 Terms and definition <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>P(E) = favourable ÷ total.</strong> Always from 0 to 1. P(not E) = 1 − P(E).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample space</td>
+<td>All outcomes: a die has 6</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>What we want</td>
+</tr>
+<tr>
+<td>Mutually exclusive</td>
+<td>Can't happen together</td>
+</tr>
+<tr>
+<td>Independent</td>
+<td>One doesn't affect the other</td>
+</tr>
+<tr>
+<td>Exhaustive</td>
+<td>Cover everything</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Totals to know:</strong> 2 coins = 4, 3 coins = 8, 2 dice = 36, cards = 52 (4 suits of 13; 12 face cards).</p>
+<p><strong>Solved:</strong> sum of 7 with two dice = 6 ÷ 36 = <strong>1/6</strong>. King from a pack = 4 ÷ 52 = <strong>1/13</strong>.</p>
+<h3 id="unit-11-2">11.2 Addition and multiplication <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>OR:</strong> P(A) + P(B) − P(both). Heart <strong>or</strong> king = 13/52 + 4/52 − 1/52 = <strong>4/13</strong>.</p>
+<p><strong>AND (independent):</strong> multiply. Two heads = ½ × ½ = <strong>¼</strong>.</p>
+<p><strong>Without replacement:</strong> 5 red, 3 blue balls. Both red = 5/8 × 4/7 = <strong>5/14</strong>.</p>
+<p><strong>At least one:</strong> 1 − P(none). A solves with chance ⅓ and B ¼: 1 − ⅔ × ¾ = <strong>½</strong>.</p>
+<h3 id="unit-11-3">11.3 Conditional probability <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>P(A | B) = P(A and B) ÷ P(B)</strong></p>
+<p><strong>Solved:</strong> a die shows more than 3. Chance that it is even? Possible: 4, 5, 6. Even: 4, 6. <strong>⅔</strong>.</p>
+<h3 id="unit-11-4">11.4 Bayes' theorem <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="74" width="130" height="52" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="75.0" y="104.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">1,000 pieces</text><line x1="140" y1="88" x2="208" y2="46" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="140" y1="112" x2="208" y2="154" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="210" y="20" width="150" height="52" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="285.0" y="41.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Machine A</text><text x="285.0" y="62.5" text-anchor="middle" font-size="11.5" fill="#333">600</text><rect x="210" y="128" width="150" height="52" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="285.0" y="149.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Machine B</text><text x="285.0" y="170.5" text-anchor="middle" font-size="11.5" fill="#333">400</text><line x1="360" y1="46" x2="428" y2="46" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="154" x2="428" y2="154" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="394" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2%</text><text x="394" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">5%</text><rect x="430" y="20" width="110" height="52" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="485.0" y="50.9" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">12 bad</text><rect x="430" y="128" width="110" height="52" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="485.0" y="158.9" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">20 bad</text><line x1="540" y1="46" x2="578" y2="86" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="540" y1="154" x2="578" y2="114" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="580" y="70" width="130" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="645.0" y="95.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">12 ÷ 32</text><text x="645.0" y="116.5" text-anchor="middle" font-size="11.5" fill="#333">= 0.375</text></svg><figcaption>Bayes with 1,000 pieces</figcaption></figure>
+
+<p><strong>Use:</strong> we see the <strong>result</strong> and ask about the <strong>cause</strong>.</p>
+<p><strong>Solved:</strong> machine A makes 60% of the goods with 2% bad; B makes 40% with 5% bad. A bad piece is found. Chance that it came from A? Take <strong>1,000 pieces</strong>:</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Machine</th>
+<th>Made</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>600</td>
+<td>12</td>
+</tr>
+<tr>
+<td>B</td>
+<td>400</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>1,000</td>
+<td>32</td>
+</tr>
+</tbody>
+</table></div>
+<p>P(A | bad) = 12 ÷ 32 = <strong>0.375</strong>. So B is the more likely cause, though A makes more goods.</p>
+</div><div class="pager"><a class="btn" href="unit-10.html">← Unit 10</a><a class="btn dark" href="unit-12.html">Unit 12 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
