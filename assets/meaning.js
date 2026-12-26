@@ -7,6 +7,8 @@
   const me = document.currentScript.src, base = me.slice(0, me.lastIndexOf('/') + 1), root = new URL('..', base).href;
   const css = document.createElement('link'); css.rel = 'stylesheet'; 
 
+  // ID of a Google Programmable Search Engine (programmablesearchengine.google.com). While it is empty, only the link to Google shows.
+  const GOOGLE_ID = '';
   const POS = {n: 'noun', v: 'verb', a: 'adjective', r: 'adverb'};
   const STOP = new Set('about above after again against also among because been before being below between both cannot could does doing down during each every from further have having here into itself just like many more most much must only other over same should some such than that their them then there these they this those through under until upon very were what when where which while will with within without would your yours make makes made take takes give gives need needs using used uses use well good best help helps people thing things work works come comes goes always often never less least first second last next new old big small high low'.split(' '));
   const LIMIT = 600;
@@ -17,7 +19,7 @@
 
   /* ---------- data ---------- */
   // Three files with a version in their address (filled in by meaning_data.py), so an old saved copy is never mixed with new code
-  const V = {"terms": "40c1e5da", "notes": "bb37203c", "words": "7e90ad72", "css": "36aef44a"};
+  const V = {"terms": "40c1e5da", "notes": "bb37203c", "words": "7e90ad72", "css": "ef9da192"};
   const data = {T: [], G: [], N: [], W: {}, F: {}}, index = new Map(), written = new Map(), loading = {};
   const add = (map, k, v) => { if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
   const limit = (promise, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('too slow')), ms); promise.then(ok, bad).finally(() => clearTimeout(t)); });
@@ -115,17 +117,17 @@
   }
 
   /* ---------- panel ---------- */
-  let panel, body, input, run = 0, opener = null, ctx = contextOf(null);
+  let panel, body, scroller, web, link, input, run = 0, opener = null, ctx = contextOf(null);
   const recent = () => { try { return JSON.parse(localStorage.getItem('meaning-recent')) || []; } catch (e) { return []; } };
   function remember(q) { try { localStorage.setItem('meaning-recent', JSON.stringify([q, ...recent().filter(x => x !== q)].slice(0, 8))); } catch (e) { /* private mode */ } }
   function build() {
-    panel = el('section', 'mn', '<div class="mnhead"><h2>Meaning</h2><button type="button" class="mnx">Close</button></div><form class="mnform"><input type="search" aria-label="Word or sentence" placeholder="Type a word" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button>Search</button></form><div class="mnbody" aria-live="polite"></div>');
+    panel = el('section', 'mn', '<div class="mnhead"><h2>Meaning</h2><button type="button" class="mnx">Close</button></div><form class="mnform"><input type="search" aria-label="Word or sentence" placeholder="Type a word" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button>Search</button></form><div class="mnscroll"><div class="mnbody" aria-live="polite"></div><div class="mnweb" hidden><h3>Google results</h3><div id="mnweb"></div></div><div class="mnlink"></div></div>');
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Meaning'); panel.hidden = true;
     document.body.appendChild(panel);
-    body = panel.querySelector('.mnbody'); input = panel.querySelector('input');
+    body = panel.querySelector('.mnbody'); scroller = panel.querySelector('.mnscroll'); web = panel.querySelector('.mnweb'); link = panel.querySelector('.mnlink'); input = panel.querySelector('input');
     panel.querySelector('.mnx').addEventListener('click', close);
     panel.querySelector('form').addEventListener('submit', e => { e.preventDefault(); if (clean(input.value)) { input.blur(); show(input.value); } });
-    body.addEventListener('click', e => {
+    scroller.addEventListener('click', e => {
       const c = e.target.closest('[data-q]'); if (c) { show(c.dataset.q); return; }
       const g = e.target.closest('.mngoogle');
       if (g && matchMedia('(min-width:700px) and (pointer:fine)').matches) {
@@ -144,10 +146,37 @@
   const placeCard = p => `<div class="mncard"><p><b>${esc(p.heading)}</b></p><p>${esc(p.t)}</p><a class="src" href="${esc(root + p.url)}">Read this part of the notes</a></div>`;
   const wordCard = (w, s) => `<div class="mncard"><p><b>${esc(w)}</b> <span class="pos">${POS[s[0]]}</span></p><p>${esc(s[1])}</p></div>`;
   const sense = ([p, d, x]) => `<div class="mncard"><p><span class="pos">${POS[p] || esc(p)}</span>${esc(d)}</p>${x ? `<p><i>“${esc(x)}”</i></p>` : ''}</div>`;
-  const google = q => `<a class="mngoogle" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q.split(' ').length > 8 ? q : q + ' meaning' + (NAMES[folder] ? ' in ' + NAMES[folder] : ''))}">See Google results</a>`;
+  const google = q => `<a class="mngoogle" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(topic(q))}">${web.hidden ? 'See Google results' : 'Open full Google search'}</a>`;
+
+  /* ---------- Google results inside the panel ---------- */
+  // the subject goes with every search, so "supplementary services" means the marketing ones
+  function topic(q) {
+    const subject = NAMES[folder] || '', words = q.split(' ');
+    if (words.length > 8) return [ctx.heading, subject].filter(Boolean).join(' ') || words.slice(0, 12).join(' ');
+    return [q, 'meaning', subject && 'in ' + subject].filter(Boolean).join(' ');
+  }
+  let engine = null;
+  function startGoogle() {
+    return engine = engine || limit(new Promise((ok, bad) => {
+      window.__gcse = {parsetags: 'explicit', initializationCallback: () => {
+        try {
+          const api = window.google.search.cse.element;
+          api.render({div: 'mnweb', tag: 'searchresults-only', gname: 'notes', attributes: {linkTarget: '_blank', webSearchResultSetSize: 5, noResultsString: 'Google found nothing on this topic.'}});
+          ok(api.getElement('notes'));
+        } catch (e) { bad(e); }
+      }};
+      const s = document.createElement('script'); s.async = true; s.src = 'https://cse.google.com/cse.js?cx=' + encodeURIComponent(GOOGLE_ID);
+      s.onerror = () => bad(new Error('google')); document.head.appendChild(s);
+    }), 10000);
+  }
+  function searchGoogle(q, id) {
+    link.innerHTML = google(q); if (!GOOGLE_ID) return;
+    web.hidden = true;
+    startGoogle().then(e => { if (id !== run) return; web.hidden = false; e.execute(topic(q)); link.innerHTML = google(q); }, () => { if (id === run) { web.hidden = true; link.innerHTML = google(q); } });
+  }
 
   function home() {
-    reveal(); input.value = ''; run++;
+    reveal(); input.value = ''; run++; web.hidden = true; link.innerHTML = '';
     const r = recent();
     body.innerHTML = '<p class="mnnote">Select any word or sentence in the notes and press Meaning, or type a word above.</p>' + (r.length ? section('Looked up before', chips(r)) : '');
     preload();
@@ -228,21 +257,21 @@
   async function show(raw, from) {
     let q = clean(raw); if (!q) return;
     const cut = q.length > LIMIT; if (cut) q = q.slice(0, LIMIT).replace(/\s\S*$/, '');
-    reveal(); const id = ++run; ctx = from || contextOf(null); input.value = q.length > 80 ? '' : q; body.scrollTop = 0;
+    reveal(); const id = ++run; ctx = from || contextOf(null); input.value = q.length > 80 ? '' : q; scroller.scrollTop = 0;
     const count = norm(q).split(' ').length, head = `<p class="mnq${q.length > 40 ? ' long' : ''}">${esc(q)}</p>` + (from && ctx.heading && norm(ctx.heading) !== norm(q) ? `<p class="mnnote">From: ${esc(ctx.heading)}</p>` : '') + (cut ? '<p class="mnnote">That was a long selection, so this covers the first part.</p>' : '');
     const k = norm(q); let res = {html: '', known: false, dict: false}, last = null;
     const draw = (extra, note) => {
-      const now = head + res.html + extra + (note ? `<p class="mnnote">${note}</p>` : '') + google(q); if (now === last) return;
-      last = now; const top = body.scrollTop; body.innerHTML = now; body.scrollTop = top;
+      const now = head + res.html + extra + (note ? `<p class="mnnote">${note}</p>` : ''); if (now === last) return;
+      last = now; const top = scroller.scrollTop; body.innerHTML = now; scroller.scrollTop = top;
     };
-    draw('', 'Looking it up…'); remember(q);
+    draw('', 'Looking it up…'); remember(q); searchGoogle(q, id);
     // show what is known as soon as each file arrives; the written meanings come first
     const parts = loadAll(), again = () => { if (id === run) { res = local(q); draw('', res.known ? '' : 'Looking it up…'); } };
     const got = await Promise.allSettled(parts.map(p => p.then(again))); if (id !== run) return;
     const missing = got.some(g => g.status === 'rejected'), jobs = [];
     if (count === 1 && !res.dict && !res.known && /^[a-z'-]{2,}$/.test(k)) jobs.push(online(k));
-    if (count <= 6 && k && !res.known) jobs.push(wiki(q));
-    if (jobs.length) draw('', 'Checking online for more…');
+    if (count <= 6 && k) jobs.push(wiki(q));
+    if (jobs.length && !res.known) draw('', 'Checking online for more…');
     const done = await Promise.allSettled(jobs.map(j => limit(j, 5000))); if (id !== run) return;
     const extra = done.map(d => d.value || '').join(''), retry = `<br><button type="button" class="mnretry" data-q="${esc(q)}">Try again</button>`;
     draw(extra, missing && !res.known ? 'Your internet is slow, so part of the word list did not load.' + retry
