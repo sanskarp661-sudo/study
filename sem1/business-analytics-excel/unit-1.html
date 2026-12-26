@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 1: Describing and summarising data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/business-analytics-excel/index.html">Business Analytics Using Excel</a><span>›</span><b>Unit 1</b></nav><a class="dlbtn" href="unit-1.pdf" download="Business Analytics Using Excel - Unit 1 - Describing and summarising data.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 1 · Business Analytics Using Excel</span>Describing and summarising data</h1><div class="notes">
+<h3 id="unit-1-1">1.1 Business analytics and its types <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Descriptive</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">what happened?</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Diagnostic</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">why?</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Predictive</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">what next?</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Prescriptive</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">what to do?</text></svg><figcaption>Four types of analytics: value and difficulty rise from left to right</figcaption></figure>
+
+<p><strong>What it is:</strong> using data, statistics and models to <strong>make better business decisions</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Question</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descriptive</td>
+<td>What happened?</td>
+<td>Sales fell 8% in May</td>
+</tr>
+<tr>
+<td>Diagnostic</td>
+<td>Why?</td>
+<td>Rain closed 12 stores</td>
+</tr>
+<tr>
+<td>Predictive</td>
+<td>What will happen?</td>
+<td>June sales will be ₹90 lakh</td>
+</tr>
+<tr>
+<td>Prescriptive</td>
+<td>What should we do?</td>
+<td>Move stock to online orders</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>D</strong>oes <strong>D</strong>ad <strong>P</strong>lay <strong>P</strong>iano?" = Descriptive, Diagnostic, Predictive, Prescriptive.</p>
+</blockquote>
+<h3 id="unit-1-2">1.2 Seeing trends and outliers <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,230 L578,230" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="264" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Day</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Orders</text><polyline points="130.0,173.1 564.9,173.1" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="567" y="177" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Limit 22.1</text><circle cx="181.2" cy="199.1" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="232.3" cy="191.4" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="283.5" cy="193.9" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="334.7" cy="204.2" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="385.8" cy="183.6" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="437.0" cy="188.8" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="488.1" cy="196.5" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="539.3" cy="75.5" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="529" y="79" text-anchor="end" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">60: outlier</text><text x="181" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="232" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="283" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="335" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="386" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="437" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="488" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="539" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">8</text></svg><figcaption>Seven normal days and one outlier</figcaption></figure>
+
+<p><strong>Outlier:</strong> a value <strong>far from the rest</strong>. It may be a typing mistake, a rare event, or the most useful fact in the data.</p>
+<p><strong>Solved:</strong> orders on 8 days: 12, 15, 14, 10, 18, 16, 13, 60.</p>
+<ol>
+<li>Q1 = 12.75, Q3 = 16.5 (<code>=QUARTILE.INC(range,1)</code> and <code>3</code>)</li>
+<li>IQR = 16.5 − 12.75 = <strong>3.75</strong></li>
+<li>Upper limit = 16.5 + 1.5 × 3.75 = <strong>22.1</strong>. Lower limit = 12.75 − 5.6 = <strong>7.1</strong></li>
+<li><strong>60 is an outlier.</strong> Ask why: a festival, a bulk order, or was 16 typed as 60?</li>
+</ol>
+<p><strong>Never delete an outlier without finding the reason.</strong></p>
+<h3 id="unit-1-3">1.3 Descriptive statistics in Excel <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="70" y1="80" x2="278" y2="80" stroke="#2f6db5" stroke-width="2.4"/><rect x="142" y="52" width="98" height="56" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2.4"/><line x1="187.0" y1="52" x2="187.0" y2="108" stroke="#c0392b" stroke-width="3"/><text x="70" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Lowest 10</text><text x="138" y="44" text-anchor="end" font-size="11.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Q1 12.75</text><text x="187" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Median 14.5</text><text x="243" y="44" text-anchor="start" font-size="11.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Q3 16.5</text><text x="284" y="100" text-anchor="start" font-size="11.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">18</text><line x1="385" y1="40" x2="385" y2="112" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 4"/><text x="385" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Limit 22.1</text><circle cx="600" cy="80" r="5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="600" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">60 (far away)</text><text x="520" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">· · ·</text></svg><figcaption>Box plot of the same data</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Measure</th>
+<th>Formula</th>
+<th>With 60</th>
+<th>Without 60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td><code>=AVERAGE(A2:A9)</code></td>
+<td>19.75</td>
+<td>14.00</td>
+</tr>
+<tr>
+<td>Median</td>
+<td><code>=MEDIAN(A2:A9)</code></td>
+<td>14.5</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Standard deviation</td>
+<td><code>=STDEV.S(A2:A9)</code></td>
+<td>16.45</td>
+<td>2.65</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lesson:</strong> one odd value moved the mean a lot and the median very little.</p>
+<p><strong>All at once:</strong> Data &gt; <strong>Data Analysis</strong> &gt; Descriptive Statistics &gt; tick <em>Summary statistics</em>. (First switch on the <strong>Analysis ToolPak</strong>: File &gt; Options &gt; Add-ins.)</p>
+<h3 id="unit-1-4">1.4 Relationship between two variables <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Scatter plot:</strong> Insert &gt; Scatter. <strong>Correlation:</strong> <code>=CORREL(x_range, y_range)</code>.</p>
+<p><strong>Solved:</strong> ad spend (₹ thousand) 10, 20, 30, 40, 50 and sales (₹ thousand) 25, 41, 52, 70, 82: <strong>r = 0.998</strong>, a very strong positive relation.</p>
+<p><strong>Care:</strong> correlation is not cause; r measures only <strong>straight-line</strong> relations; one outlier can change it.</p>
+</div><div class="pager"><a class="btn" href="index.html">← Business Analytics Using Excel</a><a class="btn dark" href="unit-2.html">Unit 2 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Time series, clusters and trees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/business-analytics-excel/index.html">Business Analytics Using Excel</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Business Analytics Using Excel - Unit 6 - Time series, clusters and trees.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Business Analytics Using Excel</span>Time series, clusters and trees</h1><div class="notes">
+<h3 id="unit-6-1">6.1 Time series: four parts <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M20,52 L20,150 L168,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="160" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Years</text><text x="14" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="90" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Trend</text><polyline points="20.0,132.0 20.9,131.7 21.8,131.3 22.6,131.0 23.5,130.7 24.4,130.3 25.2,130.0 26.1,129.6 27.0,129.3 27.9,129.0 28.8,128.6 29.6,128.3 30.5,127.9 31.4,127.6 32.2,127.3 33.1,126.9 34.0,126.6 34.9,126.3 35.8,125.9 36.6,125.6 37.5,125.2 38.4,124.9 39.2,124.6 40.1,124.2 41.0,123.9 41.9,123.6 42.8,123.2 43.6,122.9 44.5,122.5 45.4,122.2 46.2,121.9 47.1,121.5 48.0,121.2 48.9,120.9 49.8,120.5 50.6,120.2 51.5,119.9 52.4,119.5 53.2,119.2 54.1,118.8 55.0,118.5 55.9,118.2 56.8,117.8 57.6,117.5 58.5,117.2 59.4,116.8 60.2,116.5 61.1,116.1 62.0,115.8 62.9,115.5 63.8,115.1 64.6,114.8 65.5,114.5 66.4,114.1 67.2,113.8 68.1,113.4 69.0,113.1 69.9,112.8 70.8,112.4 71.6,112.1 72.5,111.8 73.4,111.4 74.2,111.1 75.1,110.7 76.0,110.4 76.9,110.1 77.8,109.7 78.6,109.4 79.5,109.0 80.4,108.7 81.2,108.4 82.1,108.0 83.0,107.7 83.9,107.4 84.8,107.0 85.6,106.7 86.5,106.4 87.4,106.0 88.2,105.7 89.1,105.3 90.0,105.0 90.9,104.7 91.8,104.3 92.6,104.0 93.5,103.6 94.4,103.3 95.2,103.0 96.1,102.6 97.0,102.3 97.9,102.0 98.8,101.6 99.6,101.3 100.5,101.0 101.4,100.6 102.2,100.3 103.1,99.9 104.0,99.6 104.9,99.3 105.8,98.9 106.6,98.6 107.5,98.2 108.4,97.9 109.2,97.6 110.1,97.2 111.0,96.9 111.9,96.6 112.8,96.2 113.6,95.9 114.5,95.5 115.4,95.2 116.2,94.9 117.1,94.5 118.0,94.2 118.9,93.9 119.8,93.5 120.6,93.2 121.5,92.8 122.4,92.5 123.2,92.2 124.1,91.8 125.0,91.5 125.9,91.2 126.8,90.8 127.6,90.5 128.5,90.2 129.4,89.8 130.2,89.5 131.1,89.1 132.0,88.8 132.9,88.5 133.8,88.1 134.6,87.8 135.5,87.5 136.4,87.1 137.2,86.8 138.1,86.4 139.0,86.1 139.9,85.8 140.8,85.4 141.6,85.1 142.5,84.8 143.4,84.4 144.2,84.1 145.1,83.7 146.0,83.4 146.9,83.1 147.8,82.7 148.6,82.4 149.5,82.0 150.4,81.7 151.2,81.4 152.1,81.0 153.0,80.7 153.9,80.4 154.8,80.0 155.6,79.7 156.5,79.3 157.4,79.0 158.2,78.7 159.1,78.3 160.0,78.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><path d="M198,52 L198,150 L346,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="338" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Years</text><text x="192" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="268" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Seasonality</text><polyline points="198.0,105.0 198.9,100.4 199.8,96.0 200.6,92.0 201.5,88.5 202.4,85.5 203.2,83.4 204.1,82.0 205.0,81.6 205.9,82.0 206.8,83.4 207.6,85.5 208.5,88.5 209.4,92.0 210.2,96.0 211.1,100.4 212.0,105.0 212.9,109.6 213.8,114.0 214.6,118.0 215.5,121.5 216.4,124.5 217.2,126.6 218.1,128.0 219.0,128.4 219.9,128.0 220.8,126.6 221.6,124.5 222.5,121.5 223.4,118.0 224.2,114.0 225.1,109.6 226.0,105.0 226.9,100.4 227.8,96.0 228.6,92.0 229.5,88.5 230.4,85.5 231.2,83.4 232.1,82.0 233.0,81.6 233.9,82.0 234.8,83.4 235.6,85.5 236.5,88.5 237.4,92.0 238.2,96.0 239.1,100.4 240.0,105.0 240.9,109.6 241.8,114.0 242.6,118.0 243.5,121.5 244.4,124.5 245.2,126.6 246.1,128.0 247.0,128.4 247.9,128.0 248.8,126.6 249.6,124.5 250.5,121.5 251.4,118.0 252.2,114.0 253.1,109.6 254.0,105.0 254.9,100.4 255.8,96.0 256.6,92.0 257.5,88.5 258.4,85.5 259.2,83.4 260.1,82.0 261.0,81.6 261.9,82.0 262.8,83.4 263.6,85.5 264.5,88.5 265.4,92.0 266.2,96.0 267.1,100.4 268.0,105.0 268.9,109.6 269.8,114.0 270.6,118.0 271.5,121.5 272.4,124.5 273.2,126.6 274.1,128.0 275.0,128.4 275.9,128.0 276.8,126.6 277.6,124.5 278.5,121.5 279.4,118.0 280.2,114.0 281.1,109.6 282.0,105.0 282.9,100.4 283.8,96.0 284.6,92.0 285.5,88.5 286.4,85.5 287.2,83.4 288.1,82.0 289.0,81.6 289.9,82.0 290.8,83.4 291.6,85.5 292.5,88.5 293.4,92.0 294.2,96.0 295.1,100.4 296.0,105.0 296.9,109.6 297.8,114.0 298.6,118.0 299.5,121.5 300.4,124.5 301.2,126.6 302.1,128.0 303.0,128.4 303.9,128.0 304.8,126.6 305.6,124.5 306.5,121.5 307.4,118.0 308.2,114.0 309.1,109.6 310.0,105.0 310.9,100.4 311.8,96.0 312.6,92.0 313.5,88.5 314.4,85.5 315.2,83.4 316.1,82.0 317.0,81.6 317.9,82.0 318.8,83.4 319.6,85.5 320.5,88.5 321.4,92.0 322.2,96.0 323.1,100.4 324.0,105.0 324.9,109.6 325.8,114.0 326.6,118.0 327.5,121.5 328.4,124.5 329.2,126.6 330.1,128.0 331.0,128.4 331.9,128.0 332.8,126.6 333.6,124.5 334.5,121.5 335.4,118.0 336.2,114.0 337.1,109.6 338.0,105.0" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linejoin="round"/><path d="M376,52 L376,150 L524,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="516" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Years</text><text x="370" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="446" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Cyclicity</text><polyline points="376.0,105.0 376.9,103.8 377.8,102.7 378.6,101.6 379.5,100.4 380.4,99.3 381.2,98.2 382.1,97.1 383.0,96.0 383.9,94.9 384.8,93.8 385.6,92.8 386.5,91.8 387.4,90.8 388.2,89.8 389.1,88.9 390.0,88.0 390.9,87.1 391.8,86.2 392.6,85.4 393.5,84.6 394.4,83.9 395.2,83.2 396.1,82.6 397.0,81.9 397.9,81.4 398.8,80.8 399.6,80.3 400.5,79.9 401.4,79.5 402.2,79.1 403.1,78.8 404.0,78.6 404.9,78.4 405.8,78.2 406.6,78.1 407.5,78.0 408.4,78.0 409.2,78.0 410.1,78.1 411.0,78.3 411.9,78.4 412.8,78.7 413.6,78.9 414.5,79.3 415.4,79.6 416.2,80.1 417.1,80.5 418.0,81.0 418.9,81.6 419.8,82.2 420.6,82.8 421.5,83.5 422.4,84.2 423.2,85.0 424.1,85.7 425.0,86.6 425.9,87.4 426.8,88.3 427.6,89.2 428.5,90.2 429.4,91.2 430.2,92.2 431.1,93.2 432.0,94.2 432.9,95.3 433.8,96.4 434.6,97.5 435.5,98.6 436.4,99.7 437.2,100.9 438.1,102.0 439.0,103.2 439.9,104.3 440.8,105.5 441.6,106.6 442.5,107.8 443.4,108.9 444.2,110.0 445.1,111.2 446.0,112.3 446.9,113.4 447.8,114.5 448.6,115.5 449.5,116.6 450.4,117.6 451.2,118.6 452.1,119.6 453.0,120.6 453.9,121.5 454.8,122.4 455.6,123.3 456.5,124.1 457.4,124.9 458.2,125.7 459.1,126.4 460.0,127.1 460.9,127.7 461.8,128.3 462.6,128.9 463.5,129.4 464.4,129.9 465.2,130.3 466.1,130.7 467.0,131.0 467.9,131.3 468.8,131.5 469.6,131.7 470.5,131.9 471.4,132.0 472.2,132.0 473.1,132.0 474.0,131.9 474.9,131.8 475.8,131.7 476.6,131.5 477.5,131.2 478.4,130.9 479.2,130.6 480.1,130.2 481.0,129.8 481.9,129.3 482.8,128.8 483.6,128.2 484.5,127.6 485.4,126.9 486.2,126.2 487.1,125.5 488.0,124.7 488.9,123.9 489.8,123.1 490.6,122.2 491.5,121.3 492.4,120.4 493.2,119.4 494.1,118.4 495.0,117.4 495.9,116.4 496.8,115.3 497.6,114.3 498.5,113.2 499.4,112.1 500.2,110.9 501.1,109.8 502.0,108.7 502.9,107.5 503.8,106.4 504.6,105.2 505.5,104.1 506.4,102.9 507.2,101.8 508.1,100.6 509.0,99.5 509.9,98.4 510.8,97.3 511.6,96.2 512.5,95.1 513.4,94.0 514.2,93.0 515.1,92.0 516.0,91.0" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/><path d="M554,52 L554,150 L702,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="694" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Years</text><text x="548" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="624" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Irregular</text><polyline points="554.0,105.0 554.9,105.0 555.8,105.0 556.6,105.0 557.5,105.0 558.4,105.0 559.2,105.0 560.1,105.0 561.0,105.0 561.9,105.0 562.8,105.0 563.6,105.0 564.5,105.0 565.4,105.0 566.2,105.0 567.1,105.0 568.0,105.0 568.9,105.0 569.8,105.0 570.6,105.0 571.5,105.0 572.4,105.0 573.2,105.0 574.1,105.0 575.0,105.0 575.9,105.0 576.8,105.0 577.6,105.0 578.5,105.0 579.4,105.0 580.2,105.0 581.1,105.0 582.0,105.0 582.9,105.0 583.8,105.0 584.6,105.0 585.5,105.0 586.4,105.0 587.2,105.0 588.1,105.0 589.0,105.0 589.9,105.0 590.8,105.0 591.6,105.0 592.5,105.0 593.4,105.0 594.2,105.0 595.1,105.0 596.0,105.0 596.9,105.0 597.8,105.0 598.6,105.0 599.5,105.0 600.4,105.0 601.2,105.0 602.1,105.0 603.0,105.0 603.9,105.0 604.8,105.0 605.6,105.0 606.5,105.0 607.4,105.0 608.2,105.0 609.1,105.0 610.0,105.0 610.9,105.0 611.8,105.0 612.6,105.0 613.5,105.0 614.4,105.0 615.2,105.0 616.1,105.0 617.0,105.0 617.9,105.0 618.8,105.0 619.6,105.0 620.5,105.0 621.4,105.0 622.2,105.0 623.1,105.0 624.0,105.0 624.9,112.0 625.8,118.8 626.6,125.0 627.5,130.5 628.4,134.9 629.2,138.3 630.1,140.3 631.0,141.0 631.9,140.3 632.8,138.3 633.6,134.9 634.5,130.5 635.4,125.0 636.2,118.8 637.1,112.0 638.0,105.0 638.9,105.0 639.8,105.0 640.6,105.0 641.5,105.0 642.4,105.0 643.2,105.0 644.1,105.0 645.0,105.0 645.9,105.0 646.8,105.0 647.6,105.0 648.5,105.0 649.4,105.0 650.2,105.0 651.1,105.0 652.0,105.0 652.9,105.0 653.8,105.0 654.6,105.0 655.5,105.0 656.4,105.0 657.2,105.0 658.1,105.0 659.0,105.0 659.9,105.0 660.8,105.0 661.6,105.0 662.5,105.0 663.4,105.0 664.2,105.0 665.1,105.0 666.0,105.0 666.9,105.0 667.8,105.0 668.6,105.0 669.5,105.0 670.4,105.0 671.2,105.0 672.1,105.0 673.0,105.0 673.9,105.0 674.8,105.0 675.6,105.0 676.5,105.0 677.4,105.0 678.2,105.0 679.1,105.0 680.0,105.0 680.9,105.0 681.8,105.0 682.6,105.0 683.5,105.0 684.4,105.0 685.2,105.0 686.1,105.0 687.0,105.0 687.9,105.0 688.8,105.0 689.6,105.0 690.5,105.0 691.4,105.0 692.2,105.0 693.1,105.0 694.0,105.0" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/></svg><figcaption>The four parts of a time series</figcaption></figure>
+
+<p><strong>What it is:</strong> data recorded <strong>in order of time</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trend</td>
+<td>Long-run direction</td>
+<td>More online payments each year</td>
+</tr>
+<tr>
+<td>Seasonality</td>
+<td>Repeats <strong>within a year</strong></td>
+<td>Umbrellas in June</td>
+</tr>
+<tr>
+<td>Cyclicity</td>
+<td>Rises and falls over <strong>years</strong></td>
+<td>Boom and slowdown</td>
+</tr>
+<tr>
+<td>Irregular</td>
+<td>Can't be predicted</td>
+<td>Flood, strike</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>T</strong>igers <strong>S</strong>leep <strong>C</strong>almly <strong>I</strong>ndoors" = Trend, Seasonality, Cyclicity, Irregular.</p>
+</blockquote>
+<h3 id="unit-6-2">6.2 Moving averages <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M130,52 L130,230 L578,230" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="264" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Month</text><text x="124" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><polyline points="189.5,145.0 248.9,128.0 308.4,111.0 367.8,119.5 427.3,102.5 486.8,85.5" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><text x="493" y="80" text-anchor="start" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Actual</text><circle cx="189.5" cy="145.0" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="248.9" cy="128.0" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="308.4" cy="111.0" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="367.8" cy="119.5" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="427.3" cy="102.5" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="486.8" cy="85.5" r="5" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><polyline points="367.8,128.0 427.3,119.5 486.8,111.0 546.2,102.5" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="528" y="126" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Forecast</text><circle cx="546.2" cy="102.5" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="546" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">30</text><text x="189" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="249" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="308" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="368" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="427" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="487" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="546" y="246" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text></svg><figcaption>A 3-month moving average is smooth but lags behind</figcaption></figure>
+
+<p><strong>What it is:</strong> the average of the last few periods. It <strong>smooths</strong> the ups and downs and shows the trend.</p>
+<p><strong>Solved (3-month):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Month</th>
+<th>Sales</th>
+<th>3-month average</th>
+<th>Used as forecast for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>24</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>28</td>
+<td>24</td>
+<td>Month 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>26</td>
+<td>26</td>
+<td>Month 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>30</td>
+<td>28</td>
+<td>Month 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>34</td>
+<td>30</td>
+<td>Month 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Forecast for month 7 = 30.</strong> Errors for months 4, 5, 6: 2, 4, 6. <strong>Mean absolute deviation = 4.</strong> The forecast is always <strong>below</strong> actual here, because a moving average lags behind a rising trend.</p>
+<p><strong>Excel:</strong> <code>=AVERAGE(B2:B4)</code> copied down, or Data Analysis &gt; Moving Average.</p>
+<h3 id="unit-6-3">6.3 Seasonality: seasonal index <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Solved:</strong> average sales by quarter are 80, 100, 120, 100. The overall average is 100.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Quarter</th>
+<th>Index = average ÷ 100</th>
+<th>Next year's forecast (480 ÷ 4 = 120)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>0.80</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>1.00</td>
+<td>120</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>1.20</td>
+<td>144</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>1.00</td>
+<td>120</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Meaning:</strong> Q3 is 20% above normal, so build stock in Q2.</p>
+<h3 id="unit-6-4">6.4 Clustering <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 174" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M90,52 L90,130 L638,130" fill="none" stroke="#44546a" stroke-width="2"/><text x="630" y="164" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Monthly spending (₹ thousand)</text><text x="84" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><circle cx="130.0" cy="111.8" r="7" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="150.0" cy="111.8" r="7" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="170.0" cy="111.8" r="7" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="490.0" cy="111.8" r="7" fill="#2e8b57"/><circle cx="530.0" cy="111.8" r="7" fill="#2e8b57"/><circle cx="570.0" cy="111.8" r="7" fill="#2e8b57"/><ellipse cx="150" cy="112" rx="52" ry="22" fill="none" stroke="#2f6db5" stroke-width="2" stroke-dasharray="6 4"/><text x="170" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Light spenders, centre 3</text><ellipse cx="530" cy="112" rx="74" ry="22" fill="none" stroke="#2e8b57" stroke-width="2" stroke-dasharray="6 4"/><text x="530" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Heavy spenders, centre 22</text><text x="130" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="150" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="170" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="490" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">20</text><text x="530" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">22</text><text x="570" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">24</text></svg><figcaption>K-means finds two groups of customers</figcaption></figure>
+
+<p><strong>What it is:</strong> grouping items so that those <strong>in a group are alike</strong> and <strong>different from other groups</strong>. The computer isn't told the answer (<strong>unsupervised</strong>).</p>
+<p><strong>Solved (k-means, 2 groups):</strong> monthly spending of 6 customers in ₹ thousand: 2, 3, 4, 20, 22, 24.</p>
+<ol>
+<li>Start with centres 2 and 3. Only 2 is nearest to the first centre. New centres: 2 and 14.6.</li>
+<li>Now 2, 3 and 4 are nearest to 2; the others to 14.6. New centres: <strong>3</strong> and <strong>22</strong>.</li>
+<li>Nothing changes any more. <strong>Stop.</strong></li>
+</ol>
+<p><strong>Groups:</strong> light spenders (2, 3, 4) and heavy spenders (20, 22, 24). Give coupons to the first group and early access to the second.</p>
+<p><strong>Applications:</strong> customer segments, similar stores, news topics, fraud (a point that fits no group).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K-means (partition)</td>
+<td>You choose the number of groups</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>Joins groups step by step into a tree (dendrogram)</td>
+</tr>
+<tr>
+<td>Density-based (DBSCAN)</td>
+<td>Finds crowded areas, marks odd points</td>
+</tr>
+<tr>
+<td>Fuzzy</td>
+<td>An item can partly belong to two groups</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choosing k:</strong> the <strong>elbow method</strong>: add groups until the gain becomes small.</p>
+<p><strong>Retail case in Tableau Public:</strong> connect the Excel file → drag Sales and Profit to the axes, Customer to Detail → Analytics pane &gt; drag <strong>Cluster</strong> → name the groups → make a dashboard.</p>
+<h3 id="unit-6-5">6.5 Decision tree <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 176" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="260" y="8" width="200" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="31.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">All 10 loans</text><text x="360.0" y="52.5" text-anchor="middle" font-size="11.5" fill="#333">4 bad · Gini 0.48</text><line x1="320" y1="64" x2="190" y2="108" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="64" x2="530" y2="108" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="212" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Low income</text><text x="512" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">High income</text><rect x="90" y="110" width="200" height="56" rx="10" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/><text x="190.0" y="133.7" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">5 loans, 4 bad</text><text x="190.0" y="154.5" text-anchor="middle" font-size="11.5" fill="#333">Gini 0.32: check more</text><rect x="430" y="110" width="200" height="56" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="530.0" y="133.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">5 loans, 0 bad</text><text x="530.0" y="154.5" text-anchor="middle" font-size="11.5" fill="#333">Gini 0: approve</text></svg><figcaption>A decision tree for loans</figcaption></figure>
+
+<p><strong>What it is:</strong> a chart of <strong>yes-or-no questions</strong> that ends in a decision. The answer is known in past data (<strong>supervised</strong>).</p>
+<p><strong>Bank case (solved):</strong> 10 past loans, 4 not repaid. Split by income:</p>
+<ul>
+<li>Low income: 5 people, 4 not repaid</li>
+<li>High income: 5 people, 0 not repaid</li>
+</ul>
+<p><strong>Gini</strong> (0 = pure group): 1 − (share good)² − (share bad)²</p>
+<ol>
+<li>Before the split: 1 − 0.6² − 0.4² = <strong>0.48</strong></li>
+<li>Low income: 1 − 0.2² − 0.8² = 0.32. High income: 0</li>
+<li>After: (5 × 0.32 + 5 × 0) ÷ 10 = <strong>0.16</strong></li>
+<li><strong>Gain = 0.32</strong>, so income is a useful question.</li>
+</ol>
+<p><strong>Good:</strong> easy to explain. <strong>Bad:</strong> a very deep tree learns noise (<strong>overfitting</strong>). <strong>Care:</strong> don't use unfair factors such as religion or gender in lending.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Clustering</th>
+<th>Decision tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known answer in data</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Aim</td>
+<td>Find groups</td>
+<td>Predict a class</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Unsupervised</td>
+<td>Supervised</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

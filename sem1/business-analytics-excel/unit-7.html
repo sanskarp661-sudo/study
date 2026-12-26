@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7: Case studies and regression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/business-analytics-excel/index.html">Business Analytics Using Excel</a><span>›</span><b>Unit 7</b></nav><a class="dlbtn" href="unit-7.pdf" download="Business Analytics Using Excel - Unit 7 - Case studies and regression.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 7 · Business Analytics Using Excel</span>Case studies and regression</h1><div class="notes">
+<h3 id="unit-7-1">7.1 Steps for every case study <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="95.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="57.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Question</text><text x="57.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">what to decide</text><line x1="107.0" y1="58.0" x2="129.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="131.0" y="15" width="95.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="178.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Clean</text><text x="178.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">fix data</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="95.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="299.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Patterns</text><text x="299.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">charts</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="95.0" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="420.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Model</text><text x="420.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">equation, tree</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="95.0" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="541.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Validate</text><text x="541.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">new data</text><line x1="591.0" y1="58.0" x2="613.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="615.0" y="15" width="95.0" height="86" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="662.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Decide</text><text x="662.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">tell the manager</text></svg><figcaption>Steps for every case study</figcaption></figure>
+
+<ol>
+<li><strong>Business question</strong></li>
+<li><strong>Clean</strong> the data</li>
+<li><strong>Look for patterns</strong> (EDA)</li>
+<li><strong>Make models</strong></li>
+<li><strong>Select</strong> the best one</li>
+<li><strong>Validate</strong> on new data</li>
+<li><strong>Decide</strong> and explain</li>
+</ol>
+<h3 id="unit-7-2">7.2 Linear regression case <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M150,52 L150,260 L578,260" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="294" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Ads (₹ thousand)</text><text x="144" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales (₹ thousand)</text><polyline points="150.0,239.4 557.3,70.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><circle cx="213.6" cy="213.7" r="5" fill="#d9822b"/><circle cx="277.3" cy="184.1" r="5" fill="#d9822b"/><circle cx="340.9" cy="163.7" r="5" fill="#d9822b"/><circle cx="404.5" cy="130.4" r="5" fill="#d9822b"/><circle cx="468.2" cy="108.1" r="5" fill="#d9822b"/><polyline points="531.8,80.6 531.8,260.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="532" y="276" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">60</text><polyline points="531.8,80.6 150.0,80.6" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="144" y="85" text-anchor="end" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">96.9</text><circle cx="531.8" cy="80.6" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="524" y="71" text-anchor="end" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Forecast</text><text x="290" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Sales = 11.1 + 1.43 × Ads</text><text x="290" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">R² = 0.996</text></svg><figcaption>Regression line for the ads case</figcaption></figure>
+
+<p><strong>Question:</strong> how much will sales be if we spend ₹60,000 on ads?</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Ads X (₹ thousand)</th>
+<th>Sales Y (₹ thousand)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>25</td>
+</tr>
+<tr>
+<td>20</td>
+<td>41</td>
+</tr>
+<tr>
+<td>30</td>
+<td>52</td>
+</tr>
+<tr>
+<td>40</td>
+<td>70</td>
+</tr>
+<tr>
+<td>50</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><code>=SLOPE(Y,X)</code> = <strong>1.43</strong> and <code>=INTERCEPT(Y,X)</code> = <strong>11.1</strong></li>
+<li><strong>Sales = 11.1 + 1.43 × Ads</strong></li>
+<li><code>=RSQ(Y,X)</code> = <strong>0.996</strong>: ads explain 99.6% of the change in sales</li>
+<li>At X = 60: 11.1 + 85.8 = <strong>₹96,900</strong></li>
+</ol>
+<p><strong>Meaning:</strong> each extra ₹1,000 of ads brings about ₹1,430 of sales. <strong>Is it worth it?</strong> Only if the profit part of ₹1,430 is more than ₹1,000. With a 40% margin it is ₹572, so <strong>no</strong>.</p>
+<h3 id="unit-7-3">7.3 Multiple regression <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> one result explained by <strong>two or more</strong> causes: Y = a + b₁X₁ + b₂X₂.</p>
+<p><strong>In Excel:</strong> Data &gt; Data Analysis &gt; <strong>Regression</strong> → choose Y and all X columns → tick Labels.</p>
+<p><strong>Example output:</strong> Sales = 10 + 2 × (Ads) + 3 × (Salespeople)</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adjusted R²</td>
+<td>0.91</td>
+<td>91% explained, after allowing for the number of causes</td>
+</tr>
+<tr>
+<td>Significance F</td>
+<td>0.0004</td>
+<td>Below 0.05, so the model as a whole is useful</td>
+</tr>
+<tr>
+<td>Ads coefficient</td>
+<td>2</td>
+<td>One more unit of ads adds 2, if staff stays the same</td>
+</tr>
+<tr>
+<td>p-value of ads</td>
+<td>0.01</td>
+<td>Below 0.05, keep it</td>
+</tr>
+<tr>
+<td>p-value of rain</td>
+<td>0.62</td>
+<td>Above 0.05, drop it</td>
+</tr>
+</tbody>
+</table></div>
+<p>(These output numbers are an illustration.)</p>
+<p><strong>Watch for:</strong> <strong>multicollinearity</strong> (causes that move together, such as TV ads and total ads), outliers, and forecasts far outside the data.</p>
+<h3 id="unit-7-4">7.4 Model selection and validation <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 172" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="330" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Predicted default</text><text x="560" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Predicted safe</text><text x="200" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Really default</text><text x="200" y="136" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Really safe</text><rect x="220" y="32" width="220" height="62" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="330.0" y="58.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">30 caught</text><text x="330.0" y="79.5" text-anchor="middle" font-size="11.5" fill="#333">true positive</text><rect x="450" y="32" width="220" height="62" rx="10" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/><text x="560.0" y="58.7" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">5 missed</text><text x="560.0" y="79.5" text-anchor="middle" font-size="11.5" fill="#333">false negative</text><rect x="220" y="102" width="220" height="62" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="330.0" y="128.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">10 false alarms</text><text x="330.0" y="149.5" text-anchor="middle" font-size="11.5" fill="#333">false positive</text><rect x="450" y="102" width="220" height="62" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="560.0" y="128.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">55 correct</text><text x="560.0" y="149.5" text-anchor="middle" font-size="11.5" fill="#333">true negative</text></svg><figcaption>Confusion matrix of the loan model</figcaption></figure>
+
+<p><strong>Split the data:</strong> about 70–80% to <strong>train</strong> and the rest to <strong>test</strong>.</p>
+<p><strong>For numbers: MAPE</strong> = average of |actual − forecast| ÷ actual.</p>
+<p><strong>Solved:</strong> the ads model forecasts 96.9 and 111.2 for two new months; actual sales were 95 and 112. Errors are 2.0% and 0.7%. <strong>MAPE = 1.4%</strong>: very good.</p>
+<p><strong>For yes or no: confusion matrix.</strong> A bank tests 100 loans:</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Predicted default</th>
+<th>Predicted safe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Really default</strong></td>
+<td>30</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Really safe</strong></td>
+<td>10</td>
+<td>55</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Accuracy</strong> = (30 + 55) ÷ 100 = <strong>85%</strong></li>
+<li><strong>Precision</strong> = 30 ÷ 40 = <strong>75%</strong> (of those flagged, how many were right)</li>
+<li><strong>Recall</strong> = 30 ÷ 35 = <strong>85.7%</strong> (of real defaults, how many were caught)</li>
+</ul>
+<p><strong>Choose the model that is</strong> accurate on <strong>new</strong> data, simple, easy to explain, and cheap to run.</p>
+<p><strong>Overfitting:</strong> excellent on old data, poor on new data, like learning last year's answers by heart.</p></div><div class="pager"><a class="btn" href="unit-6.html">← Unit 6</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
