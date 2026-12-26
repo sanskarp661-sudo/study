@@ -17,7 +17,7 @@
 
   /* ---------- data ---------- */
   // Three files with a version in their address (filled in by meaning_data.py), so an old saved copy is never mixed with new code
-  const V = {"terms": "29857ed6", "notes": "ee322b8f", "words": "40d123bd", "css": "36aef44a"};
+  const V = {"terms": "566eede9", "notes": "c05f170b", "words": "a4d22aed", "css": "36aef44a"};
   const data = {T: [], G: [], N: [], W: {}, F: {}}, index = new Map(), written = new Map(), loading = {};
   const add = (map, k, v) => { if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
   const limit = (promise, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('too slow')), ms); promise.then(ok, bad).finally(() => clearTimeout(t)); });
@@ -60,7 +60,7 @@
   }
   const path = decodeURIComponent(location.href.slice(root.length)).split(/[?#]/)[0];
   const folder = path.split('/').length > 2 ? path.split('/')[1] : '', here = path.split('/').slice(0, 2).join('/') + '/';
-  const NAMES = {'service-marketing': 'Service Marketing', 'b2b-marketing': 'B2B Marketing', 'decision-science': 'Decision Science', 'entrepreneurship-development': 'Entrepreneurship Development', imc: 'Integrated Marketing Communication', 'product-brand-management': 'Product & Brand Management', 'retail-management': 'Retail Management', 'rural-marketing': 'Rural Marketing', 'management-principles-ob': 'Management Principles & Organisational Behaviour', 'accounting-managerial-decisions': 'Accounting for Managerial Decisions', 'managerial-economics': 'Managerial Economics'};
+  const NAMES = {'service-marketing': 'Service Marketing', 'b2b-marketing': 'B2B Marketing', 'decision-science': 'Decision Science', 'entrepreneurship-development': 'Entrepreneurship Development', imc: 'Integrated Marketing Communication', 'product-brand-management': 'Product & Brand Management', 'retail-management': 'Retail Management', 'rural-marketing': 'Rural Marketing', 'management-principles-ob': 'Management Principles & Organisational Behaviour', 'accounting-managerial-decisions': 'Accounting for Managerial Decisions', 'managerial-economics': 'Managerial Economics', 'business-statistics': 'Business Statistics', 'operations-supply-chain': 'Operations & Supply Chain Management', 'marketing-management': 'Marketing Management', 'basic-advanced-excel': 'Basic & Advanced Excel', 'business-analytics-excel': 'Business Analytics Using Excel', 'introduction-to-erp': 'Introduction to ERP', 'communication-training-1': 'Communication Training I', 'aptitude-training-1': 'Aptitude Training I', 'human-resource-management': 'Human Resource Management', 'financial-management': 'Financial Management', 'tableau': 'Business Intelligence Tool: Tableau', 'python-basics': 'Basics of Python', 'marketing-analytics-power-bi': 'Marketing Analytics Using Power BI', 'consumer-buying-behaviour': 'Consumer & Organisational Buying Behaviour', 'sap-sales-distribution': 'Sales & Distribution (SAP SD)', 'communication-training-2': 'Communication Training II', 'aptitude-training-2': 'Aptitude Training II', 'csr-project': 'CSR Project', 'business-research-methods': 'Business Research Methods', 'advanced-excel': 'Advanced Excel', 'sustainability-esg': 'Sustainability & ESG I'};
   // meanings written for this subject, and for the other subjects
   function meanings(k) {
     const all = [...new Set(written.get(k) || written.get(singular(k)) || written.get(plural(k)) || written.get('~' + stem(k)) || [])];
