@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7: Master data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/sap-sales-distribution/index.html">Sales &amp; Distribution (SAP SD)</a><span>›</span><b>Unit 7</b></nav><a class="dlbtn" href="unit-7.pdf" download="Sales &amp; Distribution (SAP SD) - Unit 7 - Master data.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 7 · Sales &amp; Distribution (SAP SD)</span>Master data</h1><div class="notes">
+<h3 id="unit-7-1">7.1 Customer and material master <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="150.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="150.0" x2="623.0" y2="150.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="150.0" x2="360.0" y2="258.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="150.0" x2="97.0" y2="150.0" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Sold-to</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">head office orders</text><rect x="538.0" y="120.0" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="623.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Ship-to</text><text x="623.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">Pune store receives</text><rect x="275.00000000000006" y="228.0" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.00000000000006" y="254.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Bill-to</text><text x="360.00000000000006" y="273.6" text-anchor="middle" font-size="10.5" fill="#333">accounts office</text><rect x="12.0" y="120.00000000000003" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="97.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Payer</text><text x="97.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">group finance pays</text><rect x="275.0" y="112.0" width="170" height="76" rx="10" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="155.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">One order</text></svg><figcaption>Four partner functions</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Customer master</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General data</td>
+<td>Name, address</td>
+</tr>
+<tr>
+<td>Company code data</td>
+<td>Account number, payment terms</td>
+</tr>
+<tr>
+<td>Sales area data</td>
+<td>Currency, delivery plant, shipping condition</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Partner functions:</strong> <strong>sold-to</strong> (orders), <strong>ship-to</strong> (receives), <strong>bill-to</strong> (gets the bill), <strong>payer</strong> (pays). They can be four different parties.</p>
+<p><strong>Create:</strong> XD01 in ECC; in S/4HANA, transaction <strong>BP</strong> (business partner).</p>
+<p><strong>Material master (MM01):</strong> basic data, sales views, MRP, purchasing, accounting. <strong>Material types:</strong> FERT (finished), HALB (half finished), ROH (raw), HAWA (trading goods).</p>
+<h3 id="unit-7-2">7.2 Customer–material info record <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 110" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="28" width="200" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="110.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">4471 Chai</text><text x="110.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">customer&#x27;s code</text><line x1="210" y1="55" x2="278" y2="55" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="280" y="28" width="170" height="54" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="365.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Info record</text><text x="365.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">VD51</text><line x1="450" y1="55" x2="508" y2="55" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="510" y="28" width="200" height="54" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="610.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">TEA-250</text><text x="610.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">our material code</text></svg><figcaption>The info record translates the customer&#x27;s code</figcaption></figure>
+
+<p><strong>What it is:</strong> stores the <strong>customer's own code and name</strong> for our material. <strong>T-code:</strong> VD51.</p>
+<p><strong>Example:</strong> our "TEA-250" is the customer's "4471 Chai". They order with <strong>their</strong> code and SAP finds ours. It can also hold delivery plant, minimum quantity and tolerance for that customer.</p>
+<p><strong>Priority when SAP looks for the delivery plant:</strong> customer-material info → customer master → material master.</p>
+<h3 id="unit-7-3">7.3 Condition master data <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> records of <strong>price, discount, surcharge, freight, tax</strong>, with <strong>validity dates</strong>. <strong>T-code:</strong> VK11 create, VK12 change, VK13 see.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR00</td>
+<td>Price</td>
+</tr>
+<tr>
+<td>K004</td>
+<td>Material discount</td>
+</tr>
+<tr>
+<td>K005</td>
+<td>Customer and material discount</td>
+</tr>
+<tr>
+<td>K007</td>
+<td>Customer discount</td>
+</tr>
+<tr>
+<td>KF00</td>
+<td>Freight</td>
+</tr>
+<tr>
+<td>MWST</td>
+<td>Output tax (India uses GST conditions such as JOCG, JOSG, JOIG)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-4">7.4 Incompletion log and output <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Incompletion log:</strong> a list of <strong>missing fields</strong> in an order, such as no PO number or no payment terms. An incomplete order may be blocked for delivery or billing. <strong>T-code for the list:</strong> V.02.</p>
+<p><strong>Output:</strong> what goes to the customer: order confirmation, delivery note, invoice, by print, email or EDI. <strong>Output master data</strong> says <strong>which output, how and when</strong>; it is found by the condition technique too. <strong>T-code:</strong> VV11 for sales.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BA00</td>
+<td>Order confirmation</td>
+</tr>
+<tr>
+<td>LD00</td>
+<td>Delivery note</td>
+</tr>
+<tr>
+<td>RD00</td>
+<td>Invoice</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-6.html">← Unit 6</a><a class="btn dark" href="unit-8.html">Unit 8 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

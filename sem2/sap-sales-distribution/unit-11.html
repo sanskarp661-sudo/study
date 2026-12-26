@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 11: Consignment and customer hierarchy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/sap-sales-distribution/index.html">Sales &amp; Distribution (SAP SD)</a><span>›</span><b>Unit 11</b></nav><a class="dlbtn" href="unit-11.pdf" download="Sales &amp; Distribution (SAP SD) - Unit 11 - Consignment and customer hierarchy.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 11 · Sales &amp; Distribution (SAP SD)</span>Consignment and customer hierarchy</h1><div class="notes">
+<h3 id="unit-11-1">11.1 Consignment <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="50" width="150" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="85.0" y="84.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Our store</text><rect x="285" y="40" width="170" height="80" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="75.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Customer&#x27;s place</text><text x="370.0" y="96.5" text-anchor="middle" font-size="11.5" fill="#333">stock is still ours</text><rect x="570" y="50" width="140" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="640.0" y="75.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Used or sold</text><text x="640.0" y="96.5" text-anchor="middle" font-size="11.5" fill="#333">customer owns</text><line x1="160" y1="66" x2="283" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="222" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">fill-up 100</text><line x1="283" y1="98" x2="162" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="222" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">pick-up 20</text><line x1="455" y1="66" x2="568" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="512" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">issue 60</text><line x1="568" y1="98" x2="457" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="512" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">returns 5</text><text x="370" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">left: 100 − 60 + 5 − 20 = 25</text><text x="640" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">bill only here</text></svg><figcaption>Four consignment steps</figcaption></figure>
+
+<p><strong>What it is:</strong> our goods lie <strong>at the customer's place</strong>, but stay <strong>ours</strong> until the customer uses or sells them.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Meaning</th>
+<th>Order type</th>
+<th>Owner</th>
+<th>Bill?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fill-up</td>
+<td>Send goods to the customer's place</td>
+<td>KB</td>
+<td><strong>We</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>Customer uses or sells</td>
+<td>KE</td>
+<td>Customer</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Customer gives back what was used</td>
+<td>KR</td>
+<td>We</td>
+<td>Credit memo</td>
+</tr>
+<tr>
+<td>Pick-up</td>
+<td>We take back unsold goods</td>
+<td>KA</td>
+<td>We</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>(English screens may show other letters, such as CF for fill-up and CI for issue.)</p>
+<p><strong>Solved:</strong> fill-up 100, issue 60 at ₹50, returns 5, pick-up 20.</p>
+<ol>
+<li>Bill = 60 × 50 = ₹3,000. Credit = 5 × 50 = ₹250. <strong>Net ₹2,750</strong></li>
+<li>Stock at the customer's place = 100 − 60 + 5 − 20 = <strong>25</strong></li>
+</ol>
+<p><strong>Good for the customer:</strong> pays only for what is sold. <strong>Good for us:</strong> our goods are always on the shelf.</p>
+<h3 id="unit-11-2">11.2 Customer hierarchy <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="250" y="6" width="220" height="44" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="23.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Head office</text><text x="360.0" y="43.0" text-anchor="middle" font-size="11.5" fill="#333">5% discount</text><line x1="320" y1="50" x2="190" y2="76" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="50" x2="530" y2="76" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="100" y="78" width="180" height="44" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="190.0" y="95.4" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">West region</text><text x="190.0" y="115.0" text-anchor="middle" font-size="11.5" fill="#333">2% more</text><rect x="440" y="78" width="180" height="44" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="530.0" y="104.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">South region</text><line x1="150" y1="122" x2="100" y2="148" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="230" y1="122" x2="280" y2="148" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="530" y1="122" x2="530" y2="148" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="150" width="160" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="100.0" y="167.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Pune store</text><text x="100.0" y="187.0" text-anchor="middle" font-size="11.5" fill="#333">gets 5% and 2%</text><rect x="200" y="150" width="160" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="280.0" y="167.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Mumbai store</text><text x="280.0" y="187.0" text-anchor="middle" font-size="11.5" fill="#333">gets 5% and 2%</text><rect x="450" y="150" width="160" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="530.0" y="167.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Chennai store</text><text x="530.0" y="187.0" text-anchor="middle" font-size="11.5" fill="#333">gets 5%</text></svg><figcaption>Customer hierarchy: discounts flow down</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>family tree of customers</strong>: head office → regions → stores. One price agreement at the top works for <strong>all below</strong>.</p>
+<p><strong>Customer account group</strong> controls: number range, which fields appear, which partner functions are allowed.</p>
+<p><strong>Nodes</strong> are made with their own account group (0012 in standard SAP). <strong>T-codes:</strong> V-12 to create a node, VDH1N to build and see the tree. The hierarchy category A is the standard one.</p>
+<p><strong>Example:</strong> a chain gets 5% at head office and the West region gets 2% more. The Pune store gets <strong>both</strong>, if the settings allow it.</p>
+<p><strong>Pricing:</strong> condition type HI01 gives a hierarchy discount. The tree is also used for <strong>rebates and reports</strong>.</p>
+</div><div class="pager"><a class="btn" href="unit-10.html">← Unit 10</a><a class="btn dark" href="unit-12.html">Unit 12 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

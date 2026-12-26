@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 9: Complaints, scheduling and collective processing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/sap-sales-distribution/index.html">Sales &amp; Distribution (SAP SD)</a><span>›</span><b>Unit 9</b></nav><a class="dlbtn" href="unit-9.pdf" download="Sales &amp; Distribution (SAP SD) - Unit 9 - Complaints, scheduling and collective processing.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 9 · Sales &amp; Distribution (SAP SD)</span>Complaints, scheduling and collective processing</h1><div class="notes">
+<h3 id="unit-9-1">9.1 Complaint processing <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="80" width="140" height="54" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="80.0" y="111.9" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">Complaint</text><line x1="150" y1="96" x2="208" y2="34" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="150" y1="107" x2="208" y2="107" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="150" y1="120" x2="208" y2="180" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="210" y="8" width="190" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="305.0" y="28.4" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Goods damaged</text><text x="305.0" y="48.0" text-anchor="middle" font-size="11.5" fill="#333">returns order RE</text><rect x="210" y="82" width="190" height="50" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="305.0" y="102.4" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Charged too much</text><text x="305.0" y="122.0" text-anchor="middle" font-size="11.5" fill="#333">credit request CR</text><rect x="210" y="156" width="190" height="50" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="305.0" y="176.4" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Bill is wrong</text><text x="305.0" y="196.0" text-anchor="middle" font-size="11.5" fill="#333">correction RK</text><line x1="400" y1="33" x2="438" y2="33" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="440" y="8" width="120" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="500.0" y="28.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Check goods</text><text x="500.0" y="47.2" text-anchor="middle" font-size="11.5" fill="#333">blocked stock</text><line x1="560" y1="33" x2="598" y2="78" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="107" x2="578" y2="107" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="181" x2="598" y2="138" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="580" y="80" width="130" height="56" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="645.0" y="103.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Credit memo</text><text x="645.0" y="123.0" text-anchor="middle" font-size="11.5" fill="#333">after approval</text></svg><figcaption>Which document for which complaint?</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Problem</th>
+<th>SAP document</th>
+<th>Type</th>
+<th>Goods come back?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Damaged goods returned</td>
+<td>Returns order</td>
+<td>RE</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Charged too much; no return</td>
+<td>Credit memo request</td>
+<td>CR</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Charged too little</td>
+<td>Debit memo request</td>
+<td>DR</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Wrong price or quantity in the bill</td>
+<td>Invoice correction request</td>
+<td>RK</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Send a replacement free</td>
+<td>Free of charge delivery</td>
+<td>SD / FD</td>
+<td>May be</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Billing block:</strong> a credit memo request is blocked until a manager <strong>approves</strong> it.</p>
+<h3 id="unit-9-2">9.2 Returns, credit memo and invoice correction <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Returns flow:</strong> returns order (VA01, type RE, with reference to the bill) → returns delivery → goods receipt into <strong>blocked or returns stock</strong> → quality check → credit memo.</p>
+<p><strong>Why not normal stock?</strong> Damaged goods must not be sold again before checking.</p>
+<p><strong>Invoice correction (solved):</strong> billed 100 units at ₹12; the right price is ₹10.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Line</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit item (old)</td>
+<td>−₹1,200</td>
+</tr>
+<tr>
+<td>Debit item (right)</td>
+<td>+₹1,000</td>
+</tr>
+<tr>
+<td><strong>Customer gets back</strong></td>
+<td><strong>₹200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The debit item can be changed; the credit item can't.</strong> It must refer to the original bill.</p>
+<h3 id="unit-9-3">9.3 Sales document type, plant and shipping point <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>The sales document type controls:</strong> number range, which screens open, delivery and billing type, credit check, blocks.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN</td>
+<td>Inquiry</td>
+</tr>
+<tr>
+<td>QT</td>
+<td>Quotation</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>Standard order</td>
+</tr>
+<tr>
+<td>RO / SO</td>
+<td>Rush order: delivery made at once</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>Cash sale: bill printed at once</td>
+</tr>
+<tr>
+<td>RE</td>
+<td>Returns</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Determined by SAP itself</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>What</th>
+<th>Found from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plant</td>
+<td>Info record → customer → material</td>
+</tr>
+<tr>
+<td>Shipping point</td>
+<td>Shipping condition (customer) + loading group (material) + plant</td>
+</tr>
+<tr>
+<td>Route</td>
+<td>Departure zone + shipping condition + transport group + destination zone</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-9-4">9.4 Shipment scheduling: solved <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M50,60 L680,60" fill="none" stroke="#5f6b7a" stroke-width="2"/><circle cx="90" cy="60" r="7" fill="#2e8b57"/><text x="90" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">14 June</text><text x="90" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">material ready</text><circle cx="290" cy="60" r="7" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="290" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">16 June</text><text x="290" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">loading</text><circle cx="390" cy="60" r="7" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="390" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">17 June</text><text x="390" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">goods issue</text><circle cx="650" cy="60" r="7" fill="#d9822b"/><text x="650" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20 June</text><text x="650" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">customer gets it</text><text x="190" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">pick, pack 2 days</text><text x="340" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1 day</text><text x="520" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">transit 3 days</text><line x1="640" y1="20" x2="100" y2="20" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="370" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3"></text></svg><figcaption>Backward scheduling starts at the customer&#x27;s date</figcaption></figure>
+
+<p><strong>Backward scheduling:</strong> start from the date the customer wants and go <strong>back</strong>.</p>
+<p><strong>Customer wants goods on 20 June.</strong> Transit 3 days, loading 1 day, pick and pack 2 days.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Date</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 June</td>
+<td>Delivery date</td>
+</tr>
+<tr>
+<td>17 June</td>
+<td>Goods issue (−3)</td>
+</tr>
+<tr>
+<td>16 June</td>
+<td>Loading (−1)</td>
+</tr>
+<tr>
+<td>14 June</td>
+<td>Material must be available (−2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>If 14 June has already passed, SAP uses <strong>forward scheduling</strong>: it starts today and gives the earliest possible date. (Working days only, in real life.)</p>
+<h3 id="unit-9-5">9.5 Collective processing <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> handling <strong>many documents together</strong> and not one by one.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Work</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many orders → deliveries</td>
+<td>VL10A (delivery due list)</td>
+</tr>
+<tr>
+<td>Many deliveries → picking, PGI</td>
+<td>VL06O (delivery monitor)</td>
+</tr>
+<tr>
+<td>Many deliveries → bills</td>
+<td>VF04 (billing due list)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Combine or split:</strong> several deliveries of the same payer, date and terms can give <strong>one invoice</strong>. Different payers cause an <strong>invoice split</strong>.</p>
+</div><div class="pager"><a class="btn" href="unit-8.html">← Unit 8</a><a class="btn dark" href="unit-10.html">Unit 10 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
