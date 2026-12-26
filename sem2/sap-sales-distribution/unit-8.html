@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 8: Stock available, stock shortage, make to order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/sap-sales-distribution/index.html">Sales &amp; Distribution (SAP SD)</a><span>›</span><b>Unit 8</b></nav><a class="dlbtn" href="unit-8.pdf" download="Sales &amp; Distribution (SAP SD) - Unit 8 - Stock available, stock shortage, make to order.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 8 · Sales &amp; Distribution (SAP SD)</span>Stock available, stock shortage, make to order</h1><div class="notes">
+<h3 id="unit-8-1">8.1 Stock available: the simple case <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Order:</strong> VA01; the <strong>availability check</strong> says "yes"; the quantity is confirmed. <strong>Sourcing:</strong> nothing to buy or make. <strong>Shipping:</strong> delivery → pick → PGI. <strong>Billing:</strong> VF01.</p>
+<p><strong>Check stock:</strong> MMBE (stock overview), CO09 (availability).</p>
+<p><strong>ATP (available to promise)</strong> = stock + planned receipts − planned issues.</p>
+<h3 id="unit-8-2">8.2 Stock shortage: solved <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 112" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="40.0" width="240.0" height="34.0" rx="2" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="180" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">60 now</text><rect x="300.0" y="40.0" width="240.0" height="34.0" rx="2" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="420" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">60 on 10 June</text><rect x="540.0" y="40.0" width="120.0" height="34.0" rx="2" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/><text x="600" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">30 short</text><text x="60" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Customer wants 150</text><text x="60" y="100" text-anchor="start" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">stock 100 − promised 40</text><text x="420" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">purchase order arrives</text><text x="600" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">make or buy</text></svg><figcaption>Availability check when stock is short</figcaption></figure>
+
+<p><strong>Example:</strong> customer wants <strong>150</strong>. Stock 100. Already promised 40. Purchase order of 60 arrives on 10 June.</p>
+<ol>
+<li>ATP today = 100 − 40 = <strong>60</strong></li>
+<li>On 10 June = 60 + 60 = <strong>120</strong></li>
+<li>Still short = 150 − 120 = <strong>30</strong>: must be produced or bought</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>SAP offers</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-time delivery</td>
+<td>Only 60 today; the rest is not confirmed</td>
+</tr>
+<tr>
+<td>Complete delivery</td>
+<td>All 150 on one later date</td>
+</tr>
+<tr>
+<td>Delivery proposal</td>
+<td>60 today, 60 on 10 June, 30 later</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ways to fill the gap:</strong> production, purchase, stock transfer from another plant, or <strong>third-party order</strong> (the supplier sends it directly to the customer).</p>
+<p><strong>Backorder processing:</strong> sharing scarce stock again among orders; an important customer may get it first (V_RA, V_V2 for rescheduling).</p>
+<p><strong>Shipping and billing:</strong> deliver and bill in parts, if the customer allows partial delivery.</p>
+<h3 id="unit-8-3">8.3 Make to order (MTO) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Order</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">special wish</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">MRP</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">plans the need</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Production</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">for this order</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Order stock</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">only this customer</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Deliver, bill</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">as usual</text></svg><figcaption>Make to order</figcaption></figure>
+
+<p><strong>What it is:</strong> the product is made <strong>only after</strong> the order, for that customer. <strong>Example:</strong> a wedding suit, a special machine.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>In SAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presales</td>
+<td>Inquiry with special wishes, quotation</td>
+</tr>
+<tr>
+<td>Sales order</td>
+<td>Item category <strong>TAK</strong>; needs go to production</td>
+</tr>
+<tr>
+<td>Sourcing</td>
+<td>MRP → planned order → production order <strong>linked to the sales order</strong></td>
+</tr>
+<tr>
+<td>Goods receipt</td>
+<td><strong>Sales order stock</strong>: only for this customer</td>
+</tr>
+<tr>
+<td>Shipping</td>
+<td>Pick from that stock, PGI</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Invoice as usual</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Make to stock</th>
+<th>Make to order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made</td>
+<td>Before the order</td>
+<td>After the order</td>
+</tr>
+<tr>
+<td>Based on</td>
+<td>Forecast</td>
+<td>Sales order</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>Short</td>
+<td>Long</td>
+</tr>
+<tr>
+<td>Stock risk</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Soap</td>
+<td>Lift</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-7.html">← Unit 7</a><a class="btn dark" href="unit-9.html">Unit 9 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales &amp; Distribution (SAP SD): one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/sap-sales-distribution/index.html">Sales &amp; Distribution (SAP SD)</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Sales &amp; Distribution (SAP SD) - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Sales &amp; Distribution (SAP SD)</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p><b>Sales</b> wins the order. <b>Distribution</b> takes the goods to the customer. <b>SAP SD</b> is the software module that records every step: quotation → order → delivery → bill → payment.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>You order a mixer online. The shop checks stock, packs it, sends it, bills you and gets the money. If it's broken, it takes it back and refunds you. In SAP SD each of these steps is a <b>document</b>, linked to the one before it.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Channel</dt><dd>The path goods take to reach the buyer.</dd><dt>Quota</dt><dd>A sales target for a person or area.</dd><dt>Sales area</dt><dd>Sales organisation + distribution channel + division.</dd><dt>Master data</dt><dd>Fixed information used again and again.</dd><dt>PGI</dt><dd>Post goods issue: goods leave the warehouse.</dd><dt>Condition</dt><dd>A price, discount, freight or tax in SAP.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Part 1 is theory plus small sums (dealer ROI, productivity). Part 2 is process: draw the document flow for each case and write the transaction code next to each step. Codes earn easy marks.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<p>Read this right before the paper.</p>
+<h3 id="s1-1">1. Sales and channels (8 min)</h3>
+<ul>
+<li><strong>Sales management:</strong> plan, recruit, train, direct and control the sales force.</li>
+<li><strong>Channel levels:</strong> zero (direct), one (retailer), two (wholesaler + retailer), three (agent too).</li>
+<li><strong>Conflict:</strong> vertical, horizontal, multichannel.</li>
+<li><strong>Primary sale</strong> = company to distributor. <strong>Secondary</strong> = distributor to retailer. <strong>Tertiary</strong> = retailer to consumer.</li>
+</ul>
+<h3 id="s1-2">2. Sales force and control (6 min)</h3>
+<ul>
+<li><strong>Selling steps:</strong> prospecting → pre-approach → approach → presentation → objections → close → follow-up.</li>
+<li><strong>Productivity</strong> = sales ÷ people ÷ months. <strong>Dealer ROI</strong> = yearly net profit ÷ investment × 100.</li>
+</ul>
+<h3 id="s1-3">3. SAP SD structure and process (8 min)</h3>
+<ul>
+<li><strong>Sales area</strong> = sales organisation + distribution channel + division.</li>
+<li><strong>Flow:</strong> inquiry VA11 → quotation VA21 → order VA01 → delivery VL01N → picking → PGI VL02N → bill VF01 → payment F-28.</li>
+<li><strong>At PGI</strong> stock falls and the cost entry is made. <strong>At billing</strong> revenue is recorded.</li>
+</ul>
+<h3 id="s1-4">4. Special cases (4 min)</h3>
+<ul>
+<li><strong>Returns RE</strong>, <strong>credit memo request CR</strong>, <strong>debit memo request DR</strong>, <strong>invoice correction RK</strong>.</li>
+<li><strong>Consignment:</strong> fill-up, issue, returns, pick-up. <strong>Bill only at issue.</strong></li>
+</ul>
+<h3 id="s1-5">5. Pricing and credit (4 min)</h3>
+<ul>
+<li><strong>Condition technique:</strong> procedure → condition type → access sequence → table → record.</li>
+<li><strong>Credit exposure</strong> = unpaid bills + open orders + open deliveries.</li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Overview of sales management</h2><div class="notes">
+<h3 id="unit-1-1">1.1 Meaning, evolution and nature <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Barter</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">village trade</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Production</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">make more</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Sales</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">push goods</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Marketing</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">need first</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Relationship</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">data, long term</text></svg><figcaption>Evolution of sales management</figcaption></figure>
+
+<p><strong>Sales management:</strong> <strong>planning, directing and controlling</strong> personal selling, including recruiting, selecting, training, paying and motivating the sales force.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Period</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before industry</td>
+<td>Barter, village trade</td>
+</tr>
+<tr>
+<td>Production era</td>
+<td>Make more, demand is ready</td>
+</tr>
+<tr>
+<td>Sales era (after 1930)</td>
+<td>Push goods with sales people</td>
+</tr>
+<tr>
+<td>Marketing era (after 1950)</td>
+<td>Customer's need first</td>
+</tr>
+<tr>
+<td>Relationship and digital era</td>
+<td>Long-term customers, data, apps</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nature:</strong> goal-based, continuous, deals with people, linked with marketing, brings in the revenue.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Selling</th>
+<th>Marketing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begins with</td>
+<td>Product</td>
+<td>Customer need</td>
+</tr>
+<tr>
+<td>Aim</td>
+<td>Sales now</td>
+<td>Satisfaction and profit</td>
+</tr>
+<tr>
+<td>View</td>
+<td>Short</td>
+<td>Long</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-2">1.2 Importance and strategic role <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Importance:</strong> only sales brings money in; feedback from the market; jobs; customer relations; launches of new products.</p>
+<p><strong>Strategic role:</strong> helps choose markets, gives forecasts, builds key accounts, turns strategy into orders.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corporate</td>
+<td>Which business?</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Which segment and 4Ps?</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Which territory, how many people, which target?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-3">1.3 Objectives and functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="100%" style="max-width:460px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M307.7,59.7 A145.0,107.0 0 0 1 352.4,92.7" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M352.4,207.3 A145.0,107.0 0 0 1 307.7,240.3" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M152.3,240.3 A145.0,107.0 0 0 1 107.6,207.3" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M107.6,92.7 A145.0,107.0 0 0 1 152.3,59.7" fill="none" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.0" y="12.0" width="150" height="62" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="230.0" y="39.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Plan</text><text x="230.0" y="58.6" text-anchor="middle" font-size="10.5" fill="#333">forecast, budget</text><rect x="300.0" y="119.0" width="150" height="62" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="375.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Hire and train</text><text x="375.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">right people</text><rect x="155.00000000000003" y="226.0" width="150" height="62" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="230.00000000000003" y="253.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Direct</text><text x="230.00000000000003" y="272.6" text-anchor="middle" font-size="10.5" fill="#333">motivate, pay</text><rect x="10.0" y="119.00000000000003" width="150" height="62" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="85.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Control</text><text x="85.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">quota, audit</text><circle cx="230.0" cy="150.0" r="64" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2.5"/><text x="230.0" y="155.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Sales</text></svg><figcaption>What a sales manager does</figcaption></figure>
+
+<p><strong>Objectives:</strong> sales volume, profit, growth, market share, customer satisfaction.</p>
+<p><strong>Functions:</strong> planning, forecasting, budgeting, organising territories, recruiting, training, motivating, paying, controlling, reporting.</p>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Wholesaling and retailing</h2><div class="notes">
+<h3 id="unit-2-1">2.1 Wholesaling <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> selling in bulk to those who <strong>resell or use in business</strong>.</p>
+<p><strong>Functions:</strong> buys in bulk, breaks bulk, stores, transports, gives credit, takes risk, gives market information.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Merchant wholesaler</td>
+<td><strong>Owns</strong> the goods. Full service or limited service (cash and carry)</td>
+</tr>
+<tr>
+<td>Agent, broker</td>
+<td>Doesn't own; earns commission</td>
+</tr>
+<tr>
+<td>Manufacturer's branch</td>
+<td>Company's own sales office</td>
+</tr>
+<tr>
+<td>Specialised</td>
+<td>Farm produce, petrol, auctions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisions:</strong> whom to serve, range, price and margin, promotion, location, stock level.</p>
+<h3 id="unit-2-2">2.2 Retailing: types and formats <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Retailing</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">sells to the final consumer</text><path d="M360.0,72 L360.0,100 L122.0,100 L122.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="224.0" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="122.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">Store</text><text x="122.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">kirana, mall, DMart</text><path d="M360.0,72 L360.0,100 L360.0,100 L360.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="248.0" y="124" width="224.0" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">Non-store</text><text x="360.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">online, vending</text><path d="M360.0,72 L360.0,100 L598.0,100 L598.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="486.0" y="124" width="224.0" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="598.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">By ownership</text><text x="598.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">independent, chain, franchise</text></svg><figcaption>Types of retailing</figcaption></figure>
+
+<p><strong>What it is:</strong> selling to the <strong>final consumer</strong> for personal use.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Store</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kirana</td>
+<td>Corner shop</td>
+</tr>
+<tr>
+<td>Supermarket</td>
+<td>Food and home items, self-service</td>
+</tr>
+<tr>
+<td>Hypermarket</td>
+<td>Very big, everything</td>
+</tr>
+<tr>
+<td>Department store</td>
+<td>Shoppers Stop</td>
+</tr>
+<tr>
+<td>Speciality store</td>
+<td>Only shoes</td>
+</tr>
+<tr>
+<td>Discount store</td>
+<td>DMart</td>
+</tr>
+<tr>
+<td>Convenience store</td>
+<td>Open long hours</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Non-store:</strong> e-tailing, vending machine, direct selling, TV shopping. <strong>By ownership:</strong> independent, chain, franchise, cooperative.</p>
+<h3 id="unit-2-3">2.3 Retail strategies <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Steps:</strong> target → positioning → <strong>retail mix</strong> (goods, price, place, promotion, people, store look, service).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low price every day (EDLP)</td>
+<td>Discount store</td>
+</tr>
+<tr>
+<td>High-low price</td>
+<td>Festival sales</td>
+</tr>
+<tr>
+<td>Private label</td>
+<td>Shop's own brand</td>
+</tr>
+<tr>
+<td>Experience</td>
+<td>Try and play in the store</td>
+</tr>
+<tr>
+<td>Omnichannel</td>
+<td>Order online, collect in store</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-4">2.4 E-tailing <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> retailing through the <strong>internet</strong>.</p>
+<p><strong>Structure:</strong> pure online, click and brick (both), marketplace (many sellers), inventory model (own stock).</p>
+<p><strong>Developments:</strong> UPI, quick commerce (delivery in minutes), social commerce, live shopping, ONDC, AI suggestions, try-on by camera.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open 24 × 7</td>
+<td>Can't touch or try</td>
+</tr>
+<tr>
+<td>Wide choice</td>
+<td>Delivery time, returns</td>
+</tr>
+<tr>
+<td>Lower shop cost</td>
+<td>Fraud and privacy fear</td>
+</tr>
+<tr>
+<td>Data on customers</td>
+<td>High delivery and ad cost</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-5">2.5 Sales promotion: consumer and trade <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="50" width="130" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="75.0" y="79.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Company</text><rect x="290" y="50" width="140" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="79.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Dealer</text><rect x="580" y="50" width="130" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="645.0" y="79.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Consumer</text><line x1="140" y1="64" x2="288" y2="64" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="430" y1="64" x2="578" y2="64" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="215" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">trade offers</text><text x="505" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">dealer pushes</text><text x="360" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">PUSH: trade promotion</text><line x1="578" y1="90" x2="432" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="288" y1="90" x2="142" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="505" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">asks for it</text><text x="215" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">dealer orders</text><text x="360" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">PULL: ads and consumer offers make people ask</text></svg><figcaption>Push and pull</figcaption></figure>
+
+<p><strong>What it is:</strong> <strong>short-term</strong> offers to increase buying.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Consumer promotion (pull)</th>
+<th>Trade promotion (push)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coupons, samples</td>
+<td>Extra margin</td>
+</tr>
+<tr>
+<td>Buy one get one</td>
+<td>Buy 10 cases, get 1 free</td>
+</tr>
+<tr>
+<td>Contests, cashback</td>
+<td>Dealer contests</td>
+</tr>
+<tr>
+<td>Loyalty points</td>
+<td>Display money</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Importance:</strong> quick sales, trial of a new product, clears old stock, fights rivals. <strong>Danger:</strong> too many offers make the brand look cheap and people wait for discounts.</p>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Distribution management</h2><div class="notes">
+<h3 id="unit-3-1">3.1 Distribution: need and scope <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="170" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Direct: 12 contacts</text><text x="540" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">With a distributor: 7 contacts</text><path d="M74,60 L276,40" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,60 L276,85" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,60 L276,130" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,60 L276,175" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,110 L276,40" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,110 L276,85" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,110 L276,130" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,110 L276,175" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,160 L276,40" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,160 L276,85" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,160 L276,130" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M74,160 L276,175" fill="none" stroke="#9fb0c6" stroke-width="1.3"/><path d="M434,60 L528,110" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><path d="M434,110 L528,110" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><path d="M434,160 L528,110" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><path d="M568,110 L656,40" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><path d="M568,110 L656,85" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><path d="M568,110 L656,130" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><path d="M568,110 L656,175" fill="none" stroke="#2b6cb0" stroke-width="1.6"/><rect x="34.0" y="46.0" width="52.0" height="28.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="60" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">M1</text><rect x="34.0" y="96.0" width="52.0" height="28.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="60" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">M2</text><rect x="34.0" y="146.0" width="52.0" height="28.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="60" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">M3</text><rect x="394.0" y="46.0" width="52.0" height="28.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="420" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">M1</text><rect x="394.0" y="96.0" width="52.0" height="28.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="420" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">M2</text><rect x="394.0" y="146.0" width="52.0" height="28.0" rx="6" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="420" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">M3</text><rect x="264.0" y="26.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="290" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S1</text><rect x="264.0" y="71.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="290" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S2</text><rect x="264.0" y="116.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="290" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S3</text><rect x="264.0" y="161.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="290" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S4</text><rect x="644.0" y="26.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="670" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S1</text><rect x="644.0" y="71.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="670" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S2</text><rect x="644.0" y="116.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="670" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S3</text><rect x="644.0" y="161.0" width="52.0" height="28.0" rx="6" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="670" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">S4</text><rect x="518.0" y="90.0" width="60.0" height="40.0" rx="6" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="548" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">D</text></svg><figcaption>Why a middleman helps: 3 makers (M), 4 shops (S), 1 distributor (D)</figcaption></figure>
+
+<p><strong>What it is:</strong> moving goods from the maker to the buyer at the <strong>right place, time and quantity</strong>.</p>
+<p><strong>Need:</strong> makers are far from buyers, buyers want small amounts and many kinds, goods need storage.</p>
+<p><strong>Fewer contacts:</strong> 3 makers and 4 shops without a middleman = 3 × 4 = <strong>12</strong> contacts. With one distributor = 3 + 4 = <strong>7</strong>.</p>
+<p><strong>Functions of a channel:</strong> information, promotion, negotiation, ordering, financing, risk, storing, title.</p>
+<h3 id="unit-3-2">3.2 Levels and design of channels <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="50" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Zero</text><rect x="90" y="6" width="90" height="32" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="135.0" y="26.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Maker</text><rect x="620" y="6" width="90" height="32" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="665.0" y="26.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57">Consumer</text><line x1="180" y1="22" x2="618" y2="22" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="50" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">One</text><rect x="90" y="50" width="90" height="32" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="135.0" y="70.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Maker</text><rect x="620" y="50" width="90" height="32" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="665.0" y="70.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57">Consumer</text><line x1="180" y1="66" x2="345" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="347" y="50" width="100" height="32" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="397.0" y="70.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Retailer</text><line x1="447" y1="66" x2="618" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="50" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Two</text><rect x="90" y="94" width="90" height="32" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="135.0" y="114.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Maker</text><rect x="620" y="94" width="90" height="32" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="665.0" y="114.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57">Consumer</text><line x1="180" y1="110" x2="279" y2="110" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="281" y="94" width="100" height="32" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="331.0" y="114.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Wholesaler</text><line x1="381" y1="110" x2="412" y2="110" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="414" y="94" width="100" height="32" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="464.0" y="114.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Retailer</text><line x1="514" y1="110" x2="618" y2="110" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="50" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Three</text><rect x="90" y="138" width="90" height="32" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="135.0" y="158.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Maker</text><rect x="620" y="138" width="90" height="32" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="665.0" y="158.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57">Consumer</text><line x1="180" y1="154" x2="213" y2="154" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="215" y="138" width="100" height="32" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="265.0" y="158.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Agent</text><line x1="315" y1="154" x2="346" y2="154" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="348" y="138" width="100" height="32" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="398.0" y="158.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Wholesaler</text><line x1="448" y1="154" x2="479" y2="154" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="481" y="138" width="100" height="32" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="531.0" y="158.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Retailer</text><line x1="581" y1="154" x2="618" y2="154" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/></svg><figcaption>Levels of channels</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Path</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero</td>
+<td>Maker → consumer</td>
+<td>Company website</td>
+</tr>
+<tr>
+<td>One</td>
+<td>Maker → retailer → consumer</td>
+<td>Cars</td>
+</tr>
+<tr>
+<td>Two</td>
+<td>Maker → wholesaler → retailer → consumer</td>
+<td>Biscuits</td>
+</tr>
+<tr>
+<td>Three</td>
+<td>Maker → agent → wholesaler → retailer → consumer</td>
+<td>Imported goods</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Design steps:</strong> study customer needs → set objectives → list choices → evaluate (economic, control, flexible) → choose.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Coverage</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensive</td>
+<td>Everywhere</td>
+<td>Soap</td>
+</tr>
+<tr>
+<td>Selective</td>
+<td>Some shops</td>
+<td>TV</td>
+</tr>
+<tr>
+<td>Exclusive</td>
+<td>One in an area</td>
+<td>Luxury car</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Push strategy:</strong> offers to dealers. <strong>Pull strategy:</strong> ads to consumers.</p>
+<h3 id="unit-3-3">3.3 Selecting and recruiting channel partners <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Check:</strong> money, experience, reputation, area covered, godown, vehicles, sales staff, other brands kept.</p>
+<p><strong>Steps:</strong> find → screen → meet → check credit → explain terms → agreement → train.</p>
+<p><strong>Policies:</strong> territory, price and margin, credit, stock norms, returns of damaged goods, service, exclusivity.</p>
+<h3 id="unit-3-4">3.4 Channel conflict and solutions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="270" y="8" width="180" height="46" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="35.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Company</text><rect x="60" y="130" width="160" height="46" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="140.0" y="157.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Dealer A</text><rect x="300" y="130" width="160" height="46" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="380.0" y="157.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Dealer B</text><rect x="540" y="130" width="170" height="46" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="625.0" y="157.9" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Own website</text><path d="M300,54 L160,128" stroke="#c0392b" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/><text x="150" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">vertical: margin</text><path d="M220,153 L300,153" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><text x="260" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">horizontal: same area</text><path d="M460,153 L540,153" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><text x="500" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">multichannel: price</text></svg><figcaption>Three kinds of channel conflict</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Conflict</th>
+<th>Between</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertical</td>
+<td>Different levels</td>
+<td>Company and dealer fight over margin</td>
+</tr>
+<tr>
+<td>Horizontal</td>
+<td>Same level</td>
+<td>Two dealers in one area</td>
+</tr>
+<tr>
+<td>Multichannel</td>
+<td>Different channels</td>
+<td>Website sells cheaper than the shop</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Causes:</strong> different goals, unclear areas, price cuts, low stock, poor communication.</p>
+<p><strong>Solutions:</strong> common goals, clear territories, same prices, exchange of staff, dealer council, negotiation, mediation, arbitration, legal action (last).</p>
+<h3 id="unit-3-5">3.5 Channel information system and evaluation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Channel information system:</strong> a regular flow of <strong>data between company and partners</strong> for decisions.</p>
+<p><strong>Purpose:</strong> know stock, sales, claims, demand, rivals. <strong>Elements:</strong> hardware and apps, data (stock, orders), people, reports, rules.</p>
+<p><strong>Developing it:</strong> find needs → choose data → choose software (<strong>DMS</strong>, distributor management system) → train → test → improve.</p>
+<p><strong>Performance criteria:</strong> sales against target, stock level, payment on time, market coverage, service, growth, reports on time.</p>
+<h3 id="unit-3-6">3.6 Franchising <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> the <strong>franchiser</strong> lets the <strong>franchisee</strong> use its <strong>brand and system</strong> for a fee.</p>
+<p><strong>Fees:</strong> one-time franchise fee + royalty (% of sales).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>For franchisee</th>
+<th>For franchiser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known brand, training</td>
+<td>Quick growth with less own money</td>
+</tr>
+<tr>
+<td>Lower risk</td>
+<td>Steady royalty</td>
+</tr>
+<tr>
+<td>Less freedom, must pay a fee</td>
+<td>Less control, brand at risk</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Appointment process:</strong> advertise → application → check money and place → interview → site visit → agreement → training → opening → regular audit.</p>
+<p><strong>Good relationship:</strong> clear contract, support, fair area, open talk, shared advertising.</p>
+<h3 id="unit-3-7">3.7 ROI at dealer level: solved <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 122" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="140" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Income</text><rect x="150.0" y="3.0" width="420.0" height="24.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="578" y="20" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">₹1,10,000 a month</text><text x="140" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Expenses</text><rect x="150.0" y="41.0" width="267.3" height="24.0" rx="3" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/><text x="425" y="58" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">₹70,000</text><text x="140" y="96" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Net profit</text><rect x="150.0" y="79.0" width="152.7" height="24.0" rx="3" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="311" y="96" text-anchor="start" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">₹40,000 → 48% a year on ₹10 lakh</text></svg><figcaption>Dealer ROI of the solved example</figcaption></figure>
+
+<p><strong>ROI = yearly net profit ÷ investment × 100.</strong> A company uses it to show a dealer that the business is worth it.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Investment</th>
+<th>₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock</td>
+<td>6,00,000</td>
+</tr>
+<tr>
+<td>Credit given to shops</td>
+<td>3,00,000</td>
+</tr>
+<tr>
+<td>Van, deposit</td>
+<td>3,00,000</td>
+</tr>
+<tr>
+<td>Less: credit from the company</td>
+<td>−2,00,000</td>
+</tr>
+<tr>
+<td><strong>Net investment</strong></td>
+<td><strong>10,00,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Monthly</th>
+<th>₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales 20,00,000 × margin 5%</td>
+<td>1,00,000</td>
+</tr>
+<tr>
+<td>Scheme income 0.5%</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td><strong>Income</strong></td>
+<td><strong>1,10,000</strong></td>
+</tr>
+<tr>
+<td>Salary 30,000, rent 15,000, transport 15,000, other 10,000</td>
+<td>−70,000</td>
+</tr>
+<tr>
+<td><strong>Net profit a month</strong></td>
+<td><strong>40,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ROI</strong> = 40,000 × 12 ÷ 10,00,000 = <strong>48% a year</strong> (4% a month).</p>
+<p><strong>To improve it:</strong> sell more, faster stock turns, collect money sooner, cut costs. If stock falls by ₹2,00,000: 4,80,000 ÷ 8,00,000 = <strong>60%</strong>.</p>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Organising the sales force</h2><div class="notes">
+<h3 id="unit-4-1">4.1 Recruiting, selecting and training <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Steps:</strong> job analysis → recruit → select (role play is useful) → train → place in a territory.</p>
+<p><strong>How many people? (workload method, solved)</strong></p>
+<ol>
+<li>200 big shops × 24 visits + 500 small shops × 12 visits = 4,800 + 6,000 = 10,800 visits a year</li>
+<li>One person can make 900 visits a year</li>
+<li>People needed = 10,800 ÷ 900 = <strong>12</strong></li>
+</ol>
+<p><strong>Training:</strong> product, company, customer, selling skill, app. <strong>ACMEE:</strong> Aim, Content, Method, Execution, Evaluation.</p>
+<p><strong>Structures:</strong> by territory, product, customer, or mixed.</p>
+<h3 id="unit-4-2">4.2 Motivation, pay and evaluation <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Plan</th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight salary</td>
+<td>Secure</td>
+<td>No push</td>
+</tr>
+<tr>
+<td>Straight commission</td>
+<td>Strong push</td>
+<td>Insecure, may oversell</td>
+</tr>
+<tr>
+<td><strong>Combination</strong></td>
+<td>Both</td>
+<td>A little complex</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> salary ₹20,000 + 2% of sales above ₹5,00,000. Sales ₹7,00,000: 20,000 + 2% × 2,00,000 = <strong>₹24,000</strong>.</p>
+<p><strong>Motivation:</strong> incentives, contests, recognition, promotion, meetings, fair targets.</p>
+<p><strong>Evaluation:</strong> <strong>quantitative</strong> (sales, calls, new accounts, order ÷ call) and <strong>qualitative</strong> (product knowledge, attitude, reports).</p>
+<h3 id="unit-4-3">4.3 Duties of a sales manager and sales executive <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Sales manager</th>
+<th>Sales executive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plans and forecasts</td>
+<td>Finds customers</td>
+</tr>
+<tr>
+<td>Hires and trains</td>
+<td>Presents and closes</td>
+</tr>
+<tr>
+<td>Fixes territory and targets</td>
+<td>Takes orders, collects money</td>
+</tr>
+<tr>
+<td>Coaches, solves problems</td>
+<td>Sends reports</td>
+</tr>
+<tr>
+<td>Reports to the top</td>
+<td>After-sales service</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An effective executive</strong> listens, knows the product, is honest, plans the day, never gives up.</p>
+<h3 id="unit-4-4">4.4 Personal selling process <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Prospecting</text><text x="86.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">find buyers</text><line x1="164.5" y1="47.0" x2="190.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Pre-approach</text><text x="268.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">learn about them</text><line x1="347.0" y1="47.0" x2="373.0" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Approach</text><text x="451.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">greet</text><line x1="529.5" y1="47.0" x2="555.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Presentation</text><text x="633.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">show the benefit</text><line x1="633.75" y1="86" x2="633.75" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="124" width="152.5" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Objections</text><text x="633.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">answer doubts</text><line x1="555.5" y1="161.0" x2="529.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="124" width="152.5" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Closing</text><text x="451.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">ask for the order</text><line x1="373.0" y1="161.0" x2="347.0" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="124" width="152.5" height="74" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">Follow-up</text><text x="268.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">keep in touch</text></svg><figcaption>Personal selling process</figcaption></figure>
+
+<p><strong>Objectives:</strong> find buyers, explain, sell, serve, collect information.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Example: selling a water purifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Prospecting</td>
+<td>List of new flats</td>
+</tr>
+<tr>
+<td>2. Pre-approach</td>
+<td>Learn about the family</td>
+</tr>
+<tr>
+<td>3. Approach</td>
+<td>Polite greeting</td>
+</tr>
+<tr>
+<td>4. Presentation</td>
+<td>Live test of water</td>
+</tr>
+<tr>
+<td>5. Handling objections</td>
+<td>"Costly?" → ₹10 a day</td>
+</tr>
+<tr>
+<td>6. Closing</td>
+<td>"Shall we fit it on Saturday?"</td>
+</tr>
+<tr>
+<td>7. Follow-up</td>
+<td>Call after a week</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>P</strong>riya's <strong>P</strong>arrot <strong>A</strong>lways <strong>P</strong>ecks <strong>O</strong>ld <strong>C</strong>oconuts <strong>F</strong>irst" = Prospecting, Pre-approach, Approach, Presentation, Objections, Closing, Follow-up.</p>
+</blockquote>
+<p><strong>Theories:</strong> AIDA (attention, interest, desire, action), right set of circumstances, buying formula, behavioural equation.</p>
+<h3 id="unit-4-5">4.5 Relationship selling; primary and secondary sales <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Company</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">makes</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Distributor</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">primary: 100 cases</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Retailer</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">secondary: 60 cases</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Consumer</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">tertiary</text></svg><figcaption>Three sales: here 40 cases are stuck with the distributor</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Transactional</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aim</td>
+<td>One sale</td>
+<td>Many years</td>
+</tr>
+<tr>
+<td>Talk</td>
+<td>Price</td>
+<td>Solving problems</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Sale</th>
+<th>From → to</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td>Company → distributor</td>
+<td>Company's billing</td>
+</tr>
+<tr>
+<td>Secondary</td>
+<td>Distributor → retailer</td>
+<td><strong>Real demand of shops</strong></td>
+</tr>
+<tr>
+<td>Tertiary</td>
+<td>Retailer → consumer</td>
+<td>True consumption</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Warning sign:</strong> primary 100 cases and secondary 60 means <strong>40 cases are lying</strong> with the distributor. Next month's order will fall.</p>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Sales planning and control</h2><div class="notes">
+<h3 id="unit-5-1">5.1 Forecasting and budgeting <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Qualitative</th>
+<th>Quantitative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executive opinion</td>
+<td>Moving average</td>
+</tr>
+<tr>
+<td>Sales force opinion</td>
+<td>Exponential smoothing</td>
+</tr>
+<tr>
+<td>Buyer survey</td>
+<td>Regression, trend</td>
+</tr>
+<tr>
+<td>Delphi</td>
+<td>Test market data</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> sales 100, 110, 120 → 3-month average = <strong>110</strong>. The trend method gives <strong>130</strong>, which suits a steady rise better.</p>
+<p><strong>Sales budget:</strong> a plan of expected <strong>sales, selling cost and profit</strong>. <strong>Methods:</strong> % of sales, affordable, competitor parity, <strong>objective and task</strong> (best).</p>
+<h3 id="unit-5-2">5.2 Quotas and targets <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Quota</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales volume</td>
+<td>500 units</td>
+</tr>
+<tr>
+<td>Financial</td>
+<td>₹2 lakh profit</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>10 calls a day</td>
+</tr>
+<tr>
+<td>Combination</td>
+<td>Points for all</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A good quota is</strong> fair, clear, possible, flexible, accepted.</p>
+<p><strong>Territory:</strong> a group of customers given to one person. <strong>Set it by</strong> potential, workload, distance.</p>
+<h3 id="unit-5-3">5.3 Sales audit and productivity <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="260" y="8" width="200" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="28.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Sales ₹2.4 crore</text><text x="360.0" y="49.5" text-anchor="middle" font-size="11.5" fill="#333">10 people, 5 territories</text><line x1="360" y1="58" x2="120" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="58" x2="360" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="58" x2="600" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="100" width="200" height="54" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="120.0" y="122.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">₹2,00,000</text><text x="120.0" y="143.5" text-anchor="middle" font-size="11.5" fill="#333">per person per month</text><rect x="260" y="100" width="200" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="122.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">₹48,00,000</text><text x="360.0" y="143.5" text-anchor="middle" font-size="11.5" fill="#333">per territory</text><rect x="500" y="100" width="200" height="54" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="600.0" y="122.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">5%</text><text x="600.0" y="143.5" text-anchor="middle" font-size="11.5" fill="#333">expense to sales</text></svg><figcaption>Productivity indicators of the solved example</figcaption></figure>
+
+<p><strong>Sales audit:</strong> a complete, regular check of sales goals, plans, people and results.</p>
+<p><strong>Solved:</strong> yearly sales ₹2,40,00,000 (48,000 units), 10 people, 5 territories, sales and marketing expense ₹12,00,000.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Working</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per person per month (value)</td>
+<td>2,40,00,000 ÷ 10 ÷ 12</td>
+<td><strong>₹2,00,000</strong></td>
+</tr>
+<tr>
+<td>Per person per month (volume)</td>
+<td>48,000 ÷ 10 ÷ 12</td>
+<td><strong>400 units</strong></td>
+</tr>
+<tr>
+<td>Territory productivity</td>
+<td>2,40,00,000 ÷ 5</td>
+<td><strong>₹48,00,000</strong></td>
+</tr>
+<tr>
+<td>Expense to sales ratio</td>
+<td>12,00,000 ÷ 2,40,00,000</td>
+<td><strong>5%</strong></td>
+</tr>
+<tr>
+<td>Sales per ₹1 of expense</td>
+<td>240 ÷ 12</td>
+<td><strong>₹20</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Others:</strong> strike rate = orders ÷ calls (12 ÷ 40 = 30%); average order value; range sold for each bill.</p>
+<h3 id="unit-5-4">5.4 Technology and new trends <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERP</td>
+<td>One database for stock, order, bill</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>Full history of the customer</td>
+</tr>
+<tr>
+<td>SFA (sales force automation)</td>
+<td>Order app, route plan, live reports</td>
+</tr>
+<tr>
+<td>Mobile, GPS</td>
+<td>Order at the shop, stock check</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Best next customer, forecast</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trends:</strong> inside selling by video, key account management, data-based targets, team selling, quick commerce.</p>
+<p><strong>Skills of a sales manager:</strong> people, planning, data, technology, negotiation, coaching.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>SAP SD: enterprise structure and process</h2><div class="notes">
+<h3 id="unit-6-1">6.1 Organisational structure in SD <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="260" y="6" width="200" height="38" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="29.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Client: Asha Group</text><line x1="360" y1="44" x2="360" y2="60" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="240" y="62" width="240" height="38" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="85.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Company code: AF01</text><line x1="300" y1="100" x2="200" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="420" y1="100" x2="580" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="60" y="124" width="270" height="38" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="195.0" y="147.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Sales organisation: West</text><rect x="490" y="124" width="200" height="38" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="590.0" y="147.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Plant: Pune</text><line x1="130" y1="162" x2="110" y2="186" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="260" y1="162" x2="300" y2="186" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="188" width="180" height="42" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="110.0" y="204.4" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Distribution channel</text><text x="110.0" y="224.0" text-anchor="middle" font-size="11.5" fill="#333">retail</text><rect x="215" y="188" width="170" height="42" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="300.0" y="204.4" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Division</text><text x="300.0" y="224.0" text-anchor="middle" font-size="11.5" fill="#333">tea</text><line x1="540" y1="162" x2="500" y2="186" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="640" y1="162" x2="650" y2="186" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="420" y="188" width="145" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="492.5" y="213.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Storage location</text><rect x="580" y="188" width="130" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="645.0" y="213.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b">Shipping point</text><rect x="20.0" y="262.0" width="365.0" height="46.0" rx="6" fill="#fff4d6" stroke="#d9822b" stroke-width="1.5"/><text x="202" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Sales area = West + retail + tea</text><line x1="110" y1="230" x2="160" y2="260" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="300" y1="230" x2="250" y2="260" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/></svg><figcaption>Enterprise structure in SAP SD</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Element</th>
+<th>Meaning</th>
+<th>Example: Asha Foods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>Whole group</td>
+<td>Asha Group</td>
+</tr>
+<tr>
+<td>Company code</td>
+<td>Legal company with its own accounts</td>
+<td>AF01</td>
+</tr>
+<tr>
+<td>Sales organisation</td>
+<td>Sells and is responsible for sales</td>
+<td>West India</td>
+</tr>
+<tr>
+<td>Distribution channel</td>
+<td>How goods reach</td>
+<td>Retail, wholesale, online</td>
+</tr>
+<tr>
+<td>Division</td>
+<td>Product line</td>
+<td>Tea, snacks</td>
+</tr>
+<tr>
+<td><strong>Sales area</strong></td>
+<td>Sales org + channel + division</td>
+<td>West / retail / tea</td>
+</tr>
+<tr>
+<td>Sales office, sales group</td>
+<td>Branch; team in it</td>
+<td>Pune; team A</td>
+</tr>
+<tr>
+<td>Plant</td>
+<td>Makes or stores goods</td>
+<td>Pune plant</td>
+</tr>
+<tr>
+<td>Storage location</td>
+<td>Place in the plant</td>
+<td>Finished goods store</td>
+</tr>
+<tr>
+<td>Shipping point</td>
+<td>Where delivery is processed</td>
+<td>Gate 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules to remember</strong></p>
+<ul>
+<li>One sales organisation belongs to <strong>only one</strong> company code; a company code can have many sales organisations.</li>
+<li>Every sales order needs a <strong>sales area</strong>.</li>
+<li>A plant can serve many sales organisations.</li>
+</ul>
+<p><strong>SAP R/3 or ECC</strong> is the older version; <strong>S/4HANA</strong> is the newer one. Your syllabus uses the R/3 words, so codes here are the classic ones, with changes marked.</p>
+<h3 id="unit-6-2">6.2 Order to cash: the whole process <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Inquiry</text><text x="86.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VA11</text><line x1="164.5" y1="47.0" x2="190.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Quotation</text><text x="268.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VA21</text><line x1="347.0" y1="47.0" x2="373.0" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Order</text><text x="451.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VA01</text><line x1="529.5" y1="47.0" x2="555.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Delivery</text><text x="633.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VL01N</text><line x1="633.75" y1="86" x2="633.75" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="124" width="152.5" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Picking</text><text x="633.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">LT03</text><line x1="555.5" y1="161.0" x2="529.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="124" width="152.5" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Goods issue</text><text x="451.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">VL02N: stock falls</text><line x1="373.0" y1="161.0" x2="347.0" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="124" width="152.5" height="74" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">Billing</text><text x="268.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">VF01: revenue</text><line x1="190.5" y1="161.0" x2="164.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Payment</text><text x="86.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">F-28: cash in</text></svg><figcaption>Order to cash with transaction codes</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Document</th>
+<th>T-code</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presales</td>
+<td>Inquiry</td>
+<td>VA11</td>
+<td>Customer asks</td>
+</tr>
+<tr>
+<td></td>
+<td>Quotation</td>
+<td>VA21</td>
+<td>Firm offer with a validity date</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>Sales order</td>
+<td>VA01</td>
+<td>Price, stock and credit checked</td>
+</tr>
+<tr>
+<td>Sourcing</td>
+<td>Purchase or production</td>
+<td>MD04 to view</td>
+<td>If stock is short</td>
+</tr>
+<tr>
+<td>Shipping</td>
+<td>Outbound delivery</td>
+<td>VL01N</td>
+<td>Delivery document</td>
+</tr>
+<tr>
+<td></td>
+<td>Picking</td>
+<td>LT03 (warehouse) or VL02N</td>
+<td>Take goods from the shelf</td>
+</tr>
+<tr>
+<td></td>
+<td>Post goods issue</td>
+<td>VL02N</td>
+<td><strong>Stock falls; cost entry</strong></td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Invoice</td>
+<td>VF01</td>
+<td><strong>Customer owes; revenue</strong></td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Incoming payment</td>
+<td>F-28</td>
+<td>Money received</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>I</strong> <strong>Q</strong>uickly <strong>O</strong>rdered <strong>D</strong>osa, <strong>P</strong>aid <strong>G</strong>anesh's <strong>B</strong>ill <strong>P</strong>romptly" = Inquiry, Quotation, Order, Delivery, Picking, Goods issue, Billing, Payment.</p>
+</blockquote>
+<p><strong>Document flow</strong> shows all linked documents (VA03 → Document Flow).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Accounting entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goods issue</td>
+<td>Cost of goods sold Dr, to stock</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Customer Dr, to sales (and tax)</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Bank Dr, to customer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-6-3">6.3 Sales document structure</h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>Customer, dates, total</td>
+</tr>
+<tr>
+<td>Item</td>
+<td>Material, quantity, price</td>
+</tr>
+<tr>
+<td>Schedule line</td>
+<td>Delivery date and confirmed quantity</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-7"><h2 class="uh"><span>Unit 7</span>Master data</h2><div class="notes">
+<h3 id="unit-7-1">7.1 Customer and material master <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="150.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="150.0" x2="623.0" y2="150.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="150.0" x2="360.0" y2="258.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="150.0" x2="97.0" y2="150.0" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Sold-to</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">head office orders</text><rect x="538.0" y="120.0" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="623.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Ship-to</text><text x="623.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">Pune store receives</text><rect x="275.00000000000006" y="228.0" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.00000000000006" y="254.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Bill-to</text><text x="360.00000000000006" y="273.6" text-anchor="middle" font-size="10.5" fill="#333">accounts office</text><rect x="12.0" y="120.00000000000003" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="97.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Payer</text><text x="97.0" y="165.6" text-anchor="middle" font-size="10.5" fill="#333">group finance pays</text><rect x="275.0" y="112.0" width="170" height="76" rx="10" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="155.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">One order</text></svg><figcaption>Four partner functions</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Customer master</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General data</td>
+<td>Name, address</td>
+</tr>
+<tr>
+<td>Company code data</td>
+<td>Account number, payment terms</td>
+</tr>
+<tr>
+<td>Sales area data</td>
+<td>Currency, delivery plant, shipping condition</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Partner functions:</strong> <strong>sold-to</strong> (orders), <strong>ship-to</strong> (receives), <strong>bill-to</strong> (gets the bill), <strong>payer</strong> (pays). They can be four different parties.</p>
+<p><strong>Create:</strong> XD01 in ECC; in S/4HANA, transaction <strong>BP</strong> (business partner).</p>
+<p><strong>Material master (MM01):</strong> basic data, sales views, MRP, purchasing, accounting. <strong>Material types:</strong> FERT (finished), HALB (half finished), ROH (raw), HAWA (trading goods).</p>
+<h3 id="unit-7-2">7.2 Customer–material info record <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 110" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="28" width="200" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="110.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">4471 Chai</text><text x="110.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">customer&#x27;s code</text><line x1="210" y1="55" x2="278" y2="55" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="280" y="28" width="170" height="54" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="365.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Info record</text><text x="365.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">VD51</text><line x1="450" y1="55" x2="508" y2="55" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="510" y="28" width="200" height="54" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="610.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">TEA-250</text><text x="610.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">our material code</text></svg><figcaption>The info record translates the customer&#x27;s code</figcaption></figure>
+
+<p><strong>What it is:</strong> stores the <strong>customer's own code and name</strong> for our material. <strong>T-code:</strong> VD51.</p>
+<p><strong>Example:</strong> our "TEA-250" is the customer's "4471 Chai". They order with <strong>their</strong> code and SAP finds ours. It can also hold delivery plant, minimum quantity and tolerance for that customer.</p>
+<p><strong>Priority when SAP looks for the delivery plant:</strong> customer-material info → customer master → material master.</p>
+<h3 id="unit-7-3">7.3 Condition master data <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> records of <strong>price, discount, surcharge, freight, tax</strong>, with <strong>validity dates</strong>. <strong>T-code:</strong> VK11 create, VK12 change, VK13 see.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR00</td>
+<td>Price</td>
+</tr>
+<tr>
+<td>K004</td>
+<td>Material discount</td>
+</tr>
+<tr>
+<td>K005</td>
+<td>Customer and material discount</td>
+</tr>
+<tr>
+<td>K007</td>
+<td>Customer discount</td>
+</tr>
+<tr>
+<td>KF00</td>
+<td>Freight</td>
+</tr>
+<tr>
+<td>MWST</td>
+<td>Output tax (India uses GST conditions such as JOCG, JOSG, JOIG)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-4">7.4 Incompletion log and output <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Incompletion log:</strong> a list of <strong>missing fields</strong> in an order, such as no PO number or no payment terms. An incomplete order may be blocked for delivery or billing. <strong>T-code for the list:</strong> V.02.</p>
+<p><strong>Output:</strong> what goes to the customer: order confirmation, delivery note, invoice, by print, email or EDI. <strong>Output master data</strong> says <strong>which output, how and when</strong>; it is found by the condition technique too. <strong>T-code:</strong> VV11 for sales.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BA00</td>
+<td>Order confirmation</td>
+</tr>
+<tr>
+<td>LD00</td>
+<td>Delivery note</td>
+</tr>
+<tr>
+<td>RD00</td>
+<td>Invoice</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-8"><h2 class="uh"><span>Unit 8</span>Stock available, stock shortage, make to order</h2><div class="notes">
+<h3 id="unit-8-1">8.1 Stock available: the simple case <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Order:</strong> VA01; the <strong>availability check</strong> says "yes"; the quantity is confirmed. <strong>Sourcing:</strong> nothing to buy or make. <strong>Shipping:</strong> delivery → pick → PGI. <strong>Billing:</strong> VF01.</p>
+<p><strong>Check stock:</strong> MMBE (stock overview), CO09 (availability).</p>
+<p><strong>ATP (available to promise)</strong> = stock + planned receipts − planned issues.</p>
+<h3 id="unit-8-2">8.2 Stock shortage: solved <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 112" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="40.0" width="240.0" height="34.0" rx="2" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="180" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">60 now</text><rect x="300.0" y="40.0" width="240.0" height="34.0" rx="2" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="420" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">60 on 10 June</text><rect x="540.0" y="40.0" width="120.0" height="34.0" rx="2" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/><text x="600" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">30 short</text><text x="60" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Customer wants 150</text><text x="60" y="100" text-anchor="start" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">stock 100 − promised 40</text><text x="420" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">purchase order arrives</text><text x="600" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">make or buy</text></svg><figcaption>Availability check when stock is short</figcaption></figure>
+
+<p><strong>Example:</strong> customer wants <strong>150</strong>. Stock 100. Already promised 40. Purchase order of 60 arrives on 10 June.</p>
+<ol>
+<li>ATP today = 100 − 40 = <strong>60</strong></li>
+<li>On 10 June = 60 + 60 = <strong>120</strong></li>
+<li>Still short = 150 − 120 = <strong>30</strong>: must be produced or bought</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>SAP offers</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-time delivery</td>
+<td>Only 60 today; the rest is not confirmed</td>
+</tr>
+<tr>
+<td>Complete delivery</td>
+<td>All 150 on one later date</td>
+</tr>
+<tr>
+<td>Delivery proposal</td>
+<td>60 today, 60 on 10 June, 30 later</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ways to fill the gap:</strong> production, purchase, stock transfer from another plant, or <strong>third-party order</strong> (the supplier sends it directly to the customer).</p>
+<p><strong>Backorder processing:</strong> sharing scarce stock again among orders; an important customer may get it first (V_RA, V_V2 for rescheduling).</p>
+<p><strong>Shipping and billing:</strong> deliver and bill in parts, if the customer allows partial delivery.</p>
+<h3 id="unit-8-3">8.3 Make to order (MTO) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Order</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">special wish</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">MRP</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">plans the need</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Production</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">for this order</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Order stock</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">only this customer</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Deliver, bill</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">as usual</text></svg><figcaption>Make to order</figcaption></figure>
+
+<p><strong>What it is:</strong> the product is made <strong>only after</strong> the order, for that customer. <strong>Example:</strong> a wedding suit, a special machine.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>In SAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presales</td>
+<td>Inquiry with special wishes, quotation</td>
+</tr>
+<tr>
+<td>Sales order</td>
+<td>Item category <strong>TAK</strong>; needs go to production</td>
+</tr>
+<tr>
+<td>Sourcing</td>
+<td>MRP → planned order → production order <strong>linked to the sales order</strong></td>
+</tr>
+<tr>
+<td>Goods receipt</td>
+<td><strong>Sales order stock</strong>: only for this customer</td>
+</tr>
+<tr>
+<td>Shipping</td>
+<td>Pick from that stock, PGI</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Invoice as usual</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Make to stock</th>
+<th>Make to order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made</td>
+<td>Before the order</td>
+<td>After the order</td>
+</tr>
+<tr>
+<td>Based on</td>
+<td>Forecast</td>
+<td>Sales order</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>Short</td>
+<td>Long</td>
+</tr>
+<tr>
+<td>Stock risk</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Soap</td>
+<td>Lift</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-9"><h2 class="uh"><span>Unit 9</span>Complaints, scheduling and collective processing</h2><div class="notes">
+<h3 id="unit-9-1">9.1 Complaint processing <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="80" width="140" height="54" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="80.0" y="111.9" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">Complaint</text><line x1="150" y1="96" x2="208" y2="34" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="150" y1="107" x2="208" y2="107" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="150" y1="120" x2="208" y2="180" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="210" y="8" width="190" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="305.0" y="28.4" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Goods damaged</text><text x="305.0" y="48.0" text-anchor="middle" font-size="11.5" fill="#333">returns order RE</text><rect x="210" y="82" width="190" height="50" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="305.0" y="102.4" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Charged too much</text><text x="305.0" y="122.0" text-anchor="middle" font-size="11.5" fill="#333">credit request CR</text><rect x="210" y="156" width="190" height="50" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="305.0" y="176.4" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Bill is wrong</text><text x="305.0" y="196.0" text-anchor="middle" font-size="11.5" fill="#333">correction RK</text><line x1="400" y1="33" x2="438" y2="33" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="440" y="8" width="120" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="500.0" y="28.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">Check goods</text><text x="500.0" y="47.2" text-anchor="middle" font-size="11.5" fill="#333">blocked stock</text><line x1="560" y1="33" x2="598" y2="78" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="107" x2="578" y2="107" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="181" x2="598" y2="138" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="580" y="80" width="130" height="56" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="645.0" y="103.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Credit memo</text><text x="645.0" y="123.0" text-anchor="middle" font-size="11.5" fill="#333">after approval</text></svg><figcaption>Which document for which complaint?</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Problem</th>
+<th>SAP document</th>
+<th>Type</th>
+<th>Goods come back?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Damaged goods returned</td>
+<td>Returns order</td>
+<td>RE</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Charged too much; no return</td>
+<td>Credit memo request</td>
+<td>CR</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Charged too little</td>
+<td>Debit memo request</td>
+<td>DR</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Wrong price or quantity in the bill</td>
+<td>Invoice correction request</td>
+<td>RK</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Send a replacement free</td>
+<td>Free of charge delivery</td>
+<td>SD / FD</td>
+<td>May be</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Billing block:</strong> a credit memo request is blocked until a manager <strong>approves</strong> it.</p>
+<h3 id="unit-9-2">9.2 Returns, credit memo and invoice correction <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Returns flow:</strong> returns order (VA01, type RE, with reference to the bill) → returns delivery → goods receipt into <strong>blocked or returns stock</strong> → quality check → credit memo.</p>
+<p><strong>Why not normal stock?</strong> Damaged goods must not be sold again before checking.</p>
+<p><strong>Invoice correction (solved):</strong> billed 100 units at ₹12; the right price is ₹10.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Line</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit item (old)</td>
+<td>−₹1,200</td>
+</tr>
+<tr>
+<td>Debit item (right)</td>
+<td>+₹1,000</td>
+</tr>
+<tr>
+<td><strong>Customer gets back</strong></td>
+<td><strong>₹200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The debit item can be changed; the credit item can't.</strong> It must refer to the original bill.</p>
+<h3 id="unit-9-3">9.3 Sales document type, plant and shipping point <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>The sales document type controls:</strong> number range, which screens open, delivery and billing type, credit check, blocks.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN</td>
+<td>Inquiry</td>
+</tr>
+<tr>
+<td>QT</td>
+<td>Quotation</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>Standard order</td>
+</tr>
+<tr>
+<td>RO / SO</td>
+<td>Rush order: delivery made at once</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>Cash sale: bill printed at once</td>
+</tr>
+<tr>
+<td>RE</td>
+<td>Returns</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Determined by SAP itself</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>What</th>
+<th>Found from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plant</td>
+<td>Info record → customer → material</td>
+</tr>
+<tr>
+<td>Shipping point</td>
+<td>Shipping condition (customer) + loading group (material) + plant</td>
+</tr>
+<tr>
+<td>Route</td>
+<td>Departure zone + shipping condition + transport group + destination zone</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-9-4">9.4 Shipment scheduling: solved <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M50,60 L680,60" fill="none" stroke="#5f6b7a" stroke-width="2"/><circle cx="90" cy="60" r="7" fill="#2e8b57"/><text x="90" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">14 June</text><text x="90" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">material ready</text><circle cx="290" cy="60" r="7" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="290" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">16 June</text><text x="290" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">loading</text><circle cx="390" cy="60" r="7" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="390" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">17 June</text><text x="390" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">goods issue</text><circle cx="650" cy="60" r="7" fill="#d9822b"/><text x="650" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20 June</text><text x="650" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">customer gets it</text><text x="190" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">pick, pack 2 days</text><text x="340" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1 day</text><text x="520" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">transit 3 days</text><line x1="640" y1="20" x2="100" y2="20" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="370" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3"></text></svg><figcaption>Backward scheduling starts at the customer&#x27;s date</figcaption></figure>
+
+<p><strong>Backward scheduling:</strong> start from the date the customer wants and go <strong>back</strong>.</p>
+<p><strong>Customer wants goods on 20 June.</strong> Transit 3 days, loading 1 day, pick and pack 2 days.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Date</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 June</td>
+<td>Delivery date</td>
+</tr>
+<tr>
+<td>17 June</td>
+<td>Goods issue (−3)</td>
+</tr>
+<tr>
+<td>16 June</td>
+<td>Loading (−1)</td>
+</tr>
+<tr>
+<td>14 June</td>
+<td>Material must be available (−2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>If 14 June has already passed, SAP uses <strong>forward scheduling</strong>: it starts today and gives the earliest possible date. (Working days only, in real life.)</p>
+<h3 id="unit-9-5">9.5 Collective processing <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> handling <strong>many documents together</strong> and not one by one.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Work</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many orders → deliveries</td>
+<td>VL10A (delivery due list)</td>
+</tr>
+<tr>
+<td>Many deliveries → picking, PGI</td>
+<td>VL06O (delivery monitor)</td>
+</tr>
+<tr>
+<td>Many deliveries → bills</td>
+<td>VF04 (billing due list)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Combine or split:</strong> several deliveries of the same payer, date and terms can give <strong>one invoice</strong>. Different payers cause an <strong>invoice split</strong>.</p>
+</div></section><section id="unit-10"><h2 class="uh"><span>Unit 10</span>Pricing</h2><div class="notes">
+<h3 id="unit-10-1">10.1 Pricing fundamentals and condition technique <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Procedure</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">bill format</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Condition type</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">PR00</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Access sequence</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">special → general</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Table</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">customer + material</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Record</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">₹1,000</text></svg><figcaption>How SAP finds a price</figcaption></figure>
+
+<p><strong>What it is:</strong> the way SAP <strong>finds the price by itself</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pricing procedure</td>
+<td>List of steps in order</td>
+<td>A bill format</td>
+</tr>
+<tr>
+<td>Condition type</td>
+<td>One line: price, discount, tax</td>
+<td>One line of the bill</td>
+</tr>
+<tr>
+<td>Access sequence</td>
+<td>Search order, from special to general</td>
+<td>"Ask here first, then there"</td>
+</tr>
+<tr>
+<td>Condition table</td>
+<td>Fields used for the search</td>
+<td>The key: customer + material</td>
+</tr>
+<tr>
+<td>Condition record</td>
+<td>The real value</td>
+<td>₹1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which procedure?</strong> Decided by <strong>sales area + customer's pricing procedure + document's pricing procedure</strong>.</p>
+<p><strong>Access sequence example (PR00):</strong> 1) customer + material → 2) price list + material → 3) material. SAP stops at the <strong>first record found</strong> (exclusive access).</p>
+<p><strong>T-codes for setting up:</strong> V/03 table, V/07 access sequence, V/06 condition type, V/08 procedure, OVKK procedure determination.</p>
+<h3 id="unit-10-2">10.2 Pricing: solved bill <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M50,190 L690,190" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><rect x="70" y="60" width="85" height="130" fill="#d9e5f1" fill-opacity=".22" stroke="#2b6cb0" stroke-width="1.6"/><text x="112" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">10,000</text><text x="112" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Price</text><rect x="195" y="60" width="85" height="6" fill="#f4dbd9" fill-opacity=".22" stroke="#c0392b" stroke-width="1.6"/><text x="237" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">−500</text><text x="237" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Discount</text><rect x="320" y="63" width="85" height="4" fill="#d9822b" fill-opacity=".22" stroke="#d9822b" stroke-width="1.6"/><text x="362" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">+300</text><text x="362" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Freight</text><rect x="445" y="40" width="85" height="23" fill="#e4def2" fill-opacity=".22" stroke="#6b46b8" stroke-width="1.6"/><text x="487" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">+1,764</text><text x="487" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">GST</text><rect x="570" y="40" width="85" height="150" fill="#2e8b57" fill-opacity=".22" stroke="#2e8b57" stroke-width="1.6"/><text x="612" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">11,564</text><text x="612" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Bill</text></svg><figcaption>From price to final bill</figcaption></figure>
+
+<p><strong>10 mixers at ₹1,000; customer discount 5%; freight ₹300; GST 18%; cost ₹700 each.</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Condition</th>
+<th>Amount ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PR00 price: 10 × 1,000</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>K007 discount 5%</td>
+<td>−500</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Net after discount</strong></td>
+<td><strong>9,500</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>KF00 freight</td>
+<td>+300</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Net value</strong></td>
+<td><strong>9,800</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>GST 18%</td>
+<td>+1,764</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total bill</strong></td>
+<td><strong>11,564</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>VPRS cost (statistical)</td>
+<td>7,000</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Profit margin</strong> = 9,800 − 7,000</td>
+<td><strong>2,800</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Statistical condition:</strong> shown for information, and <strong>doesn't change the bill</strong>. VPRS (cost) and SKTO (cash discount) are examples.</p>
+<h3 id="unit-10-3">10.3 Special pricing functions, reports and maintenance <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scale</td>
+<td>1–99 units ₹10; 100 and above ₹9</td>
+</tr>
+<tr>
+<td>Condition exclusion</td>
+<td>Customer gets only the best discount</td>
+</tr>
+<tr>
+<td>Upper and lower limit</td>
+<td>Manual discount can't cross 10%</td>
+</tr>
+<tr>
+<td>Minimum order value</td>
+<td>Bill of ₹800 raised to ₹1,000</td>
+</tr>
+<tr>
+<td>Promotion, sales deal</td>
+<td>Festival prices</td>
+</tr>
+<tr>
+<td>Free goods</td>
+<td>Buy 10, get 1</td>
+</tr>
+<tr>
+<td>Condition supplement</td>
+<td>A discount that comes with the price</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>For a whole customer group</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reports:</strong> V/LD (pricing report), VK13 (display). <strong>Maintenance:</strong> copy, change many at once, set new dates. <strong>Pricing analysis</strong> in the order shows which record was found and why.</p>
+<h3 id="unit-10-4">10.4 Rebate agreements <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Agreement</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">2% above ₹8 lakh</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Bills</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">accrual kept</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Year ends</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">₹10 lakh sold</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Credit memo</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">₹20,000</text></svg><figcaption>A rebate is paid after the period</figcaption></figure>
+
+<p><strong>What it is:</strong> a discount paid <strong>later</strong>, based on <strong>total sales in a period</strong>.</p>
+<p><strong>Solved:</strong> 2% rebate if the year's sales cross ₹8,00,000. Sales ₹10,00,000: rebate = <strong>₹20,000</strong>.</p>
+<p><strong>Steps:</strong> create the agreement (VBO1) → each bill keeps an <strong>accrual</strong> (amount set aside) → period ends → credit memo to the customer → accrual cleared.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Discount</th>
+<th>Rebate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Given</td>
+<td>In the bill</td>
+<td>After the period</td>
+</tr>
+<tr>
+<td>Based on</td>
+<td>This order</td>
+<td>Total sales</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In S/4HANA</strong> this is handled by <strong>condition contract settlement</strong>.</p>
+</div></section><section id="unit-11"><h2 class="uh"><span>Unit 11</span>Consignment and customer hierarchy</h2><div class="notes">
+<h3 id="unit-11-1">11.1 Consignment <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="50" width="150" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="85.0" y="84.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Our store</text><rect x="285" y="40" width="170" height="80" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="75.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Customer&#x27;s place</text><text x="370.0" y="96.5" text-anchor="middle" font-size="11.5" fill="#333">stock is still ours</text><rect x="570" y="50" width="140" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="640.0" y="75.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Used or sold</text><text x="640.0" y="96.5" text-anchor="middle" font-size="11.5" fill="#333">customer owns</text><line x1="160" y1="66" x2="283" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="222" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">fill-up 100</text><line x1="283" y1="98" x2="162" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="222" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">pick-up 20</text><line x1="455" y1="66" x2="568" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="512" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">issue 60</text><line x1="568" y1="98" x2="457" y2="98" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="512" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">returns 5</text><text x="370" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">left: 100 − 60 + 5 − 20 = 25</text><text x="640" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">bill only here</text></svg><figcaption>Four consignment steps</figcaption></figure>
+
+<p><strong>What it is:</strong> our goods lie <strong>at the customer's place</strong>, but stay <strong>ours</strong> until the customer uses or sells them.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Meaning</th>
+<th>Order type</th>
+<th>Owner</th>
+<th>Bill?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fill-up</td>
+<td>Send goods to the customer's place</td>
+<td>KB</td>
+<td><strong>We</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>Customer uses or sells</td>
+<td>KE</td>
+<td>Customer</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Customer gives back what was used</td>
+<td>KR</td>
+<td>We</td>
+<td>Credit memo</td>
+</tr>
+<tr>
+<td>Pick-up</td>
+<td>We take back unsold goods</td>
+<td>KA</td>
+<td>We</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>(English screens may show other letters, such as CF for fill-up and CI for issue.)</p>
+<p><strong>Solved:</strong> fill-up 100, issue 60 at ₹50, returns 5, pick-up 20.</p>
+<ol>
+<li>Bill = 60 × 50 = ₹3,000. Credit = 5 × 50 = ₹250. <strong>Net ₹2,750</strong></li>
+<li>Stock at the customer's place = 100 − 60 + 5 − 20 = <strong>25</strong></li>
+</ol>
+<p><strong>Good for the customer:</strong> pays only for what is sold. <strong>Good for us:</strong> our goods are always on the shelf.</p>
+<h3 id="unit-11-2">11.2 Customer hierarchy <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="250" y="6" width="220" height="44" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="23.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Head office</text><text x="360.0" y="43.0" text-anchor="middle" font-size="11.5" fill="#333">5% discount</text><line x1="320" y1="50" x2="190" y2="76" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="50" x2="530" y2="76" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="100" y="78" width="180" height="44" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="190.0" y="95.4" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">West region</text><text x="190.0" y="115.0" text-anchor="middle" font-size="11.5" fill="#333">2% more</text><rect x="440" y="78" width="180" height="44" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="530.0" y="104.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">South region</text><line x1="150" y1="122" x2="100" y2="148" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="230" y1="122" x2="280" y2="148" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="530" y1="122" x2="530" y2="148" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="150" width="160" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="100.0" y="167.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Pune store</text><text x="100.0" y="187.0" text-anchor="middle" font-size="11.5" fill="#333">gets 5% and 2%</text><rect x="200" y="150" width="160" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="280.0" y="167.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Mumbai store</text><text x="280.0" y="187.0" text-anchor="middle" font-size="11.5" fill="#333">gets 5% and 2%</text><rect x="450" y="150" width="160" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="530.0" y="167.4" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Chennai store</text><text x="530.0" y="187.0" text-anchor="middle" font-size="11.5" fill="#333">gets 5%</text></svg><figcaption>Customer hierarchy: discounts flow down</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>family tree of customers</strong>: head office → regions → stores. One price agreement at the top works for <strong>all below</strong>.</p>
+<p><strong>Customer account group</strong> controls: number range, which fields appear, which partner functions are allowed.</p>
+<p><strong>Nodes</strong> are made with their own account group (0012 in standard SAP). <strong>T-codes:</strong> V-12 to create a node, VDH1N to build and see the tree. The hierarchy category A is the standard one.</p>
+<p><strong>Example:</strong> a chain gets 5% at head office and the West region gets 2% more. The Pune store gets <strong>both</strong>, if the settings allow it.</p>
+<p><strong>Pricing:</strong> condition type HI01 gives a hierarchy discount. The tree is also used for <strong>rebates and reports</strong>.</p>
+</div></section><section id="unit-12"><h2 class="uh"><span>Unit 12</span>Integration with finance, and analysis</h2><div class="notes">
+<h3 id="unit-12-1">12.1 SD and FI integration <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>SD step</th>
+<th>Effect in finance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goods issue</td>
+<td>Stock falls, cost recorded</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Customer's due and revenue</td>
+</tr>
+<tr>
+<td>Credit memo</td>
+<td>Due falls</td>
+</tr>
+<tr>
+<td>Rebate accrual</td>
+<td>Expense set aside</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Account determination (VKOA)</strong> decides which sales account is used.</p>
+<h3 id="unit-12-2">12.2 Dunning <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Level 1</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">friendly, 15 days</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Level 2</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">firm, 30 days</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Level 3</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">last notice, 45 days</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Level 4</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">legal, 60 days</text></svg><figcaption>Dunning becomes stronger step by step (example days)</figcaption></figure>
+
+<p><strong>What it is:</strong> sending <strong>reminders</strong> for unpaid bills. <strong>T-code:</strong> F150.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>After (example)</th>
+<th>Tone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>15 days</td>
+<td>Friendly reminder</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30 days</td>
+<td>Firm, with interest</td>
+</tr>
+<tr>
+<td>3</td>
+<td>45 days</td>
+<td>Last notice</td>
+</tr>
+<tr>
+<td>4</td>
+<td>60 days</td>
+<td>Legal action</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The dunning procedure</strong> in the customer's record decides the number of levels, days, charges and text.</p>
+<h3 id="unit-12-3">12.3 Credit management <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 112" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="40.0" y="34.0" width="313.6" height="40.0" rx="2" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="197" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Unpaid 2.8</text><rect x="353.6" y="34.0" width="67.2" height="40.0" rx="2" fill="#e2f4f2" stroke="#17877c" stroke-width="1.5"/><text x="387" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17877c" paint-order="stroke" stroke="#fff" stroke-width="3">Del. .6</text><rect x="420.8" y="34.0" width="100.8" height="40.0" rx="2" fill="#efe9fb" stroke="#6b46b8" stroke-width="1.5"/><text x="471" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">Orders .9</text><rect x="521.6" y="34.0" width="112.0" height="40.0" rx="2" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/><text x="564" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">New 1.0</text><path d="M600,20 L600,88" fill="none" stroke="#1f3a5f" stroke-width="2.4" stroke-dasharray="6 4"/><text x="600" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">limit ₹5 lakh</text><text x="40" y="22" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Exposure ₹5.3 lakh: order blocked</text></svg><figcaption>Credit check (figures in ₹ lakh)</figcaption></figure>
+
+<p><strong>What it is:</strong> limits how much a customer may owe. It protects us from bad debts.</p>
+<p><strong>Credit exposure</strong> = unpaid bills + open deliveries + open orders.</p>
+<p><strong>Solved:</strong> limit ₹5,00,000. Unpaid ₹2,80,000; open deliveries ₹60,000; open orders ₹90,000; new order ₹1,00,000.</p>
+<ol>
+<li>Total = 2,80,000 + 60,000 + 90,000 + 1,00,000 = <strong>₹5,30,000</strong></li>
+<li>More than the limit by ₹30,000: the order is <strong>blocked</strong></li>
+<li>Credit manager can release, reject, or ask for part payment</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Check</th>
+<th>Looks at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple</td>
+<td>Unpaid bills + this order</td>
+</tr>
+<tr>
+<td>Static</td>
+<td>All open orders, deliveries and bills</td>
+</tr>
+<tr>
+<td>Dynamic</td>
+<td>Same, but only orders inside a time limit</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>System reaction:</strong> no message, warning, error, or delivery block. <strong>When:</strong> at order, delivery or PGI.</p>
+<p><strong>T-codes:</strong> FD32 for the limit and VKM1 for blocked orders in ECC; S/4HANA uses UKM_BP for the limit.</p>
+<h3 id="unit-12-4">12.4 Lists, reports and the sales information system <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List of sales orders</td>
+<td>VA05</td>
+</tr>
+<tr>
+<td>List of deliveries</td>
+<td>VL06O</td>
+</tr>
+<tr>
+<td>List of bills</td>
+<td>VF05</td>
+</tr>
+<tr>
+<td>Incomplete orders</td>
+<td>V.02</td>
+</tr>
+<tr>
+<td>Backorders</td>
+<td>V.15</td>
+</tr>
+<tr>
+<td>Customer analysis (SIS)</td>
+<td>MCTA</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sales Information System (SIS):</strong> stores <strong>summed figures</strong> (orders, sales, returns) by customer, product, period and region. It is part of the Logistics Information System.</p>
+<p><strong>Info structure</strong> = characteristics (customer, month) + key figures (sales value, returns).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>List report</th>
+<th>SIS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shows</td>
+<td>Single documents</td>
+<td>Totals and trends</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>Clerk</td>
+<td>Manager</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tools:</strong> ABC analysis (which 20% of customers give 80% of sales?), comparison with last year, drill down.</p></div></section><div class="pager"><a class="btn" href="index.html">← Sales &amp; Distribution (SAP SD)</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

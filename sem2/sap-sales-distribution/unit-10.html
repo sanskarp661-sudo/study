@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 10: Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/sap-sales-distribution/index.html">Sales &amp; Distribution (SAP SD)</a><span>›</span><b>Unit 10</b></nav><a class="dlbtn" href="unit-10.pdf" download="Sales &amp; Distribution (SAP SD) - Unit 10 - Pricing.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 10 · Sales &amp; Distribution (SAP SD)</span>Pricing</h1><div class="notes">
+<h3 id="unit-10-1">10.1 Pricing fundamentals and condition technique <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Procedure</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">bill format</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Condition type</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">PR00</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Access sequence</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">special → general</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Table</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">customer + material</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Record</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">₹1,000</text></svg><figcaption>How SAP finds a price</figcaption></figure>
+
+<p><strong>What it is:</strong> the way SAP <strong>finds the price by itself</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pricing procedure</td>
+<td>List of steps in order</td>
+<td>A bill format</td>
+</tr>
+<tr>
+<td>Condition type</td>
+<td>One line: price, discount, tax</td>
+<td>One line of the bill</td>
+</tr>
+<tr>
+<td>Access sequence</td>
+<td>Search order, from special to general</td>
+<td>"Ask here first, then there"</td>
+</tr>
+<tr>
+<td>Condition table</td>
+<td>Fields used for the search</td>
+<td>The key: customer + material</td>
+</tr>
+<tr>
+<td>Condition record</td>
+<td>The real value</td>
+<td>₹1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which procedure?</strong> Decided by <strong>sales area + customer's pricing procedure + document's pricing procedure</strong>.</p>
+<p><strong>Access sequence example (PR00):</strong> 1) customer + material → 2) price list + material → 3) material. SAP stops at the <strong>first record found</strong> (exclusive access).</p>
+<p><strong>T-codes for setting up:</strong> V/03 table, V/07 access sequence, V/06 condition type, V/08 procedure, OVKK procedure determination.</p>
+<h3 id="unit-10-2">10.2 Pricing: solved bill <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M50,190 L690,190" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><rect x="70" y="60" width="85" height="130" fill="#d9e5f1" fill-opacity=".22" stroke="#2b6cb0" stroke-width="1.6"/><text x="112" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">10,000</text><text x="112" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Price</text><rect x="195" y="60" width="85" height="6" fill="#f4dbd9" fill-opacity=".22" stroke="#c0392b" stroke-width="1.6"/><text x="237" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">−500</text><text x="237" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Discount</text><rect x="320" y="63" width="85" height="4" fill="#d9822b" fill-opacity=".22" stroke="#d9822b" stroke-width="1.6"/><text x="362" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">+300</text><text x="362" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Freight</text><rect x="445" y="40" width="85" height="23" fill="#e4def2" fill-opacity=".22" stroke="#6b46b8" stroke-width="1.6"/><text x="487" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">+1,764</text><text x="487" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">GST</text><rect x="570" y="40" width="85" height="150" fill="#2e8b57" fill-opacity=".22" stroke="#2e8b57" stroke-width="1.6"/><text x="612" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">11,564</text><text x="612" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Bill</text></svg><figcaption>From price to final bill</figcaption></figure>
+
+<p><strong>10 mixers at ₹1,000; customer discount 5%; freight ₹300; GST 18%; cost ₹700 each.</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Condition</th>
+<th>Amount ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PR00 price: 10 × 1,000</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>K007 discount 5%</td>
+<td>−500</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Net after discount</strong></td>
+<td><strong>9,500</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>KF00 freight</td>
+<td>+300</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Net value</strong></td>
+<td><strong>9,800</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>GST 18%</td>
+<td>+1,764</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total bill</strong></td>
+<td><strong>11,564</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>VPRS cost (statistical)</td>
+<td>7,000</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Profit margin</strong> = 9,800 − 7,000</td>
+<td><strong>2,800</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Statistical condition:</strong> shown for information, and <strong>doesn't change the bill</strong>. VPRS (cost) and SKTO (cash discount) are examples.</p>
+<h3 id="unit-10-3">10.3 Special pricing functions, reports and maintenance <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scale</td>
+<td>1–99 units ₹10; 100 and above ₹9</td>
+</tr>
+<tr>
+<td>Condition exclusion</td>
+<td>Customer gets only the best discount</td>
+</tr>
+<tr>
+<td>Upper and lower limit</td>
+<td>Manual discount can't cross 10%</td>
+</tr>
+<tr>
+<td>Minimum order value</td>
+<td>Bill of ₹800 raised to ₹1,000</td>
+</tr>
+<tr>
+<td>Promotion, sales deal</td>
+<td>Festival prices</td>
+</tr>
+<tr>
+<td>Free goods</td>
+<td>Buy 10, get 1</td>
+</tr>
+<tr>
+<td>Condition supplement</td>
+<td>A discount that comes with the price</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>For a whole customer group</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reports:</strong> V/LD (pricing report), VK13 (display). <strong>Maintenance:</strong> copy, change many at once, set new dates. <strong>Pricing analysis</strong> in the order shows which record was found and why.</p>
+<h3 id="unit-10-4">10.4 Rebate agreements <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Agreement</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">2% above ₹8 lakh</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Bills</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">accrual kept</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Year ends</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">₹10 lakh sold</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Credit memo</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">₹20,000</text></svg><figcaption>A rebate is paid after the period</figcaption></figure>
+
+<p><strong>What it is:</strong> a discount paid <strong>later</strong>, based on <strong>total sales in a period</strong>.</p>
+<p><strong>Solved:</strong> 2% rebate if the year's sales cross ₹8,00,000. Sales ₹10,00,000: rebate = <strong>₹20,000</strong>.</p>
+<p><strong>Steps:</strong> create the agreement (VBO1) → each bill keeps an <strong>accrual</strong> (amount set aside) → period ends → credit memo to the customer → accrual cleared.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Discount</th>
+<th>Rebate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Given</td>
+<td>In the bill</td>
+<td>After the period</td>
+</tr>
+<tr>
+<td>Based on</td>
+<td>This order</td>
+<td>Total sales</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In S/4HANA</strong> this is handled by <strong>condition contract settlement</strong>.</p>
+</div><div class="pager"><a class="btn" href="unit-9.html">← Unit 9</a><a class="btn dark" href="unit-11.html">Unit 11 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
