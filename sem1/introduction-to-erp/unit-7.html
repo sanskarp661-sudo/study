@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7: ABAP and Basis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/introduction-to-erp/index.html">Introduction to ERP</a><span>›</span><b>Unit 7</b></nav><a class="dlbtn" href="unit-7.pdf" download="Introduction to ERP - Unit 7 - ABAP and Basis.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 7 · Introduction to ERP</span>ABAP and Basis</h1><div class="notes">
+<h3 id="unit-7-1">7.1 ABAP and the editor <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>ABAP</strong> (<em>Advanced Business Application Programming</em>): SAP's own language, used for reports, forms, interfaces and changes. <strong>ABAP/4</strong> is its older name.</p>
+<p><strong>Editor: SE38.</strong> Type a name starting with <strong>Z</strong> or <strong>Y</strong> (customer's own area) &gt; Create.</p>
+<pre><code>REPORT z_hello.
+
+* This is a full-line comment
+WRITE 'Hello World'.   " This is a comment at the end of a line
+</code></pre>
+<ul>
+<li><strong>Comments:</strong> <code>*</code> at the start of a line, <code>"</code> after code.</li>
+<li><strong>Every statement ends with a full stop.</strong> Forgetting it is the most common error.</li>
+<li><strong>Check</strong> Ctrl + F2, <strong>Activate</strong> Ctrl + F3, <strong>Run</strong> F8.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Error</th>
+<th>When found</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax</td>
+<td>On check</td>
+<td>Missing full stop</td>
+</tr>
+<tr>
+<td>Runtime (short dump)</td>
+<td>While running, seen in ST22</td>
+<td>Divide by zero</td>
+</tr>
+<tr>
+<td>Logical</td>
+<td>By testing</td>
+<td>Wrong formula</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-2">7.2 T-codes and multitasking commands <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>T-code:</strong> a short code that opens a screen. <strong>Ending shows the action:</strong> 01 = create, 02 = change, 03 = display (VA01, VA02, VA03).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Command</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/nVA01</code></td>
+<td>Close this screen, open VA01</td>
+</tr>
+<tr>
+<td><code>/oVA01</code></td>
+<td>Open VA01 in a new window</td>
+</tr>
+<tr>
+<td><code>/o</code></td>
+<td>List of open windows</td>
+</tr>
+<tr>
+<td><code>/i</code></td>
+<td>Close this window</td>
+</tr>
+<tr>
+<td><code>/nend</code></td>
+<td>Log off with a question</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-3">7.3 Transport system <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Change</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">in DEV</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Request</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">SE09: release</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Import</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">STMS: into QAS</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Test</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">by users</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Import</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">into PRD</text></svg><figcaption>Moving a change with the transport system</figcaption></figure>
+
+<p><strong>What it is:</strong> the safe way to <strong>move changes</strong> from DEV to QAS to PRD.</p>
+<p><strong>Steps:</strong> make the change → it is saved in a <strong>transport request</strong> → release it (SE09 or SE10) → import it in QAS (STMS) → test → import it in PRD.</p>
+<p><strong>Types:</strong> <strong>customizing</strong> (settings, for one client) and <strong>workbench</strong> (programs, for all clients).</p>
+<h3 id="unit-7-4">7.4 Batch jobs <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a program that runs <strong>in the background</strong>, often at night, without a user.</p>
+<p><strong>Schedule in SM36:</strong> job name → priority (A high, B medium, C low) → program (step) → start time → repeat → save. <strong>Check in SM37:</strong> scheduled, released, ready, active, finished, cancelled.</p>
+<p><strong>Example:</strong> send payment reminders every Monday at 6 AM.</p>
+<h3 id="unit-7-5">7.5 Market Place, OSS notes and messages <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>SAP Service Marketplace:</strong> the old support website; now the <strong>SAP Support Portal</strong> and <strong>SAP for Me</strong>.</li>
+<li><strong>OSS note (SAP Note):</strong> SAP's written fix for a known error. Applied with SNOTE.</li>
+<li><strong>OSS message (incident or case):</strong> a problem you report to SAP. Priority: very high, high, medium, low.</li>
+</ul>
+<p><strong>Order:</strong> search the notes first → apply a fix in DEV → test. If there is no note, raise a message.</p>
+<h3 id="unit-7-6">7.6 SAP security <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">User</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">SU01</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Role</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">PFCG</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Authorisation</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">what is allowed</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Screen opens</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">or access denied: SU53</text></svg><figcaption>How SAP security works</figcaption></figure>
+
+<p><strong>Goal:</strong> the right person does the right work, and nothing more.</p>
+<ul>
+<li><strong>User</strong> (SU01) gets a <strong>role</strong> (PFCG), which holds <strong>authorisations</strong>.</li>
+<li><strong>Segregation of duties:</strong> one person shouldn't create a vendor <strong>and</strong> pay the vendor.</li>
+<li><strong>SU53</strong> shows which permission was missing after an "access denied" message.</li>
+<li><strong>Good habits:</strong> strong passwords, lock users who leave, review roles, keep logs.</li>
+</ul></div><div class="pager"><a class="btn" href="unit-6.html">← Unit 6</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

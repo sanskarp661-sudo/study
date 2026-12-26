@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Finance and Controlling (FICO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/introduction-to-erp/index.html">Introduction to ERP</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Introduction to ERP - Unit 6 - Finance and Controlling (FICO).pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Introduction to ERP</span>Finance and Controlling (FICO)</h1><div class="notes">
+<h3 id="unit-6-1">6.1 FI: the parts <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">SAP Finance</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">FICO</text><path d="M360.0,72 L360.0,100 L181.5,100 L181.5,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="343.0" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="181.5" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">FI: for outsiders</text><text x="181.5" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">GL, receivables, payables, assets, bank</text><path d="M360.0,72 L360.0,100 L538.5,100 L538.5,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="367.0" y="124" width="343.0" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="538.5" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">CO: for managers</text><text x="538.5" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">cost centres, profit centres, profitability</text></svg><figcaption>FI and CO</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General ledger (GL)</td>
+<td>All accounts</td>
+<td>FS00, FB50</td>
+</tr>
+<tr>
+<td>Accounts receivable (AR)</td>
+<td>What customers owe us</td>
+<td>FB70</td>
+</tr>
+<tr>
+<td>Accounts payable (AP)</td>
+<td>What we owe vendors</td>
+<td>FB60</td>
+</tr>
+<tr>
+<td>Asset accounting</td>
+<td>Machines, depreciation</td>
+<td>AS01, AFAB</td>
+</tr>
+<tr>
+<td>Bank accounting</td>
+<td>Bank accounts, reconciliation</td>
+<td>FI12, FF67</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sub-ledger and reconciliation account:</strong> each customer's account is a sub-ledger; the total flows by itself to one GL account.</p>
+<h3 id="unit-6-2">6.2 FYV, PPV, FSV, CVI <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Short form</th>
+<th>Full form</th>
+<th>Decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FYV</td>
+<td>Fiscal Year Variant</td>
+<td>The accounting year. India: <strong>V3</strong> (April to March)</td>
+</tr>
+<tr>
+<td>PPV</td>
+<td>Posting Period Variant</td>
+<td>Which months are open for entries (OB52)</td>
+</tr>
+<tr>
+<td>FSV</td>
+<td>Financial Statement Version</td>
+<td>Layout of the balance sheet and P&amp;L</td>
+</tr>
+<tr>
+<td>CVI</td>
+<td>Customer Vendor Integration</td>
+<td>Links customers and vendors to one Business Partner in S/4HANA</td>
+</tr>
+</tbody>
+</table></div>
+<p>(In costing and MM, PPV can also mean <strong>purchase price variance</strong>.)</p>
+<h3 id="unit-6-3">6.3 CO: cost centres and profit centres <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Controlling area:</strong> the area in which costs are tracked.</li>
+<li><strong>Cost element:</strong> the type of cost, such as wages.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Cost centre</th>
+<th>Profit centre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Where cost is spent</td>
+<td>Where profit is measured</td>
+</tr>
+<tr>
+<td>Has revenue?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Canteen, HR</td>
+<td>Pune branch</td>
+</tr>
+<tr>
+<td>T-code</td>
+<td>KS01</td>
+<td>KE51</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Profitability Analysis (CO-PA):</strong> profit by customer, product or region. It answers "which customer earns us the most?"</p>
+<p><strong>Solved:</strong> canteen cost of ₹60,000 is shared by headcount: Sales 20, Production 40. Sales gets <strong>₹20,000</strong>, Production <strong>₹40,000</strong>.</p>
+<h3 id="unit-6-4">6.4 Asset accounting <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Life of an asset in SAP:</strong> create the master (AS01) → buy (F-90) → depreciate (AFAB) → transfer → sell or scrap (F-92, ABAVN).</p>
+<p><strong>Straight line:</strong> machine ₹5,00,000, scrap ₹50,000, life 9 years: 4,50,000 ÷ 9 = <strong>₹50,000 a year</strong>.</p>
+<h3 id="unit-6-5">6.5 Financial reporting</h3>
+<p>Trial balance, balance sheet, P&amp;L, cash flow, ageing of dues. <strong>Month-end closing:</strong> stop old-period entries, post depreciation and provisions, reconcile the bank and GR/IR, share costs, run reports.</p>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

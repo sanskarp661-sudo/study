@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 5: Materials Management (MM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/introduction-to-erp/index.html">Introduction to ERP</a><span>›</span><b>Unit 5</b></nav><a class="dlbtn" href="unit-5.pdf" download="Introduction to ERP - Unit 5 - Materials Management (MM).pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 5 · Introduction to ERP</span>Materials Management (MM)</h1><div class="notes">
+<h3 id="unit-5-1">5.1 Master data in MM <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Master</th>
+<th>Holds</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendor (Business Partner)</td>
+<td>Address, bank, terms</td>
+<td>BP (older: XK01)</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>Unit, group, valuation</td>
+<td>MM01</td>
+</tr>
+<tr>
+<td>Purchasing info record</td>
+<td>Price of <strong>one material from one vendor</strong></td>
+<td>ME11</td>
+</tr>
+<tr>
+<td>Source list</td>
+<td>Approved vendors</td>
+<td>ME01</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-2">5.2 The purchase cycle: procure to pay <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">1. Need</text><text x="86.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">MRP</text><line x1="164.5" y1="47.0" x2="190.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">2. Requisition</text><text x="268.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">ME51N</text><line x1="347.0" y1="47.0" x2="373.0" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">3. Quotation</text><text x="451.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">ME41</text><line x1="529.5" y1="47.0" x2="555.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">4. Compare</text><text x="633.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">ME49</text><line x1="633.75" y1="86" x2="633.75" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="124" width="152.5" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">5. Purchase order</text><text x="633.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">ME21N</text><line x1="555.5" y1="161.0" x2="529.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="124" width="152.5" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">6. Goods receipt</text><text x="451.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">MIGO</text><line x1="373.0" y1="161.0" x2="347.0" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="124" width="152.5" height="74" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">7. Invoice check</text><text x="268.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">MIRO</text><line x1="190.5" y1="161.0" x2="164.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">8. Payment</text><text x="86.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">F110</text></svg><figcaption>Procure to pay with T-codes</figcaption></figure>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#2f6db5" stroke-width="2"/><text x="121" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">At goods receipt</text><text x="22" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Inventory</text><text x="22" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  GR/IR</text><rect x="249" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#14857a" stroke-width="2"/><text x="360" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a" paint-order="stroke" stroke="#fff" stroke-width="3">At invoice</text><text x="261" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  GR/IR, input tax</text><text x="261" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Vendor</text><rect x="487" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#d9822b" stroke-width="2"/><text x="599" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">At payment</text><text x="499" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Vendor</text><text x="499" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Bank</text></svg><figcaption>Accounting entries in the purchase cycle</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>T-code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Find the need</td>
+<td>MRP or a user</td>
+<td>How much, when</td>
+</tr>
+<tr>
+<td>2. Purchase requisition</td>
+<td>ME51N</td>
+<td>Internal request</td>
+</tr>
+<tr>
+<td>3. Request for quotation</td>
+<td>ME41</td>
+<td>Ask vendors for prices</td>
+</tr>
+<tr>
+<td>4. Compare and select</td>
+<td>ME49</td>
+<td>Choose the vendor</td>
+</tr>
+<tr>
+<td>5. Purchase order</td>
+<td>ME21N</td>
+<td>Legal order to the vendor</td>
+</tr>
+<tr>
+<td>6. Goods receipt</td>
+<td>MIGO (movement 101)</td>
+<td><strong>Stock rises</strong></td>
+</tr>
+<tr>
+<td>7. Invoice verification</td>
+<td>MIRO</td>
+<td>Three-way match</td>
+</tr>
+<tr>
+<td>8. Payment</td>
+<td>F110 or F-53</td>
+<td>Vendor paid</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accounting entries:</strong></p>
+<ul>
+<li>Goods receipt: Inventory Dr, to GR/IR</li>
+<li>Invoice: GR/IR Dr, Input tax Dr, to Vendor</li>
+<li>Payment: Vendor Dr, to Bank</li>
+</ul>
+<p><strong>GR/IR</strong> is a bridge account. It becomes zero when goods and bill match.</p>
+<p><strong>Three-way match (solved):</strong> order 100 at ₹50, received 90, bill for 100. Pay only for 90 = <strong>₹4,500</strong>. SAP blocks the extra ₹500.</p>
+<h3 id="unit-5-3">5.3 Vendor selection and evaluation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Criteria:</strong> price, quality, delivery, service. SAP gives marks out of 100 (ME61).</p>
+<p><strong>Solved:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Factor</th>
+<th>Weight</th>
+<th>Vendor A</th>
+<th>Vendor B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>40%</td>
+<td>90</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>30%</td>
+<td>60</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>30%</td>
+<td>70</td>
+<td>90</td>
+</tr>
+<tr>
+<td><strong>Score</strong></td>
+<td></td>
+<td><strong>75</strong></td>
+<td><strong>82</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choose B</strong> although A is cheaper.</p>
+<h3 id="unit-5-4">5.4 Physical inventory <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> counting real stock and comparing it with SAP.</p>
+<p><strong>Steps:</strong> create the document (MI01) → count → enter the count (MI04) → check differences → post them (MI07).</p>
+<p><strong>Types:</strong> periodic (once a year), continuous, <strong>cycle counting</strong> (A items more often), sampling.</p>
+<p><strong>Example:</strong> SAP shows 500, the count is 492. Post −8 as a loss and find the reason.</p>
+<h3 id="unit-5-5">5.5 Valuation types</h3>
+<p><strong>Split valuation:</strong> the same material with <strong>different values</strong>. Imported steel at ₹80 a kg and local steel at ₹65 a kg, under one material number.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Price control</th>
+<th>Meaning</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard price (S)</td>
+<td>Fixed price; the gap goes to a variance account</td>
+<td>Finished goods</td>
+</tr>
+<tr>
+<td>Moving average (V)</td>
+<td>Changes with every purchase</td>
+<td>Raw material</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> 100 kg at ₹10, then buy 50 kg at ₹13. New average = (1,000 + 650) ÷ 150 = <strong>₹11</strong>.</p>
+<h3 id="unit-5-6">5.6 Subcontracting and service entry <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Send cloth</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">movement 541</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Tailor unit</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">does the work</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Receive shirts</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">movement 101</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Pay</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">only work charge</text></svg><figcaption>Subcontracting</figcaption></figure>
+
+<p><strong>Subcontracting:</strong> we give the vendor our <strong>material</strong>, and they do the <strong>work</strong>. Flow: purchase order (item type L) → send parts (movement 541) → receive the finished item (101, and the parts are used up by 543) → pay only the work charge. <strong>Example:</strong> cloth given to a tailor unit.</p>
+<p><strong>Service entry sheet (ML81N):</strong> for services such as cleaning, there are no goods to receive, so the user records the work done and approves it. Then the bill is paid.</p>
+</div><div class="pager"><a class="btn" href="unit-4.html">← Unit 4</a><a class="btn dark" href="unit-6.html">Unit 6 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
