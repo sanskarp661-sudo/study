@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 5: Dictionaries and sets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 5</b></nav><a class="dlbtn" href="unit-5.pdf" download="Basics of Python - Unit 5 - Dictionaries and sets.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 5 · Basics of Python</span>Dictionaries and sets</h1><div class="notes">
+<h3 id="unit-5-1">5.1 Dictionaries <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="140" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Key</text><text x="420" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Value</text><rect x="60.0" y="30.0" width="160.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="140" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Tea&quot;</text><line x1="220" y1="47" x2="338" y2="47" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="340.0" y="30.0" width="160.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="420" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">50</text><rect x="60.0" y="74.0" width="160.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="140" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Coffee&quot;</text><line x1="220" y1="91" x2="338" y2="91" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="340.0" y="74.0" width="160.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="420" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">15</text><rect x="60.0" y="118.0" width="160.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="140" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Snacks&quot;</text><line x1="220" y1="135" x2="338" y2="135" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="340.0" y="118.0" width="160.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="420" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">35</text><text x="610" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">stock[&quot;Tea&quot;]</text><text x="610" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">gives 50</text></svg><figcaption>A dictionary finds the value by its key</figcaption></figure>
+
+<p><strong>Dictionary:</strong> <strong>key: value</strong> pairs, like a phone book. You find a value by its <strong>name</strong> and not its position.</p>
+<pre><code>stock = {"Tea": 50, "Coffee": 20}
+print(stock["Tea"])
+stock["Snacks"] = 35
+stock["Coffee"] -= 5
+print(stock.get("Milk", 0))
+for item, qty in stock.items():
+    print(item, qty)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>50
+0
+Tea 50
+Coffee 15
+Snacks 35
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keys()</code></td>
+<td>All names</td>
+</tr>
+<tr>
+<td><code>values()</code></td>
+<td>All values</td>
+</tr>
+<tr>
+<td><code>items()</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td><code>get(k, 0)</code></td>
+<td>Value, or 0 if missing (no error)</td>
+</tr>
+<tr>
+<td><code>pop(k)</code></td>
+<td>Removes it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Business use:</strong> add up sales for each region.</p>
+<pre><code>orders = [("West", 400), ("North", 600), ("West", 500), ("South", 900)]
+total = {}
+for region, amount in orders:
+    total[region] = total.get(region, 0) + amount
+print(total)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>{'West': 900, 'North': 600, 'South': 900}
+</code></pre>
+<h3 id="unit-5-2">5.2 Sets <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><circle cx="280" cy="100" r="88" fill="#e6effb" fill-opacity=".8" stroke="#2b6cb0" stroke-width="2"/><circle cx="410" cy="100" r="88" fill="#fef3e2" fill-opacity=".7" stroke="#d9822b" stroke-width="2"/><text x="240" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Ravi</text><text x="345" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Meera</text><text x="345" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Arun</text><text x="452" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sara</text><text x="130" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">online</text><text x="560" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">store</text><text x="600" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">online &amp; store</text><text x="600" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">= the middle part</text></svg><figcaption>Sets: which customers buy in both places?</figcaption></figure>
+
+<p><strong>Set:</strong> a group with <strong>no repeats</strong> and no fixed order.</p>
+<pre><code>online = {"Ravi", "Meera", "Arun"}
+store = {"Meera", "Sara", "Arun"}
+print(sorted(online &amp; store))
+print(sorted(online | store))
+print(sorted(online - store))
+print(len(set([1, 1, 2, 3, 3])))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['Arun', 'Meera']
+['Arun', 'Meera', 'Ravi', 'Sara']
+['Ravi']
+3
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Sign</th>
+<th>Name</th>
+<th>Business meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>Intersection</td>
+<td>Buy in both places</td>
+</tr>
+<tr>
+<td>vertical bar</td>
+<td>Union</td>
+<td>All customers</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Difference</td>
+<td>Only online</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-3">5.3 Four collections compared <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>List</th>
+<th>Tuple</th>
+<th>Dictionary</th>
+<th>Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign</td>
+<td>[ ]</td>
+<td>( )</td>
+<td>{k: v}</td>
+<td>{ }</td>
+</tr>
+<tr>
+<td>Order kept</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Can change</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Repeats</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Keys no</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Cart</td>
+<td>Date</td>
+<td>Price list</td>
+<td>Unique customers</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>L</strong>ittle <strong>T</strong>igers <strong>D</strong>rink <strong>S</strong>oup" = List, Tuple, Dictionary, Set.</p>
+</blockquote>
+<p><strong>Careful:</strong> <code>{}</code> is an empty <strong>dictionary</strong>. An empty set is <code>set()</code>.</p>
+</div><div class="pager"><a class="btn" href="unit-4.html">← Unit 4</a><a class="btn dark" href="unit-6.html">Unit 6 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

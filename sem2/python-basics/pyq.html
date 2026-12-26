@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basics of Python: past papers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Important questions</b></nav><a class="dlbtn" href="pyq.pdf" download="Basics of Python - past papers.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>✏️ Important questions · Basics of Python</span>Likely exam questions with answers</h1><p class="pintro">13 questions. Write your answer in points first, then tap <b>Show answer</b>.</p><h2 class="band">Important questions</h2><p>These are <strong>likely questions made from the syllabus</strong>, not real past papers.</p><h3 class="paper" id="p137">Long answers (10 marks)</h3><div class="pcard"><div class="qtext"><p><strong>Q1. What is Python? Explain its features and its uses in business analytics.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Start:</strong> definition, Guido van Rossum, 1991. <strong>Body:</strong> eight features, six uses, Excel vs Python table. <strong>Conclusion:</strong> use Excel for quick small work, Python for big and repeated work.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q2. Explain Python data types and operators with examples.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> type table, casting example (<code>"250"</code> → 500), operator table, <code>/</code> vs <code>//</code> vs <code>%</code>.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q3. Explain decision and loop statements with business examples.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> flowchart, discount program, <code>for</code> total, <code>while</code> doubling money, break and continue.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q4. Compare lists, tuples, dictionaries and sets.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> table 5.3, one small program for each, when to use.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q5. What are functions? Explain parameters, return and modular programming.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> <code>final_price</code> program, parts table, print vs return, modules of a shop.</p></div></div><h3 class="paper" id="p2342">Short notes (5 marks)</h3><div class="pcard"><div class="qtext"><p><strong>Q6. Write short notes on: (a) IDE (b) Exception handling (c) Pandas DataFrame (d) File modes (e) Matplotlib.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Points:</strong> (a) write, run, correct; examples; (b) <code>try</code> and <code>except</code> with ValueError; (c) rows and columns, five commands; (d) r, w, a and the danger of w; (e) five charts.</p></div></div><h3 class="paper" id="p2942">Find the output: try first, then check</h3><div class="pcard"><div class="qtext"><p><strong>Q7. What does this print?</strong></p>
+<pre><code>x = [1, 2, 3, 4]
+y = 0
+for i in x:
+    if i % 2 == 0:
+        y = y + i
+print(y, x[1:3], x[-1])
+</code></pre></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Output:</strong></p>
+<pre><code>6 [2, 3] 4
+</code></pre>
+<p><strong>Why:</strong> only 2 and 4 are even: 2 + 4 = 6.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q8. What does this print, and why?</strong></p>
+<pre><code>a = "10"
+b = "5"
+print(a + b)
+print(int(a) + int(b))
+print(a * 3)
+</code></pre></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Output:</strong></p>
+<pre><code>105
+15
+101010
+</code></pre>
+<p><strong>Why:</strong> text joins with <code>+</code> and repeats with <code>*</code>.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q9. Find and correct the errors.</strong></p>
+<pre><code>for i in range(1, 4)
+print("Day" + i)
+</code></pre></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li>No <strong>colon</strong> after <code>range(1, 4)</code>.</li>
+<li><code>print</code> is not <strong>indented</strong>.</li>
+<li>Text + number gives a TypeError. Use <code>print("Day", i)</code>.</li>
+</ol></div></div><h3 class="paper" id="p4554">Write a program</h3><div class="pcard"><div class="qtext"><p><strong>Q10. Write a program to find the grade from marks: 75 or more = Distinction, 60 = First, 40 = Pass, else Fail. Test 82, 60 and 35.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Solution:</strong></p>
+<pre><code>def grade(m):
+    if m &gt;= 75:
+        return "Distinction"
+    elif m &gt;= 60:
+        return "First"
+    elif m &gt;= 40:
+        return "Pass"
+    return "Fail"
+
+for m in [82, 60, 35]:
+    print(m, grade(m))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>82 Distinction
+60 First
+35 Fail
+</code></pre></div></div><div class="pcard"><div class="qtext"><p><strong>Q11. Write a program to count how many times each product was sold.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Solution:</strong></p>
+<pre><code>sold = ["Tea", "Coffee", "Tea", "Milk", "Tea", "Coffee"]
+count = {}
+for p in sold:
+    count[p] = count.get(p, 0) + 1
+print(count)
+print("Most sold:", max(count, key=count.get))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>{'Tea': 3, 'Coffee': 2, 'Milk': 1}
+Most sold: Tea
+</code></pre></div></div><div class="pcard"><div class="qtext"><p><strong>Q12. Write a program to print the bill of a cart with 5% GST.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Solution:</strong></p>
+<pre><code>cart = {"Rice": (2, 60), "Oil": (1, 180), "Soap": (3, 40)}
+total = 0
+for item, (qty, price) in cart.items():
+    amount = qty * price
+    total += amount
+    print(item, qty, price, amount)
+print("Total:", total)
+print("With GST:", total * 1.05)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Rice 2 60 120
+Oil 1 180 180
+Soap 3 40 120
+Total: 420
+With GST: 441.0
+</code></pre></div></div><h3 class="paper" id="p6661">Case question</h3><div class="pcard"><div class="qtext"><p><strong>Q13. (Case) A store owner has 12 monthly CSV files with Date, Region, Product, Sales. Every month she spends two days making a report in Excel. Suggest a Python solution.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li><strong>Read</strong> all files with a loop and join them: <code>pd.concat([pd.read_csv(f) for f in files])</code>.</li>
+<li><strong>Clean:</strong> remove repeats, fill or drop empty cells, correct the date type.</li>
+<li><strong>Analyse:</strong> <code>groupby</code> Region and Product; month-by-month growth.</li>
+<li><strong>Chart:</strong> bar for regions, line for months.</li>
+<li><strong>Save:</strong> <code>to_excel("report.xlsx")</code> and the charts as pictures.</li>
+<li><strong>Organise:</strong> functions <code>load()</code>, <code>clean()</code>, <code>summary()</code>, <code>chart()</code>, so that next month needs one click.</li>
+<li><strong>Care:</strong> keep the original files; use <code>try</code> and <code>except</code> for a missing file; check one total by hand.</li>
+<li><strong>Result:</strong> two days → a few minutes, and no copy-paste mistakes.</li>
+</ol></div></div><div class="pager"><a class="btn" href="index.html">← Basics of Python</a><a class="btn dark" href="one-shot.html">One-shot revision →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 10: Case studies and applications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 10</b></nav><a class="dlbtn" href="unit-10.pdf" download="Basics of Python - Unit 10 - Case studies and applications.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 10 · Basics of Python</span>Case studies and applications</h1><div class="notes">
+<h3 id="unit-10-1">10.1 Case 1: sales report <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="110" y="40" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="120.0" y="22.0" width="320.0" height="28.0" rx="4" fill="#fdeceb" stroke="#c0392b" stroke-width="1.6"/><text x="448" y="41" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">80.0%</text><text x="110" y="88" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="120.0" y="70.0" width="433.2" height="28.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="561" y="89" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">108.3%</text><text x="110" y="136" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="120.0" y="118.0" width="453.2" height="28.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="581" y="137" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">113.3%</text><line x1="520" y1="10" x2="520" y2="160" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="6 4"/><text x="520" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">target 100%</text></svg><figcaption>Target achieved by each region</figcaption></figure>
+
+<p><strong>Problem:</strong> find the best region and the region that missed its target.</p>
+<pre><code>sales = {"West": 2000, "North": 1300, "South": 1700}
+target = {"West": 2500, "North": 1200, "South": 1500}
+for r in sales:
+    pct = sales[r] / target[r] * 100
+    status = "OK" if pct &gt;= 100 else "Below target"
+    print(f"{r:6} {pct:6.1f}%  {status}")
+print("Best:", max(sales, key=sales.get))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>West     80.0%  Below target
+North   108.3%  OK
+South   113.3%  OK
+Best: West
+</code></pre>
+<p><strong>Business meaning:</strong> West sells the most, yet misses its target.</p>
+<h3 id="unit-10-2">10.2 Case 2: customer groups <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Problem:</strong> give each customer a label from the money spent.</p>
+<pre><code>def label(spend):
+    if spend &gt;= 1500:
+        return "Gold"
+    elif spend &gt;= 1000:
+        return "Silver"
+    return "Bronze"
+
+customers = {"Ravi": 1700, "Meera": 1300, "Sara": 300}
+for name, spend in customers.items():
+    print(name, label(spend))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Ravi Gold
+Meera Silver
+Sara Bronze
+</code></pre>
+<h3 id="unit-10-3">10.3 Case 3: EMI calculator <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Formula:</strong> EMI = P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1), where r is the <strong>monthly</strong> rate.</p>
+<pre><code>def emi(p, yearly, years):
+    r = yearly / 12 / 100
+    n = years * 12
+    return p * r * (1 + r) ** n / ((1 + r) ** n - 1)
+
+e = emi(500000, 12, 5)
+print("EMI:", round(e))
+print("Total interest:", round(e * 60 - 500000))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>EMI: 11122
+Total interest: 167333
+</code></pre>
+<h3 id="unit-10-4">10.4 Where companies use Python</h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Area</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Streaming apps</td>
+<td>Suggest the next show</td>
+</tr>
+<tr>
+<td>Banks</td>
+<td>Spot unusual payments</td>
+</tr>
+<tr>
+<td>E-commerce</td>
+<td>Forecast demand, set prices</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Test two ads, group customers</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Predict who may leave</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Best delivery route</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps in any project:</strong> question → data → clean → analyse → chart → decision.</p></div><div class="pager"><a class="btn" href="unit-9.html">← Unit 9</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basics of Python: one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Basics of Python - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Basics of Python</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p>A program is a <b>recipe</b>: a list of steps the computer follows in order. Python is one of the <b>easiest languages</b> to write these steps in, because it reads almost like English.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>Every evening you add up the day's sales by hand. In Python you write <code>sum([400, 600, 500])</code> once, and it gives <b>1500</b> in a blink. Tomorrow you only change the numbers.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Variable</dt><dd>A named box that holds a value.</dd><dt>List</dt><dd>Many values in order, inside [ ].</dd><dt>Dictionary</dt><dd>Pairs of name and value, inside { }.</dd><dt>Loop</dt><dd>Doing the same steps again and again.</dd><dt>Function</dt><dd>A small named program you can reuse.</dd><dt>Library</dt><dd>Ready-made code others have written.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Write code neatly with 4 spaces of indentation, and always write the output below it. For 'find the output' questions, make a small table and change the variables line by line.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<p>Read this right before the paper.</p>
+<h3 id="s1-1">1. Basics (6 min)</h3>
+<ul>
+<li><strong>Types:</strong> <code>int</code> 5, <code>float</code> 5.5, <code>str</code> "five", <code>bool</code> True.</li>
+<li><code>input()</code> always gives <strong>text</strong>: use <code>int(input())</code> for a number.</li>
+<li><code>/</code> divides, <code>//</code> drops the decimals, <code>%</code> gives the remainder, <code>**</code> is power.</li>
+<li><code>=</code> stores a value. <code>==</code> compares.</li>
+</ul>
+<h3 id="s1-2">2. Decisions and loops (6 min)</h3>
+<ul>
+<li><code>if</code>, <code>elif</code>, <code>else</code>: end with a <strong>colon</strong>, then <strong>indent</strong>.</li>
+<li><code>for</code> = known number of times. <code>while</code> = until a condition changes.</li>
+<li><code>range(1, 5)</code> gives 1, 2, 3, 4: <strong>the end is left out</strong>.</li>
+</ul>
+<h3 id="s1-3">3. Collections (8 min)</h3>
+<ul>
+<li><strong>List</strong> <code>[ ]</code> can change. <strong>Tuple</strong> <code>( )</code> can't change.</li>
+<li><strong>Dictionary</strong> <code>{key: value}</code>. <strong>Set</strong> <code>{ }</code> has no repeats.</li>
+<li>Counting begins at <strong>0</strong>. The last item is <code>-1</code>.</li>
+</ul>
+<h3 id="s1-4">4. Functions and files (5 min)</h3>
+<ul>
+<li><code>def name(inputs):</code> … <code>return answer</code></li>
+<li><code>with open("file.txt", "r") as f:</code> closes the file by itself.</li>
+<li><strong>Modes:</strong> r read, w write (erases!), a add.</li>
+</ul>
+<h3 id="s1-5">5. Libraries (5 min)</h3>
+<ul>
+<li><strong>NumPy</strong> = fast numbers. <strong>Pandas</strong> = tables. <strong>Matplotlib</strong> = charts.</li>
+<li><code>df = pd.read_csv("sales.csv")</code>, <code>df.groupby("Region")["Sales"].sum()</code></li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Introduction to programming concepts</h2><div class="notes">
+<h3 id="unit-1-1">1.1 Programming and its role in business analytics <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 162" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Problem</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">total of the day</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Algorithm</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">steps in words</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Code</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">steps in Python</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Run</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">computer follows</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Test</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">is it right?</text><path d="M650.4,101 L650.4,129 L69.6,129 L69.6,105" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#ahr)"/><text x="360.0" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#c0392b">Correct the error and run again</text></svg><figcaption>From a problem to a program</figcaption></figure>
+
+<p><strong>Program:</strong> a set of step-by-step instructions for a computer. <strong>Algorithm:</strong> the steps in plain words. <strong>Flowchart:</strong> the steps in pictures.</p>
+<p><strong>Why it matters in business analytics</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Reason</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saves time</td>
+<td>A monthly report in 5 seconds</td>
+</tr>
+<tr>
+<td>Handles big data</td>
+<td>10 lakh rows; an Excel sheet stops at 10,48,576</td>
+</tr>
+<tr>
+<td>Fewer mistakes</td>
+<td>Same steps every time</td>
+</tr>
+<tr>
+<td>Repeatable</td>
+<td>Run again with new data</td>
+</tr>
+<tr>
+<td>Advanced work</td>
+<td>Forecasts, customer groups</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Excel</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works by</td>
+<td>Clicking</td>
+<td>Writing code</td>
+</tr>
+<tr>
+<td>Large data</td>
+<td>Slow</td>
+<td>Better</td>
+</tr>
+<tr>
+<td>Repeat work</td>
+<td>By hand or macro</td>
+<td>One click</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Easy</td>
+<td>Takes a little longer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-2">1.2 Python: features and uses <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="165.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="587.8" y2="103.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="587.8" y2="226.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="360.0" y2="288.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="132.2" y2="226.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="132.2" y2="103.5" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Data analysis</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">sales by region</text><rect x="502.7646811953074" y="73.49999999999999" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="587.7646811953074" y="99.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Prediction</text><text x="587.7646811953074" y="119.1" text-anchor="middle" font-size="10.5" fill="#333">who will leave</text><rect x="502.7646811953074" y="196.49999999999997" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="587.7646811953074" y="222.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Automation</text><text x="587.7646811953074" y="242.1" text-anchor="middle" font-size="10.5" fill="#333">emails, reports</text><rect x="275.00000000000006" y="258.0" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.00000000000006" y="284.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Finance</text><text x="360.00000000000006" y="303.6" text-anchor="middle" font-size="10.5" fill="#333">loans, risk</text><rect x="47.235318804692696" y="196.50000000000006" width="170" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="132.2353188046927" y="222.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Web</text><text x="132.2353188046927" y="242.1" text-anchor="middle" font-size="10.5" fill="#333">sites, scraping</text><rect x="47.23531880469264" y="73.49999999999999" width="170" height="60" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="132.23531880469264" y="99.5" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">AI</text><text x="132.23531880469264" y="119.1" text-anchor="middle" font-size="10.5" fill="#333">chatbots</text><rect x="275.0" y="127.0" width="170" height="76" rx="10" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="170.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">Python</text></svg><figcaption>Where business uses Python</figcaption></figure>
+
+<p><strong>Python</strong> was created by <strong>Guido van Rossum</strong> and released in <strong>1991</strong>. It is named after the comedy show <em>Monty Python</em>, not the snake.</p>
+<p><strong>Features:</strong> easy to read, free and open source, runs line by line (interpreted), works on Windows, Mac and Linux, thousands of libraries, object-oriented.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Business use</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data analysis</td>
+<td>Sales by region</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>Which customers will leave</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Send 500 personal emails</td>
+</tr>
+<tr>
+<td>Web scraping</td>
+<td>Collect competitor prices (where allowed)</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Loan and risk models</td>
+</tr>
+<tr>
+<td>Chatbots</td>
+<td>Answer common questions</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Compiler</th>
+<th>Interpreter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reads</td>
+<td>Whole program first</td>
+<td>One line at a time</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>All together</td>
+<td>Stops at the first one it meets</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>C, C++</td>
+<td>Python</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Environment setup and basics</h2><div class="notes">
+<h3 id="unit-2-1">2.1 Installing Python and using IDEs <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Steps:</strong> python.org → Downloads → run the installer → tick <strong>"Add Python to PATH"</strong> → Install → open a terminal → type <code>python --version</code>.</p>
+<p><strong>IDE</strong> = one place to write, run and correct code.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>IDE</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDLE</td>
+<td>Comes with Python; small programs</td>
+</tr>
+<tr>
+<td>Jupyter Notebook</td>
+<td>Data analysis, step by step</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>In the browser, nothing to install</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>All kinds of work</td>
+</tr>
+<tr>
+<td>PyCharm</td>
+<td>Big projects</td>
+</tr>
+<tr>
+<td>Spyder</td>
+<td>Scientific work</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Install a library:</strong> <code>pip install pandas</code></p>
+<h3 id="unit-2-2">2.2 Syntax, comments, input and output <span class="star" title="likely to be asked">★</span></h3>
+<pre><code># This is a comment: Python ignores it
+name = "Asha"
+sales = 5000
+print("Hello", name)
+print(f"{name} sold ₹{sales:,}")
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Hello Asha
+Asha sold ₹5,000
+</code></pre>
+<p><strong>Rules:</strong> no semicolons; <strong>indentation</strong> (4 spaces) shows which lines belong together; capital letters matter (<code>Sales</code> and <code>sales</code> are different).</p>
+<p><strong>Input:</strong> <code>age = int(input("Your age: "))</code>. Without <code>int</code>, <code>"20" + "5"</code> becomes <code>"205"</code>.</p>
+<h3 id="unit-2-3">2.3 Variables and data types <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 110" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="40.0" y="36.0" width="150.0" height="50.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="115" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5000</text><text x="115" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">sales</text><rect x="285.0" y="36.0" width="150.0" height="50.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="360" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Asha&quot;</text><text x="360" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">name</text><rect x="530.0" y="36.0" width="150.0" height="50.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.6"/><text x="605" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">True</text><text x="605" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">paid</text><text x="360" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">A variable is a box with a name on it</text></svg><figcaption>Three variables</figcaption></figure>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Data types</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">what kind of value?</text><path d="M360.0,72 L360.0,100 L74.4,100 L74.4,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="128.8" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="74.4" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">int</text><text x="74.4" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">25</text><path d="M360.0,72 L360.0,100 L217.20000000000002,100 L217.20000000000002,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="152.8" y="124" width="128.8" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="217.20000000000002" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">float</text><text x="217.20000000000002" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">99.5</text><path d="M360.0,72 L360.0,100 L360.0,100 L360.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="295.6" y="124" width="128.8" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">str</text><text x="360.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">&quot;Pune&quot;</text><path d="M360.0,72 L360.0,100 L502.80000000000007,100 L502.80000000000007,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="438.40000000000003" y="124" width="128.8" height="92" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="502.80000000000007" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57">bool</text><text x="502.80000000000007" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">True, False</text><path d="M360.0,72 L360.0,100 L645.6,100 L645.6,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="581.2" y="124" width="128.8" height="92" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="645.6" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">Collections</text><text x="645.6" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">list, tuple, dict, set</text></svg><figcaption>Main data types in Python</figcaption></figure>
+
+<p><strong>Variable names:</strong> letters, digits and <code>_</code>; can't begin with a digit; no spaces; not a keyword such as <code>for</code>. Right: <code>total_sales</code>. Wrong: <code>2sales</code>, <code>total sales</code>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>25</td>
+<td>Units</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>99.5</td>
+<td>Price</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>"Pune"</td>
+<td>Name</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>True</td>
+<td>Paid or not</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>[1, 2]</td>
+<td>Many values</td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td>None</td>
+<td>Empty</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>price = "250"
+print(type(price))
+price = int(price)
+print(type(price), price * 2)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>&lt;class 'str'&gt;
+&lt;class 'int'&gt; 500
+</code></pre>
+<p><strong>Type casting</strong> = changing the type: <code>int()</code>, <code>float()</code>, <code>str()</code>.</p>
+<h3 id="unit-2-4">2.4 Operators <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Group</th>
+<th>Operators</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td><code>+ - * / // % **</code></td>
+<td><code>17 // 5</code> = 3, <code>17 % 5</code> = 2</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>== != &gt; &lt; &gt;= &lt;=</code></td>
+<td><code>5 == 5</code> is True</td>
+</tr>
+<tr>
+<td>Logical</td>
+<td><code>and or not</code></td>
+<td><code>True and False</code> is False</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td><code>= += -=</code></td>
+<td><code>x += 1</code> adds 1</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td><code>in</code>, <code>not in</code></td>
+<td><code>"a" in "asha"</code> is True</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>print(10 / 4, 10 // 4, 10 % 4, 2 ** 3)
+print(2 + 3 * 4, (2 + 3) * 4)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>2.5 2 2 8
+14 20
+</code></pre>
+<p><strong>Useful text methods:</strong> <code>upper()</code>, <code>lower()</code>, <code>strip()</code>, <code>replace()</code>, <code>split()</code>, <code>len()</code>.</p>
+<pre><code>city = " pune city "
+print(city.strip().title(), len(city))
+print("2026-12-26".split("-"))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Pune City 11
+['2026', '12', '26']
+</code></pre>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Control structures</h2><div class="notes">
+<h3 id="unit-3-1">3.1 if, elif and else <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20" y="10" width="130" height="40" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="85.0" y="34.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">bill = 3200</text><line x1="85" y1="50" x2="85" y2="72" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M85,74.0 L160.0,108 L85,142.0 L10.0,108 Z" fill="#fef3e2" stroke="#d9822b" stroke-width="2"/><text x="85" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">≥ 5000?</text><line x1="160" y1="108" x2="248" y2="108" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="200" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">No</text><path d="M325,74.0 L400.0,108 L325,142.0 L250.0,108 Z" fill="#fef3e2" stroke="#d9822b" stroke-width="2"/><text x="325" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">≥ 2000?</text><line x1="400" y1="108" x2="488" y2="108" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="440" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">No</text><rect x="490" y="86" width="150" height="44" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="565.0" y="112.9" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">No discount</text><line x1="85" y1="142" x2="85" y2="172" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="104" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Yes</text><line x1="325" y1="142" x2="325" y2="172" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="344" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Yes</text><rect x="20" y="174" width="130" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="85.0" y="200.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">15% off</text><rect x="250" y="174" width="150" height="44" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="325.0" y="200.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">10% off = ₹320</text></svg><figcaption>The discount program: a bill of 3200 takes the second path</figcaption></figure>
+
+<p><strong>What it is:</strong> the program chooses a path.</p>
+<p><strong>Business example:</strong> discount: 15% from ₹5,000, 10% from ₹2,000, otherwise none.</p>
+<pre><code>bill = 3200
+if bill &gt;= 5000:
+    rate = 0.15
+elif bill &gt;= 2000:
+    rate = 0.10
+else:
+    rate = 0
+discount = bill * rate
+print("Discount:", discount)
+print("Pay:", bill - discount)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Discount: 320.0
+Pay: 2880.0
+</code></pre>
+<p><strong>Order matters:</strong> check the biggest limit first. If you check 2,000 first, a ₹6,000 bill gets only 10%.</p>
+<h3 id="unit-3-2">3.2 for loop <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 172" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="20" y="24" text-anchor="start" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">sales = [400, 600, 500]</text><rect x="20.0" y="38.0" width="220.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="1.6"/><text x="130" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Round</text><rect x="240.0" y="38.0" width="220.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="1.6"/><text x="350" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">s</text><rect x="460.0" y="38.0" width="220.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="1.6"/><text x="570" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">total</text><rect x="20.0" y="68.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="130" y="89" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><rect x="240.0" y="68.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="350" y="89" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><rect x="460.0" y="68.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="570" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">0 + 400 = 400</text><rect x="20.0" y="100.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="130" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><rect x="240.0" y="100.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="350" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><rect x="460.0" y="100.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="570" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">400 + 600 = 1000</text><rect x="20.0" y="132.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="130" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><rect x="240.0" y="132.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="350" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><rect x="460.0" y="132.0" width="220.0" height="32.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="570" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1000 + 500 = 1500</text></svg><figcaption>Tracing a for loop: make this table for every output question</figcaption></figure>
+
+<p><strong>What it is:</strong> repeats for <strong>each item</strong>.</p>
+<pre><code>sales = [400, 600, 500]
+total = 0
+for s in sales:
+    total = total + s
+    print(s, total)
+print("Total:", total)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>400 400
+600 1000
+500 1500
+Total: 1500
+</code></pre>
+<p><strong>range():</strong> <code>range(5)</code> → 0 to 4. <code>range(1, 6)</code> → 1 to 5. <code>range(2, 11, 2)</code> → 2, 4, 6, 8, 10.</p>
+<h3 id="unit-3-3">3.3 while loop, break and continue <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="150" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="85.0" y="40.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">money = 10000</text><text x="85.0" y="61.5" text-anchor="middle" font-size="11.5" fill="#333">years = 0</text><line x1="160" y1="45" x2="228" y2="45" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><path d="M320,6.0 L412.0,45 L320,84.0 L228.0,45 Z" fill="#fef3e2" stroke="#d9822b" stroke-width="2"/><text x="320" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">money &lt; 20000?</text><line x1="412" y1="45" x2="508" y2="45" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="456" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">No</text><rect x="510" y="20" width="190" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="605.0" y="40.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Print 8 years</text><text x="605.0" y="61.5" text-anchor="middle" font-size="11.5" fill="#333">loop ends</text><line x1="320" y1="84" x2="320" y2="118" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="340" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Yes</text><rect x="215" y="120" width="210" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="320.0" y="142.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">money × 1.10</text><text x="320.0" y="163.5" text-anchor="middle" font-size="11.5" fill="#333">years + 1</text><path d="M215,147 L190,147 L190,60 L240,60" fill="none" stroke="#5f6b7a" stroke-width="2" marker-end="url(#ah)"/></svg><figcaption>The while loop goes round until the money has doubled</figcaption></figure>
+
+<p><strong>while</strong> repeats <strong>as long as</strong> a condition is true.</p>
+<p><strong>Example:</strong> in how many years does ₹10,000 double at 10%?</p>
+<pre><code>money = 10000
+years = 0
+while money &lt; 20000:
+    money = money * 1.10
+    years = years + 1
+print(years, round(money))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>8 21436
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Word</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>break</code></td>
+<td>Leaves the loop</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>Skips to the next round</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>for stock in [12, 0, 7, -1, 20]:
+    if stock == 0:
+        continue
+    if stock &lt; 0:
+        print("Wrong data, stop")
+        break
+    print("In stock:", stock)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>In stock: 12
+In stock: 7
+Wrong data, stop
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>for</th>
+<th>while</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use</td>
+<td>Known number of rounds</td>
+<td>Unknown number</td>
+</tr>
+<tr>
+<td>Danger</td>
+<td>Little</td>
+<td>Endless loop, if the condition never changes</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Lists and tuples</h2><div class="notes">
+<h3 id="unit-4-1">4.1 Lists: indexing and slicing <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 118" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="120.0" y="36.0" width="120.0" height="40.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="180" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Tea</text><text x="180" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="180" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">-4</text><rect x="240.0" y="36.0" width="120.0" height="40.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="300" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee</text><text x="300" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="300" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">-3</text><rect x="360.0" y="36.0" width="120.0" height="40.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="420" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Snacks</text><text x="420" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="420" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">-2</text><rect x="480.0" y="36.0" width="120.0" height="40.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="540" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Milk</text><text x="540" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="540" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">-1</text><text x="60" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">from left</text><text x="60" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">from right</text><rect x="240.0" y="30.0" width="240.0" height="52.0" rx="4" fill="none" stroke="#c0392b" stroke-width="3"/><text x="660" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">items[1:3]</text></svg><figcaption>List positions: counting begins at 0; the red box is the slice 1 to 3</figcaption></figure>
+
+<p><strong>List:</strong> many values <strong>in order</strong>, which <strong>can change</strong>.</p>
+<pre><code>items = ["Tea", "Coffee", "Snacks", "Milk"]
+print(items[0], items[-1])
+print(items[1:3])
+print(len(items))
+items[1] = "Filter Coffee"
+print(items)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Tea Milk
+['Coffee', 'Snacks']
+4
+['Tea', 'Filter Coffee', 'Snacks', 'Milk']
+</code></pre>
+<p><strong>Slicing</strong> <code>[start:end]</code> leaves out the end. <code>[:2]</code> first two, <code>[-2:]</code> last two, <code>[::-1]</code> reversed.</p>
+<h3 id="unit-4-2">4.2 List methods <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append(x)</code></td>
+<td>Adds at the end</td>
+</tr>
+<tr>
+<td><code>insert(i, x)</code></td>
+<td>Adds at position i</td>
+</tr>
+<tr>
+<td><code>remove(x)</code></td>
+<td>Removes the first x</td>
+</tr>
+<tr>
+<td><code>pop()</code></td>
+<td>Removes and gives the last</td>
+</tr>
+<tr>
+<td><code>sort()</code></td>
+<td>Arranges</td>
+</tr>
+<tr>
+<td><code>count(x)</code>, <code>index(x)</code></td>
+<td>How many; where</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>sales = [400, 600, 500]
+sales.append(900)
+sales.remove(400)
+sales.sort(reverse=True)
+print(sales)
+print(sum(sales), max(sales), min(sales), round(sum(sales) / len(sales), 2))
+big = [s for s in sales if s &gt;= 600]
+print(big)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[900, 600, 500]
+2000 900 500 666.67
+[900, 600]
+</code></pre>
+<p>The line with <code>big</code> is a <strong>list comprehension</strong>: a short loop that makes a list.</p>
+<h3 id="unit-4-3">4.3 Tuples <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Tuple:</strong> like a list, but it <strong>can't be changed</strong>.</p>
+<pre><code>gst_rates = (5, 18, 40)
+print(gst_rates[1], len(gst_rates))
+name, price = ("Tea", 20)
+print(name, price)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>18 3
+Tea 20
+</code></pre>
+<p><code>gst_rates[0] = 6</code> gives a <strong>TypeError</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>List</th>
+<th>Tuple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brackets</td>
+<td>[ ]</td>
+<td>( )</td>
+</tr>
+<tr>
+<td>Can change</td>
+<td>Yes (mutable)</td>
+<td>No (immutable)</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>A little slower</td>
+<td>A little faster</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>Daily sales, cart</td>
+<td>Date of birth, fixed rates, GPS point</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Dictionaries and sets</h2><div class="notes">
+<h3 id="unit-5-1">5.1 Dictionaries <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="140" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Key</text><text x="420" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Value</text><rect x="60.0" y="30.0" width="160.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="140" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Tea&quot;</text><line x1="220" y1="47" x2="338" y2="47" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="340.0" y="30.0" width="160.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="420" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">50</text><rect x="60.0" y="74.0" width="160.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="140" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Coffee&quot;</text><line x1="220" y1="91" x2="338" y2="91" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="340.0" y="74.0" width="160.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="420" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">15</text><rect x="60.0" y="118.0" width="160.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="140" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Snacks&quot;</text><line x1="220" y1="135" x2="338" y2="135" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="340.0" y="118.0" width="160.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="420" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">35</text><text x="610" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">stock[&quot;Tea&quot;]</text><text x="610" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">gives 50</text></svg><figcaption>A dictionary finds the value by its key</figcaption></figure>
+
+<p><strong>Dictionary:</strong> <strong>key: value</strong> pairs, like a phone book. You find a value by its <strong>name</strong> and not its position.</p>
+<pre><code>stock = {"Tea": 50, "Coffee": 20}
+print(stock["Tea"])
+stock["Snacks"] = 35
+stock["Coffee"] -= 5
+print(stock.get("Milk", 0))
+for item, qty in stock.items():
+    print(item, qty)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>50
+0
+Tea 50
+Coffee 15
+Snacks 35
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keys()</code></td>
+<td>All names</td>
+</tr>
+<tr>
+<td><code>values()</code></td>
+<td>All values</td>
+</tr>
+<tr>
+<td><code>items()</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td><code>get(k, 0)</code></td>
+<td>Value, or 0 if missing (no error)</td>
+</tr>
+<tr>
+<td><code>pop(k)</code></td>
+<td>Removes it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Business use:</strong> add up sales for each region.</p>
+<pre><code>orders = [("West", 400), ("North", 600), ("West", 500), ("South", 900)]
+total = {}
+for region, amount in orders:
+    total[region] = total.get(region, 0) + amount
+print(total)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>{'West': 900, 'North': 600, 'South': 900}
+</code></pre>
+<h3 id="unit-5-2">5.2 Sets <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><circle cx="280" cy="100" r="88" fill="#e6effb" fill-opacity=".8" stroke="#2b6cb0" stroke-width="2"/><circle cx="410" cy="100" r="88" fill="#fef3e2" fill-opacity=".7" stroke="#d9822b" stroke-width="2"/><text x="240" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Ravi</text><text x="345" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Meera</text><text x="345" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Arun</text><text x="452" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sara</text><text x="130" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">online</text><text x="560" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">store</text><text x="600" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">online &amp; store</text><text x="600" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">= the middle part</text></svg><figcaption>Sets: which customers buy in both places?</figcaption></figure>
+
+<p><strong>Set:</strong> a group with <strong>no repeats</strong> and no fixed order.</p>
+<pre><code>online = {"Ravi", "Meera", "Arun"}
+store = {"Meera", "Sara", "Arun"}
+print(sorted(online &amp; store))
+print(sorted(online | store))
+print(sorted(online - store))
+print(len(set([1, 1, 2, 3, 3])))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['Arun', 'Meera']
+['Arun', 'Meera', 'Ravi', 'Sara']
+['Ravi']
+3
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Sign</th>
+<th>Name</th>
+<th>Business meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>Intersection</td>
+<td>Buy in both places</td>
+</tr>
+<tr>
+<td>vertical bar</td>
+<td>Union</td>
+<td>All customers</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Difference</td>
+<td>Only online</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-3">5.3 Four collections compared <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>List</th>
+<th>Tuple</th>
+<th>Dictionary</th>
+<th>Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign</td>
+<td>[ ]</td>
+<td>( )</td>
+<td>{k: v}</td>
+<td>{ }</td>
+</tr>
+<tr>
+<td>Order kept</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Can change</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Repeats</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Keys no</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Cart</td>
+<td>Date</td>
+<td>Price list</td>
+<td>Unique customers</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>L</strong>ittle <strong>T</strong>igers <strong>D</strong>rink <strong>S</strong>oup" = List, Tuple, Dictionary, Set.</p>
+</blockquote>
+<p><strong>Careful:</strong> <code>{}</code> is an empty <strong>dictionary</strong>. An empty set is <code>set()</code>.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>Functions and modularity</h2><div class="notes">
+<h3 id="unit-6-1">6.1 Functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="170" height="34" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="41.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">price = 1000</text><rect x="10" y="72" width="170" height="34" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="93.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">discount = 10</text><line x1="180" y1="37" x2="258" y2="52" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="180" y1="89" x2="258" y2="74" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="260" y="26" width="220" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="58.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">final_price()</text><text x="370.0" y="79.5" text-anchor="middle" font-size="11.5" fill="#333">less discount, plus GST</text><line x1="480" y1="63" x2="558" y2="63" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="560" y="40" width="140" height="46" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="630.0" y="67.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">1062.0</text><text x="518" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">return</text></svg><figcaption>A function: inputs go in, one answer comes out</figcaption></figure>
+
+<p><strong>What it is:</strong> a named block of code: give it <strong>input</strong>, get an <strong>output</strong>, use it again and again.</p>
+<pre><code>def final_price(price, gst=18, discount=0):
+    """Price after discount, with GST added"""
+    price = price - price * discount / 100
+    return price + price * gst / 100
+
+print(final_price(1000))
+print(final_price(1000, discount=10))
+print(final_price(200, gst=5))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1180.0
+1062.0
+210.0
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def</code></td>
+<td>Starts a function</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>Name in the definition: <code>price</code></td>
+</tr>
+<tr>
+<td>Argument</td>
+<td>Value you send: <code>1000</code></td>
+</tr>
+<tr>
+<td>Default value</td>
+<td>Used if you send nothing: <code>gst=18</code></td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Sends the answer back</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Benefits:</strong> write once, use often; easy to test; short main program.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>print</th>
+<th>return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does</td>
+<td>Shows on the screen</td>
+<td>Gives the value back to the program</td>
+</tr>
+<tr>
+<td>Can be used in the next calculation</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-6-2">6.2 Scope and lambda</h3>
+<p><strong>Local variable:</strong> lives only inside its function. <strong>Global variable:</strong> made outside, seen everywhere.</p>
+<p><strong>Lambda:</strong> a small function in one line.</p>
+<pre><code>products = [("Tea", 20), ("Coffee", 45), ("Snacks", 30)]
+products.sort(key=lambda p: p[1])
+print(products)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[('Tea', 20), ('Snacks', 30), ('Coffee', 45)]
+</code></pre>
+<h3 id="unit-6-3">6.3 Modular programming <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">main.py</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">runs the shop</text><path d="M360.0,72 L360.0,100 L122.0,100 L122.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="224.0" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="122.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">billing.py</text><text x="122.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">bills, GST</text><path d="M360.0,72 L360.0,100 L360.0,100 L360.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="248.0" y="124" width="224.0" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">stock.py</text><text x="360.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">items left</text><path d="M360.0,72 L360.0,100 L598.0,100 L598.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="486.0" y="124" width="224.0" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="598.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">report.py</text><text x="598.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">daily summary</text></svg><figcaption>Modular program: one file for each job</figcaption></figure>
+
+<p><strong>What it is:</strong> splitting a big program into small files (<strong>modules</strong>).</p>
+<p><strong>Example for a shop:</strong> <code>billing.py</code>, <code>stock.py</code>, <code>report.py</code>, and <code>main.py</code> that uses all three.</p>
+<pre><code>import math
+from statistics import mean
+print(math.ceil(4.2), math.sqrt(144))
+print(mean([400, 600, 500]))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>5 12.0
+500
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module</td>
+<td>One .py file</td>
+</tr>
+<tr>
+<td>Package</td>
+<td>A folder of modules</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>A big collection, such as Pandas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Benefits:</strong> easy to find errors, many people can work together, code is reused.</p>
+</div></section><section id="unit-7"><h2 class="uh"><span>Unit 7</span>File handling and data processing</h2><div class="notes">
+<h3 id="unit-7-1">7.1 Reading and writing files <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Open</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">choose r, w or a</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Read or write</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">line by line</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Process</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">split, int, add</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Close</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">with does it</text></svg><figcaption>Working with a file</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Mode</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"r"</code></td>
+<td>Read (error if the file is missing)</td>
+</tr>
+<tr>
+<td><code>"w"</code></td>
+<td>Write: <strong>erases old content</strong></td>
+</tr>
+<tr>
+<td><code>"a"</code></td>
+<td>Adds at the end</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>with open("sales.txt", "w") as f:
+    f.write("Tea,400\n")
+    f.write("Coffee,900\n")
+with open("sales.txt", "a") as f:
+    f.write("Snacks,300\n")
+total = 0
+with open("sales.txt", "r") as f:
+    for line in f:
+        item, amount = line.strip().split(",")
+        total += int(amount)
+print("Total:", total)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Total: 1600
+</code></pre>
+<p><strong><code>with</code></strong> closes the file by itself. <code>\n</code> means a new line. <code>strip()</code> removes it while reading.</p>
+<h3 id="unit-7-2">7.2 CSV files <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>CSV</strong> = comma-separated values: a table as plain text. Excel can open it.</p>
+<pre><code>import csv
+rows = [["Item", "Sales"], ["Tea", 400], ["Coffee", 900]]
+with open("data.csv", "w", newline="") as f:
+    csv.writer(f).writerows(rows)
+with open("data.csv") as f:
+    for row in csv.DictReader(f):
+        if int(row["Sales"]) &gt; 500:
+            print(row["Item"], row["Sales"])
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Coffee 900
+</code></pre>
+<h3 id="unit-7-3">7.3 Data processing and errors <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Read</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">file</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Clean</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">remove bad rows</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Calculate</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">margin, %</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Group</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">by region</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Save</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">report</text></svg><figcaption>Data processing steps</figcaption></figure>
+
+<p><strong>Steps:</strong> read → clean → calculate → group → save.</p>
+<pre><code>raw = [" 400", "600 ", "", "abc", "500"]
+clean = []
+for x in raw:
+    try:
+        clean.append(int(x))
+    except ValueError:
+        print("Skipped:", repr(x))
+print(clean, sum(clean))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Skipped: ''
+Skipped: 'abc'
+[400, 600, 500] 1500
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Error</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>Missing colon or bracket</td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>Wrong spaces</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>Variable not made</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td><code>"5" + 5</code></td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td><code>int("abc")</code></td>
+</tr>
+<tr>
+<td><code>IndexError</code></td>
+<td><code>items[10]</code> in a list of 4</td>
+</tr>
+<tr>
+<td><code>KeyError</code></td>
+<td>Missing dictionary key</td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td><code>5 / 0</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td>Wrong file name</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-8"><h2 class="uh"><span>Unit 8</span>Data analysis libraries (optional)</h2><div class="notes">
+<h3 id="unit-8-1">8.1 NumPy <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> fast maths on <strong>arrays</strong> (lists of numbers of one type).</p>
+<pre><code>import numpy as np
+sales = np.array([400, 600, 500, 900])
+print(sales * 1.1)
+print(sales.mean(), sales.max(), round(sales.std(), 2))
+print(sales[sales &gt; 450])
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[440. 660. 550. 990.]
+600.0 900 187.08
+[600 500 900]
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>List</th>
+<th>NumPy array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Types</td>
+<td>Mixed</td>
+<td>One type</td>
+</tr>
+<tr>
+<td><code>x * 2</code></td>
+<td>Repeats the list</td>
+<td>Doubles each number</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slower</td>
+<td>Much faster</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-8-2">8.2 Pandas <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="130" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">DataFrame</text><rect x="20.0" y="30.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="130.0" y="30.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><rect x="20.0" y="60.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="130.0" y="60.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><rect x="20.0" y="90.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="130.0" y="90.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><rect x="20.0" y="120.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="130.0" y="120.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><rect x="20.0" y="150.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="130.0" y="150.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text><line x1="250" y1="105" x2="438" y2="105" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="344" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">groupby(&quot;Region&quot;)</text><text x="344" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">then .sum()</text><text x="560" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Result</text><rect x="450.0" y="45.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="560.0" y="45.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><rect x="450.0" y="75.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="560.0" y="75.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><rect x="450.0" y="105.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="560.0" y="105.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text><rect x="450.0" y="135.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="560.0" y="135.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text></svg><figcaption>groupby joins the two West rows: 400 + 500 = 900</figcaption></figure>
+
+<p><strong>What it is:</strong> the library for <strong>tables</strong>. <strong>Series</strong> = one column. <strong>DataFrame</strong> = the whole table.</p>
+<pre><code>import pandas as pd
+df = pd.DataFrame({
+    "Region": ["West", "North", "West", "South"],
+    "Sales": [400, 600, 500, 900],
+    "Profit": [80, 90, 100, 270]})
+print(df.head(2))
+print(df["Sales"].sum(), df["Sales"].mean())
+print(df[df["Sales"] &gt; 450])
+df["Margin"] = df["Profit"] / df["Sales"] * 100
+print(df.groupby("Region")["Sales"].sum())
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>  Region  Sales  Profit
+0   West    400      80
+1  North    600      90
+2400 600.0
+  Region  Sales  Profit
+1  North    600      90
+2   West    500     100
+3  South    900     270
+Region
+North    600
+South    900
+West     900
+Name: Sales, dtype: int64
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Task</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td><code>pd.read_csv("f.csv")</code>, <code>pd.read_excel("f.xlsx")</code></td>
+</tr>
+<tr>
+<td>Look</td>
+<td><code>df.head()</code>, <code>df.info()</code>, <code>df.describe()</code></td>
+</tr>
+<tr>
+<td>Empty cells</td>
+<td><code>df.isnull().sum()</code>, <code>df.fillna(0)</code>, <code>df.dropna()</code></td>
+</tr>
+<tr>
+<td>Repeats</td>
+<td><code>df.drop_duplicates()</code></td>
+</tr>
+<tr>
+<td>Sort</td>
+<td><code>df.sort_values("Sales", ascending=False)</code></td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>df.groupby("Region")["Sales"].sum()</code></td>
+</tr>
+<tr>
+<td>Join</td>
+<td><code>pd.merge(a, b, on="ID")</code></td>
+</tr>
+<tr>
+<td>Save</td>
+<td><code>df.to_csv("out.csv", index=False)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Like Excel:</strong> filter = <code>df[...]</code>, pivot table = <code>groupby</code>, VLOOKUP = <code>merge</code>.</p>
+</div></section><section id="unit-9"><h2 class="uh"><span>Unit 9</span>Data visualisation libraries (optional)</h2><div class="notes">
+<h3 id="unit-9-1">9.1 Matplotlib <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M150,40 L150,200 L600,200" fill="none" stroke="#5f6b7a" stroke-width="1.5"/><text x="375" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales by region</text><text x="375" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><text x="60" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales (₹)</text><rect x="185.0" y="55.0" width="100.0" height="145.0" rx="0" fill="#bfe0f2" stroke="#4a90b8" stroke-width="1.6"/><text x="235" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="325.0" y="76.8" width="100.0" height="123.2" rx="0" fill="#bfe0f2" stroke="#4a90b8" stroke-width="1.6"/><text x="375" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="465.0" y="105.8" width="100.0" height="94.2" rx="0" fill="#bfe0f2" stroke="#4a90b8" stroke-width="1.6"/><text x="515" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="142" y="168" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><text x="142" y="132" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1000</text><text x="142" y="95" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1500</text><text x="142" y="59" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2000</text></svg><figcaption>What the bar chart program draws</figcaption></figure>
+
+<pre><code>import matplotlib.pyplot as plt
+region = ["West", "South", "North"]
+sales = [2000, 1700, 1300]
+plt.bar(region, sales, color="skyblue")
+plt.title("Sales by region")
+plt.xlabel("Region")
+plt.ylabel("Sales (₹)")
+plt.show()
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Chart</th>
+<th>Code</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td><code>plt.plot(x, y)</code></td>
+<td>Change over time</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td><code>plt.bar(x, y)</code></td>
+<td>Compare</td>
+</tr>
+<tr>
+<td>Pie</td>
+<td><code>plt.pie(y, labels=x)</code></td>
+<td>Share</td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td><code>plt.hist(y)</code></td>
+<td>Spread</td>
+</tr>
+<tr>
+<td>Scatter</td>
+<td><code>plt.scatter(x, y)</code></td>
+<td>Relation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Save it:</strong> <code>plt.savefig("chart.png")</code> before <code>plt.show()</code>.</p>
+<h3 id="unit-9-2">9.2 Seaborn <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> built on Matplotlib: <strong>prettier charts with less code</strong>, works directly with a DataFrame.</p>
+<pre><code>import seaborn as sns
+sns.barplot(data=df, x="Region", y="Sales")
+sns.heatmap(df[["Sales", "Profit"]].corr(), annot=True)
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Matplotlib</th>
+<th>Seaborn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td>Basic, full control</td>
+<td>High level, quick</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Plain</td>
+<td>Attractive</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Any chart</td>
+<td>Statistical charts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good chart rules:</strong> right type, clear title, axis names, few colours, bar axis from zero.</p>
+</div></section><section id="unit-10"><h2 class="uh"><span>Unit 10</span>Case studies and applications</h2><div class="notes">
+<h3 id="unit-10-1">10.1 Case 1: sales report <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="110" y="40" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="120.0" y="22.0" width="320.0" height="28.0" rx="4" fill="#fdeceb" stroke="#c0392b" stroke-width="1.6"/><text x="448" y="41" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">80.0%</text><text x="110" y="88" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="120.0" y="70.0" width="433.2" height="28.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="561" y="89" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">108.3%</text><text x="110" y="136" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="120.0" y="118.0" width="453.2" height="28.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="581" y="137" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">113.3%</text><line x1="520" y1="10" x2="520" y2="160" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="6 4"/><text x="520" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">target 100%</text></svg><figcaption>Target achieved by each region</figcaption></figure>
+
+<p><strong>Problem:</strong> find the best region and the region that missed its target.</p>
+<pre><code>sales = {"West": 2000, "North": 1300, "South": 1700}
+target = {"West": 2500, "North": 1200, "South": 1500}
+for r in sales:
+    pct = sales[r] / target[r] * 100
+    status = "OK" if pct &gt;= 100 else "Below target"
+    print(f"{r:6} {pct:6.1f}%  {status}")
+print("Best:", max(sales, key=sales.get))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>West     80.0%  Below target
+North   108.3%  OK
+South   113.3%  OK
+Best: West
+</code></pre>
+<p><strong>Business meaning:</strong> West sells the most, yet misses its target.</p>
+<h3 id="unit-10-2">10.2 Case 2: customer groups <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Problem:</strong> give each customer a label from the money spent.</p>
+<pre><code>def label(spend):
+    if spend &gt;= 1500:
+        return "Gold"
+    elif spend &gt;= 1000:
+        return "Silver"
+    return "Bronze"
+
+customers = {"Ravi": 1700, "Meera": 1300, "Sara": 300}
+for name, spend in customers.items():
+    print(name, label(spend))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Ravi Gold
+Meera Silver
+Sara Bronze
+</code></pre>
+<h3 id="unit-10-3">10.3 Case 3: EMI calculator <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Formula:</strong> EMI = P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1), where r is the <strong>monthly</strong> rate.</p>
+<pre><code>def emi(p, yearly, years):
+    r = yearly / 12 / 100
+    n = years * 12
+    return p * r * (1 + r) ** n / ((1 + r) ** n - 1)
+
+e = emi(500000, 12, 5)
+print("EMI:", round(e))
+print("Total interest:", round(e * 60 - 500000))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>EMI: 11122
+Total interest: 167333
+</code></pre>
+<h3 id="unit-10-4">10.4 Where companies use Python</h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Area</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Streaming apps</td>
+<td>Suggest the next show</td>
+</tr>
+<tr>
+<td>Banks</td>
+<td>Spot unusual payments</td>
+</tr>
+<tr>
+<td>E-commerce</td>
+<td>Forecast demand, set prices</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Test two ads, group customers</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Predict who may leave</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Best delivery route</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps in any project:</strong> question → data → clean → analyse → chart → decision.</p></div></section><div class="pager"><a class="btn" href="index.html">← Basics of Python</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

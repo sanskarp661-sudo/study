@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 9: Data visualisation libraries (optional)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 9</b></nav><a class="dlbtn" href="unit-9.pdf" download="Basics of Python - Unit 9 - Data visualisation libraries (optional).pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 9 · Basics of Python</span>Data visualisation libraries (optional)</h1><div class="notes">
+<h3 id="unit-9-1">9.1 Matplotlib <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M150,40 L150,200 L600,200" fill="none" stroke="#5f6b7a" stroke-width="1.5"/><text x="375" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales by region</text><text x="375" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><text x="60" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales (₹)</text><rect x="185.0" y="55.0" width="100.0" height="145.0" rx="0" fill="#bfe0f2" stroke="#4a90b8" stroke-width="1.6"/><text x="235" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="325.0" y="76.8" width="100.0" height="123.2" rx="0" fill="#bfe0f2" stroke="#4a90b8" stroke-width="1.6"/><text x="375" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="465.0" y="105.8" width="100.0" height="94.2" rx="0" fill="#bfe0f2" stroke="#4a90b8" stroke-width="1.6"/><text x="515" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="142" y="168" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><text x="142" y="132" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1000</text><text x="142" y="95" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1500</text><text x="142" y="59" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2000</text></svg><figcaption>What the bar chart program draws</figcaption></figure>
+
+<pre><code>import matplotlib.pyplot as plt
+region = ["West", "South", "North"]
+sales = [2000, 1700, 1300]
+plt.bar(region, sales, color="skyblue")
+plt.title("Sales by region")
+plt.xlabel("Region")
+plt.ylabel("Sales (₹)")
+plt.show()
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Chart</th>
+<th>Code</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td><code>plt.plot(x, y)</code></td>
+<td>Change over time</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td><code>plt.bar(x, y)</code></td>
+<td>Compare</td>
+</tr>
+<tr>
+<td>Pie</td>
+<td><code>plt.pie(y, labels=x)</code></td>
+<td>Share</td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td><code>plt.hist(y)</code></td>
+<td>Spread</td>
+</tr>
+<tr>
+<td>Scatter</td>
+<td><code>plt.scatter(x, y)</code></td>
+<td>Relation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Save it:</strong> <code>plt.savefig("chart.png")</code> before <code>plt.show()</code>.</p>
+<h3 id="unit-9-2">9.2 Seaborn <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> built on Matplotlib: <strong>prettier charts with less code</strong>, works directly with a DataFrame.</p>
+<pre><code>import seaborn as sns
+sns.barplot(data=df, x="Region", y="Sales")
+sns.heatmap(df[["Sales", "Profit"]].corr(), annot=True)
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Matplotlib</th>
+<th>Seaborn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td>Basic, full control</td>
+<td>High level, quick</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Plain</td>
+<td>Attractive</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Any chart</td>
+<td>Statistical charts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good chart rules:</strong> right type, clear title, axis names, few colours, bar axis from zero.</p>
+</div><div class="pager"><a class="btn" href="unit-8.html">← Unit 8</a><a class="btn dark" href="unit-10.html">Unit 10 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
