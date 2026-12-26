@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 2: Building a bigger sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/basic-advanced-excel/index.html">Basic &amp; Advanced Excel</a><span>›</span><b>Unit 2</b></nav><a class="dlbtn" href="unit-2.pdf" download="Basic &amp; Advanced Excel - Unit 2 - Building a bigger sheet.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 2 · Basic &amp; Advanced Excel</span>Building a bigger sheet</h1><div class="notes">
+<h3 id="unit-2-1">2.1 AutoFill <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> drag the small square at the corner of a cell (<strong>fill handle</strong>) to continue a pattern.</p>
+<p><strong>Examples:</strong> Jan → Feb, Mar…; 1, 2 → 3, 4…; Monday → Tuesday. Double-click the handle to fill down to the end of the data.</p>
+<h3 id="unit-2-2">2.2 Formulas and SUM <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 246" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">E2</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=SUM(B2:D2)</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="105" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="215" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="325" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="435" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="545" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><text x="655" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">F</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Name</text><rect x="160.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="168" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">English</text><rect x="270.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="278" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Maths</text><rect x="380.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="388" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Stats</text><rect x="490.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="498" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Total</text><rect x="600.0" y="70" width="110.0" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="608" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Average</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Asha</text><rect x="160.0" y="98" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="262" y="117" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">72</text><rect x="270.0" y="98" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="372" y="117" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">65</text><rect x="380.0" y="98" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="482" y="117" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">81</text><rect x="490.0" y="98" width="110.0" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="592" y="117" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">218</text><rect x="600.0" y="98" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">72.67</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bilal</text><rect x="160.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">45</text><rect x="270.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">38</text><rect x="380.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">52</text><rect x="490.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">135</text><rect x="600.0" y="126" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">45.00</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Chitra</text><rect x="160.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">90</text><rect x="270.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">88</text><rect x="380.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">95</text><rect x="490.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">273</text><rect x="600.0" y="154" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">91.00</text><rect x="10" y="182" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">5</text><rect x="50.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Dev</text><rect x="160.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">60</text><rect x="270.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">72</text><rect x="380.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">66</text><rect x="490.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">198</text><rect x="600.0" y="182" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="201" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">66.00</text><rect x="10" y="210" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">6</text><rect x="50.0" y="210" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="229" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Esha</text><rect x="160.0" y="210" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="262" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">33</text><rect x="270.0" y="210" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="372" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">41</text><rect x="380.0" y="210" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="482" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">39</text><rect x="490.0" y="210" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="592" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">113</text><rect x="600.0" y="210" width="110.0" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="229" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">37.67</text></svg><figcaption>SUM adds the range B2 to D2. Copy it down for every student</figcaption></figure>
+
+<p><strong>Signs:</strong> + − * / ^ and ( ). <strong>Order:</strong> brackets, power, multiply and divide, add and subtract. <code>=100*2^2+5</code> gives <strong>405</strong>.</p>
+<p><strong>The sheet used in the next units (named Marks):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Name</td>
+<td>English</td>
+<td>Maths</td>
+<td>Stats</td>
+<td>Total</td>
+<td>Average</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Asha</td>
+<td>72</td>
+<td>65</td>
+<td>81</td>
+<td>218</td>
+<td>72.67</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Bilal</td>
+<td>45</td>
+<td>38</td>
+<td>52</td>
+<td>135</td>
+<td>45.00</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Chitra</td>
+<td>90</td>
+<td>88</td>
+<td>95</td>
+<td>273</td>
+<td>91.00</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Dev</td>
+<td>60</td>
+<td>72</td>
+<td>66</td>
+<td>198</td>
+<td>66.00</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Esha</td>
+<td>33</td>
+<td>41</td>
+<td>39</td>
+<td>113</td>
+<td>37.67</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Simple addition: <code>=B2+C2+D2</code> gives 218</li>
+<li>Better: <code>=SUM(B2:D2)</code> gives 218. If you insert a column inside the range, SUM still works.</li>
+</ul>
+<h3 id="unit-2-3">2.3 Relative and absolute references <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">C3</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=B3*$E$1</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="107" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="221" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="334" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="482" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="642" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="113.8" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Item</text><rect x="163.8" y="70" width="113.8" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="172" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Price</text><rect x="277.6" y="70" width="113.8" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="286" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">GST</text><rect x="391.4" y="70" width="182.1" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="399" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Formula in column C</text><rect x="573.4" y="70" width="136.6" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="581" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">18%</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Pen</text><rect x="163.8" y="98" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="270" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">10</text><rect x="277.6" y="98" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="383" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">1.80</text><rect x="391.4" y="98" width="182.1" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="399" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">=B2*$E$1</text><rect x="573.4" y="98" width="136.6" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="581" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Book</text><rect x="163.8" y="126" width="113.8" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="270" y="145" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">50</text><rect x="277.6" y="126" width="113.8" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="383" y="145" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">9.00</text><rect x="391.4" y="126" width="182.1" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="399" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">=B3*$E$1</text><rect x="573.4" y="126" width="136.6" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="581" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bag</text><rect x="163.8" y="154" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="270" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">500</text><rect x="277.6" y="154" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="383" y="173" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">90.00</text><rect x="391.4" y="154" width="182.1" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="399" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">=B4*$E$1</text><rect x="573.4" y="154" width="136.6" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="581" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text></svg><figcaption>The GST rate 18% sits in one cell (E1). $E$1 stays fixed while B2 becomes B3 and B4</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Looks like</th>
+<th>When copied down</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative</td>
+<td>B2</td>
+<td>Becomes B3</td>
+</tr>
+<tr>
+<td>Absolute</td>
+<td>$B$2</td>
+<td>Stays $B$2</td>
+</tr>
+<tr>
+<td>Mixed</td>
+<td>$B2 or B$2</td>
+<td>Only one part is fixed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> the GST rate is in <strong>E1</strong> and prices are in column B. In C2 write <code>=B2*$E$1</code> and copy it down. Without the $, the next row would use E2, which is empty.</p>
+<h3 id="unit-2-4">2.4 Paste Special <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Open:</strong> copy, then <strong>Ctrl + Alt + V</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Option</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Values</td>
+<td>Keep the answer, drop the formula</td>
+</tr>
+<tr>
+<td>Formats</td>
+<td>Copy only the look</td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td>Raise all prices by 10%: copy a cell with 1.1, select the prices, choose Multiply</td>
+</tr>
+<tr>
+<td>Transpose</td>
+<td>Turn rows into columns</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-5">2.5 Comments</h3>
+<p><strong>What it is:</strong> a note attached to a cell. Right-click &gt; <strong>New Note</strong> (or New Comment, which allows replies). Use it to explain a number: "includes Diwali bonus".</p>
+</div><div class="pager"><a class="btn" href="unit-1.html">← Unit 1</a><a class="btn dark" href="unit-3.html">Unit 3 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 4: Date and time functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/basic-advanced-excel/index.html">Basic &amp; Advanced Excel</a><span>›</span><b>Unit 4</b></nav><a class="dlbtn" href="unit-4.pdf" download="Basic &amp; Advanced Excel - Unit 4 - Date and time functions.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 4 · Basic &amp; Advanced Excel</span>Date and time functions</h1><div class="notes">
+<h3 id="unit-4-1">4.1 How Excel stores dates <span class="star" title="likely to be asked">★</span></h3>
+<p>A date is a <strong>number</strong>: days counted from 1 January 1900. 26 Dec 2026 = <strong>46382</strong>. Time is a <strong>part of a day</strong>: 12 noon = 0.5. So you can subtract dates.</p>
+<h3 id="unit-4-2">4.2 Date functions <span class="star" title="likely to be asked">★</span></h3>
+<p>Suppose A1 has 26-Dec-2026.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=DAY(A1)</code></td>
+<td>26</td>
+</tr>
+<tr>
+<td><code>=MONTH(A1)</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>=YEAR(A1)</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>=DATE(2026,12,26)</code></td>
+<td>26-Dec-2026</td>
+</tr>
+<tr>
+<td><code>=EDATE(A1,3)</code></td>
+<td>26-Mar-2027 (3 months later)</td>
+</tr>
+<tr>
+<td><code>=EOMONTH(A1,0)</code></td>
+<td>31-Dec-2026 (end of this month)</td>
+</tr>
+<tr>
+<td><code>=DATEVALUE("26-Dec-2026")</code></td>
+<td>46382 (text turned into a date number)</td>
+</tr>
+<tr>
+<td><code>=TODAY()</code></td>
+<td>Today's date, updates daily</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Uses:</strong> EDATE for EMI and warranty dates; EOMONTH for salary and bill dates.</p>
+<h3 id="unit-4-3">4.3 DATEDIF <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 134" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">C2</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=DATEDIF(A2,B2,&quot;y&quot;)</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="130" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="289" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="426" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="539" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="653" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="159.3" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Date of birth</text><rect x="209.3" y="70" width="159.3" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="217" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Today</text><rect x="368.6" y="70" width="113.8" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="377" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Years</text><rect x="482.4" y="70" width="113.8" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="490" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Months</text><rect x="596.2" y="70" width="113.8" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="604" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Days</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="159.3" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">15-Aug-2003</text><rect x="209.3" y="98" width="159.3" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="217" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">26-Dec-2026</text><rect x="368.6" y="98" width="113.8" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="474" y="117" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">23</text><rect x="482.4" y="98" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="588" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">4</text><rect x="596.2" y="98" width="113.8" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">11</text></svg><figcaption>Age in years, months and days with DATEDIF</figcaption></figure>
+
+<p><strong>Syntax:</strong> <code>=DATEDIF(start, end, unit)</code>. Excel doesn't show help for it, so learn the units.</p>
+<p><strong>Solved:</strong> born 15-Aug-2003, today 26-Dec-2026.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Unit</th>
+<th>Meaning</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"y"</td>
+<td>Full years</td>
+<td>23</td>
+</tr>
+<tr>
+<td>"ym"</td>
+<td>Months left after years</td>
+<td>4</td>
+</tr>
+<tr>
+<td>"md"</td>
+<td>Days left after months</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Age: 23 years, 4 months, 11 days.</strong> The start date must be earlier than the end date, or you get #NUM!. Microsoft warns that "md" can be wrong in some cases.</p>
+<h3 id="unit-4-4">4.4 Time functions</h3>
+<p><code>=HOUR("9:30")</code> gives 9. <code>=TIME(9,30,0)</code> gives 9:30 AM. <strong>Hours worked</strong> = <code>(end − start) * 24</code>. In at 9:30, out at 18:00: 8.5 hours.</p>
+<h3 id="unit-4-5">4.5 Three small projects <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Timetable:</strong> days across row 1, times down column A (type 9:00 and 10:00, then AutoFill), merge lunch, add colours and borders.</li>
+<li><strong>Financial (EMI):</strong> <code>=PMT(rate/12, years*12, -loan)</code>. ₹5,00,000 at 10% for 5 years: <code>=PMT(10%/12,60,-500000)</code> = <strong>₹10,624 a month</strong>. The minus sign keeps the answer positive.</li>
+<li><strong>Student averages:</strong> SUM for total, AVERAGE for average, IF for the grade, RANK for position.</li>
+</ul>
+</div><div class="pager"><a class="btn" href="unit-3.html">← Unit 3</a><a class="btn dark" href="unit-5.html">Unit 5 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
