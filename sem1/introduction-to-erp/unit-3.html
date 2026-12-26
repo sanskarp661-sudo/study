@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 3: Functional modules, planning and structure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/introduction-to-erp/index.html">Introduction to ERP</a><span>›</span><b>Unit 3</b></nav><a class="dlbtn" href="unit-3.pdf" download="Introduction to ERP - Unit 3 - Functional modules, planning and structure.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 3 · Introduction to ERP</span>Functional modules, planning and structure</h1><div class="notes">
+<h3 id="unit-3-1">3.1 SAP S/4HANA and its benefits <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>HANA</strong> keeps data <strong>in memory</strong> and in <strong>columns</strong>, so reports are very fast.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>ECC</th>
+<th>S/4HANA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>Many choices</td>
+<td>HANA only</td>
+</tr>
+<tr>
+<td>Finance tables</td>
+<td>Many</td>
+<td>One Universal Journal (ACDOCA)</td>
+</tr>
+<tr>
+<td>Customer and vendor</td>
+<td>Separate</td>
+<td>One <strong>Business Partner</strong></td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>SAP GUI</td>
+<td>Fiori and GUI</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Often next day</td>
+<td>Real time</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-2">3.2 Enterprise structure <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="260" y="6" width="200" height="40" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="30.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Client</text><rect x="260" y="66" width="200" height="40" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="90.9" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Company code</text><line x1="360" y1="46" x2="360" y2="64" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="106" x2="122" y2="134" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="14" y="136" width="216" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="122.0" y="158.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Sales organisation</text><text x="122.0" y="179.5" text-anchor="middle" font-size="11.5" fill="#333">channel + division</text><line x1="360" y1="106" x2="360" y2="134" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252" y="136" width="216" height="54" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="158.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Plant</text><text x="360.0" y="179.5" text-anchor="middle" font-size="11.5" fill="#333">storage locations</text><line x1="360" y1="106" x2="598" y2="134" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="490" y="136" width="216" height="54" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="598.0" y="158.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Purchasing organisation</text><text x="598.0" y="179.5" text-anchor="middle" font-size="11.5" fill="#333">buyers</text></svg><figcaption>SAP enterprise structure</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Area</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>Whole group</td>
+<td>Tata group</td>
+</tr>
+<tr>
+<td>Company code</td>
+<td>FI: legal unit with its own balance sheet</td>
+<td>Tata Foods Ltd</td>
+</tr>
+<tr>
+<td>Controlling area</td>
+<td>CO: one or more company codes</td>
+<td>India operations</td>
+</tr>
+<tr>
+<td>Plant</td>
+<td>MM, PP: factory or depot</td>
+<td>Pune factory</td>
+</tr>
+<tr>
+<td>Storage location</td>
+<td>MM: place inside a plant</td>
+<td>Raw material store</td>
+</tr>
+<tr>
+<td>Purchasing organisation</td>
+<td>MM: who buys</td>
+<td>Central buying</td>
+</tr>
+<tr>
+<td>Sales area</td>
+<td>SD: sales organisation + distribution channel + division</td>
+<td>India + Retail + Tea</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-3">3.3 Production planning in SAP <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">SOP</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">months ahead</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">PIR</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MD61: forecast</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">MPS</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">key products</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">MRP</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MD01: shortages</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Orders</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">make or buy</text></svg><figcaption>From sales plan to production order</figcaption></figure>
+
+<ol>
+<li><strong>Sales and Operations Planning (SOP)</strong>, code MC81 and related: total plan for months</li>
+<li><strong>Planned Independent Requirements (PIR)</strong>, MD61: forecast quantity per product</li>
+<li><strong>Master Production Scheduling (MPS)</strong> for key products</li>
+<li><strong>MRP</strong>, MD01 or MD02: finds shortages → planned orders and purchase requisitions</li>
+<li><strong>Production order</strong>, CO01 → make → confirm (CO11N) → goods receipt</li>
+</ol>
+<p><strong>Discrete manufacturing:</strong> separate, countable items (cars). <strong>Process manufacturing:</strong> mixed by recipe (paint). <strong>Repetitive:</strong> the same item in a line for a long time.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Make to stock</th>
+<th>Make to order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts with</td>
+<td>Forecast (PIR)</td>
+<td>Sales order</td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>General</td>
+<td>Kept for that customer</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Biscuits</td>
+<td>Special machine</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-4">3.4 Financial vs management accounting <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Financial (FI)</th>
+<th>Management (CO)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For</td>
+<td>Outsiders: owners, banks, tax office</td>
+<td>Managers</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>Law and standards</td>
+<td>Own needs</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Past</td>
+<td>Past and future</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Balance sheet, P&amp;L</td>
+<td>Cost per product, budget</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-5">3.5 Chart of accounts, GL, memos and proforma <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Chart of accounts:</strong> the list of all general ledger accounts used by a company code.</li>
+<li><strong>GL account:</strong> one account in it, such as <em>Sales</em> or <em>Bank</em>. Created with FS00.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Document</th>
+<th>Meaning</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit memo</td>
+<td>Customer owes <strong>less</strong> (damage, overcharge)</td>
+<td>Reduces receivable</td>
+</tr>
+<tr>
+<td>Debit memo</td>
+<td>Customer owes <strong>more</strong> (undercharge)</td>
+<td>Increases receivable</td>
+</tr>
+<tr>
+<td>Proforma invoice</td>
+<td>A bill for information, for customs or a bank</td>
+<td><strong>No</strong> accounts entry</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-2.html">← Unit 2</a><a class="btn dark" href="unit-4.html">Unit 4 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

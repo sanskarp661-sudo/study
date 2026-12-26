@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to ERP: one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/introduction-to-erp/index.html">Introduction to ERP</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Introduction to ERP - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Introduction to ERP</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p><b>ERP (Enterprise Resource Planning)</b> is one software with <b>one shared database</b> for every department. A sale entered once updates stock, production, delivery and accounts on its own. <b>SAP</b> is the best-known ERP.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>Before ERP: the sales team writes an order in a diary, the store checks its own register, and accounts types the bill again. Three copies, three mistakes. With ERP: sales enters the order, the store sees it at once, and the bill and accounts entry come from the same data.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Module</dt><dd>A part of the ERP for one department, such as SD for sales.</dd><dt>Master data</dt><dd>Facts that rarely change: customer, material, vendor.</dd><dt>Transaction data</dt><dd>Daily events: an order, a delivery, a bill.</dd><dt>T-code</dt><dd>A short code that opens a screen in SAP, such as VA01.</dd><dt>Client and server</dt><dd>Your screen, and the computer that does the work.</dd><dt>Goods issue</dt><dd>Stock leaves the warehouse, and accounts are updated.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>Draw the order-to-cash or procure-to-pay flow in any process answer and write the T-code under each step. Even if you forget one code, the correct flow gets most of the marks.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<p>Read this right before the paper.</p>
+<h3 id="s1-1">1. ERP basics (5 min)</h3>
+<ul>
+<li><strong>ERP</strong> = one software, one database, all departments.</li>
+<li><strong>Path:</strong> inventory control (1960s) → MRP (1970s) → MRP II (1980s) → ERP (1990s) → ERP II and cloud.</li>
+<li><strong>Gains:</strong> no double entry, live data, control. <strong>Costs:</strong> money, time, training, change.</li>
+</ul>
+<h3 id="s1-2">2. SAP basics (6 min)</h3>
+<ul>
+<li>Started in <strong>1972</strong> in Germany by five former IBM engineers.</li>
+<li><strong>R/2</strong> (mainframe) → <strong>R/3</strong> (three-tier) → <strong>ECC</strong> → <strong>S/4HANA (2015)</strong>.</li>
+<li><strong>Three tiers:</strong> presentation, application, database.</li>
+<li><strong>Landscape:</strong> development → quality → production.</li>
+</ul>
+<h3 id="s1-3">3. The two big flows (9 min)</h3>
+<ul>
+<li><strong>Order to cash (SD):</strong> inquiry VA11 → quotation VA21 → order VA01 → delivery VL01N → goods issue VL02N → bill VF01 → payment F-28.</li>
+<li><strong>Procure to pay (MM):</strong> requisition ME51N → RFQ ME41 → order ME21N → goods receipt MIGO → invoice MIRO → payment F110.</li>
+<li><strong>Three-way match:</strong> order, goods receipt, invoice.</li>
+</ul>
+<h3 id="s1-4">4. FICO (5 min)</h3>
+<ul>
+<li><strong>FI</strong> = outside reporting. <strong>CO</strong> = inside control.</li>
+<li><strong>GL, AR, AP, assets, bank</strong> are parts of FI.</li>
+<li><strong>Cost centre</strong> = where money is spent. <strong>Profit centre</strong> = where profit is measured.</li>
+</ul>
+<h3 id="s1-5">5. Technical (5 min)</h3>
+<ul>
+<li><strong>ABAP</strong> = SAP's language, editor SE38. <strong>Basis</strong> = running the system.</li>
+<li><strong>SM36</strong> plan a job, <strong>SM37</strong> check it. <strong>SU01</strong> users, <strong>PFCG</strong> roles. <strong>STMS</strong> transports.</li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Basic foundations of ERP</h2><div class="notes">
+<h3 id="unit-1-1">1.1 ERP: overview and need <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="185.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="185.0" x2="587.8" y2="113.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="185.0" x2="587.8" y2="256.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="185.0" x2="360.0" y2="328.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="185.0" x2="132.2" y2="256.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="185.0" x2="132.2" y2="113.5" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">SD</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">sales</text><rect x="502.7646811953074" y="83.49999999999999" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="587.7646811953074" y="109.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">MM</text><text x="587.7646811953074" y="129.1" text-anchor="middle" font-size="10.5" fill="#333">buying, stock</text><rect x="502.7646811953074" y="226.5" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="587.7646811953074" y="252.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">PP</text><text x="587.7646811953074" y="272.1" text-anchor="middle" font-size="10.5" fill="#333">production</text><rect x="275.00000000000006" y="298.0" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.00000000000006" y="324.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">FI</text><text x="360.00000000000006" y="343.6" text-anchor="middle" font-size="10.5" fill="#333">accounts</text><rect x="47.235318804692696" y="226.50000000000006" width="170" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="132.2353188046927" y="252.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">CO</text><text x="132.2353188046927" y="272.1" text-anchor="middle" font-size="10.5" fill="#333">cost control</text><rect x="47.23531880469264" y="83.49999999999999" width="170" height="60" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="132.23531880469264" y="109.5" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">HCM</text><text x="132.23531880469264" y="129.1" text-anchor="middle" font-size="10.5" fill="#333">people</text><rect x="275.0" y="147.0" width="170" height="76" rx="10" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="190.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">One database</text></svg><figcaption>ERP: every module shares one database</figcaption></figure>
+
+<p><strong>What it is:</strong> software that joins <strong>all the main processes</strong> of a firm in <strong>one system with one database</strong>.</p>
+<p><strong>Need for ERP:</strong></p>
+<ul>
+<li>Each department had its own software and data</li>
+<li>The same data was typed again and again</li>
+<li>Managers got reports late, and figures didn't match</li>
+<li>Hard to manage many plants, currencies and taxes</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Without ERP</th>
+<th>With ERP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Many copies</td>
+<td>One copy</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Reports after days</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>Mistakes</td>
+<td>Many</td>
+<td>Fewer</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Weak</td>
+<td>Approvals built in</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Benefits:</strong> speed, accuracy, better stock control, better customer service, easier audit. <strong>Limits:</strong> costly, slow to set up, hard to change, staff may resist.</p>
+<h3 id="unit-1-2">1.2 Architecture and navigation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Parts:</strong> one central database, application modules around it, and a screen for the user.</p>
+<p><strong>SAP screen:</strong> command field (type the T-code), menu, standard toolbar (save, back, exit), title bar, status bar (messages in green, yellow, red). <strong>SAP Fiori</strong> is the newer look, with tiles that work on a phone.</p>
+<p><strong>Useful commands:</strong> <code>/n</code> + code: leave this screen and open another. <code>/o</code> + code: open in a <strong>new</strong> window. <code>/nex</code>: log off at once.</p>
+<h3 id="unit-1-3">1.3 Business processes and functional structure <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Function:</strong> one department's work (sales, finance). <strong>Process:</strong> steps that <strong>cross</strong> departments to give the customer a result.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Major process</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order to cash</td>
+<td>Order → deliver → bill → collect</td>
+</tr>
+<tr>
+<td>Procure to pay</td>
+<td>Request → buy → receive → pay</td>
+</tr>
+<tr>
+<td>Plan to produce</td>
+<td>Plan → make → store</td>
+</tr>
+<tr>
+<td>Record to report</td>
+<td>Post entries → close books → report</td>
+</tr>
+<tr>
+<td>Hire to retire</td>
+<td>Recruit → pay → exit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-4">1.4 Modules and integration <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Goods leave</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">entered once</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Stock falls</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MM</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Cost posted</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">FI</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Bill is ready</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">SD</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Reports</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">live</text></svg><figcaption>One entry updates every department</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Module</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SD</td>
+<td>Sales and distribution</td>
+</tr>
+<tr>
+<td>MM</td>
+<td>Buying and stock</td>
+</tr>
+<tr>
+<td>PP</td>
+<td>Production planning</td>
+</tr>
+<tr>
+<td>QM, PM</td>
+<td>Quality; plant maintenance</td>
+</tr>
+<tr>
+<td>FI, CO</td>
+<td>Accounts; cost control</td>
+</tr>
+<tr>
+<td>HCM</td>
+<td>People and pay</td>
+</tr>
+<tr>
+<td>PS</td>
+<td>Projects</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Integration example:</strong> one goods issue in SD lowers stock in MM and posts cost of goods sold in FI, with no extra typing.</p>
+<h3 id="unit-1-5">1.5 Industry solution maps</h3>
+<p><strong>What it is:</strong> a chart that shows which processes an industry needs and which SAP product covers each. SAP has ready versions for retail, banking, oil and gas, and others.</p>
+<p><strong>How to read:</strong> main process areas are rows, the steps are boxes, and colours or links show what the software covers. Use it to find gaps <strong>before</strong> buying.</p>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Introduction to SAP systems</h2><div class="notes">
+<h3 id="unit-2-1">2.1 History of ERP and SAP <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">1960s</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">inventory control</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">1970s</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MRP</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">1980s</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MRP II</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">1990s</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">ERP</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">2000s on</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">ERP II, cloud</text></svg><figcaption>How ERP grew</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Period</th>
+<th>System</th>
+<th>Did what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1960s</td>
+<td>Inventory control</td>
+<td>Counted stock</td>
+</tr>
+<tr>
+<td>1970s</td>
+<td>MRP</td>
+<td>Planned materials</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>MRP II</td>
+<td>Added machines, people, money</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>ERP</td>
+<td>Joined all departments</td>
+</tr>
+<tr>
+<td>2000s on</td>
+<td>ERP II, cloud</td>
+<td>Joined suppliers and customers, internet</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SAP</strong> = <em>Systems, Applications and Products in Data Processing</em>. Started in <strong>1972</strong> by five former IBM engineers in Germany.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Version</th>
+<th>Year (about)</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R/1</td>
+<td>1973</td>
+<td>Finance software</td>
+</tr>
+<tr>
+<td>R/2</td>
+<td>1979</td>
+<td>Mainframe, many functions</td>
+</tr>
+<tr>
+<td>R/3</td>
+<td>1992</td>
+<td>Client-server, three tiers</td>
+</tr>
+<tr>
+<td>ECC</td>
+<td>2004</td>
+<td>ERP Central Component</td>
+</tr>
+<tr>
+<td>S/4HANA</td>
+<td>2015</td>
+<td>Runs on the fast HANA database</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SAP products:</strong> S/4HANA, BW (reports), SRM and Ariba (buying), CRM, SuccessFactors (people), Concur (travel), Business One (small firms).</p>
+<p><strong>Support:</strong> normal support for the latest ECC versions ends in <strong>2027</strong>, with paid extension up to 2030, so companies are moving to S/4HANA.</p>
+<h3 id="unit-2-2">2.2 Two-tier and three-tier architecture <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="160" y="8" width="400" height="54" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="30.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Presentation</text><text x="360.0" y="51.5" text-anchor="middle" font-size="11.5" fill="#333">SAP GUI, browser, phone</text><rect x="160" y="86" width="400" height="54" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="108.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Application</text><text x="360.0" y="129.5" text-anchor="middle" font-size="11.5" fill="#333">rules and work: ABAP programs</text><line x1="340" y1="62" x2="340" y2="84" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="380" y1="84" x2="380" y2="62" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="160" y="164" width="400" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="186.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Database</text><text x="360.0" y="207.5" text-anchor="middle" font-size="11.5" fill="#333">all data: SAP HANA</text><line x1="340" y1="140" x2="340" y2="162" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="380" y1="162" x2="380" y2="140" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="150" y="40" text-anchor="end" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Waiter</text><text x="150" y="118" text-anchor="end" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Kitchen</text><text x="150" y="196" text-anchor="end" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Store room</text><text x="572" y="118" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Add servers to grow</text></svg><figcaption>Three-tier architecture, compared with a restaurant</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Tier</th>
+<th>Job</th>
+<th>Like a restaurant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentation</td>
+<td>Screen (SAP GUI, browser)</td>
+<td>Waiter</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Does the work and rules</td>
+<td>Kitchen</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Stores data</td>
+<td>Store room</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Two-tier</th>
+<th>Three-tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers</td>
+<td>Application and database together (or screen and application together)</td>
+<td>All separate</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>Few</td>
+<td>Many</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Hard</td>
+<td>Add more application servers</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Small office software</td>
+<td>SAP R/3 and later</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scalability</strong> means the system can grow with more users by adding servers.</p>
+<h3 id="unit-2-3">2.3 Hardware, operating system, database</h3>
+<ul>
+<li><strong>Hardware:</strong> servers with large memory (HANA keeps data in memory), storage, network. Many firms now rent it from AWS, Azure or Google Cloud.</li>
+<li><strong>Operating system:</strong> Linux, Windows Server, Unix. <strong>HANA runs on Linux.</strong></li>
+<li><strong>Database:</strong> older SAP could use Oracle, SQL Server or DB2. <strong>S/4HANA runs only on SAP HANA.</strong></li>
+</ul>
+<h3 id="unit-2-4">2.4 High availability, disaster recovery and backup <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High availability (HA)</td>
+<td>A second server takes over at once</td>
+<td>Server fault in the same building</td>
+</tr>
+<tr>
+<td>Disaster recovery (DR)</td>
+<td>A copy in another city</td>
+<td>Flood or fire</td>
+</tr>
+<tr>
+<td>RPO</td>
+<td>How much data you can lose</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>RTO</td>
+<td>How soon you must be back</td>
+<td>2 hours</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recovery:</strong> full backup + changes since then (logs) → restore → test. Practise it twice a year.</p>
+<h3 id="unit-2-5">2.5 NetWeaver, landscape, instance and work process <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="216.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="118.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Development</text><text x="118.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">make the change</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="216.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Quality</text><text x="360.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">test it</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="216.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="602.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Production</text><text x="602.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">real work</text></svg><figcaption>SAP system landscape: changes move only in this direction</figcaption></figure>
+
+<ul>
+<li><strong>SAP NetWeaver:</strong> the technical base on which SAP applications run (ABAP and Java).</li>
+<li><strong>Instance:</strong> one running SAP application server with its own work processes and memory.</li>
+<li><strong>Client:</strong> a separate company space in one system, such as 100 for training and 800 for real work.</li>
+</ul>
+<p><strong>System landscape (three systems):</strong> <strong>Development (DEV)</strong> → <strong>Quality (QAS)</strong> → <strong>Production (PRD)</strong>. Changes are never made directly in production.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Work process</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dialog</td>
+<td>User screens</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>Long jobs at night</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Saves to the database</td>
+</tr>
+<tr>
+<td>Enqueue</td>
+<td>Locks data so that two users don't change it together</td>
+</tr>
+<tr>
+<td>Spool</td>
+<td>Printing</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>D</strong>ogs <strong>B</strong>ark <strong>U</strong>nder <strong>E</strong>very <strong>S</strong>ofa" = Dialog, Background, Update, Enqueue, Spool.</p>
+</blockquote>
+<h3 id="unit-2-6">2.6 Access and common transactions <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>To log on:</strong> open SAP Logon → choose the system → client, user, password, language.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>T-code</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM50</td>
+<td>Work processes</td>
+</tr>
+<tr>
+<td>SM12</td>
+<td>Locks</td>
+</tr>
+<tr>
+<td>ST22</td>
+<td>Program errors (dumps)</td>
+</tr>
+<tr>
+<td>SM21</td>
+<td>System log</td>
+</tr>
+<tr>
+<td>SU01</td>
+<td>Users</td>
+</tr>
+<tr>
+<td>SPRO</td>
+<td>Settings (configuration)</td>
+</tr>
+<tr>
+<td>SE16N</td>
+<td>See table data</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-7">2.7 Selecting and implementing an ERP <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>How to select:</strong> list needs → set a budget → shortlist → demo with your own data → visit users → compare total cost → check support → decide.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>ERP</th>
+<th>Suits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAP S/4HANA</td>
+<td>Large firms, many countries</td>
+</tr>
+<tr>
+<td>Oracle Fusion Cloud</td>
+<td>Large firms, strong finance</td>
+</tr>
+<tr>
+<td>Microsoft Dynamics 365</td>
+<td>Medium firms using Microsoft</td>
+</tr>
+<tr>
+<td>Odoo</td>
+<td>Small firms, open source</td>
+</tr>
+<tr>
+<td>Tally</td>
+<td>Indian small firms, mainly accounts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Implementation steps (SAP Activate):</strong> Discover, Prepare, Explore, Realize, Deploy, Run.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>D</strong>ear <strong>P</strong>riya <strong>E</strong>njoys <strong>R</strong>eading <strong>D</strong>etective <strong>R</strong>omances" = Discover, Prepare, Explore, Realize, Deploy, Run.</p>
+</blockquote>
+<p><strong>Risks:</strong> weak support from the top, poor data, too many changes to the software, too little training, wrong partner, cost and time overruns.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Way to go live</th>
+<th>Meaning</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Big bang</td>
+<td>All at once</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Phased</td>
+<td>Module by module</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>Old and new together</td>
+<td>Low, but double work</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Functional modules, planning and structure</h2><div class="notes">
+<h3 id="unit-3-1">3.1 SAP S/4HANA and its benefits <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>HANA</strong> keeps data <strong>in memory</strong> and in <strong>columns</strong>, so reports are very fast.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>ECC</th>
+<th>S/4HANA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>Many choices</td>
+<td>HANA only</td>
+</tr>
+<tr>
+<td>Finance tables</td>
+<td>Many</td>
+<td>One Universal Journal (ACDOCA)</td>
+</tr>
+<tr>
+<td>Customer and vendor</td>
+<td>Separate</td>
+<td>One <strong>Business Partner</strong></td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>SAP GUI</td>
+<td>Fiori and GUI</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Often next day</td>
+<td>Real time</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-2">3.2 Enterprise structure <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="260" y="6" width="200" height="40" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="30.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Client</text><rect x="260" y="66" width="200" height="40" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="90.9" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Company code</text><line x1="360" y1="46" x2="360" y2="64" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="106" x2="122" y2="134" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="14" y="136" width="216" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="122.0" y="158.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Sales organisation</text><text x="122.0" y="179.5" text-anchor="middle" font-size="11.5" fill="#333">channel + division</text><line x1="360" y1="106" x2="360" y2="134" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252" y="136" width="216" height="54" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="158.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Plant</text><text x="360.0" y="179.5" text-anchor="middle" font-size="11.5" fill="#333">storage locations</text><line x1="360" y1="106" x2="598" y2="134" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="490" y="136" width="216" height="54" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="598.0" y="158.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Purchasing organisation</text><text x="598.0" y="179.5" text-anchor="middle" font-size="11.5" fill="#333">buyers</text></svg><figcaption>SAP enterprise structure</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Area</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>Whole group</td>
+<td>Tata group</td>
+</tr>
+<tr>
+<td>Company code</td>
+<td>FI: legal unit with its own balance sheet</td>
+<td>Tata Foods Ltd</td>
+</tr>
+<tr>
+<td>Controlling area</td>
+<td>CO: one or more company codes</td>
+<td>India operations</td>
+</tr>
+<tr>
+<td>Plant</td>
+<td>MM, PP: factory or depot</td>
+<td>Pune factory</td>
+</tr>
+<tr>
+<td>Storage location</td>
+<td>MM: place inside a plant</td>
+<td>Raw material store</td>
+</tr>
+<tr>
+<td>Purchasing organisation</td>
+<td>MM: who buys</td>
+<td>Central buying</td>
+</tr>
+<tr>
+<td>Sales area</td>
+<td>SD: sales organisation + distribution channel + division</td>
+<td>India + Retail + Tea</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-3">3.3 Production planning in SAP <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">SOP</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">months ahead</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">PIR</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MD61: forecast</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">MPS</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">key products</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">MRP</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">MD01: shortages</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Orders</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">make or buy</text></svg><figcaption>From sales plan to production order</figcaption></figure>
+
+<ol>
+<li><strong>Sales and Operations Planning (SOP)</strong>, code MC81 and related: total plan for months</li>
+<li><strong>Planned Independent Requirements (PIR)</strong>, MD61: forecast quantity per product</li>
+<li><strong>Master Production Scheduling (MPS)</strong> for key products</li>
+<li><strong>MRP</strong>, MD01 or MD02: finds shortages → planned orders and purchase requisitions</li>
+<li><strong>Production order</strong>, CO01 → make → confirm (CO11N) → goods receipt</li>
+</ol>
+<p><strong>Discrete manufacturing:</strong> separate, countable items (cars). <strong>Process manufacturing:</strong> mixed by recipe (paint). <strong>Repetitive:</strong> the same item in a line for a long time.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Make to stock</th>
+<th>Make to order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts with</td>
+<td>Forecast (PIR)</td>
+<td>Sales order</td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>General</td>
+<td>Kept for that customer</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Biscuits</td>
+<td>Special machine</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-4">3.4 Financial vs management accounting <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Financial (FI)</th>
+<th>Management (CO)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For</td>
+<td>Outsiders: owners, banks, tax office</td>
+<td>Managers</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>Law and standards</td>
+<td>Own needs</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Past</td>
+<td>Past and future</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Balance sheet, P&amp;L</td>
+<td>Cost per product, budget</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-5">3.5 Chart of accounts, GL, memos and proforma <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Chart of accounts:</strong> the list of all general ledger accounts used by a company code.</li>
+<li><strong>GL account:</strong> one account in it, such as <em>Sales</em> or <em>Bank</em>. Created with FS00.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Document</th>
+<th>Meaning</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit memo</td>
+<td>Customer owes <strong>less</strong> (damage, overcharge)</td>
+<td>Reduces receivable</td>
+</tr>
+<tr>
+<td>Debit memo</td>
+<td>Customer owes <strong>more</strong> (undercharge)</td>
+<td>Increases receivable</td>
+</tr>
+<tr>
+<td>Proforma invoice</td>
+<td>A bill for information, for customs or a bank</td>
+<td><strong>No</strong> accounts entry</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Sales and Distribution (SD)</h2><div class="notes">
+<h3 id="unit-4-1">4.1 Master data in SD <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Master</th>
+<th>Holds</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer (Business Partner)</td>
+<td>Address, terms, tax</td>
+<td>BP (older: XD01)</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>Name, unit, weight, price</td>
+<td>MM01</td>
+</tr>
+<tr>
+<td>Pricing (condition record)</td>
+<td>Price, discount, tax</td>
+<td>VK11</td>
+</tr>
+<tr>
+<td>Customer-material info</td>
+<td>The customer's own name for our item</td>
+<td>VD51</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Customer master has three parts:</strong> general data (all), company code data (accounts), sales area data (sales).</p>
+<p><strong>Partner functions:</strong> sold-to (orders), ship-to (gets the goods), bill-to (gets the bill), payer (pays). One firm can be all four.</p>
+<h3 id="unit-4-2">4.2 Pricing in a sales order <span class="star" title="likely to be asked">★</span></h3>
+<p>SAP builds the price from <strong>condition types</strong>, step by step.</p>
+<p><strong>Solved:</strong> 10 units at ₹1,000.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Element</th>
+<th>Condition</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>PR00</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>Discount 5%</td>
+<td>K007</td>
+<td>−500</td>
+</tr>
+<tr>
+<td>Freight</td>
+<td>KF00</td>
+<td>+300</td>
+</tr>
+<tr>
+<td><strong>Net value</strong></td>
+<td></td>
+<td><strong>9,800</strong></td>
+</tr>
+<tr>
+<td>Tax 18% (example)</td>
+<td>Output tax</td>
+<td>1,764</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>11,564</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Condition technique:</strong> condition table → access sequence (where to look first) → condition type → pricing procedure.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Discount</th>
+<th>Rebate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When</td>
+<td>On the bill</td>
+<td>After a period, on total purchases</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>5% off today</td>
+<td>2% back if you buy ₹50 lakh this year</td>
+</tr>
+<tr>
+<td>Paid by</td>
+<td>Lower bill</td>
+<td>Credit memo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-3">4.3 The sales cycle: order to cash <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">1. Inquiry</text><text x="86.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VA11</text><line x1="164.5" y1="47.0" x2="190.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">2. Quotation</text><text x="268.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VA21</text><line x1="347.0" y1="47.0" x2="373.0" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">3. Sales order</text><text x="451.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VA01</text><line x1="529.5" y1="47.0" x2="555.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">4. Delivery</text><text x="633.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">VL01N</text><line x1="633.75" y1="86" x2="633.75" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="124" width="152.5" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">5. Goods issue</text><text x="633.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">VL02N</text><line x1="555.5" y1="161.0" x2="529.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="124" width="152.5" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">6. Billing</text><text x="451.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">VF01</text><line x1="373.0" y1="161.0" x2="347.0" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="124" width="152.5" height="74" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">7. Payment</text><text x="268.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">F-28</text></svg><figcaption>Order to cash with T-codes</figcaption></figure>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#2f6db5" stroke-width="2"/><text x="121" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">At goods issue</text><text x="22" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Cost of goods sold</text><text x="22" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Inventory</text><rect x="249" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#14857a" stroke-width="2"/><text x="360" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a" paint-order="stroke" stroke="#fff" stroke-width="3">At billing</text><text x="261" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Customer</text><text x="261" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Sales, output tax</text><rect x="487" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#d9822b" stroke-width="2"/><text x="599" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">At payment</text><text x="499" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Bank</text><text x="499" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Customer</text></svg><figcaption>Accounting entries in the sales cycle</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>T-code</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Inquiry</td>
+<td>VA11</td>
+<td>Customer asks, no promise</td>
+</tr>
+<tr>
+<td>2. Quotation</td>
+<td>VA21</td>
+<td>Firm offer with a last date</td>
+</tr>
+<tr>
+<td>3. Sales order</td>
+<td>VA01</td>
+<td>Checks stock and credit</td>
+</tr>
+<tr>
+<td>4. Delivery</td>
+<td>VL01N</td>
+<td>Picking and packing</td>
+</tr>
+<tr>
+<td>5. Post goods issue (PGI)</td>
+<td>VL02N</td>
+<td><strong>Stock falls</strong>, cost of goods sold posted</td>
+</tr>
+<tr>
+<td>6. Billing</td>
+<td>VF01</td>
+<td><strong>Sales and receivable</strong> posted</td>
+</tr>
+<tr>
+<td>7. Payment</td>
+<td>F-28</td>
+<td>Customer's dues cleared</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accounting entries:</strong></p>
+<ul>
+<li>At PGI: Cost of goods sold Dr, to Inventory</li>
+<li>At billing: Customer Dr, to Sales, to Output tax</li>
+<li>At payment: Bank Dr, to Customer</li>
+</ul>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>I</strong>ndian <strong>Q</strong>ueens <strong>O</strong>ften <strong>D</strong>rink <strong>G</strong>inger <strong>B</strong>asil <strong>P</strong>unch" = Inquiry, Quotation, Order, Delivery, Goods issue, Billing, Payment.</p>
+</blockquote>
+<h3 id="unit-4-4">4.4 Reversing and tracking <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Reverse PGI:</strong> VL09. Stock comes back. The bill must be cancelled first.</li>
+<li><strong>Cancel an invoice:</strong> VF11. SAP makes a cancelling document; the old one is not erased.</li>
+<li><strong>Track changes:</strong> in VA02 or VA03, Environment &gt; <strong>Changes</strong> shows who changed what and when. <strong>Document flow</strong> shows all linked documents.</li>
+<li><strong>Account determination</strong> (VKOA): rules that decide <strong>which GL account</strong> gets the sales value. If a bill doesn't reach accounts, check this first.</li>
+</ul>
+<h3 id="unit-4-5">4.5 Third-party order <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 206" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="270" y="8" width="180" height="50" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="37.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Our company</text><rect x="20" y="140" width="180" height="50" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="110.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Vendor</text><rect x="520" y="140" width="180" height="50" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="610.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Customer</text><line x1="558" y1="138" x2="448" y2="54" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="560" y="88" text-anchor="start" font-size="12.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">1. Order</text><line x1="270" y1="40" x2="130" y2="138" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="160" y="88" text-anchor="end" font-size="12.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">2. Purchase order</text><line x1="200" y1="166" x2="518" y2="166" stroke="#2e8b57" stroke-width="2" marker-end="url(#ah)"/><text x="360" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">3. Goods go straight to the customer</text><text x="360" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">4. Vendor bills us, we bill the customer</text></svg><figcaption>Third-party sales order</figcaption></figure>
+
+<p><strong>What it is:</strong> we take the order, but the <strong>vendor ships directly</strong> to our customer.</p>
+<p><strong>Flow:</strong> sales order → SAP creates a purchase requisition by itself → purchase order to the vendor → vendor delivers to the customer → vendor's bill (MIRO) → we bill the customer.</p>
+<p><strong>No stock movement in our store.</strong> Item category: <strong>TAS</strong>. <strong>Example:</strong> an online shop selling a sofa made and sent by the maker.</p>
+<h3 id="unit-4-6">4.6 Customer consignment <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 184" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20" y="60" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="105.0" y="94.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Our store</text><rect x="530" y="60" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="615.0" y="85.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Customer&#x27;s place</text><text x="615.0" y="106.5" text-anchor="middle" font-size="11.5" fill="#333">goods still ours</text><line x1="190" y1="74" x2="528" y2="74" stroke="#2f6db5" stroke-width="2" marker-end="url(#ah)"/><text x="360" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">1. Fill-up (no bill)</text><line x1="528" y1="106" x2="192" y2="106" stroke="#d9822b" stroke-width="2" marker-end="url(#ah)"/><text x="360" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">4. Pick-up of unused goods (no bill)</text><text x="615" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">2. Issue: used, so BILL</text><path d="M615,120 L615,154 L105,154 L105,122" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahr)"/><text x="360" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">3. Return of used goods (credit memo)</text></svg><figcaption>The four consignment steps</figcaption></figure>
+
+<p><strong>What it is:</strong> our goods lie at the customer's place but stay <strong>our property</strong> until used.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Bill?</th>
+<th>Ownership</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Fill-up</td>
+<td>Send goods to the customer</td>
+<td>No</td>
+<td>Ours</td>
+</tr>
+<tr>
+<td>2. Issue</td>
+<td>Customer uses or sells them</td>
+<td><strong>Yes</strong></td>
+<td>Moves to the customer</td>
+</tr>
+<tr>
+<td>3. Return</td>
+<td>Customer gives back used goods</td>
+<td>Credit memo</td>
+<td>Back to us</td>
+</tr>
+<tr>
+<td>4. Pick-up</td>
+<td>We take back unused goods</td>
+<td>No</td>
+<td>Ours</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>F</strong>riends <strong>I</strong>nvite <strong>R</strong>ahul's <strong>P</strong>arents" = Fill-up, Issue, Return, Pick-up.</p>
+</blockquote>
+<h3 id="unit-4-7">4.7 Stock transport and inter-company process <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Intra-company</th>
+<th>Inter-company</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Between</td>
+<td>Two plants of one company code</td>
+<td>Plants of two company codes</td>
+</tr>
+<tr>
+<td>Legal sale?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Bill</td>
+<td>No invoice between them (tax papers may still be needed)</td>
+<td>Inter-company invoice</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Pune depot to Nagpur depot</td>
+<td>Tata India to Tata UK</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Inter-company sales:</strong> the customer orders from company A, but company B delivers. B bills A, and A bills the customer.</p>
+<h3 id="unit-4-8">4.8 Returns, credit memo, and delivery without an order <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Return flow:</strong> return order (VA01, type RE) → return delivery → goods receipt → quality check → <strong>credit memo</strong>.</p>
+<p><strong>Delivery without a sales order:</strong> VL01NO, used for free samples or urgent dispatch.</p>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Materials Management (MM)</h2><div class="notes">
+<h3 id="unit-5-1">5.1 Master data in MM <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Master</th>
+<th>Holds</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendor (Business Partner)</td>
+<td>Address, bank, terms</td>
+<td>BP (older: XK01)</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>Unit, group, valuation</td>
+<td>MM01</td>
+</tr>
+<tr>
+<td>Purchasing info record</td>
+<td>Price of <strong>one material from one vendor</strong></td>
+<td>ME11</td>
+</tr>
+<tr>
+<td>Source list</td>
+<td>Approved vendors</td>
+<td>ME01</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-2">5.2 The purchase cycle: procure to pay <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">1. Need</text><text x="86.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">MRP</text><line x1="164.5" y1="47.0" x2="190.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">2. Requisition</text><text x="268.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">ME51N</text><line x1="347.0" y1="47.0" x2="373.0" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">3. Quotation</text><text x="451.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">ME41</text><line x1="529.5" y1="47.0" x2="555.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">4. Compare</text><text x="633.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">ME49</text><line x1="633.75" y1="86" x2="633.75" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="124" width="152.5" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">5. Purchase order</text><text x="633.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">ME21N</text><line x1="555.5" y1="161.0" x2="529.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="124" width="152.5" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">6. Goods receipt</text><text x="451.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">MIGO</text><line x1="373.0" y1="161.0" x2="347.0" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="124" width="152.5" height="74" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">7. Invoice check</text><text x="268.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">MIRO</text><line x1="190.5" y1="161.0" x2="164.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">8. Payment</text><text x="86.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">F110</text></svg><figcaption>Procure to pay with T-codes</figcaption></figure>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#2f6db5" stroke-width="2"/><text x="121" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">At goods receipt</text><text x="22" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Inventory</text><text x="22" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  GR/IR</text><rect x="249" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#14857a" stroke-width="2"/><text x="360" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a" paint-order="stroke" stroke="#fff" stroke-width="3">At invoice</text><text x="261" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  GR/IR, input tax</text><text x="261" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Vendor</text><rect x="487" y="8" width="223" height="104" rx="8" fill="#f7fafd" stroke="#d9822b" stroke-width="2"/><text x="599" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">At payment</text><text x="499" y="60" text-anchor="start" font-size="12.5" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Dr  Vendor</text><text x="499" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Cr  Bank</text></svg><figcaption>Accounting entries in the purchase cycle</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>T-code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Find the need</td>
+<td>MRP or a user</td>
+<td>How much, when</td>
+</tr>
+<tr>
+<td>2. Purchase requisition</td>
+<td>ME51N</td>
+<td>Internal request</td>
+</tr>
+<tr>
+<td>3. Request for quotation</td>
+<td>ME41</td>
+<td>Ask vendors for prices</td>
+</tr>
+<tr>
+<td>4. Compare and select</td>
+<td>ME49</td>
+<td>Choose the vendor</td>
+</tr>
+<tr>
+<td>5. Purchase order</td>
+<td>ME21N</td>
+<td>Legal order to the vendor</td>
+</tr>
+<tr>
+<td>6. Goods receipt</td>
+<td>MIGO (movement 101)</td>
+<td><strong>Stock rises</strong></td>
+</tr>
+<tr>
+<td>7. Invoice verification</td>
+<td>MIRO</td>
+<td>Three-way match</td>
+</tr>
+<tr>
+<td>8. Payment</td>
+<td>F110 or F-53</td>
+<td>Vendor paid</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accounting entries:</strong></p>
+<ul>
+<li>Goods receipt: Inventory Dr, to GR/IR</li>
+<li>Invoice: GR/IR Dr, Input tax Dr, to Vendor</li>
+<li>Payment: Vendor Dr, to Bank</li>
+</ul>
+<p><strong>GR/IR</strong> is a bridge account. It becomes zero when goods and bill match.</p>
+<p><strong>Three-way match (solved):</strong> order 100 at ₹50, received 90, bill for 100. Pay only for 90 = <strong>₹4,500</strong>. SAP blocks the extra ₹500.</p>
+<h3 id="unit-5-3">5.3 Vendor selection and evaluation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Criteria:</strong> price, quality, delivery, service. SAP gives marks out of 100 (ME61).</p>
+<p><strong>Solved:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Factor</th>
+<th>Weight</th>
+<th>Vendor A</th>
+<th>Vendor B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>40%</td>
+<td>90</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>30%</td>
+<td>60</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>30%</td>
+<td>70</td>
+<td>90</td>
+</tr>
+<tr>
+<td><strong>Score</strong></td>
+<td></td>
+<td><strong>75</strong></td>
+<td><strong>82</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choose B</strong> although A is cheaper.</p>
+<h3 id="unit-5-4">5.4 Physical inventory <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> counting real stock and comparing it with SAP.</p>
+<p><strong>Steps:</strong> create the document (MI01) → count → enter the count (MI04) → check differences → post them (MI07).</p>
+<p><strong>Types:</strong> periodic (once a year), continuous, <strong>cycle counting</strong> (A items more often), sampling.</p>
+<p><strong>Example:</strong> SAP shows 500, the count is 492. Post −8 as a loss and find the reason.</p>
+<h3 id="unit-5-5">5.5 Valuation types</h3>
+<p><strong>Split valuation:</strong> the same material with <strong>different values</strong>. Imported steel at ₹80 a kg and local steel at ₹65 a kg, under one material number.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Price control</th>
+<th>Meaning</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard price (S)</td>
+<td>Fixed price; the gap goes to a variance account</td>
+<td>Finished goods</td>
+</tr>
+<tr>
+<td>Moving average (V)</td>
+<td>Changes with every purchase</td>
+<td>Raw material</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> 100 kg at ₹10, then buy 50 kg at ₹13. New average = (1,000 + 650) ÷ 150 = <strong>₹11</strong>.</p>
+<h3 id="unit-5-6">5.6 Subcontracting and service entry <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Send cloth</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">movement 541</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Tailor unit</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">does the work</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Receive shirts</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">movement 101</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Pay</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">only work charge</text></svg><figcaption>Subcontracting</figcaption></figure>
+
+<p><strong>Subcontracting:</strong> we give the vendor our <strong>material</strong>, and they do the <strong>work</strong>. Flow: purchase order (item type L) → send parts (movement 541) → receive the finished item (101, and the parts are used up by 543) → pay only the work charge. <strong>Example:</strong> cloth given to a tailor unit.</p>
+<p><strong>Service entry sheet (ML81N):</strong> for services such as cleaning, there are no goods to receive, so the user records the work done and approves it. Then the bill is paid.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>Finance and Controlling (FICO)</h2><div class="notes">
+<h3 id="unit-6-1">6.1 FI: the parts <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">SAP Finance</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">FICO</text><path d="M360.0,72 L360.0,100 L181.5,100 L181.5,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="343.0" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="181.5" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">FI: for outsiders</text><text x="181.5" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">GL, receivables, payables, assets, bank</text><path d="M360.0,72 L360.0,100 L538.5,100 L538.5,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="367.0" y="124" width="343.0" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="538.5" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">CO: for managers</text><text x="538.5" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">cost centres, profit centres, profitability</text></svg><figcaption>FI and CO</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>T-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General ledger (GL)</td>
+<td>All accounts</td>
+<td>FS00, FB50</td>
+</tr>
+<tr>
+<td>Accounts receivable (AR)</td>
+<td>What customers owe us</td>
+<td>FB70</td>
+</tr>
+<tr>
+<td>Accounts payable (AP)</td>
+<td>What we owe vendors</td>
+<td>FB60</td>
+</tr>
+<tr>
+<td>Asset accounting</td>
+<td>Machines, depreciation</td>
+<td>AS01, AFAB</td>
+</tr>
+<tr>
+<td>Bank accounting</td>
+<td>Bank accounts, reconciliation</td>
+<td>FI12, FF67</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sub-ledger and reconciliation account:</strong> each customer's account is a sub-ledger; the total flows by itself to one GL account.</p>
+<h3 id="unit-6-2">6.2 FYV, PPV, FSV, CVI <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Short form</th>
+<th>Full form</th>
+<th>Decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FYV</td>
+<td>Fiscal Year Variant</td>
+<td>The accounting year. India: <strong>V3</strong> (April to March)</td>
+</tr>
+<tr>
+<td>PPV</td>
+<td>Posting Period Variant</td>
+<td>Which months are open for entries (OB52)</td>
+</tr>
+<tr>
+<td>FSV</td>
+<td>Financial Statement Version</td>
+<td>Layout of the balance sheet and P&amp;L</td>
+</tr>
+<tr>
+<td>CVI</td>
+<td>Customer Vendor Integration</td>
+<td>Links customers and vendors to one Business Partner in S/4HANA</td>
+</tr>
+</tbody>
+</table></div>
+<p>(In costing and MM, PPV can also mean <strong>purchase price variance</strong>.)</p>
+<h3 id="unit-6-3">6.3 CO: cost centres and profit centres <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>Controlling area:</strong> the area in which costs are tracked.</li>
+<li><strong>Cost element:</strong> the type of cost, such as wages.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Cost centre</th>
+<th>Profit centre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Where cost is spent</td>
+<td>Where profit is measured</td>
+</tr>
+<tr>
+<td>Has revenue?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Canteen, HR</td>
+<td>Pune branch</td>
+</tr>
+<tr>
+<td>T-code</td>
+<td>KS01</td>
+<td>KE51</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Profitability Analysis (CO-PA):</strong> profit by customer, product or region. It answers "which customer earns us the most?"</p>
+<p><strong>Solved:</strong> canteen cost of ₹60,000 is shared by headcount: Sales 20, Production 40. Sales gets <strong>₹20,000</strong>, Production <strong>₹40,000</strong>.</p>
+<h3 id="unit-6-4">6.4 Asset accounting <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Life of an asset in SAP:</strong> create the master (AS01) → buy (F-90) → depreciate (AFAB) → transfer → sell or scrap (F-92, ABAVN).</p>
+<p><strong>Straight line:</strong> machine ₹5,00,000, scrap ₹50,000, life 9 years: 4,50,000 ÷ 9 = <strong>₹50,000 a year</strong>.</p>
+<h3 id="unit-6-5">6.5 Financial reporting</h3>
+<p>Trial balance, balance sheet, P&amp;L, cash flow, ageing of dues. <strong>Month-end closing:</strong> stop old-period entries, post depreciation and provisions, reconcile the bank and GR/IR, share costs, run reports.</p>
+</div></section><section id="unit-7"><h2 class="uh"><span>Unit 7</span>ABAP and Basis</h2><div class="notes">
+<h3 id="unit-7-1">7.1 ABAP and the editor <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>ABAP</strong> (<em>Advanced Business Application Programming</em>): SAP's own language, used for reports, forms, interfaces and changes. <strong>ABAP/4</strong> is its older name.</p>
+<p><strong>Editor: SE38.</strong> Type a name starting with <strong>Z</strong> or <strong>Y</strong> (customer's own area) &gt; Create.</p>
+<pre><code>REPORT z_hello.
+
+* This is a full-line comment
+WRITE 'Hello World'.   " This is a comment at the end of a line
+</code></pre>
+<ul>
+<li><strong>Comments:</strong> <code>*</code> at the start of a line, <code>"</code> after code.</li>
+<li><strong>Every statement ends with a full stop.</strong> Forgetting it is the most common error.</li>
+<li><strong>Check</strong> Ctrl + F2, <strong>Activate</strong> Ctrl + F3, <strong>Run</strong> F8.</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Error</th>
+<th>When found</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax</td>
+<td>On check</td>
+<td>Missing full stop</td>
+</tr>
+<tr>
+<td>Runtime (short dump)</td>
+<td>While running, seen in ST22</td>
+<td>Divide by zero</td>
+</tr>
+<tr>
+<td>Logical</td>
+<td>By testing</td>
+<td>Wrong formula</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-2">7.2 T-codes and multitasking commands <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>T-code:</strong> a short code that opens a screen. <strong>Ending shows the action:</strong> 01 = create, 02 = change, 03 = display (VA01, VA02, VA03).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Command</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/nVA01</code></td>
+<td>Close this screen, open VA01</td>
+</tr>
+<tr>
+<td><code>/oVA01</code></td>
+<td>Open VA01 in a new window</td>
+</tr>
+<tr>
+<td><code>/o</code></td>
+<td>List of open windows</td>
+</tr>
+<tr>
+<td><code>/i</code></td>
+<td>Close this window</td>
+</tr>
+<tr>
+<td><code>/nend</code></td>
+<td>Log off with a question</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-3">7.3 Transport system <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Change</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">in DEV</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Request</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">SE09: release</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Import</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">STMS: into QAS</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Test</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">by users</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Import</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">into PRD</text></svg><figcaption>Moving a change with the transport system</figcaption></figure>
+
+<p><strong>What it is:</strong> the safe way to <strong>move changes</strong> from DEV to QAS to PRD.</p>
+<p><strong>Steps:</strong> make the change → it is saved in a <strong>transport request</strong> → release it (SE09 or SE10) → import it in QAS (STMS) → test → import it in PRD.</p>
+<p><strong>Types:</strong> <strong>customizing</strong> (settings, for one client) and <strong>workbench</strong> (programs, for all clients).</p>
+<h3 id="unit-7-4">7.4 Batch jobs <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a program that runs <strong>in the background</strong>, often at night, without a user.</p>
+<p><strong>Schedule in SM36:</strong> job name → priority (A high, B medium, C low) → program (step) → start time → repeat → save. <strong>Check in SM37:</strong> scheduled, released, ready, active, finished, cancelled.</p>
+<p><strong>Example:</strong> send payment reminders every Monday at 6 AM.</p>
+<h3 id="unit-7-5">7.5 Market Place, OSS notes and messages <span class="star" title="likely to be asked">★</span></h3>
+<ul>
+<li><strong>SAP Service Marketplace:</strong> the old support website; now the <strong>SAP Support Portal</strong> and <strong>SAP for Me</strong>.</li>
+<li><strong>OSS note (SAP Note):</strong> SAP's written fix for a known error. Applied with SNOTE.</li>
+<li><strong>OSS message (incident or case):</strong> a problem you report to SAP. Priority: very high, high, medium, low.</li>
+</ul>
+<p><strong>Order:</strong> search the notes first → apply a fix in DEV → test. If there is no note, raise a message.</p>
+<h3 id="unit-7-6">7.6 SAP security <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">User</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">SU01</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Role</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">PFCG</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Authorisation</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">what is allowed</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Screen opens</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">or access denied: SU53</text></svg><figcaption>How SAP security works</figcaption></figure>
+
+<p><strong>Goal:</strong> the right person does the right work, and nothing more.</p>
+<ul>
+<li><strong>User</strong> (SU01) gets a <strong>role</strong> (PFCG), which holds <strong>authorisations</strong>.</li>
+<li><strong>Segregation of duties:</strong> one person shouldn't create a vendor <strong>and</strong> pay the vendor.</li>
+<li><strong>SU53</strong> shows which permission was missing after an "access denied" message.</li>
+<li><strong>Good habits:</strong> strong passwords, lock users who leave, review roles, keep logs.</li>
+</ul></div></section><div class="pager"><a class="btn" href="index.html">← Introduction to ERP</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

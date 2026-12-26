@@ -19,7 +19,7 @@
 
   /* ---------- data ---------- */
   // Three files with a version in their address (filled in by meaning_data.py), so an old saved copy is never mixed with new code
-  const V = {"terms": "0d2d97ee", "notes": "0673a259", "words": "fbb65d04", "css": "ffff1b1b"};
+  const V = {"terms": "4a919dc3", "notes": "8c3f4cc4", "words": "47b8e648", "css": "ffff1b1b"};
   const data = {T: [], G: [], N: [], W: {}, F: {}}, index = new Map(), written = new Map(), loading = {};
   const add = (map, k, v) => { if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
   const limit = (promise, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('too slow')), ms); promise.then(ok, bad).finally(() => clearTimeout(t)); });
