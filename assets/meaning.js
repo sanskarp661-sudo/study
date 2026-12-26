@@ -7,8 +7,8 @@
   const me = document.currentScript.src, base = me.slice(0, me.lastIndexOf('/') + 1), root = new URL('..', base).href;
   const css = document.createElement('link'); css.rel = 'stylesheet'; 
 
-  // ID of a Google Programmable Search Engine (programmablesearchengine.google.com). While it is empty, only the link to Google shows.
-  const GOOGLE_ID = '';
+  // ID of a Google Programmable Search Engine (programmablesearchengine.google.com). If it is empty, only the link to Google shows.
+  const GOOGLE_ID = '044e2830321884ad4';
   const POS = {n: 'noun', v: 'verb', a: 'adjective', r: 'adverb'};
   const STOP = new Set('about above after again against also among because been before being below between both cannot could does doing down during each every from further have having here into itself just like many more most much must only other over same should some such than that their them then there these they this those through under until upon very were what when where which while will with within without would your yours make makes made take takes give gives need needs using used uses use well good best help helps people thing things work works come comes goes always often never less least first second last next new old big small high low'.split(' '));
   const LIMIT = 600;
