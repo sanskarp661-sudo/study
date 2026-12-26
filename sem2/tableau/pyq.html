@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business Intelligence Tool: Tableau: past papers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Important questions</b></nav><a class="dlbtn" href="pyq.pdf" download="Business Intelligence Tool - Tableau - past papers.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>✏️ Important questions · Business Intelligence Tool: Tableau</span>Likely exam questions with answers</h1><p class="pintro">10 questions. Write your answer in points first, then tap <b>Show answer</b>.</p><h2 class="band">Important questions</h2><p>These are <strong>likely questions made from the syllabus</strong>, not real past papers.</p><h3 class="paper" id="p137">Long answers (10 marks)</h3><div class="pcard"><div class="qtext"><p><strong>Q1. What is data visualisation? Explain the features, products and business uses of Tableau.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Start:</strong> definition. <strong>Body:</strong> table vs chart, eight features, products table, uses in four departments. <strong>Conclusion:</strong> it moves people from reading numbers to seeing answers.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q2. Explain dimensions and measures, discrete and continuous fields, and live and extract connections.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> both tables with examples, blue and green, the pincode warning, when to choose each.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q3. Explain calculated fields, table calculations and LOD expressions with examples.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> profit ratio (row → sum), running total table, FIXED customer example with 1,250 vs 625, difference table 8.2.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q4. Explain the principles of dashboard design. How do actions make it interactive?</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> six principles, sketch of a layout, five actions, story points.</p></div></div><div class="pcard"><div class="qtext"><p><strong>Q5. Distinguish between joins, relationships and blending. When do you use each?</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Body:</strong> table 9.3, the sales and target example, the double-counting danger.</p></div></div><h3 class="paper" id="p2413">Short notes (5 marks)</h3><div class="pcard"><div class="qtext"><p><strong>Q6. Write short notes on: (a) Marks card (b) Parameters (c) Sets (d) Context filter (e) Tree map vs heat map.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Points:</strong> (a) six buttons; (b) user input, target example; (c) in or out, top 2 customers; (d) runs first, top N in West; (e) parts of a whole vs coloured table.</p></div></div><h3 class="paper" id="p2982">Practical questions: try first, then check</h3><div class="pcard"><div class="qtext"><p><strong>Q7. Write formulas for: (a) profit ratio (b) "High" if total sales of a region are 1,700 or more, else "Low" (c) days between order and delivery (d) first 3 letters of City in capitals (e) customers who bought more than once.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li><code>SUM([Profit]) / SUM([Sales])</code></li>
+<li><code>IF SUM([Sales]) &gt;= 1700 THEN "High" ELSE "Low" END</code> → West High, South High, North Low</li>
+<li><code>DATEDIFF('day', [Order Date], [Delivery Date])</code></li>
+<li><code>UPPER(LEFT([City], 3))</code> → PUN</li>
+<li><code>{FIXED [Customer] : COUNTD([Order])} &gt; 1</code> → Ravi 3, Meera 2, Arun 2; Sara no</li>
+</ol></div></div><div class="pcard"><div class="qtext"><p><strong>Q8. Monthly sales are 200, 300, 250, 450. Find the running total, the 2-month moving average and % of total.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><p><strong>Solution:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Month</th>
+<th>Sales</th>
+<th>Running</th>
+<th>Moving average (2)</th>
+<th>% of total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>200</td>
+<td>200</td>
+<td>200</td>
+<td>16.7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>300</td>
+<td>500</td>
+<td>250</td>
+<td>25.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>250</td>
+<td>750</td>
+<td>275</td>
+<td>20.8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>450</td>
+<td>1,200</td>
+<td>350</td>
+<td>37.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Formula for the moving average: <code>WINDOW_AVG(SUM([Sales]), -1, 0)</code></p></div></div><div class="pcard"><div class="qtext"><p><strong>Q9. Write the steps to make a dual-axis chart of sales (bars) and profit (line) by month.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li>Order Date → Columns; choose Month</li>
+<li>Sales → Rows; Profit → Rows</li>
+<li>Right-click the second pill → <strong>Dual Axis</strong></li>
+<li>Marks for Sales: <strong>Bar</strong>; for Profit: <strong>Line</strong></li>
+<li>Give each a colour, label both axes, add the title "Profit follows sales except in March"</li>
+</ol></div></div><h3 class="paper" id="p5486">Case question</h3><div class="pcard"><div class="qtext"><p><strong>Q10. (Case) A clothing chain has 40 stores. Sales are in a database, targets in Excel, and the CEO gets a 30-page report every month. Design a Tableau solution.</strong></p></div><div class="pbtn"><button class="show" aria-expanded="false">Show answer</button></div><div class="ans" hidden><span class="lab">Answer</span><ol>
+<li><strong>Ask first:</strong> which decisions does the CEO make? (Which stores need help? Which products to stop?)</li>
+<li><strong>Data:</strong> live or daily extract for sales; targets from Excel by <strong>relationship or blend</strong> on Store and Month.</li>
+<li><strong>Calculations:</strong> achievement % = <code>SUM([Sales]) / SUM([Target])</code>; profit ratio; growth over last year.</li>
+<li><strong>One-page dashboard:</strong> top: sales, achievement, profit ratio; left: map of stores coloured by achievement; right: 10 weakest stores; bottom: monthly trend.</li>
+<li><strong>Interaction:</strong> click a store and all charts change; category filter; parameter for the target %.</li>
+<li><strong>Share:</strong> Tableau Cloud or Server with row-level security: each manager sees only their own store. <strong>Not</strong> Tableau Public.</li>
+<li><strong>Measure success:</strong> report time from 5 days to 1 hour; meetings begin with "why" and not "what".</li>
+</ol></div></div><div class="pager"><a class="btn" href="index.html">← Business Intelligence Tool: Tableau</a><a class="btn dark" href="one-shot.html">One-shot revision →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

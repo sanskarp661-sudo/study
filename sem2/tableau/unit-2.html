@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 2: Data connection and data types</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Unit 2</b></nav><a class="dlbtn" href="unit-2.pdf" download="Business Intelligence Tool - Tableau - Unit 2 - Data connection and data types.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 2 · Business Intelligence Tool: Tableau</span>Data connection and data types</h1><div class="notes">
+<h3 id="unit-2-1">2.1 Connecting to data <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="213.33333333333334" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="116.66666666666667" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Connect</text><text x="116.66666666666667" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">Excel, CSV, database</text><line x1="225.33333333333334" y1="47.0" x2="251.33333333333334" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="10" width="213.33333333333334" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Check types</text><text x="360.0" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">text, number, date</text><line x1="468.6666666666667" y1="47.0" x2="494.6666666666667" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="10" width="213.33333333333334" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="603.3333333333334" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Clean</text><text x="603.3333333333334" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">split, pivot, group</text><line x1="603.3333333333334" y1="86" x2="603.3333333333334" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="124" width="213.33333333333334" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="603.3333333333334" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Relate</text><text x="603.3333333333334" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">add other tables</text><line x1="494.6666666666667" y1="161.0" x2="468.6666666666667" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="124" width="213.33333333333334" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Extract or live</text><text x="360.0" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">fast or fresh</text><line x1="251.33333333333334" y1="161.0" x2="225.33333333333334" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="213.33333333333334" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="116.66666666666667" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Go to sheet</text><text x="116.66666666666667" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">start the chart</text></svg><figcaption>From a data file to the first sheet</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Source</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td>Connect → Microsoft Excel → drag the sheet to the canvas</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Connect → Text file</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Connect → MySQL, SQL Server → server name, user, password</td>
+</tr>
+<tr>
+<td>Web data</td>
+<td>Web data connector: a link that brings data from a website or app</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Live</th>
+<th>Extract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Always the latest</td>
+<td>A saved copy</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Depends on the database</td>
+<td>Usually fast</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>Stock prices</td>
+<td>Monthly sales</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-2">2.2 Dimensions and measures <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="425" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Kind of field</text><text x="288" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Dimension</text><text x="562" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Measure</text><text transform="rotate(-90 20 150)" x="20" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">How it shows</text><text x="90" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Discrete</text><text x="90" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">(blue)</text><text x="90" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Continuous</text><text x="90" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">(green)</text><rect x="154.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="287.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6db5">Region</text><text x="287.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">makes headers</text><rect x="429.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="562.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#14857a">Profit as headers</text><text x="562.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">rare</text><rect x="154.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="287.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#d9822b">Order Date</text><text x="287.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">makes a time axis</text><rect x="429.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="562.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#6c4ab6">Sales</text><text x="562.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">makes an axis</text></svg><figcaption>Blue makes headers, green makes an axis</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Dimension</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is</td>
+<td>A category</td>
+<td>A number</td>
+</tr>
+<tr>
+<td>Job</td>
+<td>Splits the data</td>
+<td>Is added up</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Region, Customer, Date</td>
+<td>Sales, Profit</td>
+</tr>
+<tr>
+<td>Usually</td>
+<td>Discrete (<strong>blue</strong>)</td>
+<td>Continuous (<strong>green</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Discrete</strong> makes separate <strong>headers</strong>; <strong>continuous</strong> makes an <strong>axis</strong>.</p>
+<p><strong>Take care:</strong> Order ID and pincode look like numbers but are <strong>dimensions</strong>. Adding pincodes makes no sense.</p>
+<p><strong>Data types:</strong> text (Abc), whole number and decimal (#), date (calendar), true or false (T|F), geographic (globe).</p>
+<p><strong>Aggregation:</strong> <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>COUNTD</code> (different ones only), <code>MIN</code>, <code>MAX</code>. <strong>Example:</strong> orders = 8, but <code>COUNTD([Customer])</code> = <strong>4</strong>.</p>
+<h3 id="unit-2-3">2.3 Preparing and cleaning data <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Tool in Tableau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title rows above the table</td>
+<td>Data Interpreter</td>
+</tr>
+<tr>
+<td>"Pune, MH" in one column</td>
+<td>Split</td>
+</tr>
+<tr>
+<td>Jan, Feb, Mar as columns</td>
+<td>Pivot (turns columns into rows)</td>
+</tr>
+<tr>
+<td>"Bombay" and "Mumbai"</td>
+<td>Group or alias</td>
+</tr>
+<tr>
+<td>Wrong type</td>
+<td>Click the type icon</td>
+</tr>
+<tr>
+<td>Empty values</td>
+<td>Filter, or <code>ZN()</code> to make them 0</td>
+</tr>
+<tr>
+<td>Same tables for 12 months</td>
+<td>Union</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good data is tidy:</strong> one row for each order, one column for each field.</p>
+</div><div class="pager"><a class="btn" href="unit-1.html">← Unit 1</a><a class="btn dark" href="unit-3.html">Unit 3 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

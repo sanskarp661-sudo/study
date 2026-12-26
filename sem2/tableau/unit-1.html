@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 1: Introduction to Tableau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Unit 1</b></nav><a class="dlbtn" href="unit-1.pdf" download="Business Intelligence Tool - Tableau - Unit 1 - Introduction to Tableau.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 1 · Business Intelligence Tool: Tableau</span>Introduction to Tableau</h1><div class="notes">
+<h3 id="unit-1-1">1.1 Why data visualisation matters <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> showing data as pictures so that people <strong>see patterns quickly</strong>.</p>
+<p><strong>Importance in business:</strong> quick decisions, finds trends and outliers, easy to share, tells a story, less time on reports.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Table</th>
+<th>Chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best for</td>
+<td>Exact numbers</td>
+<td>Patterns</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slow</td>
+<td>Fast</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>A bill</td>
+<td>Sales trend</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The data in all our examples</strong> (Asha's Store, 8 orders). Type it into Excel and practise:</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Order</th>
+<th>Date</th>
+<th>Region</th>
+<th>City</th>
+<th>Category</th>
+<th>Customer</th>
+<th>Sales</th>
+<th>Profit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5 Jan</td>
+<td>West</td>
+<td>Pune</td>
+<td>Tea</td>
+<td>Ravi</td>
+<td>400</td>
+<td>80</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12 Jan</td>
+<td>North</td>
+<td>Delhi</td>
+<td>Snacks</td>
+<td>Meera</td>
+<td>600</td>
+<td>90</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3 Feb</td>
+<td>West</td>
+<td>Mumbai</td>
+<td>Tea</td>
+<td>Ravi</td>
+<td>500</td>
+<td>100</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20 Feb</td>
+<td>South</td>
+<td>Chennai</td>
+<td>Coffee</td>
+<td>Arun</td>
+<td>900</td>
+<td>270</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8 Mar</td>
+<td>West</td>
+<td>Pune</td>
+<td>Snacks</td>
+<td>Sara</td>
+<td>300</td>
+<td>−30</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15 Mar</td>
+<td>North</td>
+<td>Delhi</td>
+<td>Coffee</td>
+<td>Meera</td>
+<td>700</td>
+<td>140</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2 Apr</td>
+<td>South</td>
+<td>Chennai</td>
+<td>Tea</td>
+<td>Arun</td>
+<td>800</td>
+<td>120</td>
+</tr>
+<tr>
+<td>8</td>
+<td>25 Apr</td>
+<td>West</td>
+<td>Pune</td>
+<td>Coffee</td>
+<td>Ravi</td>
+<td>800</td>
+<td>230</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total sales ₹5,000 and profit ₹1,000.</strong></p>
+<h3 id="unit-1-2">1.2 Tableau: features, products and uses <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Prep</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">clean data</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Desktop</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">make charts</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Cloud / Server</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">share safely</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Viewers</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">see and click</text></svg><figcaption>How the Tableau products work together</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>business intelligence</strong> tool for making interactive charts without coding. It is owned by Salesforce.</p>
+<p><strong>Features:</strong> drag and drop, many data sources, live or extract, maps, dashboards, sharing, forecasting, works on a phone.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Product</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tableau Desktop</td>
+<td>Make charts and dashboards</td>
+</tr>
+<tr>
+<td>Tableau Prep</td>
+<td>Clean and join data</td>
+</tr>
+<tr>
+<td>Tableau Cloud</td>
+<td>Share online; Tableau runs the servers</td>
+</tr>
+<tr>
+<td>Tableau Server</td>
+<td>Share on the company's own servers</td>
+</tr>
+<tr>
+<td>Tableau Public</td>
+<td>Free; anyone can see your saved work</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Never put company data on Tableau Public:</strong> what you publish is open to the world.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Tableau</th>
+<th>Excel</th>
+<th>Power BI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best at</td>
+<td>Visual exploring</td>
+<td>Calculation</td>
+<td>Microsoft users, low cost</td>
+</tr>
+<tr>
+<td>Large data</td>
+<td>Good</td>
+<td>Weak</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Formula language</td>
+<td>Tableau calculations</td>
+<td>Excel formulas</td>
+<td>DAX</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Used in:</strong> marketing (campaigns), sales (targets), finance (cost), HR (attrition), hospitals (beds), supply chain (delays).</p>
+<h3 id="unit-1-3">1.3 Installing and the screen <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10.0" width="700.0" height="330.0" rx="3" fill="#fbfcfe" stroke="#b9c6d8" stroke-width="1.4"/><rect x="20.0" y="20.0" width="150.0" height="310.0" rx="3" fill="#f3f6fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="95" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Data pane</text><rect x="34.0" y="56.0" width="120.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="94" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="34.0" y="84.0" width="120.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="94" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Order Date</text><rect x="34.0" y="112.0" width="120.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="94" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Category</text><path d="M34,146 L156,146" fill="none" stroke="#5f6b7a" stroke-width="1"/><rect x="34.0" y="158.0" width="120.0" height="22.0" rx="11" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="94" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><rect x="34.0" y="186.0" width="120.0" height="22.0" rx="11" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="94" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text><text x="95" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">blue: dimensions</text><text x="95" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">green: measures</text><rect x="180.0" y="20.0" width="110.0" height="90.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="235" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Filters</text><rect x="188.0" y="52.0" width="94.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="235" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="180.0" y="120.0" width="110.0" height="210.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="235" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Marks card</text><rect x="190.0" y="152.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="211" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Colour</text><rect x="238.0" y="152.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="259" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Size</text><rect x="190.0" y="194.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="211" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Label</text><rect x="238.0" y="194.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="259" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Detail</text><rect x="190.0" y="236.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="211" y="257" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tooltip</text><rect x="238.0" y="236.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="259" y="257" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Shape</text><rect x="300.0" y="20.0" width="400.0" height="32.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="312" y="41" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Columns</text><rect x="380.0" y="25.0" width="110.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="435" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="300.0" y="58.0" width="400.0" height="32.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="312" y="79" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Rows</text><rect x="380.0" y="63.0" width="110.0" height="22.0" rx="11" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="435" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">SUM(Sales)</text><rect x="300.0" y="98.0" width="400.0" height="232.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="500" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">View: your chart appears here</text><rect x="360.0" y="150.0" width="70.0" height="150.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="395" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="395" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="465.0" y="172.5" width="70.0" height="127.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="500" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="500" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><rect x="570.0" y="202.5" width="70.0" height="97.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="605" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="605" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text></svg><figcaption>The Tableau screen: drop fields on shelves and the chart appears</figcaption></figure>
+
+<p><strong>Steps:</strong> download from Tableau's website → run the installer → activate, or start the trial → open → choose a data file.</p>
+<p><strong>Parts of the screen</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data pane</td>
+<td>List of fields</td>
+</tr>
+<tr>
+<td>Columns and Rows shelves</td>
+<td>Decide the axes</td>
+</tr>
+<tr>
+<td>Filters shelf</td>
+<td>Keeps some data</td>
+</tr>
+<tr>
+<td>Marks card</td>
+<td>Colour, size, label</td>
+</tr>
+<tr>
+<td>View</td>
+<td>The chart</td>
+</tr>
+<tr>
+<td>Show Me</td>
+<td>Suggests charts</td>
+</tr>
+<tr>
+<td>Sheet tabs</td>
+<td>Sheets, dashboards, stories</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>File</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.twb</td>
+<td>Only the workbook, no data</td>
+</tr>
+<tr>
+<td>.twbx</td>
+<td>Workbook <strong>and</strong> data: send this</td>
+</tr>
+<tr>
+<td>.hyper</td>
+<td>Extract</td>
+</tr>
+<tr>
+<td>.tds</td>
+<td>Saved connection settings</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="index.html">← Business Intelligence Tool: Tableau</a><a class="btn dark" href="unit-2.html">Unit 2 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Mapping and geographic visualisations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Business Intelligence Tool - Tableau - Unit 6 - Mapping and geographic visualisations.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Business Intelligence Tool: Tableau</span>Mapping and geographic visualisations</h1><div class="notes">
+<h3 id="unit-6-1">6.1 Creating maps <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10.0" width="420.0" height="250.0" rx="10" fill="#eef6fb" stroke="#b9d3e6" stroke-width="1.4"/><circle cx="210" cy="60" r="24.5" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="240" y="64" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Delhi 1,300</text><circle cx="100" cy="160" r="15.2" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="100" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Mumbai 500</text><circle cx="165" cy="185" r="26.3" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="197" y="189" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Pune 1,500</text><circle cx="290" cy="215" r="28.0" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="324" y="219" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Chennai 1,700</text><text x="450" y="40" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Longitude → Columns</text><text x="450" y="66" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Latitude → Rows</text><text x="450" y="92" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">City → Detail</text><text x="450" y="118" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales → Size</text><text x="450" y="160" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Positions are rough here;</text><text x="450" y="178" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tableau places them exactly.</text></svg><figcaption>A symbol map: bigger circle, more sales</figcaption></figure>
+
+<p><strong>Steps:</strong> give the field a <strong>geographic role</strong> (right-click City → Geographic Role → City) → double-click City → Sales on Size → Profit on Colour.</p>
+<p><strong>Tableau does the geocoding:</strong> it adds <strong>latitude and longitude</strong> by itself. Longitude goes on Columns, latitude on Rows.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Map</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol map</td>
+<td>Circles on cities: Pune's circle is 1,500</td>
+</tr>
+<tr>
+<td>Filled map</td>
+<td>Colours whole states</td>
+</tr>
+<tr>
+<td>Density map</td>
+<td>Shows crowding</td>
+</tr>
+<tr>
+<td>Path map</td>
+<td>A delivery route</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-6-2">6.2 Customising maps: layers, backgrounds, geocoding <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Layers:</strong> Map → Background Layers: streets, borders, names. <strong>Marks layers:</strong> put circles on top of a filled map.</p>
+<p><strong>Backgrounds:</strong> light, normal, outdoors, satellite; or your own image (a store's floor plan).</p>
+<p><strong>Unknown places:</strong> click "1 unknown" at the bottom → Edit Locations → choose the country or type latitude and longitude. <strong>Example:</strong> Aurangabad exists in both Maharashtra and Bihar: add the State field.</p>
+<h3 id="unit-6-3">6.3 Location analytics</h3>
+<p><strong>What it is:</strong> using <strong>place</strong> to answer business questions: where to open a shop, which area is slow, how far customers live.</p>
+<p><strong>Example:</strong> <code>DISTANCE(MAKEPOINT(18.52, 73.86), MAKEPOINT(19.08, 72.88), 'km')</code> gives the Pune–Mumbai straight-line distance: about <strong>120 km</strong>.</p>
+<p><strong>Caution:</strong> a big state isn't always important. Filled maps make large, empty areas look big, so use sales <strong>per person</strong> or a symbol map.</p>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

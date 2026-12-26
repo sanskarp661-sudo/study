@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 9: Data blending and relationships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Unit 9</b></nav><a class="dlbtn" href="unit-9.pdf" download="Business Intelligence Tool - Tableau - Unit 9 - Data blending and relationships.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 9 · Business Intelligence Tool: Tableau</span>Data blending and relationships</h1><div class="notes">
+<h3 id="unit-9-1">9.1 Joins and unions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 145" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M90,37.7 A38,38 0 0 1 90,102.3 A38,38 0 0 1 90,37.7 Z" fill="#bcd4f2"/><circle cx="70" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="110" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="90" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Inner</text><circle cx="250" cy="70" r="38" fill="#bcd4f2"/><path d="M270,37.7 A38,38 0 0 1 270,102.3 A38,38 0 0 1 270,37.7 Z" fill="#bcd4f2"/><circle cx="250" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="290" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="270" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Left</text><circle cx="470" cy="70" r="38" fill="#bcd4f2"/><path d="M450,37.7 A38,38 0 0 1 450,102.3 A38,38 0 0 1 450,37.7 Z" fill="#bcd4f2"/><circle cx="430" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="470" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="450" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Right</text><circle cx="610" cy="70" r="38" fill="#bcd4f2"/><circle cx="650" cy="70" r="38" fill="#bcd4f2"/><path d="M630,37.7 A38,38 0 0 1 630,102.3 A38,38 0 0 1 630,37.7 Z" fill="#bcd4f2"/><circle cx="610" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="650" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="630" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Full outer</text></svg><figcaption>Four joins: the shaded part is kept</figcaption></figure>
+
+<p><strong>Join</strong> adds <strong>columns</strong> from another table by a common field. <strong>Union</strong> adds <strong>rows</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Join</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner</td>
+<td>Only matches</td>
+</tr>
+<tr>
+<td>Left</td>
+<td>All of the left + matches</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>All of the right + matches</td>
+</tr>
+<tr>
+<td>Full outer</td>
+<td>Everything</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Danger:</strong> if one order has 2 delivery rows, a join repeats the order and <strong>counts sales twice</strong>.</p>
+<h3 id="unit-9-2">9.2 Relationships <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a flexible link (the "noodle") between tables. Tableau joins them <strong>only when a chart needs both</strong>, at the right level, so numbers don't double.</p>
+<p><strong>Steps:</strong> drag Orders → drag Customers beside it → choose the common field. Double-click a table to see or make a join inside it.</p>
+<h3 id="unit-9-3">9.3 Data blending <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 178" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="170" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="43.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Sales database</text><text x="95.0" y="64.5" text-anchor="middle" font-size="11.5" fill="#333">8 orders</text><line x1="180" y1="48" x2="228" y2="48" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="20" width="170" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="315.0" y="43.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Total by region</text><text x="315.0" y="64.5" text-anchor="middle" font-size="11.5" fill="#333">West 2,000</text><rect x="10" y="110" width="170" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="95.0" y="133.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Excel targets</text><text x="95.0" y="154.5" text-anchor="middle" font-size="11.5" fill="#333">3 rows</text><line x1="180" y1="138" x2="228" y2="138" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="110" width="170" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="315.0" y="133.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Target by region</text><text x="315.0" y="154.5" text-anchor="middle" font-size="11.5" fill="#333">West 2,500</text><line x1="400" y1="48" x2="518" y2="82" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="138" x2="518" y2="104" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="520" y="62" width="180" height="64" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="610.0" y="89.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Match on Region</text><text x="610.0" y="110.5" text-anchor="middle" font-size="11.5" fill="#333">West: 80%</text></svg><figcaption>Blending: add up each source first, then match</figcaption></figure>
+
+<p><strong>What it is:</strong> using <strong>two separate data sources</strong> in one sheet. Each is <strong>added up first</strong>, and then matched on a common field.</p>
+<p><strong>Example:</strong> sales are in a database; targets are in Excel.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Region</th>
+<th>Sales (primary)</th>
+<th>Target (secondary)</th>
+<th>Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>West</td>
+<td>2,000</td>
+<td>2,500</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr>
+<td>North</td>
+<td>1,300</td>
+<td>1,200</td>
+<td><strong>108%</strong></td>
+</tr>
+<tr>
+<td>South</td>
+<td>1,700</td>
+<td>1,500</td>
+<td><strong>113%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps:</strong> connect both → use Region from sales (becomes <strong>primary</strong>, blue tick) → switch to targets (<strong>secondary</strong>, orange tick) → check the link icon → drag Target.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Join</th>
+<th>Relationship</th>
+<th>Blend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combines</td>
+<td>Rows</td>
+<td>Only when needed</td>
+<td>After adding up</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>One</td>
+<td>One</td>
+<td>Two or more</td>
+</tr>
+<tr>
+<td>Risk of double counting</td>
+<td>High</td>
+<td>Low</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Like</td>
+<td>Left, right, inner, full</td>
+<td>Smart</td>
+<td>Always a left join</td>
+</tr>
+<tr>
+<td>Choose</td>
+<td>Need one flat table</td>
+<td><strong>First choice</strong></td>
+<td>Different sources or levels</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An asterisk (*)</strong> in a blend means many secondary values match one primary value.</p>
+</div><div class="pager"><a class="btn" href="unit-8.html">← Unit 8</a><a class="btn dark" href="unit-10.html">Unit 10 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

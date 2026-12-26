@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7: Dashboards and layouts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Unit 7</b></nav><a class="dlbtn" href="unit-7.pdf" download="Business Intelligence Tool - Tableau - Unit 7 - Dashboards and layouts.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 7 · Business Intelligence Tool: Tableau</span>Dashboards and layouts</h1><div class="notes">
+<h3 id="unit-7-1">7.1 Building a dashboard <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10.0" width="700.0" height="360.0" rx="3" fill="#fbfcfe" stroke="#b9c6d8" stroke-width="1.4"/><text x="26" y="36" text-anchor="start" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee earns the most: promote it in West</text><rect x="590.0" y="20.0" width="108.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="644" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region: All ▾</text><rect x="24.0" y="50.0" width="216.0" height="56.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="132" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><text x="132" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">₹5,000</text><rect x="252.0" y="50.0" width="216.0" height="56.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="360" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text><text x="360" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">₹1,000</text><rect x="480.0" y="50.0" width="216.0" height="56.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="588" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit ratio</text><text x="588" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text><rect x="24.0" y="116.0" width="330.0" height="244.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="189" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales by region (click to filter)</text><rect x="64.0" y="186.0" width="70.0" height="150.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="99" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="99" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="154.0" y="208.5" width="70.0" height="127.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="189" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="189" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><rect x="244.0" y="238.5" width="70.0" height="97.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="279" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="279" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text><rect x="366.0" y="116.0" width="330.0" height="118.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="531" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales by month</text><path d="M410,190 L490,165 L570,190 L650,152" fill="none" stroke="#2b6cb0" stroke-width="2.4"/><text x="410" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="490" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="570" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="650" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><rect x="366.0" y="242.0" width="330.0" height="118.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="531" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Profit ratio by category</text><text x="430" y="285" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee</text><rect x="438.0" y="272.0" width="197.6" height="18.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.4"/><text x="642" y="286" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">26.7%</text><text x="430" y="311" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tea</text><rect x="438.0" y="298.0" width="130.2" height="18.0" rx="3" fill="#eef2f7" stroke="#5f6b7a" stroke-width="1.4"/><text x="574" y="312" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">17.6%</text><text x="430" y="337" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Snacks</text><rect x="438.0" y="324.0" width="49.6" height="18.0" rx="3" fill="#eef2f7" stroke="#5f6b7a" stroke-width="1.4"/><text x="494" y="338" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">6.7%</text></svg><figcaption>A simple dashboard: three numbers on top, three charts, one filter</figcaption></figure>
+
+<p><strong>What it is:</strong> many sheets on <strong>one screen</strong> to answer one business question.</p>
+<p><strong>Steps:</strong> make sheets → New Dashboard → set size → drag sheets → add title and filters → add actions → test.</p>
+<p><strong>Design principles</strong></p>
+<ol>
+<li>Know your <strong>reader</strong> and their question.</li>
+<li>Most important number at the <strong>top left</strong>.</li>
+<li>At most <strong>3 or 4 charts</strong>.</li>
+<li>Few colours, each with one meaning.</li>
+<li>Clear titles: "West sells the most", not "Chart 1".</li>
+<li>Test on a phone (Device Preview).</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Layout</th>
+<th>Tiled</th>
+<th>Floating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objects</td>
+<td>Side by side, fit by themselves</td>
+<td>Can overlap</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Most dashboards</td>
+<td>Logos, legends</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-2">7.2 Interactivity: actions, filters, parameters <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Action</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter</td>
+<td>Click West: all charts show West</td>
+</tr>
+<tr>
+<td>Highlight</td>
+<td>Others become faint</td>
+</tr>
+<tr>
+<td>Go to URL</td>
+<td>Opens a web page</td>
+</tr>
+<tr>
+<td>Go to sheet</td>
+<td>Moves to another sheet</td>
+</tr>
+<tr>
+<td>Change parameter / set values</td>
+<td>The click changes a value</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quick way:</strong> click the sheet → <strong>Use as Filter</strong> (funnel icon).</p>
+<h3 id="unit-7-3">7.3 Storytelling with Story Points <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Situation</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">sales are growing</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Problem</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">snacks earn little</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Reason</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">loss in Pune</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Action</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">change the price</text></svg><figcaption>Story points: one message at each step</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>story</strong> is a set of sheets or dashboards shown <strong>in order</strong>. Each step is a <strong>story point</strong> with a caption.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Point</th>
+<th>Caption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sales grew from ₹1,000 to ₹1,600</td>
+</tr>
+<tr>
+<td>2</td>
+<td>West sells the most, but its margin is 19%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Snacks earn only 6.7%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ask: re-price snacks this month</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pattern:</strong> situation → problem → reason → action.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Worksheet</th>
+<th>Dashboard</th>
+<th>Story</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Has</td>
+<td>One chart</td>
+<td>Many charts</td>
+<td>Many steps</td>
+</tr>
+<tr>
+<td>Used to</td>
+<td>Explore</td>
+<td>Watch</td>
+<td>Convince</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-6.html">← Unit 6</a><a class="btn dark" href="unit-8.html">Unit 8 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

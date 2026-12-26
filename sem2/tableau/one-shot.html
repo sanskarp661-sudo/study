@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business Intelligence Tool: Tableau: one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Business Intelligence Tool - Tableau - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Business Intelligence Tool: Tableau</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p>Tableau is a <b>drag-and-drop</b> tool that turns rows of data into <b>pictures</b>. You drop a field on <b>Columns</b>, another on <b>Rows</b>, and a chart appears. Then you put several charts on one screen: that's a <b>dashboard</b>.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>Your shop has 8 orders in a table. Drop <b>Region</b> on Columns and <b>Sales</b> on Rows: three bars appear, and in one second you see that West sells the most. Finding this by reading the table takes a minute.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>Dimension</dt><dd>A field that names or groups: Region, Date.</dd><dt>Measure</dt><dd>A field you can add up: Sales, Profit.</dd><dt>Shelf</dt><dd>A place where you drop a field.</dd><dt>Mark</dt><dd>One bar, dot or shape in the chart.</dd><dt>Calculated field</dt><dd>A new column made with a formula.</dd><dt>LOD</dt><dd>A formula that fixes the level of the answer.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>In the exam, write the steps as clicks: 'Drag Region to Columns, Sales to Rows'. Then draw a small sketch of the chart. Formulas must have square brackets around field names and END after every IF.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<p>Read this right before the paper.</p>
+<h3 id="s1-1">1. Basics (6 min)</h3>
+<ul>
+<li><strong>Products:</strong> Desktop (make), Prep (clean), Cloud and Server (share), Public (free, open to all).</li>
+<li><strong>Dimension</strong> = category. <strong>Measure</strong> = number. <strong>Blue</strong> = discrete. <strong>Green</strong> = continuous.</li>
+<li><strong>Live</strong> = always fresh. <strong>Extract</strong> = a fast saved copy.</li>
+</ul>
+<h3 id="s1-2">2. Charts (6 min)</h3>
+<ul>
+<li><strong>Bar</strong> = compare. <strong>Line</strong> = time. <strong>Scatter</strong> = relation. <strong>Tree map</strong> = parts. <strong>Histogram</strong> = spread.</li>
+<li><strong>Marks card:</strong> colour, size, label, detail, tooltip, shape.</li>
+</ul>
+<h3 id="s1-3">3. Formulas (8 min)</h3>
+<ul>
+<li>Profit ratio: <code>SUM([Profit]) / SUM([Sales])</code></li>
+<li>Logic: <code>IF … THEN … ELSE … END</code></li>
+<li>LOD: <code>{FIXED [Customer] : SUM([Sales])}</code></li>
+<li>Running total: <code>RUNNING_SUM(SUM([Sales]))</code></li>
+</ul>
+<h3 id="s1-4">4. Combining data (5 min)</h3>
+<ul>
+<li><strong>Join</strong> = adds columns row by row. <strong>Relationship</strong> = joins only when needed. <strong>Blend</strong> = two sources, joined after adding up.</li>
+<li>Blend: <strong>primary</strong> has a blue tick, <strong>secondary</strong> an orange tick.</li>
+</ul>
+<h3 id="s1-5">5. Dashboards (5 min)</h3>
+<ul>
+<li><strong>Actions:</strong> filter, highlight, URL, go to sheet.</li>
+<li><strong>Story</strong> = dashboards in order, one message for each point.</li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Introduction to Tableau</h2><div class="notes">
+<h3 id="unit-1-1">1.1 Why data visualisation matters <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> showing data as pictures so that people <strong>see patterns quickly</strong>.</p>
+<p><strong>Importance in business:</strong> quick decisions, finds trends and outliers, easy to share, tells a story, less time on reports.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Table</th>
+<th>Chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best for</td>
+<td>Exact numbers</td>
+<td>Patterns</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slow</td>
+<td>Fast</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>A bill</td>
+<td>Sales trend</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The data in all our examples</strong> (Asha's Store, 8 orders). Type it into Excel and practise:</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Order</th>
+<th>Date</th>
+<th>Region</th>
+<th>City</th>
+<th>Category</th>
+<th>Customer</th>
+<th>Sales</th>
+<th>Profit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5 Jan</td>
+<td>West</td>
+<td>Pune</td>
+<td>Tea</td>
+<td>Ravi</td>
+<td>400</td>
+<td>80</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12 Jan</td>
+<td>North</td>
+<td>Delhi</td>
+<td>Snacks</td>
+<td>Meera</td>
+<td>600</td>
+<td>90</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3 Feb</td>
+<td>West</td>
+<td>Mumbai</td>
+<td>Tea</td>
+<td>Ravi</td>
+<td>500</td>
+<td>100</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20 Feb</td>
+<td>South</td>
+<td>Chennai</td>
+<td>Coffee</td>
+<td>Arun</td>
+<td>900</td>
+<td>270</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8 Mar</td>
+<td>West</td>
+<td>Pune</td>
+<td>Snacks</td>
+<td>Sara</td>
+<td>300</td>
+<td>−30</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15 Mar</td>
+<td>North</td>
+<td>Delhi</td>
+<td>Coffee</td>
+<td>Meera</td>
+<td>700</td>
+<td>140</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2 Apr</td>
+<td>South</td>
+<td>Chennai</td>
+<td>Tea</td>
+<td>Arun</td>
+<td>800</td>
+<td>120</td>
+</tr>
+<tr>
+<td>8</td>
+<td>25 Apr</td>
+<td>West</td>
+<td>Pune</td>
+<td>Coffee</td>
+<td>Ravi</td>
+<td>800</td>
+<td>230</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total sales ₹5,000 and profit ₹1,000.</strong></p>
+<h3 id="unit-1-2">1.2 Tableau: features, products and uses <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Prep</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">clean data</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Desktop</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">make charts</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Cloud / Server</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">share safely</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Viewers</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">see and click</text></svg><figcaption>How the Tableau products work together</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>business intelligence</strong> tool for making interactive charts without coding. It is owned by Salesforce.</p>
+<p><strong>Features:</strong> drag and drop, many data sources, live or extract, maps, dashboards, sharing, forecasting, works on a phone.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Product</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tableau Desktop</td>
+<td>Make charts and dashboards</td>
+</tr>
+<tr>
+<td>Tableau Prep</td>
+<td>Clean and join data</td>
+</tr>
+<tr>
+<td>Tableau Cloud</td>
+<td>Share online; Tableau runs the servers</td>
+</tr>
+<tr>
+<td>Tableau Server</td>
+<td>Share on the company's own servers</td>
+</tr>
+<tr>
+<td>Tableau Public</td>
+<td>Free; anyone can see your saved work</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Never put company data on Tableau Public:</strong> what you publish is open to the world.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Tableau</th>
+<th>Excel</th>
+<th>Power BI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best at</td>
+<td>Visual exploring</td>
+<td>Calculation</td>
+<td>Microsoft users, low cost</td>
+</tr>
+<tr>
+<td>Large data</td>
+<td>Good</td>
+<td>Weak</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Formula language</td>
+<td>Tableau calculations</td>
+<td>Excel formulas</td>
+<td>DAX</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Used in:</strong> marketing (campaigns), sales (targets), finance (cost), HR (attrition), hospitals (beds), supply chain (delays).</p>
+<h3 id="unit-1-3">1.3 Installing and the screen <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10.0" width="700.0" height="330.0" rx="3" fill="#fbfcfe" stroke="#b9c6d8" stroke-width="1.4"/><rect x="20.0" y="20.0" width="150.0" height="310.0" rx="3" fill="#f3f6fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="95" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Data pane</text><rect x="34.0" y="56.0" width="120.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="94" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="34.0" y="84.0" width="120.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="94" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Order Date</text><rect x="34.0" y="112.0" width="120.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="94" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Category</text><path d="M34,146 L156,146" fill="none" stroke="#5f6b7a" stroke-width="1"/><rect x="34.0" y="158.0" width="120.0" height="22.0" rx="11" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="94" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><rect x="34.0" y="186.0" width="120.0" height="22.0" rx="11" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="94" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text><text x="95" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">blue: dimensions</text><text x="95" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">green: measures</text><rect x="180.0" y="20.0" width="110.0" height="90.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="235" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Filters</text><rect x="188.0" y="52.0" width="94.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="235" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="180.0" y="120.0" width="110.0" height="210.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="235" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Marks card</text><rect x="190.0" y="152.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="211" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Colour</text><rect x="238.0" y="152.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="259" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Size</text><rect x="190.0" y="194.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="211" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Label</text><rect x="238.0" y="194.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="259" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Detail</text><rect x="190.0" y="236.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="211" y="257" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tooltip</text><rect x="238.0" y="236.0" width="42.0" height="34.0" rx="3" fill="#eef3fa" stroke="#b9c6d8" stroke-width="1.4"/><text x="259" y="257" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Shape</text><rect x="300.0" y="20.0" width="400.0" height="32.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="312" y="41" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Columns</text><rect x="380.0" y="25.0" width="110.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="435" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="300.0" y="58.0" width="400.0" height="32.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="312" y="79" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Rows</text><rect x="380.0" y="63.0" width="110.0" height="22.0" rx="11" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="435" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">SUM(Sales)</text><rect x="300.0" y="98.0" width="400.0" height="232.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="500" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">View: your chart appears here</text><rect x="360.0" y="150.0" width="70.0" height="150.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="395" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="395" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="465.0" y="172.5" width="70.0" height="127.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="500" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="500" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><rect x="570.0" y="202.5" width="70.0" height="97.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="605" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="605" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text></svg><figcaption>The Tableau screen: drop fields on shelves and the chart appears</figcaption></figure>
+
+<p><strong>Steps:</strong> download from Tableau's website → run the installer → activate, or start the trial → open → choose a data file.</p>
+<p><strong>Parts of the screen</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data pane</td>
+<td>List of fields</td>
+</tr>
+<tr>
+<td>Columns and Rows shelves</td>
+<td>Decide the axes</td>
+</tr>
+<tr>
+<td>Filters shelf</td>
+<td>Keeps some data</td>
+</tr>
+<tr>
+<td>Marks card</td>
+<td>Colour, size, label</td>
+</tr>
+<tr>
+<td>View</td>
+<td>The chart</td>
+</tr>
+<tr>
+<td>Show Me</td>
+<td>Suggests charts</td>
+</tr>
+<tr>
+<td>Sheet tabs</td>
+<td>Sheets, dashboards, stories</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>File</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.twb</td>
+<td>Only the workbook, no data</td>
+</tr>
+<tr>
+<td>.twbx</td>
+<td>Workbook <strong>and</strong> data: send this</td>
+</tr>
+<tr>
+<td>.hyper</td>
+<td>Extract</td>
+</tr>
+<tr>
+<td>.tds</td>
+<td>Saved connection settings</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Data connection and data types</h2><div class="notes">
+<h3 id="unit-2-1">2.1 Connecting to data <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="213.33333333333334" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="116.66666666666667" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Connect</text><text x="116.66666666666667" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">Excel, CSV, database</text><line x1="225.33333333333334" y1="47.0" x2="251.33333333333334" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="10" width="213.33333333333334" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Check types</text><text x="360.0" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">text, number, date</text><line x1="468.6666666666667" y1="47.0" x2="494.6666666666667" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="10" width="213.33333333333334" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="603.3333333333334" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Clean</text><text x="603.3333333333334" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">split, pivot, group</text><line x1="603.3333333333334" y1="86" x2="603.3333333333334" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="124" width="213.33333333333334" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="603.3333333333334" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Relate</text><text x="603.3333333333334" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">add other tables</text><line x1="494.6666666666667" y1="161.0" x2="468.6666666666667" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="124" width="213.33333333333334" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Extract or live</text><text x="360.0" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">fast or fresh</text><line x1="251.33333333333334" y1="161.0" x2="225.33333333333334" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="213.33333333333334" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="116.66666666666667" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Go to sheet</text><text x="116.66666666666667" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">start the chart</text></svg><figcaption>From a data file to the first sheet</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Source</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td>Connect → Microsoft Excel → drag the sheet to the canvas</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Connect → Text file</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Connect → MySQL, SQL Server → server name, user, password</td>
+</tr>
+<tr>
+<td>Web data</td>
+<td>Web data connector: a link that brings data from a website or app</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Live</th>
+<th>Extract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Always the latest</td>
+<td>A saved copy</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Depends on the database</td>
+<td>Usually fast</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>Stock prices</td>
+<td>Monthly sales</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-2-2">2.2 Dimensions and measures <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="425" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Kind of field</text><text x="288" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Dimension</text><text x="562" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Measure</text><text transform="rotate(-90 20 150)" x="20" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">How it shows</text><text x="90" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Discrete</text><text x="90" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">(blue)</text><text x="90" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Continuous</text><text x="90" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">(green)</text><rect x="154.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="287.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6db5">Region</text><text x="287.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">makes headers</text><rect x="429.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="562.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#14857a">Profit as headers</text><text x="562.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">rare</text><rect x="154.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="287.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#d9822b">Order Date</text><text x="287.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">makes a time axis</text><rect x="429.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="562.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#6c4ab6">Sales</text><text x="562.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">makes an axis</text></svg><figcaption>Blue makes headers, green makes an axis</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Dimension</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is</td>
+<td>A category</td>
+<td>A number</td>
+</tr>
+<tr>
+<td>Job</td>
+<td>Splits the data</td>
+<td>Is added up</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Region, Customer, Date</td>
+<td>Sales, Profit</td>
+</tr>
+<tr>
+<td>Usually</td>
+<td>Discrete (<strong>blue</strong>)</td>
+<td>Continuous (<strong>green</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Discrete</strong> makes separate <strong>headers</strong>; <strong>continuous</strong> makes an <strong>axis</strong>.</p>
+<p><strong>Take care:</strong> Order ID and pincode look like numbers but are <strong>dimensions</strong>. Adding pincodes makes no sense.</p>
+<p><strong>Data types:</strong> text (Abc), whole number and decimal (#), date (calendar), true or false (T|F), geographic (globe).</p>
+<p><strong>Aggregation:</strong> <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>COUNTD</code> (different ones only), <code>MIN</code>, <code>MAX</code>. <strong>Example:</strong> orders = 8, but <code>COUNTD([Customer])</code> = <strong>4</strong>.</p>
+<h3 id="unit-2-3">2.3 Preparing and cleaning data <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Tool in Tableau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title rows above the table</td>
+<td>Data Interpreter</td>
+</tr>
+<tr>
+<td>"Pune, MH" in one column</td>
+<td>Split</td>
+</tr>
+<tr>
+<td>Jan, Feb, Mar as columns</td>
+<td>Pivot (turns columns into rows)</td>
+</tr>
+<tr>
+<td>"Bombay" and "Mumbai"</td>
+<td>Group or alias</td>
+</tr>
+<tr>
+<td>Wrong type</td>
+<td>Click the type icon</td>
+</tr>
+<tr>
+<td>Empty values</td>
+<td>Filter, or <code>ZN()</code> to make them 0</td>
+</tr>
+<tr>
+<td>Same tables for 12 months</td>
+<td>Union</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good data is tidy:</strong> one row for each order, one column for each field.</p>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Basic visualisations</h2><div class="notes">
+<h3 id="unit-3-1">3.1 Shelves and marks <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="165.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="587.8" y2="103.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="587.8" y2="226.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="360.0" y2="288.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="132.2" y2="226.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="132.2" y2="103.5" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Colour</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">profit</text><rect x="502.7646811953074" y="73.49999999999999" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="587.7646811953074" y="99.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Size</text><text x="587.7646811953074" y="119.1" text-anchor="middle" font-size="10.5" fill="#333">sales</text><rect x="502.7646811953074" y="196.49999999999997" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="587.7646811953074" y="222.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Label</text><text x="587.7646811953074" y="242.1" text-anchor="middle" font-size="10.5" fill="#333">number</text><rect x="275.00000000000006" y="258.0" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.00000000000006" y="284.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Detail</text><text x="360.00000000000006" y="303.6" text-anchor="middle" font-size="10.5" fill="#333">each customer</text><rect x="47.235318804692696" y="196.50000000000006" width="170" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="132.2353188046927" y="222.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Tooltip</text><text x="132.2353188046927" y="242.1" text-anchor="middle" font-size="10.5" fill="#333">on hover</text><rect x="47.23531880469264" y="73.49999999999999" width="170" height="60" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="132.23531880469264" y="99.5" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Shape</text><text x="132.23531880469264" y="119.1" text-anchor="middle" font-size="10.5" fill="#333">✓ or ✗</text><rect x="275.0" y="127.0" width="170" height="76" rx="10" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="170.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">Marks card</text></svg><figcaption>What the marks card controls</figcaption></figure>
+
+<p><strong>Shelves:</strong> Columns (across), Rows (up), Filters, Pages (plays like a film).</p>
+<p><strong>Marks card</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Button</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colour</td>
+<td>Profit: orange to blue</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Bigger circle = more sales</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Show ₹2,000 on the bar</td>
+</tr>
+<tr>
+<td>Detail</td>
+<td>One dot for each customer</td>
+</tr>
+<tr>
+<td>Tooltip</td>
+<td>Text when the mouse is on a mark</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>✓ or ✗</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A pill</strong> is a field after you drop it on a shelf.</p>
+<h3 id="unit-3-2">3.2 Bar, line and scatter charts <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 208" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="110" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Bar: compare</text><rect x="30.0" y="60.0" width="42.0" height="120.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="51" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="51" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="86.0" y="78.0" width="42.0" height="102.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="107" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="107" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><rect x="142.0" y="102.0" width="42.0" height="78.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="163" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="163" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text><text x="355" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Line: change over time</text><path d="M275,106 L329,77 L383,106 L437,62" fill="none" stroke="#2b6cb0" stroke-width="2.4"/><circle cx="275" cy="106" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><text x="275" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="275" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,000</text><circle cx="329" cy="77" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><text x="329" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="329" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,400</text><circle cx="383" cy="106" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><text x="383" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="383" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,000</text><circle cx="437" cy="62" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><text x="437" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><text x="437" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,600</text><text x="600" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Scatter: relation</text><path d="M500,40 L500,180 L705,180" fill="none" stroke="#5f6b7a" stroke-width="1.2"/><path d="M500,164 L705,164" fill="none" stroke="#d5dce6" stroke-width="1"/><text x="602" y="197" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><text x="505" y="38" text-anchor="start" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text><circle cx="580" cy="130" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/><circle cx="620" cy="126" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/><circle cx="600" cy="122" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/><circle cx="680" cy="51" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/><circle cx="560" cy="177" r="5" fill="#f4dbd9" fill-opacity="0.55" stroke="#c0392b" stroke-width="1.4"/><circle cx="640" cy="105" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/><circle cx="660" cy="114" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/><circle cx="660" cy="67" r="5" fill="#d9822b" fill-opacity="0.55" stroke="#d9822b" stroke-width="1.4"/></svg><figcaption>The same 8 orders in three basic charts (red dot = the loss order)</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Chart</th>
+<th>Question</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bar</td>
+<td>Which is bigger?</td>
+<td>Region → Columns, Sales → Rows</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>How does it change?</td>
+<td>Order Date (month) → Columns, Sales → Rows</td>
+</tr>
+<tr>
+<td>Scatter</td>
+<td>Are they related?</td>
+<td>Sales → Columns, Profit → Rows, Order → Detail</td>
+</tr>
+<tr>
+<td>Pie</td>
+<td>What share? (at most 5 slices)</td>
+<td>Marks: Pie; Category → Colour; Sales → Angle</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Our data:</strong> West <strong>2,000</strong>, South <strong>1,700</strong>, North <strong>1,300</strong>. Months: Jan <strong>1,000</strong>, Feb <strong>1,400</strong>, Mar <strong>1,000</strong>, Apr <strong>1,600</strong>.</p>
+<p><strong>Trend line:</strong> Analytics pane → Trend Line. <strong>R²</strong> near 1 = strong fit.</p>
+<h3 id="unit-3-3">3.3 Sorting, grouping and filtering <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="95.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="57.5" y="62.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Extract</text><line x1="107.0" y1="58.0" x2="129.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="131.0" y="15" width="95.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="178.5" y="62.6" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Data source</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="95.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="299.5" y="62.6" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Context</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="95.0" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="420.5" y="62.6" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Dimension</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="95.0" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="541.5" y="62.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Measure</text><line x1="591.0" y1="58.0" x2="613.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="615.0" y="15" width="95.0" height="86" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="662.5" y="62.6" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Table calc</text></svg><figcaption>Order in which Tableau applies filters</figcaption></figure>
+
+<p><strong>Sort:</strong> click the sort icon, or drag, or sort by a field.</p>
+<p><strong>Group:</strong> joins members into one: Tea + Coffee = "Drinks". <strong>Hierarchy:</strong> Category → Product, with + to drill down.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Filter (in Tableau's order)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Extract</td>
+<td>Limits the saved copy</td>
+</tr>
+<tr>
+<td>2. Data source</td>
+<td>Limits the whole workbook</td>
+</tr>
+<tr>
+<td>3. Context</td>
+<td>Runs before other filters</td>
+</tr>
+<tr>
+<td>4. Dimension</td>
+<td>Region = West</td>
+</tr>
+<tr>
+<td>5. Measure</td>
+<td>Sales total above 1,500</td>
+</tr>
+<tr>
+<td>6. Table calculation</td>
+<td>Hides only from view</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>E</strong>very <strong>D</strong>og <strong>C</strong>hases <strong>D</strong>elhi <strong>M</strong>etro <strong>T</strong>rains" = Extract, Data source, Context, Dimension, Measure, Table calculation.</p>
+</blockquote>
+<p><strong>Why context matters:</strong> "Top 2 customers <strong>in West</strong>": make Region a context filter first. Otherwise Tableau finds the top 2 in all India and then keeps those in West.</p>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Advanced visualisations</h2><div class="notes">
+<h3 id="unit-4-1">4.1 Dual-axis and combination charts <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M60,20 L60,210 L660,210 L660,20" fill="none" stroke="#5f6b7a" stroke-width="1.3"/><rect x="100.0" y="116.2" width="80.0" height="93.8" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="140" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><rect x="240.0" y="78.8" width="80.0" height="131.2" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="280" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><rect x="380.0" y="116.2" width="80.0" height="93.8" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="420" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><rect x="520.0" y="60.0" width="80.0" height="150.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="560" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><path d="M140,138 L280,53 L420,163 L560,61" fill="none" stroke="#d9822b" stroke-width="3"/><circle cx="140" cy="138" r="5" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><text x="140" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">170</text><circle cx="280" cy="53" r="5" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><text x="280" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">370</text><circle cx="420" cy="163" r="5" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><text x="420" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">110</text><circle cx="560" cy="61" r="5" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><text x="560" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">350</text><text x="54" y="16" text-anchor="start" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Sales (bars)</text><text x="666" y="16" text-anchor="end" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Profit (line)</text></svg><figcaption>Dual axis: sales as bars, profit as a line</figcaption></figure>
+
+<p><strong>Dual axis:</strong> two measures on <strong>one chart with two axes</strong>. <strong>Combination:</strong> two mark types, such as bars with a line.</p>
+<p><strong>Steps:</strong> Month → Columns. Sales → Rows. Profit → Rows. Right-click Profit → <strong>Dual Axis</strong>. Marks: Sales = Bar, Profit = Line. Use <strong>Synchronize Axis</strong> if both have the same unit.</p>
+<p><strong>Caution:</strong> different scales can mislead. Label both axes.</p>
+<h3 id="unit-4-2">4.2 Tree map, heat map and histogram <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 204" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="110" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Tree map</text><rect x="10.0" y="30.0" width="106.0" height="160.0" rx="3" fill="#a9c8ee" stroke="#2b6cb0" stroke-width="1.4"/><text x="63" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee</text><text x="63" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">48%</text><rect x="116.0" y="30.0" width="104.0" height="105.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="168" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Tea 34%</text><rect x="116.0" y="135.0" width="104.0" height="55.0" rx="3" fill="#eaf2fc" stroke="#2b6cb0" stroke-width="1.4"/><text x="168" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Snacks 18%</text><text x="370" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Heat map</text><text x="330" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="388" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="446" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="298" y="78" text-anchor="end" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tea</text><rect x="303" y="52" width="54" height="42" fill="#2e8b57" fill-opacity="0.60" stroke="#b9c6d8"/><text x="330" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text><rect x="361" y="52" width="54" height="42" fill="#2e8b57" fill-opacity="0.53" stroke="#b9c6d8"/><text x="388" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">800</text><rect x="419" y="52" width="54" height="42" fill="#2e8b57" fill-opacity="0.00" stroke="#b9c6d8"/><text x="446" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">–</text><text x="298" y="124" text-anchor="end" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee</text><rect x="303" y="98" width="54" height="42" fill="#2e8b57" fill-opacity="0.53" stroke="#b9c6d8"/><text x="330" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">800</text><rect x="361" y="98" width="54" height="42" fill="#2e8b57" fill-opacity="0.60" stroke="#b9c6d8"/><text x="388" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text><rect x="419" y="98" width="54" height="42" fill="#2e8b57" fill-opacity="0.47" stroke="#b9c6d8"/><text x="446" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">700</text><text x="298" y="170" text-anchor="end" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Snacks</text><rect x="303" y="144" width="54" height="42" fill="#2e8b57" fill-opacity="0.20" stroke="#b9c6d8"/><text x="330" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">300</text><rect x="361" y="144" width="54" height="42" fill="#2e8b57" fill-opacity="0.00" stroke="#b9c6d8"/><text x="388" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">–</text><rect x="419" y="144" width="54" height="42" fill="#2e8b57" fill-opacity="0.40" stroke="#b9c6d8"/><text x="446" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><text x="600" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Histogram</text><rect x="500.0" y="140.0" width="52.0" height="40.0" rx="3" fill="#fbe3c8" stroke="#d9822b" stroke-width="1.4"/><text x="526" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="500" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">200</text><rect x="552.0" y="100.0" width="52.0" height="80.0" rx="3" fill="#fbe3c8" stroke="#d9822b" stroke-width="1.4"/><text x="578" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="552" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><rect x="604.0" y="100.0" width="52.0" height="80.0" rx="3" fill="#fbe3c8" stroke="#d9822b" stroke-width="1.4"/><text x="630" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="604" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><rect x="656.0" y="60.0" width="52.0" height="120.0" rx="3" fill="#fbe3c8" stroke="#d9822b" stroke-width="1.4"/><text x="682" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="656" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">800</text><text x="708" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1000</text></svg><figcaption>Three advanced charts from the same data</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Chart</th>
+<th>Shows</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tree map</td>
+<td>Parts of a whole as boxes</td>
+<td>Category → Label, Sales → Size and Colour</td>
+</tr>
+<tr>
+<td>Heat map</td>
+<td>Table with colours</td>
+<td>Region → Columns, Category → Rows, Sales → Colour, Square</td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td>How values are spread</td>
+<td>Right-click Sales → Create Bins → bin on Columns, Count on Rows</td>
+</tr>
+<tr>
+<td>Bullet graph</td>
+<td>Actual against target</td>
+<td>Show Me → Bullet</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tree map:</strong> Coffee 2,400 (48%), Tea 1,700 (34%), Snacks 900 (18%).</p>
+<p><strong>Histogram, bin size 200:</strong> 200–399: 1; 400–599: 2; 600–799: 2; 800–999: 3.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Bar chart</th>
+<th>Histogram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Categories</td>
+<td>Ranges of a number</td>
+</tr>
+<tr>
+<td>Gaps</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-3">4.3 Parameters <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 206" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M60,20 L60,180 L420,180" fill="none" stroke="#5f6b7a" stroke-width="1.3"/><rect x="90.0" y="40.0" width="70.0" height="140.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.4"/><text x="125" y="197" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="125" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="200.0" y="61.0" width="70.0" height="119.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.4"/><text x="235" y="197" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="235" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><rect x="310.0" y="89.0" width="70.0" height="91.0" rx="3" fill="#fdeceb" stroke="#c0392b" stroke-width="1.4"/><text x="345" y="197" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="345" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text><line x1="60" y1="75" x2="420" y2="75" stroke="#1f3a5f" stroke-width="1.8" stroke-dasharray="6 4"/><rect x="470.0" y="50.0" width="220.0" height="90.0" rx="3" fill="#f7f9fc" stroke="#b9c6d8" stroke-width="1.4"/><text x="580" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Target</text><path d="M490,100 L670,100" fill="none" stroke="#5f6b7a" stroke-width="3"/><circle cx="562" cy="100" r="8" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><text x="580" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1,500  (slide to change)</text></svg><figcaption>A parameter: slide the target and the colours change</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>box where the viewer chooses a value</strong>. Alone it does nothing: you must use it in a calculation, filter or line.</p>
+<p><strong>Example:</strong> "What if the target changes?"</p>
+<ol>
+<li>Create Parameter → name <strong>Target</strong> → float → range 500 to 3,000.</li>
+<li>Calculated field: <code>SUM([Sales]) &gt;= [Target]</code></li>
+<li>Put it on <strong>Colour</strong>. Show the parameter. Slide it: bars change colour.</li>
+</ol>
+<p>With Target 1,500, West and South are true and North is false.</p>
+<h3 id="unit-4-4">4.4 Sets <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a saved <strong>sub-group</strong> that is <strong>in</strong> or <strong>out</strong>. <strong>Fixed</strong> (you pick) or <strong>dynamic</strong> (by a rule such as Top 2 by Sales).</p>
+<p><strong>Example:</strong> Top 2 customers: Ravi 1,700 and Arun 1,700. They bring ₹3,400 of ₹5,000 = <strong>68%</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Filter</th>
+<th>Group</th>
+<th>Set</th>
+<th>Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does</td>
+<td>Hides data</td>
+<td>Joins members</td>
+<td>In / out</td>
+<td>Takes one value</td>
+</tr>
+<tr>
+<td>Updates itself</td>
+<td>Depends</td>
+<td>No</td>
+<td>Yes, if dynamic</td>
+<td>Usually chosen by the user</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Calculations and expressions</h2><div class="notes">
+<h3 id="unit-5-1">5.1 Calculated fields <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="130" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Average of each row&#x27;s ratio</text><text x="520" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Total profit ÷ total sales</text><rect x="20.0" y="36.0" width="320.0" height="86.0" rx="3" fill="#fdeceb" stroke="#c0392b" stroke-width="1.4"/><text x="180" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">20%, 20%, −10%, 28.75%</text><text x="180" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">average = 14.7%  ✗</text><rect x="380.0" y="36.0" width="320.0" height="86.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.4"/><text x="540" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">380 ÷ 2,000</text><text x="540" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">= 19%  ✓</text></svg><figcaption>West region: why the profit ratio must use SUM on both sides</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>new field made with a formula</strong>. <strong>Steps:</strong> Analysis → Create Calculated Field → name → formula → "The calculation is valid" → OK.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td><code>[Sales] - [Profit]</code></td>
+<td>Order 1: 320</td>
+</tr>
+<tr>
+<td>Profit ratio</td>
+<td><code>SUM([Profit]) / SUM([Sales])</code></td>
+<td>All: 20%</td>
+</tr>
+<tr>
+<td>Average order</td>
+<td><code>SUM([Sales]) / COUNT([Order])</code></td>
+<td>625</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The most common mistake:</strong> <code>AVG([Profit] / [Sales])</code> gives the average of each row's ratio. For West this is <strong>14.7%</strong>. The right figure, <code>SUM([Profit]) / SUM([Sales])</code>, is 380 ÷ 2,000 = <strong>19%</strong>.</p>
+<h3 id="unit-5-2">5.2 Logical expressions <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two results</td>
+<td><code>IF [Profit] &lt; 0 THEN "Loss" ELSE "Profit" END</code></td>
+</tr>
+<tr>
+<td>Many results</td>
+<td><code>IF [Sales] &gt;= 800 THEN "Big" ELSEIF [Sales] &gt;= 500 THEN "Medium" ELSE "Small" END</code></td>
+</tr>
+<tr>
+<td>Short form</td>
+<td><code>IIF([Profit] &lt; 0, "Loss", "Profit")</code></td>
+</tr>
+<tr>
+<td>Exact matches</td>
+<td><code>CASE [Region] WHEN "West" THEN "W" WHEN "North" THEN "N" ELSE "S" END</code></td>
+</tr>
+<tr>
+<td>Both conditions</td>
+<td><code>IF [Region] = "West" AND [Sales] &gt; 400 THEN "Yes" ELSE "No" END</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Results on our data:</strong> Loss: order 5 only. Big: orders 4, 7, 8. Medium: 2, 3, 6. Small: 1, 5.</p>
+<p><strong>IF</strong> can test ranges; <strong>CASE</strong> only exact values of one field.</p>
+<h3 id="unit-5-3">5.3 Date and time calculations <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YEAR([Order Date])</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>DATEPART('month', [Order Date])</code></td>
+<td>1 for January</td>
+</tr>
+<tr>
+<td><code>DATENAME('month', [Order Date])</code></td>
+<td>"January"</td>
+</tr>
+<tr>
+<td><code>DATETRUNC('month', [Order Date])</code></td>
+<td>First day of that month</td>
+</tr>
+<tr>
+<td><code>DATEDIFF('day', #2026-01-05#, #2026-02-03#)</code></td>
+<td><strong>29</strong></td>
+</tr>
+<tr>
+<td><code>DATEADD('day', 7, #2026-01-05#)</code></td>
+<td>12 January 2026</td>
+</tr>
+<tr>
+<td><code>TODAY()</code>, <code>NOW()</code></td>
+<td>Date; date with time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Discrete month</strong> (blue) joins January of all years. <strong>Continuous month</strong> (green) keeps January 2025 and January 2026 apart.</p>
+<h3 id="unit-5-4">5.4 Text (string) calculations <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEFT("PUNE-411001", 4)</code></td>
+<td>PUNE</td>
+</tr>
+<tr>
+<td><code>RIGHT("PUNE-411001", 6)</code></td>
+<td>411001</td>
+</tr>
+<tr>
+<td><code>MID("PUNE-411001", 6, 3)</code></td>
+<td>411</td>
+</tr>
+<tr>
+<td><code>LEN("Pune")</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>UPPER("pune")</code></td>
+<td>PUNE</td>
+</tr>
+<tr>
+<td><code>TRIM("  Pune ")</code></td>
+<td>Pune</td>
+</tr>
+<tr>
+<td><code>REPLACE("Bombay", "Bombay", "Mumbai")</code></td>
+<td>Mumbai</td>
+</tr>
+<tr>
+<td><code>CONTAINS("Green Tea", "Tea")</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>SPLIT("Pune-West", "-", 2)</code></td>
+<td>West</td>
+</tr>
+<tr>
+<td><code>[City] + ", " + [Region]</code></td>
+<td>Pune, West</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Change types:</strong> <code>STR()</code>, <code>INT()</code>, <code>FLOAT()</code>, <code>DATE()</code>. A number must become text before you join it with text.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>Mapping and geographic visualisations</h2><div class="notes">
+<h3 id="unit-6-1">6.1 Creating maps <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10.0" width="420.0" height="250.0" rx="10" fill="#eef6fb" stroke="#b9d3e6" stroke-width="1.4"/><circle cx="210" cy="60" r="24.5" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="240" y="64" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Delhi 1,300</text><circle cx="100" cy="160" r="15.2" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="100" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Mumbai 500</text><circle cx="165" cy="185" r="26.3" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="197" y="189" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Pune 1,500</text><circle cx="290" cy="215" r="28.0" fill="#d9e5f1" fill-opacity="0.35" stroke="#2b6cb0" stroke-width="1.4"/><text x="324" y="219" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Chennai 1,700</text><text x="450" y="40" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Longitude → Columns</text><text x="450" y="66" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Latitude → Rows</text><text x="450" y="92" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">City → Detail</text><text x="450" y="118" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales → Size</text><text x="450" y="160" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Positions are rough here;</text><text x="450" y="178" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tableau places them exactly.</text></svg><figcaption>A symbol map: bigger circle, more sales</figcaption></figure>
+
+<p><strong>Steps:</strong> give the field a <strong>geographic role</strong> (right-click City → Geographic Role → City) → double-click City → Sales on Size → Profit on Colour.</p>
+<p><strong>Tableau does the geocoding:</strong> it adds <strong>latitude and longitude</strong> by itself. Longitude goes on Columns, latitude on Rows.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Map</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol map</td>
+<td>Circles on cities: Pune's circle is 1,500</td>
+</tr>
+<tr>
+<td>Filled map</td>
+<td>Colours whole states</td>
+</tr>
+<tr>
+<td>Density map</td>
+<td>Shows crowding</td>
+</tr>
+<tr>
+<td>Path map</td>
+<td>A delivery route</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-6-2">6.2 Customising maps: layers, backgrounds, geocoding <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Layers:</strong> Map → Background Layers: streets, borders, names. <strong>Marks layers:</strong> put circles on top of a filled map.</p>
+<p><strong>Backgrounds:</strong> light, normal, outdoors, satellite; or your own image (a store's floor plan).</p>
+<p><strong>Unknown places:</strong> click "1 unknown" at the bottom → Edit Locations → choose the country or type latitude and longitude. <strong>Example:</strong> Aurangabad exists in both Maharashtra and Bihar: add the State field.</p>
+<h3 id="unit-6-3">6.3 Location analytics</h3>
+<p><strong>What it is:</strong> using <strong>place</strong> to answer business questions: where to open a shop, which area is slow, how far customers live.</p>
+<p><strong>Example:</strong> <code>DISTANCE(MAKEPOINT(18.52, 73.86), MAKEPOINT(19.08, 72.88), 'km')</code> gives the Pune–Mumbai straight-line distance: about <strong>120 km</strong>.</p>
+<p><strong>Caution:</strong> a big state isn't always important. Filled maps make large, empty areas look big, so use sales <strong>per person</strong> or a symbol map.</p>
+</div></section><section id="unit-7"><h2 class="uh"><span>Unit 7</span>Dashboards and layouts</h2><div class="notes">
+<h3 id="unit-7-1">7.1 Building a dashboard <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10.0" width="700.0" height="360.0" rx="3" fill="#fbfcfe" stroke="#b9c6d8" stroke-width="1.4"/><text x="26" y="36" text-anchor="start" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee earns the most: promote it in West</text><rect x="590.0" y="20.0" width="108.0" height="22.0" rx="11" fill="#e1ecfa" stroke="#2b6cb0" stroke-width="1.4"/><text x="644" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Region: All ▾</text><rect x="24.0" y="50.0" width="216.0" height="56.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="132" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><text x="132" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">₹5,000</text><rect x="252.0" y="50.0" width="216.0" height="56.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="360" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text><text x="360" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">₹1,000</text><rect x="480.0" y="50.0" width="216.0" height="56.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="588" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit ratio</text><text x="588" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text><rect x="24.0" y="116.0" width="330.0" height="244.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="189" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales by region (click to filter)</text><rect x="64.0" y="186.0" width="70.0" height="150.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="99" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><text x="99" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,000</text><rect x="154.0" y="208.5" width="70.0" height="127.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="189" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><text x="189" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><rect x="244.0" y="238.5" width="70.0" height="97.5" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="279" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><text x="279" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text><rect x="366.0" y="116.0" width="330.0" height="118.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="531" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales by month</text><path d="M410,190 L490,165 L570,190 L650,152" fill="none" stroke="#2b6cb0" stroke-width="2.4"/><text x="410" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="490" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="570" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="650" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><rect x="366.0" y="242.0" width="330.0" height="118.0" rx="3" fill="#fff" stroke="#b9c6d8" stroke-width="1.4"/><text x="531" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Profit ratio by category</text><text x="430" y="285" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Coffee</text><rect x="438.0" y="272.0" width="197.6" height="18.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.4"/><text x="642" y="286" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">26.7%</text><text x="430" y="311" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Tea</text><rect x="438.0" y="298.0" width="130.2" height="18.0" rx="3" fill="#eef2f7" stroke="#5f6b7a" stroke-width="1.4"/><text x="574" y="312" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">17.6%</text><text x="430" y="337" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Snacks</text><rect x="438.0" y="324.0" width="49.6" height="18.0" rx="3" fill="#eef2f7" stroke="#5f6b7a" stroke-width="1.4"/><text x="494" y="338" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">6.7%</text></svg><figcaption>A simple dashboard: three numbers on top, three charts, one filter</figcaption></figure>
+
+<p><strong>What it is:</strong> many sheets on <strong>one screen</strong> to answer one business question.</p>
+<p><strong>Steps:</strong> make sheets → New Dashboard → set size → drag sheets → add title and filters → add actions → test.</p>
+<p><strong>Design principles</strong></p>
+<ol>
+<li>Know your <strong>reader</strong> and their question.</li>
+<li>Most important number at the <strong>top left</strong>.</li>
+<li>At most <strong>3 or 4 charts</strong>.</li>
+<li>Few colours, each with one meaning.</li>
+<li>Clear titles: "West sells the most", not "Chart 1".</li>
+<li>Test on a phone (Device Preview).</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Layout</th>
+<th>Tiled</th>
+<th>Floating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objects</td>
+<td>Side by side, fit by themselves</td>
+<td>Can overlap</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Most dashboards</td>
+<td>Logos, legends</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-2">7.2 Interactivity: actions, filters, parameters <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Action</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter</td>
+<td>Click West: all charts show West</td>
+</tr>
+<tr>
+<td>Highlight</td>
+<td>Others become faint</td>
+</tr>
+<tr>
+<td>Go to URL</td>
+<td>Opens a web page</td>
+</tr>
+<tr>
+<td>Go to sheet</td>
+<td>Moves to another sheet</td>
+</tr>
+<tr>
+<td>Change parameter / set values</td>
+<td>The click changes a value</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quick way:</strong> click the sheet → <strong>Use as Filter</strong> (funnel icon).</p>
+<h3 id="unit-7-3">7.3 Storytelling with Story Points <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Situation</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">sales are growing</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Problem</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">snacks earn little</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Reason</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">loss in Pune</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Action</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">change the price</text></svg><figcaption>Story points: one message at each step</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>story</strong> is a set of sheets or dashboards shown <strong>in order</strong>. Each step is a <strong>story point</strong> with a caption.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Point</th>
+<th>Caption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sales grew from ₹1,000 to ₹1,600</td>
+</tr>
+<tr>
+<td>2</td>
+<td>West sells the most, but its margin is 19%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Snacks earn only 6.7%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ask: re-price snacks this month</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pattern:</strong> situation → problem → reason → action.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Worksheet</th>
+<th>Dashboard</th>
+<th>Story</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Has</td>
+<td>One chart</td>
+<td>Many charts</td>
+<td>Many steps</td>
+</tr>
+<tr>
+<td>Used to</td>
+<td>Explore</td>
+<td>Watch</td>
+<td>Convince</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-8"><h2 class="uh"><span>Unit 8</span>Advanced analytics</h2><div class="notes">
+<h3 id="unit-8-1">8.1 Level of Detail (LOD) expressions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="100" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">8 orders</text><text x="360" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">One total per customer</text><text x="620" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Answer</text><rect x="10.0" y="34.0" width="190.0" height="34.0" rx="3" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.4"/><text x="105" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Ravi: 400, 500, 800</text><line x1="200" y1="51" x2="288" y2="51" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="290.0" y="34.0" width="140.0" height="34.0" rx="3" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="360" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><line x1="430" y1="51" x2="538" y2="118" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="76.0" width="190.0" height="34.0" rx="3" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.4"/><text x="105" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Meera: 600, 700</text><line x1="200" y1="93" x2="288" y2="93" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="290.0" y="76.0" width="140.0" height="34.0" rx="3" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="360" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,300</text><line x1="430" y1="93" x2="538" y2="118" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="118.0" width="190.0" height="34.0" rx="3" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.4"/><text x="105" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Arun: 900, 800</text><line x1="200" y1="135" x2="288" y2="135" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="290.0" y="118.0" width="140.0" height="34.0" rx="3" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="360" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,700</text><line x1="430" y1="135" x2="538" y2="118" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="160.0" width="190.0" height="34.0" rx="3" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.4"/><text x="105" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sara: 300</text><line x1="200" y1="177" x2="288" y2="177" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="290.0" y="160.0" width="140.0" height="34.0" rx="3" fill="#def3e6" stroke="#2e8b57" stroke-width="1.4"/><text x="360" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">300</text><line x1="430" y1="177" x2="538" y2="118" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="540" y="88" width="160" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="620.0" y="113.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">₹1,250</text><text x="620.0" y="134.5" text-anchor="middle" font-size="11.5" fill="#333">average customer</text></svg><figcaption>FIXED: first add up for each customer, then take the average</figcaption></figure>
+
+<p><strong>What it is:</strong> a formula that says <strong>at which level to calculate</strong>, whatever is in the chart.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIXED</td>
+<td>Only these fields</td>
+<td><code>{FIXED [Customer] : SUM([Sales])}</code></td>
+</tr>
+<tr>
+<td>INCLUDE</td>
+<td>View + this field</td>
+<td><code>{INCLUDE [Customer] : SUM([Sales])}</code></td>
+</tr>
+<tr>
+<td>EXCLUDE</td>
+<td>View − this field</td>
+<td><code>{EXCLUDE [Region] : SUM([Sales])}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example 1: average spending of a customer.</strong> FIXED gives Ravi 1,700, Meera 1,300, Arun 1,700, Sara 300. The average is <strong>₹1,250</strong>. The average <strong>order</strong> is only ₹625. These are different questions!</p>
+<p><strong>Example 2: share of total.</strong> <code>SUM([Sales]) / MIN({FIXED : SUM([Sales])})</code> gives West 2,000 ÷ 5,000 = <strong>40%</strong>. Use <code>MIN</code> (or <code>MAX</code>) outside, because the fixed total repeats on every row and <code>SUM</code> would add it many times.</p>
+<p><strong>Example 3: first purchase of each customer.</strong> <code>{FIXED [Customer] : MIN([Order Date])}</code>: Ravi 5 Jan, Meera 12 Jan, Arun 20 Feb, Sara 8 Mar.</p>
+<p><strong>Example 4: INCLUDE.</strong> Region in the view, average of <code>{INCLUDE [Customer] : SUM([Sales])}</code>: West (1,700 + 300) ÷ 2 = <strong>1,000</strong>, North <strong>1,300</strong>, South <strong>1,700</strong>.</p>
+<p><strong>Filters:</strong> FIXED is calculated <strong>before</strong> dimension filters. To make it obey a filter, add that filter to <strong>context</strong>.</p>
+<h3 id="unit-8-2">8.2 Table calculations <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="160.0" width="50.0" height="30.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="85" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="85" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,000</text><rect x="132.0" y="118.0" width="50.0" height="72.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="157" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="157" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">2,400</text><rect x="204.0" y="88.0" width="50.0" height="102.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="229" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="229" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">3,400</text><rect x="276.0" y="40.0" width="50.0" height="150.0" rx="3" fill="#cfe0f5" stroke="#2b6cb0" stroke-width="1.4"/><text x="301" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><text x="301" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5,000</text><text x="190" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Running total</text><text x="550" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Moving average (3 months)</text><path d="M400,40 L400,190 L705,190" fill="none" stroke="#5f6b7a" stroke-width="1.2"/><path d="M430,158 L512,92 L594,158 L676,60" fill="none" stroke="#2b6cb0" stroke-width="2.6"/><circle cx="430" cy="158" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><circle cx="512" cy="92" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><circle cx="594" cy="158" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><circle cx="676" cy="60" r="4" fill="#d9e5f1" fill-opacity="1" stroke="#2b6cb0" stroke-width="1.4"/><path d="M430,158 L512,125 L594,136 L676,103" fill="none" stroke="#d9822b" stroke-width="2.6"/><circle cx="430" cy="158" r="4" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><circle cx="512" cy="125" r="4" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><circle cx="594" cy="136" r="4" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><circle cx="676" cy="103" r="4" fill="#d9822b" fill-opacity="1" stroke="#d9822b" stroke-width="1.4"/><text x="430" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="512" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="594" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="676" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><text x="640" y="62" text-anchor="end" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">sales</text><text x="690" y="122" text-anchor="end" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">average</text></svg><figcaption>Two table calculations</figcaption></figure>
+
+<p><strong>What it is:</strong> a calculation on the <strong>numbers already in the view</strong>. Right-click the pill → Quick Table Calculation.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Month</th>
+<th>Sales</th>
+<th>Running total</th>
+<th>Moving average (3)</th>
+<th>% difference</th>
+<th>% of total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan</td>
+<td>1,000</td>
+<td>1,000</td>
+<td>1,000</td>
+<td>–</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Feb</td>
+<td>1,400</td>
+<td>2,400</td>
+<td>1,200</td>
+<td>+40.0%</td>
+<td>28%</td>
+</tr>
+<tr>
+<td>Mar</td>
+<td>1,000</td>
+<td>3,400</td>
+<td>1,133</td>
+<td>−28.6%</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Apr</td>
+<td>1,600</td>
+<td>5,000</td>
+<td>1,333</td>
+<td>+60.0%</td>
+<td>32%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running total</td>
+<td><code>RUNNING_SUM(SUM([Sales]))</code></td>
+</tr>
+<tr>
+<td>Moving average</td>
+<td><code>WINDOW_AVG(SUM([Sales]), -2, 0)</code></td>
+</tr>
+<tr>
+<td>Previous month</td>
+<td><code>LOOKUP(SUM([Sales]), -1)</code></td>
+</tr>
+<tr>
+<td>Rank</td>
+<td><code>RANK(SUM([Sales]))</code></td>
+</tr>
+<tr>
+<td>Share</td>
+<td><code>SUM([Sales]) / TOTAL(SUM([Sales]))</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Compute Using</strong> decides the direction: across the table, down, or inside each pane.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>LOD</th>
+<th>Table calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works on</td>
+<td>The data source</td>
+<td>Numbers in the view</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Customer-level questions</td>
+<td>Running total, rank</td>
+</tr>
+<tr>
+<td>Can fields outside the view be used?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-8-3">8.3 Other advanced features</h3>
+<p><strong>Analytics pane:</strong> constant line, average line, trend line, <strong>forecast</strong> (exponential smoothing), <strong>clusters</strong> (groups similar customers). <strong>Example:</strong> drag Cluster to a sales-profit scatter to find "high sales, low profit" customers.</p>
+<p><strong>Caution:</strong> 4 months are too few for a useful forecast.</p>
+</div></section><section id="unit-9"><h2 class="uh"><span>Unit 9</span>Data blending and relationships</h2><div class="notes">
+<h3 id="unit-9-1">9.1 Joins and unions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 145" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M90,37.7 A38,38 0 0 1 90,102.3 A38,38 0 0 1 90,37.7 Z" fill="#bcd4f2"/><circle cx="70" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="110" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="90" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Inner</text><circle cx="250" cy="70" r="38" fill="#bcd4f2"/><path d="M270,37.7 A38,38 0 0 1 270,102.3 A38,38 0 0 1 270,37.7 Z" fill="#bcd4f2"/><circle cx="250" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="290" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="270" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Left</text><circle cx="470" cy="70" r="38" fill="#bcd4f2"/><path d="M450,37.7 A38,38 0 0 1 450,102.3 A38,38 0 0 1 450,37.7 Z" fill="#bcd4f2"/><circle cx="430" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="470" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="450" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Right</text><circle cx="610" cy="70" r="38" fill="#bcd4f2"/><circle cx="650" cy="70" r="38" fill="#bcd4f2"/><path d="M630,37.7 A38,38 0 0 1 630,102.3 A38,38 0 0 1 630,37.7 Z" fill="#bcd4f2"/><circle cx="610" cy="70" r="38" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="650" cy="70" r="38" fill="none" stroke="#d9822b" stroke-width="2"/><text x="630" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Full outer</text></svg><figcaption>Four joins: the shaded part is kept</figcaption></figure>
+
+<p><strong>Join</strong> adds <strong>columns</strong> from another table by a common field. <strong>Union</strong> adds <strong>rows</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Join</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner</td>
+<td>Only matches</td>
+</tr>
+<tr>
+<td>Left</td>
+<td>All of the left + matches</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>All of the right + matches</td>
+</tr>
+<tr>
+<td>Full outer</td>
+<td>Everything</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Danger:</strong> if one order has 2 delivery rows, a join repeats the order and <strong>counts sales twice</strong>.</p>
+<h3 id="unit-9-2">9.2 Relationships <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a flexible link (the "noodle") between tables. Tableau joins them <strong>only when a chart needs both</strong>, at the right level, so numbers don't double.</p>
+<p><strong>Steps:</strong> drag Orders → drag Customers beside it → choose the common field. Double-click a table to see or make a join inside it.</p>
+<h3 id="unit-9-3">9.3 Data blending <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 178" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="170" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="43.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Sales database</text><text x="95.0" y="64.5" text-anchor="middle" font-size="11.5" fill="#333">8 orders</text><line x1="180" y1="48" x2="228" y2="48" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="20" width="170" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="315.0" y="43.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Total by region</text><text x="315.0" y="64.5" text-anchor="middle" font-size="11.5" fill="#333">West 2,000</text><rect x="10" y="110" width="170" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="95.0" y="133.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Excel targets</text><text x="95.0" y="154.5" text-anchor="middle" font-size="11.5" fill="#333">3 rows</text><line x1="180" y1="138" x2="228" y2="138" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="110" width="170" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="315.0" y="133.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Target by region</text><text x="315.0" y="154.5" text-anchor="middle" font-size="11.5" fill="#333">West 2,500</text><line x1="400" y1="48" x2="518" y2="82" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="138" x2="518" y2="104" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="520" y="62" width="180" height="64" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="610.0" y="89.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Match on Region</text><text x="610.0" y="110.5" text-anchor="middle" font-size="11.5" fill="#333">West: 80%</text></svg><figcaption>Blending: add up each source first, then match</figcaption></figure>
+
+<p><strong>What it is:</strong> using <strong>two separate data sources</strong> in one sheet. Each is <strong>added up first</strong>, and then matched on a common field.</p>
+<p><strong>Example:</strong> sales are in a database; targets are in Excel.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Region</th>
+<th>Sales (primary)</th>
+<th>Target (secondary)</th>
+<th>Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>West</td>
+<td>2,000</td>
+<td>2,500</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr>
+<td>North</td>
+<td>1,300</td>
+<td>1,200</td>
+<td><strong>108%</strong></td>
+</tr>
+<tr>
+<td>South</td>
+<td>1,700</td>
+<td>1,500</td>
+<td><strong>113%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps:</strong> connect both → use Region from sales (becomes <strong>primary</strong>, blue tick) → switch to targets (<strong>secondary</strong>, orange tick) → check the link icon → drag Target.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Join</th>
+<th>Relationship</th>
+<th>Blend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combines</td>
+<td>Rows</td>
+<td>Only when needed</td>
+<td>After adding up</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>One</td>
+<td>One</td>
+<td>Two or more</td>
+</tr>
+<tr>
+<td>Risk of double counting</td>
+<td>High</td>
+<td>Low</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Like</td>
+<td>Left, right, inner, full</td>
+<td>Smart</td>
+<td>Always a left join</td>
+</tr>
+<tr>
+<td>Choose</td>
+<td>Need one flat table</td>
+<td><strong>First choice</strong></td>
+<td>Different sources or levels</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An asterisk (*)</strong> in a blend means many secondary values match one primary value.</p>
+</div></section><section id="unit-10"><h2 class="uh"><span>Unit 10</span>Advanced techniques and case studies</h2><div class="notes">
+<h3 id="unit-10-1">10.1 Chart customisation and formatting <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Remove</strong> gridlines, borders, 3-D. <strong>Keep</strong> grey for all and <strong>one strong colour</strong> for the message. <strong>Format</strong> numbers: ₹2.0K; dates: Jan 26. <strong>Annotate</strong> the important point. <strong>Tooltip:</strong> put a small chart inside (Viz in Tooltip). <strong>Colour-blind safe:</strong> blue and orange, not red and green.</p>
+<h3 id="unit-10-2">10.2 Tableau in different industries <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Industry</th>
+<th>Dashboard</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retail</td>
+<td>Sales by store and hour</td>
+<td>More staff at 6–8 PM</td>
+</tr>
+<tr>
+<td>Bank</td>
+<td>Loans late by branch</td>
+<td>Call these customers first</td>
+</tr>
+<tr>
+<td>Hospital</td>
+<td>Beds and waiting time</td>
+<td>Open one more ward</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Cost per lead by channel</td>
+<td>Move money to the best channel</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Attrition by manager</td>
+<td>Train two managers</td>
+</tr>
+<tr>
+<td>Logistics</td>
+<td>Late deliveries on a map</td>
+<td>Change the route</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-10-3">10.3 Presenting insights <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="216.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="118.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">What?</text><text x="118.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">snacks: 18% of sales, 6% of profit</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="216.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">So what?</text><text x="360.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">busy but earning little</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="216.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="602.0" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Now what?</text><text x="602.0" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">test a 5% price rise</text></svg><figcaption>Turning a chart into a decision</figcaption></figure>
+
+<p><strong>What → So what → Now what.</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Step</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td>Snacks have an 18% share of sales but only a 6% share of profit</td>
+</tr>
+<tr>
+<td>So what</td>
+<td>We are busy with a product that hardly earns</td>
+</tr>
+<tr>
+<td>Now what</td>
+<td>Raise the price by 5% in Pune for one month and check</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules:</strong> begin with the answer; one message for each slide; say what the data <strong>can't</strong> show; end with an action, owner and date.</p>
+</div></section><section id="unit-11"><h2 class="uh"><span>Unit 11</span>Project work</h2><div class="notes">
+<h3 id="unit-11-1">11.1 A complete project, step by step <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Question</text><text x="86.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">what to decide?</text><line x1="164.5" y1="47.0" x2="190.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="10" width="152.5" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="268.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Data</text><text x="268.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">collect</text><line x1="347.0" y1="47.0" x2="373.0" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="10" width="152.5" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="451.25" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Clean</text><text x="451.25" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">types, names</text><line x1="529.5" y1="47.0" x2="555.5" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="10" width="152.5" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="633.75" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Explore</text><text x="633.75" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">3 charts</text><line x1="633.75" y1="86" x2="633.75" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="557.5" y="124" width="152.5" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="633.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Calculate</text><text x="633.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">ratios, LOD</text><line x1="555.5" y1="161.0" x2="529.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="375.0" y="124" width="152.5" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="451.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Dashboard</text><text x="451.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">one page</text><line x1="373.0" y1="161.0" x2="347.0" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="192.5" y="124" width="152.5" height="74" rx="10" fill="#eef1f5" stroke="#5f6b7a" stroke-width="2"/><text x="268.75" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5f6b7a">Insight</text><text x="268.75" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">what it means</text><line x1="190.5" y1="161.0" x2="164.5" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="152.5" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="86.25" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Present</text><text x="86.25" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">5 minutes</text></svg><figcaption>A Tableau project from start to finish</figcaption></figure>
+
+<ol>
+<li><strong>Question:</strong> "Which category and region should Asha promote?"</li>
+<li><strong>Data:</strong> 8 orders in Excel (yours: 500 rows or more).</li>
+<li><strong>Clean:</strong> types, city names, empty cells.</li>
+<li><strong>Explore:</strong> region bar, monthly line, category tree map.</li>
+<li><strong>Calculate:</strong> profit ratio, loss flag, customer LOD.</li>
+<li><strong>Dashboard:</strong> 3 numbers on top, 3 charts, region filter.</li>
+<li><strong>Insight:</strong> Coffee: 26.7% margin; Tea 17.6%; Snacks 6.7%.</li>
+<li><strong>Advice:</strong> promote coffee in West.</li>
+<li><strong>Present</strong> in 5 minutes with story points.</li>
+<li><strong>Peer review:</strong> clear? correct? useful?</li>
+</ol>
+<p><strong>Report format:</strong> title, problem, data source, cleaning, charts with one line each, findings, advice, limits.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Peer check</th>
+<th>Marks (example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear question</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Right charts</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Correct calculations</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Insight and advice</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div></div></section><div class="pager"><a class="btn" href="index.html">← Business Intelligence Tool: Tableau</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
