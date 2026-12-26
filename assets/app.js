@@ -8,7 +8,7 @@ document.addEventListener('click', e => {
   let items = [...document.querySelectorAll('main section > h2.uh')].map(h => [h.parentElement.id, h]);
   let label = 'On this page';
   if (!items.length) { items = [...document.querySelectorAll('.notes h3[id]')].map(h => [h.id, h]); label = 'Topics in this unit'; }
-  if (!items.length) { items = [...document.querySelectorAll('h3.paper, h2.band')].map((h, i) => { h.id = h.id || 'x' + i; return [h.id, h]; }); label = 'Papers'; }
+  if (!items.length) { items = [...document.querySelectorAll('h3.paper, h2.band')].map((h, i) => { h.id = h.id || 'x' + i; return [h.id, h]; }); label = document.querySelector('h3.vt') ? 'Units' : 'Papers'; }
   const txt = h => { const c = h.cloneNode(true); c.querySelectorAll('.star').forEach(s => s.remove()); const sp = c.querySelector('span'); return (sp ? sp.textContent + ': ' : '') + [...c.childNodes].filter(n => n !== sp).map(n => n.textContent).join('').trim(); };
   toc.innerHTML = `<b>${label}</b>` + items.map(([id, h]) => `<a href="#${id}">${txt(h).replace(/</g, '&lt;')}</a>`).join('');
   const links = [...toc.querySelectorAll('a')];
