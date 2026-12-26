@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 3: Correlation and regression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/business-statistics/index.html">Business Statistics</a><span>›</span><b>Unit 3</b></nav><a class="dlbtn" href="unit-3.pdf" download="Business Statistics - Unit 3 - Correlation and regression.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 3 · Business Statistics</span>Correlation and regression</h1><div class="notes">
+<h3 id="unit-3-1">3.1 Correlation: meaning, causation and types <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a measure of how two variables <strong>move together</strong>.</p>
+<p><strong>Correlation is not causation.</strong> Ice cream sales and drowning rise together, but the cause of both is <strong>summer</strong>. Reasons for correlation: cause and effect, a third factor, mutual effect, or pure chance (spurious).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive</td>
+<td>Both move the same way</td>
+<td>Ads and sales</td>
+</tr>
+<tr>
+<td>Negative</td>
+<td>Move opposite ways</td>
+<td>Price and demand</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td>Constant ratio</td>
+<td>Hours and hourly pay</td>
+</tr>
+<tr>
+<td>Non-linear</td>
+<td>Ratio changes</td>
+<td>Fertiliser and crop</td>
+</tr>
+<tr>
+<td>Simple</td>
+<td>Two variables</td>
+<td>Rain and crop</td>
+</tr>
+<tr>
+<td>Multiple</td>
+<td>One with several together</td>
+<td>Crop with rain and fertiliser</td>
+</tr>
+<tr>
+<td>Partial</td>
+<td>Two, keeping others constant</td>
+<td>Crop and rain, same fertiliser</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-2">3.2 Scatter diagram <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M26,62 L26,170 L138,170" fill="none" stroke="#44546a" stroke-width="2"/><text x="130" y="204" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">X</text><text x="20" y="54" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Y</text><text x="78" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Perfect positive</text><text x="78" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">r = +1</text><circle cx="36.4" cy="160.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="46.8" cy="150.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="57.2" cy="140.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="67.6" cy="130.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="78.0" cy="120.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="88.4" cy="110.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="98.8" cy="100.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="109.2" cy="90.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="119.6" cy="80.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><path d="M168,62 L168,170 L280,170" fill="none" stroke="#44546a" stroke-width="2"/><text x="272" y="204" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">X</text><text x="162" y="54" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Y</text><text x="220" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">High positive</text><text x="220" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">r about +0.8</text><circle cx="178.4" cy="146.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="188.8" cy="156.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="199.2" cy="130.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="209.6" cy="140.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="220.0" cy="110.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="230.4" cy="122.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="240.8" cy="92.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="251.2" cy="104.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="261.6" cy="84.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><path d="M310,62 L310,170 L422,170" fill="none" stroke="#44546a" stroke-width="2"/><text x="414" y="204" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">X</text><text x="304" y="54" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Y</text><text x="362" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">No correlation</text><text x="362" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">r about 0</text><circle cx="320.4" cy="120.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="330.8" cy="90.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="337.0" cy="146.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="351.6" cy="114.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="362.0" cy="84.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="368.2" cy="150.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="382.8" cy="106.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="393.2" cy="140.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="403.6" cy="100.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><path d="M452,62 L452,170 L564,170" fill="none" stroke="#44546a" stroke-width="2"/><text x="556" y="204" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">X</text><text x="446" y="54" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Y</text><text x="504" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">High negative</text><text x="504" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">r about −0.8</text><circle cx="462.4" cy="86.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="472.8" cy="80.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="483.2" cy="106.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="493.6" cy="96.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="504.0" cy="124.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="514.4" cy="114.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="524.8" cy="142.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="535.2" cy="132.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="545.6" cy="154.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><path d="M594,62 L594,170 L706,170" fill="none" stroke="#44546a" stroke-width="2"/><text x="698" y="204" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">X</text><text x="588" y="54" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Y</text><text x="646" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Perfect negative</text><text x="646" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">r = −1</text><circle cx="604.4" cy="80.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="614.8" cy="90.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="625.2" cy="100.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="635.6" cy="110.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="646.0" cy="120.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="656.4" cy="130.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="666.8" cy="140.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="677.2" cy="150.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><circle cx="687.6" cy="160.0" r="3.6" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/></svg><figcaption>What the scatter diagram looks like for each kind of correlation</figcaption></figure>
+
+<p><strong>What it is:</strong> plot each pair as a dot. The <strong>shape</strong> shows the direction and strength. It is easy and not affected by extremes, but gives no exact number.</p>
+<h3 id="unit-3-3">3.3 Karl Pearson's coefficient <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Formula:</strong> r = Σdxdy ÷ √(Σdx² × Σdy²), where dx and dy are deviations from the means.</p>
+<p><strong>Solved:</strong> advertising (X, ₹ lakh) and sales (Y, ₹ crore). Mean X = 6, mean Y = 9.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>X</th>
+<th>Y</th>
+<th>dx</th>
+<th>dy</th>
+<th>dx²</th>
+<th>dy²</th>
+<th>dxdy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>−4</td>
+<td>−4</td>
+<td>16</td>
+<td>16</td>
+<td>16</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7</td>
+<td>−2</td>
+<td>−2</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8</td>
+<td>0</td>
+<td>−1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>12</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>9</td>
+<td>6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>13</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>16</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>30</strong></td>
+<td><strong>45</strong></td>
+<td></td>
+<td></td>
+<td><strong>40</strong></td>
+<td><strong>46</strong></td>
+<td><strong>42</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>r = 42 ÷ √(40 × 46) = 42 ÷ 42.90 = <strong>0.98</strong>: a very strong positive correlation.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>r</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+1 or −1</td>
+<td>Perfect</td>
+</tr>
+<tr>
+<td>0.75 to 1</td>
+<td>High</td>
+</tr>
+<tr>
+<td>0.5 to 0.75</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td>Below 0.5</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>0</td>
+<td>No <strong>linear</strong> correlation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Properties:</strong> lies between −1 and +1, has no unit, doesn't change if you change the origin or scale. <strong>r² (coefficient of determination)</strong> = 0.96: about 96% of the change in sales is explained by advertising.</p>
+<h3 id="unit-3-4">3.4 Spearman's rank correlation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use when:</strong> data is in ranks or qualities such as beauty or honesty, or has extreme values.</p>
+<p><strong>Formula:</strong> R = 1 − 6Σd² ÷ (n(n² − 1))</p>
+<p><strong>Solved 1 (ranks by two judges):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Judge 1</th>
+<th>Judge 2</th>
+<th>d</th>
+<th>d²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>2</td>
+<td>−1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C</td>
+<td>3</td>
+<td>4</td>
+<td>−1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>D</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>E</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>R = 1 − (6 × 4) ÷ (5 × 24) = 1 − 0.2 = <strong>0.8</strong>: the judges largely agree.</p>
+<p><strong>Solved 2 (tied ranks).</strong> X: 10, 20, 20, 30, 40 and Y: 15, 25, 20, 35, 30. The two 20s share ranks 3 and 4, so each gets <strong>3.5</strong>.</p>
+<ul>
+<li>Ranks of X: 5, 3.5, 3.5, 2, 1. Ranks of Y: 5, 3, 4, 1, 2. Σd² = 0 + 0.25 + 0.25 + 1 + 1 = 2.5</li>
+<li>Correction for a tie of m = 2: (m³ − m) ÷ 12 = 0.5</li>
+<li>R = 1 − 6 × (2.5 + 0.5) ÷ 120 = <strong>0.85</strong></li>
+</ul>
+<h3 id="unit-3-5">3.5 Regression lines and coefficients <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M150,52 L150,280 L578,280" fill="none" stroke="#44546a" stroke-width="2"/><text x="570" y="314" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Advertising (₹ lakh)</text><text x="144" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales (₹ crore)</text><text x="215" y="296" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="279" y="296" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="344" y="296" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="408" y="296" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">8</text><text x="473" y="296" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">10</text><text x="144" y="219" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="144" y="168" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">9</text><text x="144" y="116" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">13</text><polyline points="150.0,245.1 155.4,242.8 160.8,240.5 166.2,238.3 171.5,236.0 176.9,233.7 182.3,231.5 187.7,229.2 193.1,226.9 198.5,224.7 203.8,222.4 209.2,220.1 214.6,217.9 220.0,215.6 225.4,213.4 230.8,211.1 236.2,208.8 241.5,206.6 246.9,204.3 252.3,202.0 257.7,199.8 263.1,197.5 268.5,195.2 273.8,193.0 279.2,190.7 284.6,188.4 290.0,186.2 295.4,183.9 300.8,181.6 306.2,179.4 311.5,177.1 316.9,174.9 322.3,172.6 327.7,170.3 333.1,168.1 338.5,165.8 343.8,163.5 349.2,161.3 354.6,159.0 360.0,156.7 365.4,154.5 370.8,152.2 376.2,149.9 381.5,147.7 386.9,145.4 392.3,143.1 397.7,140.9 403.1,138.6 408.5,136.4 413.8,134.1 419.2,131.8 424.6,129.6 430.0,127.3 435.4,125.0 440.8,122.8 446.2,120.5 451.5,118.2 456.9,116.0 462.3,113.7 467.7,111.4 473.1,109.2" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><polyline points="473.1,109.2 557.1,73.8" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 4"/><circle cx="214.6" cy="215.3" r="5" fill="#d9822b"/><circle cx="279.2" cy="189.4" r="5" fill="#d9822b"/><circle cx="343.8" cy="176.5" r="5" fill="#d9822b"/><circle cx="408.5" cy="124.7" r="5" fill="#d9822b"/><circle cx="473.1" cy="111.8" r="5" fill="#d9822b"/><text x="234" y="136" text-anchor="start" font-size="12" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">Y = 2.7 + 1.05X</text><circle cx="343.8" cy="163.5" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="356" y="178" text-anchor="start" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Means (6, 9)</text><polyline points="537.7,82.0 537.7,280.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="538" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><polyline points="537.7,82.0 150.0,82.0" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="144" y="86" text-anchor="end" font-size="11.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">15.3</text><circle cx="537.7" cy="82.0" r="4.5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="530" y="72" text-anchor="end" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Forecast</text></svg><figcaption>The line of best fit, and the forecast for ₹12 lakh of advertising</figcaption></figure>
+
+<p><strong>What it is:</strong> an equation that <strong>predicts</strong> one variable from the other.</p>
+<ul>
+<li><strong>Y on X:</strong> Y − mean Y = byx (X − mean X), with byx = Σdxdy ÷ Σdx². Use it to predict <strong>Y</strong>.</li>
+<li><strong>X on Y:</strong> X − mean X = bxy (Y − mean Y), with bxy = Σdxdy ÷ Σdy². Use it to predict <strong>X</strong>.</li>
+</ul>
+<p><strong>Solved (same advertising data):</strong></p>
+<ol>
+<li>byx = 42 ÷ 40 = <strong>1.05</strong></li>
+<li>Y − 9 = 1.05 (X − 6), so <strong>Y = 2.7 + 1.05X</strong></li>
+<li>If advertising is ₹12 lakh: Y = 2.7 + 12.6 = <strong>₹15.3 crore</strong>. (12 is outside the data range of 2 to 10, so treat it with care.)</li>
+<li>bxy = 42 ÷ 46 = <strong>0.913</strong>. X = 6 + 0.913 (Y − 9)</li>
+<li><strong>Check:</strong> √(1.05 × 0.913) = 0.98 = r ✔</li>
+</ol>
+<p><strong>Properties:</strong> both coefficients have the same sign as r; both can't be more than 1 (in size) together; the two lines cross at the <strong>means</strong>; if r = ±1 the lines are the same; if r = 0 they are at right angles.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Correlation</th>
+<th>Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tells</td>
+<td>Strength and direction</td>
+<td>How much Y changes for a change in X</td>
+</tr>
+<tr>
+<td>Cause and effect</td>
+<td>Not assumed</td>
+<td>X explains Y</td>
+</tr>
+<tr>
+<td>Symmetry</td>
+<td>rxy = ryx</td>
+<td>byx is not equal to bxy</td>
+</tr>
+<tr>
+<td>Used for</td>
+<td>Measuring</td>
+<td>Predicting</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-6">3.6 Standard error of estimate <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> the typical gap between <strong>actual</strong> and <strong>predicted</strong> values. A smaller value means better prediction.</p>
+<p><strong>Formula:</strong> Se = √(Σ(Y − Yc)² ÷ (n − 2)). Some books divide by n.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>X</th>
+<th>Y</th>
+<th>Yc = 2.7 + 1.05X</th>
+<th>Error</th>
+<th>Error²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>4.8</td>
+<td>0.2</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7</td>
+<td>6.9</td>
+<td>0.1</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8</td>
+<td>9.0</td>
+<td>−1.0</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>8</td>
+<td>12</td>
+<td>11.1</td>
+<td>0.9</td>
+<td>0.81</td>
+</tr>
+<tr>
+<td>10</td>
+<td>13</td>
+<td>13.2</td>
+<td>−0.2</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>1.90</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Se = √(1.90 ÷ 3) = <strong>0.80</strong> (dividing by n gives 0.62).</p>
+<h3 id="unit-3-7">3.7 Multiple and partial correlation and regression <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Multiple correlation (R1.23):</strong> variable 1 with 2 and 3 <strong>together</strong>.</p>
+<p><strong>Partial correlation (r12.3):</strong> 1 with 2, keeping 3 <strong>constant</strong>.</p>
+<p><strong>Solved:</strong> r12 = 0.8, r13 = 0.6, r23 = 0.5.</p>
+<ul>
+<li>R1.23 = √((r12² + r13² − 2 r12 r13 r23) ÷ (1 − r23²)) = √((0.64 + 0.36 − 0.48) ÷ 0.75) = √0.693 = <strong>0.83</strong></li>
+<li>r12.3 = (r12 − r13 r23) ÷ √((1 − r13²)(1 − r23²)) = (0.8 − 0.3) ÷ √(0.64 × 0.75) = 0.5 ÷ 0.693 = <strong>0.72</strong></li>
+</ul>
+<p><strong>Multiple regression:</strong> Y = a + b1X1 + b2X2. Example: sales = 50 + 3 (ads) + 2 (salespeople). Each b shows the effect of one variable when the others stay the same.</p>
+<h3 id="unit-3-8">3.8 Association of attributes <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> correlation for <strong>qualities</strong> (literate or not, employed or not).</p>
+<p><strong>Yule's coefficient:</strong> Q = (ad − bc) ÷ (ad + bc). It lies between −1 and +1.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Employed</th>
+<th>Not employed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Literate</strong></td>
+<td>a = 60</td>
+<td>b = 40</td>
+</tr>
+<tr>
+<td><strong>Illiterate</strong></td>
+<td>c = 20</td>
+<td>d = 80</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q = (60 × 80 − 40 × 20) ÷ (4,800 + 800) = 4,000 ÷ 5,600 = <strong>0.71</strong>: literacy and employment are positively associated.</p>
+<p><strong>Independent if</strong> (AB) = (A)(B) ÷ N. Here 100 × 80 ÷ 200 = 40, but the actual is 60, so they are associated.</p>
+</div><div class="pager"><a class="btn" href="unit-2.html">← Unit 2</a><a class="btn dark" href="unit-4.html">Unit 4 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

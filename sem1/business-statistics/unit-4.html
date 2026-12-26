@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 4: Probability and distributions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/business-statistics/index.html">Business Statistics</a><span>›</span><b>Unit 4</b></nav><a class="dlbtn" href="unit-4.pdf" download="Business Statistics - Unit 4 - Probability and distributions.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 4 · Business Statistics</span>Probability and distributions</h1><div class="notes">
+<h3 id="unit-4-1">4.1 Probability: basic terms <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random experiment</td>
+<td>Result can't be known in advance</td>
+<td>Throwing a die</td>
+</tr>
+<tr>
+<td>Sample space</td>
+<td>All possible results</td>
+<td>{1, 2, 3, 4, 5, 6}</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>One or more results</td>
+<td>Even number</td>
+</tr>
+<tr>
+<td>Mutually exclusive</td>
+<td>Can't happen together</td>
+<td>Head and tail</td>
+</tr>
+<tr>
+<td>Exhaustive</td>
+<td>Cover all results</td>
+<td>Odd or even</td>
+</tr>
+<tr>
+<td>Independent</td>
+<td>One doesn't affect the other</td>
+<td>Two coins</td>
+</tr>
+<tr>
+<td>Equally likely</td>
+<td>Same chance</td>
+<td>Fair die</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Approaches:</strong></p>
+<ul>
+<li><strong>Classical:</strong> favourable ÷ total, for equally likely results. P(even on a die) = 3 ÷ 6.</li>
+<li><strong>Relative frequency:</strong> from experience. 20 defective in 1,000 = 0.02.</li>
+<li><strong>Subjective:</strong> personal judgement. "70% chance this product works."</li>
+<li><strong>Axiomatic (Kolmogorov):</strong> P is 0 or more; P(sample space) = 1; for exclusive events, add.</li>
+</ul>
+<h3 id="unit-4-2">4.2 Addition and multiplication rules <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><circle cx="140" cy="105" r="62" fill="#dbe8fb" fill-opacity="0.55" stroke="#2f6db5" stroke-width="1.8"/><circle cx="270" cy="105" r="62" fill="#e0f4e8" fill-opacity="0.55" stroke="#2f6db5" stroke-width="1.8"/><text x="140" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">King 4/52</text><text x="270" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">Queen 4/52</text><text x="205" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Exclusive: just add</text><circle cx="480" cy="105" r="76" fill="#dbe8fb" fill-opacity="0.55" stroke="#2f6db5" stroke-width="1.8"/><circle cx="570" cy="105" r="76" fill="#fdeed3" fill-opacity="0.55" stroke="#2f6db5" stroke-width="1.8"/><text x="446" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">King</text><text x="606" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="3">Heart</text><text x="525" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Both</text><text x="525" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">1/52</text><text x="525" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Overlap: add, then subtract both</text></svg><figcaption>The addition rule</figcaption></figure>
+
+<p><strong>Addition (OR):</strong></p>
+<ul>
+<li>Exclusive events: P(A or B) = P(A) + P(B). King or queen from a pack: 4/52 + 4/52 = <strong>2/13</strong></li>
+<li>Not exclusive: subtract the overlap. King or heart: 4/52 + 13/52 − 1/52 = 16/52 = <strong>4/13</strong></li>
+</ul>
+<p><strong>Multiplication (AND):</strong></p>
+<ul>
+<li>Independent: P(A) × P(B). Two heads: ½ × ½ = <strong>¼</strong></li>
+<li>Dependent: P(A) × P(B given A). Two kings without putting back: 4/52 × 3/51 = <strong>1/221</strong></li>
+</ul>
+<p><strong>"At least one" trick:</strong> 1 − P(none). A, B and C solve a problem with chances ½, ⅓, ¼: 1 − (½ × ⅔ × ¾) = 1 − ¼ = <strong>¾</strong>.</p>
+<h3 id="unit-4-3">4.3 Conditional probability and solving steps <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Formula:</strong> P(A given B) = P(A and B) ÷ P(B)</p>
+<p><strong>Example:</strong> 60% of customers buy bread, and 45% buy both bread and butter. If a customer has bread, the chance of butter = 0.45 ÷ 0.60 = <strong>0.75</strong>. So keep butter next to the bread.</p>
+<p><strong>Steps:</strong> define the events → is it AND or OR? → exclusive or not, independent or not? → pick the rule → check the answer lies between 0 and 1.</p>
+<h3 id="unit-4-4">4.4 Bayes' theorem <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="120" width="120" height="56" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="70.0" y="152.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">One bulb</text><rect x="230" y="40" width="170" height="56" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="315.0" y="63.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Machine A</text><text x="315.0" y="84.5" text-anchor="middle" font-size="11.5" fill="#333">makes 60%</text><rect x="230" y="200" width="170" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="315.0" y="223.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Machine B</text><text x="315.0" y="244.5" text-anchor="middle" font-size="11.5" fill="#333">makes 40%</text><line x1="130" y1="138" x2="228" y2="70" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="130" y1="158" x2="228" y2="226" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="500" y="40" width="210" height="56" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="605.0" y="63.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">0.60 × 0.02 = 0.012</text><text x="605.0" y="84.5" text-anchor="middle" font-size="11.5" fill="#333">defective from A</text><rect x="500" y="200" width="210" height="56" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="605.0" y="223.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">0.40 × 0.05 = 0.020</text><text x="605.0" y="244.5" text-anchor="middle" font-size="11.5" fill="#333">defective from B</text><line x1="400" y1="68" x2="498" y2="68" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="228" x2="498" y2="228" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="450" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2% bad</text><text x="450" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">5% bad</text><text x="605" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">All defective = 0.032</text><text x="605" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">B&#x27;s share = 0.020 ÷ 0.032 = 62.5%</text></svg><figcaption>Bayes&#x27; theorem as a tree: start from the result and share it between the causes</figcaption></figure>
+
+<p><strong>What it is:</strong> updates a probability after new information arrives. It works <strong>backwards</strong>, from the result to the cause.</p>
+<p><strong>Solved:</strong> machine A makes 60% of the bulbs, with 2% defective. Machine B makes 40%, with 5% defective. A bulb is defective. Which machine made it?</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Machine</th>
+<th>Prior</th>
+<th>P(defective)</th>
+<th>Joint</th>
+<th>Posterior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.60</td>
+<td>0.02</td>
+<td>0.012</td>
+<td>0.012 ÷ 0.032 = <strong>0.375</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.40</td>
+<td>0.05</td>
+<td>0.020</td>
+<td>0.020 ÷ 0.032 = <strong>0.625</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>1</strong></td>
+<td></td>
+<td><strong>0.032</strong></td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>B makes fewer bulbs, but a defective one more likely came from <strong>B</strong>.</p>
+<h3 id="unit-4-5">4.5 Random variables and expected value <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a variable whose value depends on chance. <strong>Discrete</strong> (number of calls) or <strong>continuous</strong> (waiting time).</p>
+<p><strong>Conditions:</strong> every p is between 0 and 1, and Σp = 1.</p>
+<p><strong>Solved:</strong> cakes sold per hour:</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>X</th>
+<th>p</th>
+<th>Xp</th>
+<th>X²p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.3</td>
+<td>0.3</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.4</td>
+<td>0.8</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.2</td>
+<td>0.6</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>1</strong></td>
+<td><strong>1.7</strong></td>
+<td><strong>3.7</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>E(X) = <strong>1.7</strong>. Variance = 3.7 − 1.7² = <strong>0.81</strong>. SD = <strong>0.9</strong>.</p>
+<h3 id="unit-4-6">4.6 Bernoulli and binomial distribution <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M225,72 L225,210 L503,210" fill="none" stroke="#44546a" stroke-width="2"/><text x="495" y="244" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">r</text><text x="219" y="64" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">P(r)</text><text x="360" y="46" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">n = 5, p = 0.2</text><text x="219" y="157" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0.2</text><text x="219" y="101" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0.4</text><rect x="231.8" y="117.4" width="31.5" height="92.6" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="248" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="248" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">0.33</text><rect x="276.8" y="94.2" width="31.5" height="115.8" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="292" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="292" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">0.41</text><rect x="321.8" y="152.1" width="31.5" height="57.9" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="338" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="338" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">0.20</text><rect x="366.8" y="195.5" width="31.5" height="14.5" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="382" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="382" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">0.05</text><rect x="411.8" y="208.2" width="31.5" height="1.8" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="428" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="428" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">0.01</text><rect x="456.8" y="209.9" width="31.5" height="0.1" fill="#e8f0fb" stroke="#2f6db5" stroke-width="1.6"/><text x="472" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="472" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">0.00</text></svg><figcaption>Binomial: chance of 0 to 5 sales in 5 calls</figcaption></figure>
+
+<p><strong>Bernoulli:</strong> one trial, two results (success p, failure q = 1 − p). <strong>Binomial:</strong> the same trial repeated n times.</p>
+<p><strong>Conditions:</strong> fixed n, two results, constant p, independent trials.</p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>F</strong>at <strong>T</strong>igers <strong>C</strong>an't <strong>I</strong>ce-skate" = Fixed n, Two results, Constant p, Independent trials.</p>
+</blockquote>
+<p><strong>Formula:</strong> P(r) = nCr × pʳ × qⁿ⁻ʳ. <strong>Mean</strong> = np, <strong>variance</strong> = npq.</p>
+<p><strong>Solved:</strong> 20% of calls end in a sale. In 5 calls (p = 0.2, q = 0.8):</p>
+<ul>
+<li>P(0) = 0.8⁵ = <strong>0.3277</strong></li>
+<li>P(1) = 5 × 0.2 × 0.8⁴ = <strong>0.4096</strong></li>
+<li>P(2) = 10 × 0.04 × 0.512 = <strong>0.2048</strong></li>
+<li>P(at least 1) = 1 − 0.3277 = <strong>0.6723</strong></li>
+<li>Mean = 5 × 0.2 = <strong>1</strong>, variance = 5 × 0.2 × 0.8 = <strong>0.8</strong></li>
+</ul>
+<p><strong>Check:</strong> in a binomial, the variance is always <strong>less</strong> than the mean.</p>
+<h3 id="unit-4-7">4.7 Poisson distribution <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M225,72 L225,210 L503,210" fill="none" stroke="#44546a" stroke-width="2"/><text x="495" y="244" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">r</text><text x="219" y="64" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">P(r)</text><text x="360" y="46" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">m = 2</text><text x="219" y="157" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0.2</text><text x="219" y="101" text-anchor="end" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0.4</text><rect x="230.1" y="171.8" width="23.6" height="38.2" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="242" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="242" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.14</text><rect x="263.8" y="133.5" width="23.6" height="76.5" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="276" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1</text><text x="276" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.27</text><rect x="297.6" y="133.5" width="23.6" height="76.5" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="309" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">2</text><text x="309" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.27</text><rect x="331.3" y="159.0" width="23.6" height="51.0" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="343" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="343" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.18</text><rect x="365.1" y="184.5" width="23.6" height="25.5" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="377" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="377" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.09</text><rect x="398.8" y="199.8" width="23.6" height="10.2" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="411" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="411" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.04</text><rect x="432.6" y="206.6" width="23.6" height="3.4" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="444" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="444" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.01</text><rect x="466.3" y="209.0" width="23.6" height="1.0" fill="#f0ebfb" stroke="#6c4ab6" stroke-width="1.6"/><text x="478" y="226" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="478" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#6c4ab6" paint-order="stroke" stroke="#fff" stroke-width="3">0.00</text></svg><figcaption>Poisson: chance of 0 to 7 complaints in an hour</figcaption></figure>
+
+<p><strong>What it is:</strong> for <strong>rare events</strong> in a fixed time or space: accidents a month, typing errors a page, customers a minute. It is the limit of the binomial when n is large and p is small.</p>
+<p><strong>Formula:</strong> P(r) = e⁻ᵐ × mʳ ÷ r!. <strong>Mean = variance = m.</strong></p>
+<p><strong>Solved:</strong> a helpdesk gets 2 complaints an hour on average (e⁻² = 0.1353):</p>
+<ul>
+<li>P(0) = <strong>0.1353</strong></li>
+<li>P(1) = 0.1353 × 2 = <strong>0.2707</strong></li>
+<li>P(2) = 0.1353 × 4 ÷ 2 = <strong>0.2707</strong></li>
+<li>P(more than 2) = 1 − 0.6767 = <strong>0.3233</strong></li>
+</ul>
+<h3 id="unit-4-8">4.8 Normal distribution <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M90,32 L90,220 L638,220" fill="none" stroke="#44546a" stroke-width="2"/><polygon points="135.0,220.0 135.0,218.2 150.0,216.8 165.0,214.5 180.0,210.9 195.0,205.5 210.0,198.0 225.0,187.8 240.0,174.7 255.0,158.9 270.0,140.7 285.0,121.2 300.0,101.7 315.0,84.0 330.0,69.7 345.0,60.4 360.0,57.1 375.0,60.4 390.0,69.7 405.0,84.0 420.0,101.7 435.0,121.2 450.0,140.7 465.0,158.9 480.0,174.7 495.0,187.8 510.0,198.0 525.0,205.5 540.0,210.9 555.0,214.5 570.0,216.8 585.0,218.2 585.0,220.0" fill="#fdf0d8"/><polygon points="210.0,220.0 210.0,198.0 220.0,191.5 230.0,183.7 240.0,174.7 250.0,164.4 260.0,153.0 270.0,140.7 280.0,127.8 290.0,114.6 300.0,101.7 310.0,89.6 320.0,78.7 330.0,69.7 340.0,62.8 350.0,58.6 360.0,57.1 370.0,58.6 380.0,62.8 390.0,69.7 400.0,78.7 410.0,89.6 420.0,101.7 430.0,114.6 440.0,127.8 450.0,140.7 460.0,153.0 470.0,164.4 480.0,174.7 490.0,183.7 500.0,191.5 510.0,198.0 510.0,220.0" fill="#e2f4e8"/><polygon points="285.0,220.0 285.0,121.2 290.0,114.6 295.0,108.1 300.0,101.7 305.0,95.5 310.0,89.6 315.0,84.0 320.0,78.7 325.0,73.9 330.0,69.7 335.0,65.9 340.0,62.8 345.0,60.4 350.0,58.6 355.0,57.5 360.0,57.1 365.0,57.5 370.0,58.6 375.0,60.4 380.0,62.8 385.0,65.9 390.0,69.7 395.0,73.9 400.0,78.7 405.0,84.0 410.0,89.6 415.0,95.5 420.0,101.7 425.0,108.1 430.0,114.6 435.0,121.2 435.0,220.0" fill="#cfe2fa"/><text x="630" y="254" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="84" y="24" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><polyline points="90.0,219.8 99.0,219.6 108.0,219.4 117.0,219.1 126.0,218.7 135.0,218.2 144.0,217.4 153.0,216.4 162.0,215.0 171.0,213.2 180.0,210.9 189.0,207.9 198.0,204.2 207.0,199.7 216.0,194.2 225.0,187.8 234.0,180.3 243.0,171.8 252.0,162.3 261.0,151.9 270.0,140.7 279.0,129.1 288.0,117.3 297.0,105.6 306.0,94.3 315.0,84.0 324.0,74.9 333.0,67.4 342.0,61.8 351.0,58.3 360.0,57.1 369.0,58.3 378.0,61.8 387.0,67.4 396.0,74.9 405.0,84.0 414.0,94.3 423.0,105.6 432.0,117.3 441.0,129.1 450.0,140.7 459.0,151.9 468.0,162.3 477.0,171.8 486.0,180.3 495.0,187.8 504.0,194.2 513.0,199.7 522.0,204.2 531.0,207.9 540.0,210.9 549.0,213.2 558.0,215.0 567.0,216.4 576.0,217.4 585.0,218.2 594.0,218.7 603.0,219.1 612.0,219.4 621.0,219.6 630.0,219.8" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><text x="135" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = −3</text><text x="135" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">20 marks</text><text x="210" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = −2</text><text x="210" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">30 marks</text><text x="285" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = −1</text><text x="285" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">40 marks</text><text x="360" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = 0</text><text x="360" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">50 marks</text><text x="435" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = 1</text><text x="435" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">60 marks</text><text x="510" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = 2</text><text x="510" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">70 marks</text><text x="585" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Z = 3</text><text x="585" y="254" text-anchor="middle" font-size="11" font-weight="400" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">80 marks</text><polyline points="285.0,220.0 285.0,121.3" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="435.0,220.0 435.0,121.3" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="210.0,220.0 210.0,197.9" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="510.0,220.0 510.0,197.9" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="135.0,220.0 135.0,218.1" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="585.0,220.0 585.0,218.1" fill="none" stroke="#8a97a8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="360" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6db5" paint-order="stroke" stroke="#fff" stroke-width="3">68.27%</text><text x="444" y="114" text-anchor="start" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">95.45% within 2 SD</text><text x="516" y="179" text-anchor="start" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">99.73% within 3 SD</text></svg><figcaption>The bell curve for marks with mean 50 and SD 10</figcaption></figure>
+
+<p><strong>What it is:</strong> the <strong>bell curve</strong>, for continuous data such as heights, marks or weights of packets.</p>
+<p><strong>Properties:</strong> symmetrical about the mean; mean = median = mode; total area = 1; never touches the axis; fixed by the mean and SD.</p>
+<ul>
+<li>Mean ± 1 SD covers <strong>68.27%</strong></li>
+<li>Mean ± 2 SD covers <strong>95.45%</strong></li>
+<li>Mean ± 3 SD covers <strong>99.73%</strong></li>
+</ul>
+<p><strong>Standard normal:</strong> mean 0, SD 1. Convert with <strong>Z = (X − mean) ÷ SD</strong>, then read the table.</p>
+<p><strong>Solved:</strong> marks have mean 50 and SD 10.</p>
+<ol>
+<li><strong>More than 60:</strong> Z = 1. Area from 0 to 1 = 0.3413. Answer = 0.5 − 0.3413 = <strong>0.1587</strong> (15.87%)</li>
+<li><strong>Between 40 and 65:</strong> Z = −1 and 1.5. 0.3413 + 0.4332 = <strong>0.7745</strong></li>
+<li><strong>Marks needed for the top 10%:</strong> area 0.40 gives Z = 1.28. X = 50 + 1.28 × 10 = <strong>62.8</strong></li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Binomial</th>
+<th>Poisson</th>
+<th>Normal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Discrete</td>
+<td>Discrete</td>
+<td>Continuous</td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>n, p</td>
+<td>m</td>
+<td>Mean, SD</td>
+</tr>
+<tr>
+<td>Mean and variance</td>
+<td>np, npq</td>
+<td>m, m</td>
+<td>Mean, SD²</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Even if p = 0.5</td>
+<td>Right-skewed</td>
+<td>Bell</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Sales calls, defectives in a sample</td>
+<td>Rare events</td>
+<td>Marks, weights</td>
+</tr>
+</tbody>
+</table></div></div><div class="pager"><a class="btn" href="unit-3.html">← Unit 3</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
