@@ -27,6 +27,10 @@
 .mnretry{min-height:42px;margin-top:8px;padding:0 16px;border:2px solid #1d2939;border-radius:12px;background:#fff2b3;color:#1d2939;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
 .mnnote{margin:8px 0;color:#62738a;font-size:15px}
 .mnweb{margin-top:14px}.mnweb[hidden]{display:none}.mnweb>h3{margin:0 0 6px;font-weight:600;font-size:14px;line-height:1.3;font-family:inherit;color:#62738a}
+/* Google's default layout is a pop-up over the page: put it back into the panel */
+.mnweb .gsc-results-wrapper-overlay{position:static!important;inset:auto!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;box-shadow:none!important;background:none!important;visibility:visible!important;opacity:1!important;z-index:auto!important}
+.gsc-modal-background-image,.mnweb .gsc-results-close-btn,.mnweb .gsc-above-wrapper-area,.mnweb [class*="find-more-on-google"]{display:none!important}
+body.gsc-overflow-hidden{overflow:clip visible!important}
 .mnweb .gsc-control-cse{padding:0;border:0;background:none;font-family:inherit}.mnweb .gsc-webResult.gsc-result,.mnweb .gsc-results .gsc-result{padding:10px 13px;margin:0 0 8px;border:0;border-radius:12px;background:#edf3fb;overflow-wrap:anywhere}
 .mnweb .gs-title,.mnweb .gs-title *{font-size:16px!important;line-height:1.35!important;height:auto!important;color:#1d5fc0!important}.mnweb .gs-snippet{font-size:15px;line-height:1.5;color:#1d2939}
 .mn :focus-visible,.mnpill:focus-visible,.mnopen:focus-visible{outline:3px solid #2a4fd6;outline-offset:2px}

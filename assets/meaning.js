@@ -19,7 +19,7 @@
 
   /* ---------- data ---------- */
   // Three files with a version in their address (filled in by meaning_data.py), so an old saved copy is never mixed with new code
-  const V = {"terms": "58f39505", "notes": "473f77e3", "words": "960061d6", "css": "ffff1b1b"};
+  const V = {"terms": "58f39505", "notes": "473f77e3", "words": "960061d6", "css": "de78c6b1"};
   const data = {T: [], G: [], N: [], W: {}, F: {}}, index = new Map(), written = new Map(), loading = {};
   const add = (map, k, v) => { if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
   const limit = (promise, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('too slow')), ms); promise.then(ok, bad).finally(() => clearTimeout(t)); });
@@ -143,10 +143,10 @@
 
   /* ---------- Google results inside the panel ---------- */
   // the subject goes with every search, so "supplementary services" means the marketing ones
-  function topic(q) {
-    const subject = NAMES[folder] || '', words = q.split(' ');
-    if (words.length > 8) return [ctx.heading, subject].filter(Boolean).join(' ') || words.slice(0, 12).join(' ');
-    return [q, 'meaning', subject && 'in ' + subject].filter(Boolean).join(' ');
+  // Tried in order until one finds something: rare words are often missing from the chosen sites.
+  function topics(q) {
+    const subject = NAMES[folder] || '', short = q.split(' ').length <= 8, join = (...a) => a.filter(Boolean).join(' ');
+    return [...new Set([short && join(q, subject), short && q.includes(' ') && q, ctx.heading && join(ctx.heading, subject), !short && q.split(' ').slice(0, 12).join(' ')].filter(Boolean))];
   }
   let engine = null;
   function startGoogle() {
@@ -154,7 +154,7 @@
       window.__gcse = {parsetags: 'explicit', initializationCallback: () => {
         try {
           const api = window.google.search.cse.element;
-          api.render({div: 'mnweb', tag: 'searchresults-only', gname: 'notes', attributes: {linkTarget: '_blank', webSearchResultSetSize: 5, noResultsString: 'Google found nothing on this topic.'}});
+          api.render({div: 'mnweb', tag: 'searchresults-only', gname: 'notes', attributes: {linkTarget: '_blank', webSearchResultSetSize: 5, enableOrderBy: false, noResultsString: 'Google found nothing on this topic.'}});
           ok(api.getElement('notes'));
         } catch (e) { bad(e); }
       }};
@@ -170,13 +170,19 @@
     web.hidden = false; box.hidden = true; say('Searching Google…');
     startGoogle().then(e => {
       if (id !== run) return;
-      e.clearAllResults(); e.execute(topic(q));
-      // Google fills the box by itself; wait for this search's answer, then show it
-      const t0 = Date.now(), timer = setInterval(() => {
-        if (id !== run) clearInterval(timer);
-        else if (box.querySelector('.gsc-result, .gs-no-results-result')) { clearInterval(timer); box.hidden = false; say(''); }
-        else if (Date.now() - t0 > 10000) { clearInterval(timer); if (box.textContent.trim()) { box.hidden = false; say(''); } else failed(); }
-      }, 100);
+      const list = topics(q);
+      // Google fills the box by itself; wait for each answer, then show it or try the next wording
+      const attempt = n => {
+        e.clearAllResults(); e.execute(list[n]);
+        const t0 = Date.now(), timer = setInterval(() => {
+          if (id !== run) { clearInterval(timer); return; }
+          const none = box.querySelector('.gs-no-results-result'), found = !none && box.querySelector('.gsc-webResult .gs-title');
+          if (found) { clearInterval(timer); box.hidden = false; say(list[n].startsWith(q) ? '' : `Closest results, for “${esc(list[n])}”:`); }
+          else if (none) { clearInterval(timer); if (n + 1 < list.length) attempt(n + 1); else say('Google found nothing about this on your study sites.'); }
+          else if (Date.now() - t0 > 10000) { clearInterval(timer); failed(); }
+        }, 100);
+      };
+      attempt(0);
     }).catch(failed);
   }
 
