@@ -5,7 +5,7 @@
 (function () {
   if (window.__meaning) return; window.__meaning = true;
   const me = document.currentScript.src, base = me.slice(0, me.lastIndexOf('/') + 1), root = new URL('..', base).href;
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'meaning.css'; document.head.appendChild(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; 
 
   const POS = {n: 'noun', v: 'verb', a: 'adjective', r: 'adverb'};
   const STOP = new Set('about above after again against also among because been before being below between both cannot could does doing down during each every from further have having here into itself just like many more most much must only other over same should some such than that their them then there these they this those through under until upon very were what when where which while will with within without would your yours make makes made take takes give gives need needs using used uses use well good best help helps people thing things work works come comes goes always often never less least first second last next new old big small high low'.split(' '));
@@ -16,21 +16,36 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
 
   /* ---------- data ---------- */
-  let data = null, index = null, written = null, loading = null;
-  function load() {
-    return loading = loading || new Promise((ok, bad) => {
-      const s = document.createElement('script'); s.src = base + 'meaning-data.js';
-      s.onload = () => {
-        data = window.MEANING_DATA; index = new Map(); written = new Map();
-        data.T.forEach(t => t[0].forEach(k => { for (const key of new Set([k, '~' + stem(k)])) { if (!written.has(key)) written.set(key, []); written.get(key).push(t); } }));
-        data.G.forEach(g => g[0].forEach(k => { if (!index.has(k)) index.set(k, []); index.get(k).push(g); }));
-        [...index].forEach(([k, v]) => { const s = '~' + stem(k); if (k.includes(' ') && !index.has(s)) index.set(s, v); });
-        ok();
-      };
-      s.onerror = () => { loading = null; s.remove(); bad(new Error('data')); };
-      document.head.appendChild(s);
-    });
+  // Three files with a version in their address (filled in by meaning_data.py), so an old saved copy is never mixed with new code
+  const V = {"terms": "29857ed6", "notes": "ee322b8f", "words": "40d123bd", "css": "36aef44a"};
+  const data = {T: [], G: [], N: [], W: {}, F: {}}, index = new Map(), written = new Map(), loading = {};
+  const add = (map, k, v) => { if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
+  const limit = (promise, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('too slow')), ms); promise.then(ok, bad).finally(() => clearTimeout(t)); });
+  function use(part) {
+    const got = (window.MEANING || {})[part]; if (!got) throw new Error('no ' + part);
+    Object.assign(data, got);
+    if (part !== 'terms') return;
+    data.T.forEach(t => t[0].forEach(k => new Set([k, '~' + stem(k)]).forEach(key => add(written, key, t))));
+    data.G.forEach(g => g[0].forEach(k => add(index, k, g)));
+    [...index].forEach(([k, v]) => { const s = '~' + stem(k); if (k.includes(' ') && !index.has(s)) index.set(s, v); });
   }
+  // settles every time: loaded, failed, or too slow. After a failure the next search tries again.
+  function load(part) {
+    if (!loading[part]) {
+      const file = new Promise((ok, bad) => {
+        const s = document.createElement('script'); s.src = `${base}meaning-${part}.js?v=${V[part]}`;
+        s.onload = () => { try { use(part); ok(); } catch (e) { bad(e); } };
+        s.onerror = () => bad(new Error('not loaded'));
+        document.head.appendChild(s);
+      });
+      file.catch(() => { loading[part] = null; });
+      loading[part] = file;
+    }
+    return limit(loading[part], 15000);
+  }
+  css.href = base + 'meaning.css?v=' + V.css; document.head.appendChild(css);
+  const loadAll = () => ['terms', 'notes', 'words'].map(load);
+  const preload = () => loadAll().forEach(p => p.catch(() => {}));
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const singular = k => k.endsWith('ies') ? k.slice(0, -3) + 'y' : /[^s]s$/.test(k) ? k.slice(0, -1) : k;
   // "breaks bulk" and "breaking bulk" are the same term
@@ -48,7 +63,7 @@
   const NAMES = {'service-marketing': 'Service Marketing', 'b2b-marketing': 'B2B Marketing', 'decision-science': 'Decision Science', 'entrepreneurship-development': 'Entrepreneurship Development', imc: 'Integrated Marketing Communication', 'product-brand-management': 'Product & Brand Management', 'retail-management': 'Retail Management', 'rural-marketing': 'Rural Marketing', 'management-principles-ob': 'Management Principles & Organisational Behaviour', 'accounting-managerial-decisions': 'Accounting for Managerial Decisions', 'managerial-economics': 'Managerial Economics'};
   // meanings written for this subject, and for the other subjects
   function meanings(k) {
-    const all = written.get(k) || written.get(singular(k)) || written.get(plural(k)) || written.get('~' + stem(k)) || [];
+    const all = [...new Set(written.get(k) || written.get(singular(k)) || written.get(plural(k)) || written.get('~' + stem(k)) || [])];
     return {own: all.filter(t => t[3] === folder), other: all.filter(t => t[3] !== folder)};
   }
   function terms(k) {
@@ -135,7 +150,7 @@
     reveal(); input.value = ''; run++;
     const r = recent();
     body.innerHTML = '<p class="mnnote">Select any word or sentence in the notes and press Meaning, or type a word above.</p>' + (r.length ? section('Looked up before', chips(r)) : '');
-    load().catch(() => {});
+    preload();
     input.focus();
   }
 
@@ -215,22 +230,24 @@
     const cut = q.length > LIMIT; if (cut) q = q.slice(0, LIMIT).replace(/\s\S*$/, '');
     reveal(); const id = ++run; ctx = from || contextOf(null); input.value = q.length > 80 ? '' : q; body.scrollTop = 0;
     const count = norm(q).split(' ').length, head = `<p class="mnq${q.length > 40 ? ' long' : ''}">${esc(q)}</p>` + (from && ctx.heading && norm(ctx.heading) !== norm(q) ? `<p class="mnnote">From: ${esc(ctx.heading)}</p>` : '') + (cut ? '<p class="mnnote">That was a long selection, so this covers the first part.</p>' : '');
-    body.innerHTML = head + '<p class="mnnote">Looking it up…</p>' + google(q);
-    let res = {html: '', known: false, dict: false}, failed = false;
-    try { await load(); res = local(q); } catch (e) { failed = true; }
-    if (id !== run) return;
-    remember(q);
-    const k = norm(q), jobs = [];
+    const k = norm(q); let res = {html: '', known: false, dict: false}, last = null;
+    const draw = (extra, note) => {
+      const now = head + res.html + extra + (note ? `<p class="mnnote">${note}</p>` : '') + google(q); if (now === last) return;
+      last = now; const top = body.scrollTop; body.innerHTML = now; body.scrollTop = top;
+    };
+    draw('', 'Looking it up…'); remember(q);
+    // show what is known as soon as each file arrives; the written meanings come first
+    const parts = loadAll(), again = () => { if (id === run) { res = local(q); draw('', res.known ? '' : 'Looking it up…'); } };
+    const got = await Promise.allSettled(parts.map(p => p.then(again))); if (id !== run) return;
+    const missing = got.some(g => g.status === 'rejected'), jobs = [];
     if (count === 1 && !res.dict && !res.known && /^[a-z'-]{2,}$/.test(k)) jobs.push(online(k));
     if (count <= 6 && k && !res.known) jobs.push(wiki(q));
-    const draw = (extra, note) => { body.innerHTML = head + res.html + extra + (note ? `<p class="mnnote">${note}</p>` : '') + google(q); };
-    draw('', jobs.length ? 'Checking online for more…' : res.html ? '' : 'No meaning found here. Try selecting fewer words.');
-    if (!jobs.length) return;
-    const done = await Promise.allSettled(jobs); if (id !== run) return;
-    const extra = done.map(d => d.value || '').join(''), offline = done.every(d => d.status === 'rejected');
-    const top = body.scrollTop;
-    draw(extra, res.html || extra ? '' : offline || failed ? 'Could not reach the online dictionary. Check your internet and try again.' : 'No meaning found. Check the spelling, or try Google.');
-    body.scrollTop = top;
+    if (jobs.length) draw('', 'Checking online for more…');
+    const done = await Promise.allSettled(jobs.map(j => limit(j, 5000))); if (id !== run) return;
+    const extra = done.map(d => d.value || '').join(''), retry = `<br><button type="button" class="mnretry" data-q="${esc(q)}">Try again</button>`;
+    draw(extra, missing && !res.known ? 'Your internet is slow, so part of the word list did not load.' + retry
+      : res.html || extra ? '' : jobs.length && done.every(d => d.status === 'rejected') ? 'This is not in your notes, and the online dictionary did not answer.' + retry
+        : 'No meaning found. Try selecting fewer words, or see Google below.');
   }
 
   /* ---------- the button that appears on selection ---------- */
@@ -249,7 +266,7 @@
     const s = selection();
     if (!s) { pill.hidden = true; shown = ''; return; }
     if (s.t === shown) { pill.hidden = true; return; }  // already looked up, text is still highlighted
-    picked = s.t; where = host(s.n); load().catch(() => {});
+    picked = s.t; where = host(s.n); preload();
     pill.hidden = false;
     const low = touch(); pill.classList.toggle('low', low);
     pill.classList.toggle('up', low && !!document.querySelector('.bar'));
