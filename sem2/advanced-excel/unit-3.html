@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 3: Text to columns and consolidation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/advanced-excel/index.html">Advanced Excel</a><span>›</span><b>Unit 3</b></nav><a class="dlbtn" href="unit-3.pdf" download="Advanced Excel - Unit 3 - Text to columns and consolidation.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 3 · Advanced Excel</span>Text to columns and consolidation</h1><div class="notes">
+<h3 id="unit-3-1">3.1 Text to columns <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 122" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="158" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="286" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="373" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="508" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><text x="643" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">E</text><rect x="10" y="30" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="30" width="215.5" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Before</text><rect x="265.5" y="30" width="40.4" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="274" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f"></text><rect x="305.9" y="30" width="134.7" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="314" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Name</text><rect x="440.6" y="30" width="134.7" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="449" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">City</text><rect x="575.3" y="30" width="134.7" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="583" y="49" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Marks</text><rect x="10" y="58" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="58" width="215.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="77" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Asha,Pune,82</text><rect x="265.5" y="58" width="40.4" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="274" y="77" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="305.9" y="58" width="134.7" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="314" y="77" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Asha</text><rect x="440.6" y="58" width="134.7" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="449" y="77" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Pune</text><rect x="575.3" y="58" width="134.7" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="702" y="77" text-anchor="end" font-size="12.5" font-weight="700" fill="#13263f">82</text><rect x="10" y="86" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="86" width="215.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bilal,Nashik,75</text><rect x="265.5" y="86" width="40.4" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="274" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="305.9" y="86" width="134.7" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="314" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bilal</text><rect x="440.6" y="86" width="134.7" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="449" y="105" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Nashik</text><rect x="575.3" y="86" width="134.7" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="105" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">75</text></svg><figcaption>Text to columns splits at each comma</figcaption></figure>
+
+<p><strong>Use:</strong> split "Asha,Pune,82" into three columns.</p>
+<p><strong>Steps:</strong> select → Data → <strong>Text to Columns</strong> → <strong>Delimited</strong> → Comma → Next → choose the type → Finish.</p>
+<p><strong>Fixed width:</strong> when each part has the same number of letters.</p>
+<p><strong>Tip:</strong> keep empty columns on the right, or old data gets replaced. It also turns text dates into real dates (choose DMY).</p>
+<h3 id="unit-3-2">3.2 Flash Fill and Text to columns <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Flash Fill (Ctrl + E):</strong> type one or two examples, and Excel copies the pattern.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Flash Fill</th>
+<th>Text to columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How</td>
+<td>Learns from your example</td>
+<td>You give the separator</td>
+</tr>
+<tr>
+<td>Can join text?</td>
+<td>Yes</td>
+<td>No, only splits</td>
+</tr>
+<tr>
+<td>Rule needed</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>May guess wrong</td>
+<td>Follows the rule</td>
+</tr>
+<tr>
+<td>Updates later</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> "Rao, Asha" → "Asha Rao" needs Flash Fill (or a formula).</p>
+<h3 id="unit-3-3">3.3 Consolidate <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use:</strong> combine the same kind of table from many sheets.</p>
+<p><strong>Example:</strong> Pune: Pen 300. Nashik: Pen 250. Total = <strong>550</strong>.</p>
+<p><strong>Steps:</strong> empty sheet → Data → <strong>Consolidate</strong> → Sum → add each range → tick <strong>Top row</strong> and <strong>Left column</strong> → tick "Create links" if you want updates → OK.</p>
+<p><strong>It matches by name,</strong> so the order of items can differ.</p>
+<h3 id="unit-3-4">3.4 3-D cell reference <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="60.0" y="20.0" width="180.0" height="90.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.7"/><text x="100" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Jan</text><text x="200" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B2: 100</text><rect x="120.0" y="46.0" width="180.0" height="90.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.7"/><text x="160" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Feb</text><text x="260" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B2: 120</text><rect x="180.0" y="72.0" width="180.0" height="90.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.7"/><text x="220" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Mar</text><text x="320" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">B2: 90</text><line x1="370" y1="90" x2="446" y2="90" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="450" y="58" width="250" height="64" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="575.0" y="86.1" text-anchor="middle" font-size="15" font-weight="700" fill="#6c4ab6">=SUM(Jan:Mar!B2)</text><text x="575.0" y="108.1" text-anchor="middle" font-size="11.5" fill="#333">310</text></svg><figcaption>A 3-D reference goes through the sheets</figcaption></figure>
+
+<p><strong>One formula through many sheets:</strong> <code>=SUM(Jan:Mar!B2)</code> adds B2 of Jan, Feb and Mar.</p>
+<p><strong>Steps:</strong> type <code>=SUM(</code> → click the first sheet → hold <strong>Shift</strong> → click the last sheet → click the cell → Enter.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Consolidate</th>
+<th>3-D reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Can differ</td>
+<td>Must be <strong>the same</strong></td>
+</tr>
+<tr>
+<td>Matches by</td>
+<td>Name</td>
+<td>Cell position</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Only with links</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>New sheet in between</td>
+<td>Add its range</td>
+<td>Counted by itself</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-3-5">3.5 Subtotal: group and category wise <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Rule: sort first!</strong> Then Data → <strong>Subtotal</strong> → at each change in <strong>Region</strong> → Sum → Amount.</p>
+<p><strong>Our sales give:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Region</th>
+<th>Subtotal ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td>6,000</td>
+</tr>
+<tr>
+<td>South</td>
+<td>3,500</td>
+</tr>
+<tr>
+<td>West</td>
+<td>8,000</td>
+</tr>
+<tr>
+<td><strong>Grand total</strong></td>
+<td><strong>17,500</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Buttons 1, 2, 3</strong> on the left: only total, subtotals, all rows.</p>
+<p><strong>Two levels (region, then item):</strong> sort by both, run Subtotal for region, then again for item with "<strong>Replace current subtotals</strong>" <strong>not</strong> ticked.</p>
+<p><strong>Formula:</strong> <code>=SUBTOTAL(9,F2:F9)</code> adds only the <strong>filtered</strong> rows. 9 = sum, 1 = average, 2 = count.</p>
+</div><div class="pager"><a class="btn" href="unit-2.html">← Unit 2</a><a class="btn dark" href="unit-4.html">Unit 4 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
