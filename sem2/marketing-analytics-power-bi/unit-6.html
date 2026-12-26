@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Pricing and sales analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/marketing-analytics-power-bi/index.html">Marketing Analytics using Power BI</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Marketing Analytics using Power BI - Unit 6 - Pricing and sales analytics.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Marketing Analytics using Power BI</span>Pricing and sales analytics</h1><div class="notes">
+<h3 id="unit-6-1">6.1 Dynamic pricing <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> price <strong>changes with demand, time or customer</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time based</td>
+<td>Morning movie shows are cheap</td>
+</tr>
+<tr>
+<td>Demand based (surge)</td>
+<td>Cab fare in the rain</td>
+</tr>
+<tr>
+<td>Stock based</td>
+<td>Last flight seats cost more</td>
+</tr>
+<tr>
+<td>Competitor based</td>
+<td>Online shops match prices</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good:</strong> more revenue, fills empty seats. <strong>Bad:</strong> customers may feel cheated. <strong>Rule:</strong> be open and set a maximum.</p>
+<h3 id="unit-6-2">6.2 Price sensitivity analysis <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M80,12 L80,175 L680,175" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M80,175 L88,167 L96,159 L104,151 L112,143 L120,136 L128,129 L136,122 L144,115 L152,109 L160,103 L168,97 L176,91 L184,86 L192,81 L200,76 L208,71 L216,67 L224,63 L232,59 L240,55 L248,52 L256,48 L264,45 L272,43 L280,40 L288,38 L296,36 L304,34 L312,32 L320,31 L328,30 L336,29 L344,28 L352,28 L360,28 L368,28 L376,28 L384,29 L392,30 L400,31 L408,32 L416,34 L424,36 L432,38 L440,40 L448,43 L456,45 L464,48 L472,52 L480,55 L488,59 L496,63 L504,67 L512,71 L520,76 L528,81 L536,86 L544,91 L552,97 L560,103 L568,109 L576,115 L584,122 L592,129 L600,136 L608,143 L616,151 L624,159 L632,167 L640,175" fill="none" stroke="#2b6cb0" stroke-width="2.4" /><path d="M360,28 L360,175" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="360" cy="28" r="5" fill="#d9822b"/><text x="370" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Best: ₹130, profit ₹49,000</text><text x="80" y="193" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">₹60 (cost)</text><text x="360" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">₹130</text><text x="640" y="193" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">₹200 (no demand)</text><text x="380" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Price</text><text x="88" y="18" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text></svg><figcaption>Profit rises, reaches a top and then falls as price goes up</figcaption></figure>
+
+<p><strong>Elasticity</strong> = % change in quantity ÷ % change in price.</p>
+<p><strong>Solved:</strong> price rises ₹100 → ₹110, demand falls 1,000 → 850.</p>
+<ol>
+<li>−15% ÷ +10% = <strong>−1.5</strong>: elastic (above 1)</li>
+<li>Sales: 1,00,000 → 110 × 850 = <strong>₹93,500</strong>. Raising the price was a mistake.</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Value</th>
+<th>Name</th>
+<th>Price rise does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Above 1</td>
+<td>Elastic (snacks)</td>
+<td>Sales value falls</td>
+</tr>
+<tr>
+<td>Below 1</td>
+<td>Inelastic (salt, medicine)</td>
+<td>Sales value rises</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Best price (solved):</strong> demand Q = 2,000 − 10P, cost ₹60 each. Profit is highest at P = (200 + 60) ÷ 2 = <strong>₹130</strong> (200 is the price at which demand becomes zero). Q = 700, profit = 70 × 700 = <strong>₹49,000</strong>.</p>
+<p><strong>Van Westendorp method:</strong> ask four prices: too cheap, cheap, costly, too costly. The lines show the acceptable range.</p>
+<h3 id="unit-6-3">6.3 Sales funnel analysis <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 188" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20.0" y="6.0" width="560.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="300" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Visitors: 10,000</text><rect x="85.0" y="52.0" width="430.0" height="34.0" rx="4" fill="#e2f4f2" stroke="#17877c" stroke-width="1.5"/><text x="300" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Leads: 2,000</text><text x="640" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text><rect x="145.0" y="98.0" width="310.0" height="34.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="300" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Qualified: 500</text><text x="640" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">25%</text><rect x="195.0" y="144.0" width="210.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="300" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Customers: 100</text><text x="640" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text></svg><figcaption>Sales funnel: only 1 visitor in 100 buys (widths are not to scale)</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Number</th>
+<th>Moved from the last stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visitors</td>
+<td>10,000</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Leads</td>
+<td>2,000</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Qualified</td>
+<td>500</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>100</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Overall</strong> = 100 ÷ 10,000 = <strong>1%</strong>.</p>
+<p><strong>What if?</strong> Improve the last stage from 20% to 30%: 150 customers, <strong>50% more sales with the same ad money</strong>.</p>
+<h3 id="unit-6-4">6.4 Sales forecasting <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M80,12 L80,180 L680,180" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M120,124 L280,96 L440,68" fill="none" stroke="#2b6cb0" stroke-width="3" /><path d="M440,68 L600,40" fill="none" stroke="#2e8b57" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M440,68 L600,96" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="124" r="5" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="120" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">120</text><circle cx="280" cy="96" r="5" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="280" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">130</text><circle cx="440" cy="68" r="5" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="440" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">140</text><circle cx="600" cy="40" r="5" fill="#2e8b57"/><text x="600" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Trend 150</text><circle cx="600" cy="96" r="5" fill="#d9822b"/><text x="600" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Average 130</text><text x="120" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><text x="280" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">May</text><text x="440" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jun</text><text x="600" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jul</text></svg><figcaption>Two forecasts for July: the average stays behind a rising trend</figcaption></figure>
+
+<p><strong>Solved:</strong> sales in April 120, May 130, June 140 (₹'000).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>July</th>
+<th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moving average (3)</td>
+<td>(120 + 130 + 140) ÷ 3 = <strong>130</strong></td>
+<td>Behind when sales are rising</td>
+</tr>
+<tr>
+<td>Trend line</td>
+<td>Rises 10 a month: <strong>150</strong></td>
+<td>Better here</td>
+</tr>
+<tr>
+<td>Smoothing (α = 0.5, last forecast 130)</td>
+<td>0.5 × 140 + 0.5 × 130 = <strong>135</strong></td>
+<td>Between the two</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In Power BI:</strong> line chart → Analytics pane → Forecast → length and seasonality.</p>
+<h3 id="unit-6-5">6.5 Sales pipeline performance <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="100" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">All deals</text><rect x="110.0" y="3.0" width="460.0" height="24.0" rx="4" fill="#f3f6fa" stroke="#5f6b7a" stroke-width="1.5"/><text x="578" y="20" text-anchor="start" font-size="13" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">₹12,00,000</text><text x="100" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Weighted</text><rect x="110.0" y="49.0" width="207.0" height="24.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="325" y="66" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">₹5,40,000: the realistic figure</text><text x="110" y="118" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1,00,000 + 2,00,000 + 2,40,000</text></svg><figcaption>Pipeline value and expected value</figcaption></figure>
+
+<p><strong>Pipeline</strong> = all open deals, by stage.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Deal</th>
+<th>Value ₹</th>
+<th>Chance</th>
+<th>Weighted ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: first meeting</td>
+<td>5,00,000</td>
+<td>20%</td>
+<td>1,00,000</td>
+</tr>
+<tr>
+<td>B: proposal</td>
+<td>4,00,000</td>
+<td>50%</td>
+<td>2,00,000</td>
+</tr>
+<tr>
+<td>C: final talks</td>
+<td>3,00,000</td>
+<td>80%</td>
+<td>2,40,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>12,00,000</strong></td>
+<td></td>
+<td><strong>5,40,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Expected sales ₹5.4 lakh, not ₹12 lakh.</strong></p>
+<p><strong>Sales velocity</strong> = deals × average value × win rate ÷ days in the cycle = 30 × 40,000 × 25% ÷ 60 = <strong>₹5,000 a day</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Funnel</th>
+<th>Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View of</td>
+<td>The customer's steps</td>
+<td>The seller's deals</td>
+</tr>
+<tr>
+<td>Shows</td>
+<td>Conversion %</td>
+<td>Value and stage</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

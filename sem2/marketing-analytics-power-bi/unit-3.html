@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 3: Customer analytics and segmentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/marketing-analytics-power-bi/index.html">Marketing Analytics using Power BI</a><span>›</span><b>Unit 3</b></nav><a class="dlbtn" href="unit-3.pdf" download="Marketing Analytics using Power BI - Unit 3 - Customer analytics and segmentation.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 3 · Marketing Analytics using Power BI</span>Customer analytics and segmentation</h1><div class="notes">
+<h3 id="unit-3-1">3.1 Bases of segmentation <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">The market</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">different people</text><path d="M360.0,72 L360.0,100 L92.25,100 L92.25,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="164.5" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="92.25" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">Demographic</text><text x="92.25" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">age, income</text><path d="M360.0,72 L360.0,100 L270.75,100 L270.75,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="188.5" y="124" width="164.5" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="270.75" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">Geographic</text><text x="270.75" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">city, climate</text><path d="M360.0,72 L360.0,100 L449.25,100 L449.25,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="367.0" y="124" width="164.5" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="449.25" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">Psychographic</text><text x="449.25" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">lifestyle</text><path d="M360.0,72 L360.0,100 L627.75,100 L627.75,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="545.5" y="124" width="164.5" height="92" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="627.75" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57">Behavioural</text><text x="627.75" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">use, loyalty</text></svg><figcaption>Four ways to divide customers</figcaption></figure>
+
+<p><strong>What it is:</strong> dividing customers into <strong>groups with similar needs</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Base</th>
+<th>Uses</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demographic</td>
+<td>Age, income, gender, family</td>
+<td>Baby products</td>
+</tr>
+<tr>
+<td>Geographic</td>
+<td>City, climate</td>
+<td>Raincoats in Mumbai</td>
+</tr>
+<tr>
+<td>Psychographic</td>
+<td>Lifestyle, values</td>
+<td>Fitness lovers</td>
+</tr>
+<tr>
+<td>Behavioural</td>
+<td>Use, loyalty, occasion</td>
+<td>Frequent flyers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A good segment is</strong> measurable, big enough, reachable, different, and actionable.</p>
+<h3 id="unit-3-2">3.2 RFM and clustering <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="425" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Recency</text><text x="288" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Bought recently</text><text x="562" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Long ago</text><text transform="rotate(-90 20 150)" x="20" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Frequency and money</text><text x="90" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">High</text><text x="90" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Low</text><rect x="154.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="287.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6db5">Champions</text><text x="287.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">thank them</text><rect x="429.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="562.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#14857a">At risk</text><text x="562.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">win them back</text><rect x="154.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="287.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#d9822b">New</text><text x="287.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">welcome offer</text><rect x="429.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="562.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#6c4ab6">Lost</text><text x="562.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">spend little</text></svg><figcaption>RFM groups and what to do</figcaption></figure>
+
+<p><strong>RFM</strong> scores customers on <strong>R</strong>ecency (last purchase), <strong>F</strong>requency (how often), <strong>M</strong>oney (how much). Score 1 to 5 each; 5 is best.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Customer</th>
+<th>R, F, M</th>
+<th>Group</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asha</td>
+<td>5, 5, 5</td>
+<td>Champion</td>
+<td>Early access, thank-you</td>
+</tr>
+<tr>
+<td>Bilal</td>
+<td>5, 1, 2</td>
+<td>New</td>
+<td>Welcome offer</td>
+</tr>
+<tr>
+<td>Chitra</td>
+<td>1, 5, 5</td>
+<td>At risk</td>
+<td>"We miss you" call</td>
+</tr>
+<tr>
+<td>Dev</td>
+<td>1, 1, 1</td>
+<td>Lost</td>
+<td>Don't spend much</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>K-means clustering:</strong> the computer makes K groups so that people inside each group are alike. <strong>Choose K</strong> where the "elbow" of the curve bends.</p>
+<h3 id="unit-3-3">3.3 Targeting and personalisation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Targeting</strong> = choosing which segment to serve. <strong>Personalisation</strong> = a different message for each customer.</p>
+<p><strong>Example:</strong> a customer who bought running shoes 6 months ago sees "Time for a new pair?"</p>
+<p><strong>Benefits:</strong> higher conversion, loyalty, less waste. <strong>Limit:</strong> don't be creepy; take consent.</p>
+<h3 id="unit-3-4">3.4 Customer profile and persona <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Persona:</strong> an <strong>imaginary person</strong> who stands for a segment, built from real data.</p>
+<blockquote>
+<p><strong>Name:</strong> Working Neha, 27, Pune<br />
+<strong>Job:</strong> IT analyst, ₹9 lakh a year<br />
+<strong>Goals:</strong> eat healthy, save time<br />
+<strong>Problems:</strong> no time to cook, unsure about quality<br />
+<strong>Media:</strong> Instagram, YouTube<br />
+<strong>Buys:</strong> weeknights after 9 PM on the phone<br />
+<strong>Message:</strong> "Healthy dinner in 10 minutes"</p>
+</blockquote>
+<p><strong>Steps:</strong> collect data → find patterns → write 3–5 personas → use them → update every year.</p>
+<h3 id="unit-3-5">3.5 Customer journey mapping <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 162" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Awareness</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">sees a reel</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Consideration</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">reads reviews</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Purchase</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">pays</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Retention</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">buys again</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Advocacy</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">tells friends</text><path d="M650.4,101 L650.4,129 L69.6,129 L69.6,105" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#ahr)"/><text x="360.0" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#c0392b">Friends begin their own journey</text></svg><figcaption>The customer journey</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Customer does</th>
+<th>Touchpoint</th>
+<th>Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Awareness</td>
+<td>Sees the brand</td>
+<td>Reel, hoarding</td>
+<td>Reach</td>
+</tr>
+<tr>
+<td>Consideration</td>
+<td>Compares</td>
+<td>Website, reviews</td>
+<td>Time on page</td>
+</tr>
+<tr>
+<td>Purchase</td>
+<td>Pays</td>
+<td>App, shop</td>
+<td>Conversion</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Uses, buys again</td>
+<td>Email, service</td>
+<td>Repeat rate</td>
+</tr>
+<tr>
+<td>Advocacy</td>
+<td>Tells friends</td>
+<td>Review, referral</td>
+<td>NPS</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>A</strong>ll <strong>C</strong>ats <strong>P</strong>refer <strong>R</strong>ich <strong>A</strong>nchovies" = Awareness, Consideration, Purchase, Retention, Advocacy.</p>
+</blockquote>
+<p><strong>Use:</strong> find the <strong>pain point</strong>. If 70 of 100 carts are abandoned, look at delivery cost and payment steps first.</p>
+</div><div class="pager"><a class="btn" href="unit-2.html">← Unit 2</a><a class="btn dark" href="unit-4.html">Unit 4 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

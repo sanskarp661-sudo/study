@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 4: Market research analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/marketing-analytics-power-bi/index.html">Marketing Analytics using Power BI</a><span>›</span><b>Unit 4</b></nav><a class="dlbtn" href="unit-4.pdf" download="Marketing Analytics using Power BI - Unit 4 - Market research analytics.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 4 · Marketing Analytics using Power BI</span>Market research analytics</h1><div class="notes">
+<h3 id="unit-4-1">4.1 Designing a survey <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="213.33333333333334" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="116.66666666666667" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Aim</text><text x="116.66666666666667" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">what to decide?</text><line x1="225.33333333333334" y1="47.0" x2="251.33333333333334" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="10" width="213.33333333333334" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">People</text><text x="360.0" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">who, how many</text><line x1="468.6666666666667" y1="47.0" x2="494.6666666666667" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="10" width="213.33333333333334" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="603.3333333333334" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Questions</text><text x="603.3333333333334" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">short, clear</text><line x1="603.3333333333334" y1="86" x2="603.3333333333334" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="124" width="213.33333333333334" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="603.3333333333334" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Pilot</text><text x="603.3333333333334" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">test on 10</text><line x1="494.6666666666667" y1="161.0" x2="468.6666666666667" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="124" width="213.33333333333334" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Collect</text><text x="360.0" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">385 replies</text><line x1="251.33333333333334" y1="161.0" x2="225.33333333333334" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="213.33333333333334" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="116.66666666666667" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Analyse</text><text x="116.66666666666667" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">%, cross-tab</text></svg><figcaption>Steps of a survey</figcaption></figure>
+
+<p><strong>Steps:</strong> aim → who → sample size → questions → pilot test → collect → analyse → report.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Question type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes or no</td>
+<td>Have you tried our tea?</td>
+</tr>
+<tr>
+<td>Multiple choice</td>
+<td>Which brand do you use most?</td>
+</tr>
+<tr>
+<td>Likert scale</td>
+<td>"Tasty": 1 strongly disagree to 5 strongly agree</td>
+</tr>
+<tr>
+<td>Rating</td>
+<td>Rate 1 to 10</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>What should we improve?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Avoid:</strong> leading ("How good is our great tea?"), double questions ("tasty and cheap?"), difficult words, long forms.</p>
+<p><strong>Sample size:</strong> n = z² × p × q ÷ e². At 95% confidence (z = 1.96), p = 0.5, error 5%: 3.8416 × 0.25 ÷ 0.0025 = 384.2, so <strong>385 people</strong>.</p>
+<h3 id="unit-4-2">4.2 Analysing survey data <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Steps:</strong> clean → count → average → cross-tabulate → test → chart.</p>
+<p><strong>Cross-tab (solved):</strong> "Would you buy the new tea?"</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Age</th>
+<th>Yes</th>
+<th>No</th>
+<th>Total</th>
+<th>Yes %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18–30</td>
+<td>90</td>
+<td>60</td>
+<td>150</td>
+<td><strong>60%</strong></td>
+</tr>
+<tr>
+<td>31–50</td>
+<td>40</td>
+<td>60</td>
+<td>100</td>
+<td><strong>40%</strong></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>130</td>
+<td>120</td>
+<td>250</td>
+<td>52%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Meaning:</strong> younger people like it more. Launch to 18–30 first.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean, %</td>
+<td>Describe</td>
+</tr>
+<tr>
+<td>Chi-square</td>
+<td>Are age and choice related?</td>
+</tr>
+<tr>
+<td>t-test, ANOVA</td>
+<td>Are group averages different?</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>What drives satisfaction?</td>
+</tr>
+<tr>
+<td>Factor analysis</td>
+<td>Join many questions into few themes</td>
+</tr>
+<tr>
+<td>Conjoint</td>
+<td>Which feature is valued most?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-3">4.3 Analytics for qualitative data <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="8" width="210" height="42" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="33.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">&quot;I waited 20 minutes&quot;</text><rect x="10" y="62" width="210" height="42" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="87.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">&quot;Staff was rude&quot;</text><rect x="10" y="116" width="210" height="42" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="141.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">&quot;Pack leaks&quot;</text><line x1="220" y1="29" x2="298" y2="29" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="220" y1="83" x2="298" y2="83" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="220" y1="137" x2="298" y2="137" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300" y="8" width="140" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="33.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Waiting</text><rect x="300" y="62" width="140" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="87.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Behaviour</text><rect x="300" y="116" width="140" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Leak</text><line x1="440" y1="29" x2="528" y2="48" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="440" y1="83" x2="528" y2="62" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="440" y1="137" x2="528" y2="137" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="530" y="32" width="170" height="46" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="615.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Service</text><text x="615.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">2 comments</text><rect x="530" y="114" width="170" height="46" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="615.0" y="132.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Packaging</text><text x="615.0" y="153.5" text-anchor="middle" font-size="11.5" fill="#333">1 comment</text></svg><figcaption>Thematic analysis: comment, code, theme</figcaption></figure>
+
+<p><strong>Focus group:</strong> 6–10 people discuss with a moderator. <strong>Interview:</strong> one to one, deep.</p>
+<p><strong>Thematic analysis:</strong> record → type out → code (label lines) → group into <strong>themes</strong> → count → report with quotes.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Comment</th>
+<th>Code</th>
+<th>Theme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I waited 20 minutes"</td>
+<td>Waiting</td>
+<td>Service</td>
+</tr>
+<tr>
+<td>"Staff was rude"</td>
+<td>Behaviour</td>
+<td>Service</td>
+</tr>
+<tr>
+<td>"Pack leaks"</td>
+<td>Leak</td>
+<td>Packaging</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tools:</strong> NVivo, word cloud, text and sentiment analysis.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Qualitative</th>
+<th>Quantitative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers</td>
+<td>Why?</td>
+<td>How many?</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Words</td>
+<td>Numbers</td>
+</tr>
+<tr>
+<td>Sample</td>
+<td>Small</td>
+<td>Large</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-4">4.4 Combining primary and secondary data <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Primary</th>
+<th>Secondary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Collected by you</td>
+<td>Collected already by others</td>
+</tr>
+<tr>
+<td>Cost, time</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Fit</td>
+<td>Exact</td>
+<td>May not fit</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Your survey</td>
+<td>Census, industry report</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> secondary: the green tea market is growing. Primary: 60% of young people in Pune will try ours. Together: launch in Pune colleges. This cross-checking is called <strong>triangulation</strong>.</p>
+</div><div class="pager"><a class="btn" href="unit-3.html">← Unit 3</a><a class="btn dark" href="unit-5.html">Unit 5 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
