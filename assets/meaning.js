@@ -1,5 +1,7 @@
 /* Select any word or sentence in the notes, press "Meaning", and read it without leaving the page.
-   Meanings come from the notes' own definitions and WordNet (assets/meaning-data.js), then Wikipedia. */
+   The answer follows the subject and section the text came from: meanings written for that subject, then the
+   notes themselves, then the dictionary sense that fits. Wikipedia is used only when its page is about the
+   same thing (assets/meaning-data.js holds the first three). */
 (function () {
   if (window.__meaning) return; window.__meaning = true;
   const me = document.currentScript.src, base = me.slice(0, me.lastIndexOf('/') + 1), root = new URL('..', base).href;
@@ -14,12 +16,13 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
 
   /* ---------- data ---------- */
-  let data = null, index = null, loading = null;
+  let data = null, index = null, written = null, loading = null;
   function load() {
     return loading = loading || new Promise((ok, bad) => {
       const s = document.createElement('script'); s.src = base + 'meaning-data.js';
       s.onload = () => {
-        data = window.MEANING_DATA; index = new Map();
+        data = window.MEANING_DATA; index = new Map(); written = new Map();
+        data.T.forEach(t => t[0].forEach(k => { for (const key of new Set([k, '~' + stem(k)])) { if (!written.has(key)) written.set(key, []); written.get(key).push(t); } }));
         data.G.forEach(g => g[0].forEach(k => { if (!index.has(k)) index.set(k, []); index.get(k).push(g); }));
         [...index].forEach(([k, v]) => { const s = '~' + stem(k); if (k.includes(' ') && !index.has(s)) index.set(s, v); });
         ok();
@@ -31,7 +34,7 @@
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const singular = k => k.endsWith('ies') ? k.slice(0, -3) + 'y' : /[^s]s$/.test(k) ? k.slice(0, -1) : k;
   // "breaks bulk" and "breaking bulk" are the same term
-  const stem = k => k.split(' ').map(w => w.length > 4 ? w.replace(/(?:ing|ed|es|s|e)$/, '') : w).join(' ');
+  const stem = k => k.split(' ').map(w => w.length > 4 ? w.replace(/(?:ings|ing|ed|es|s|e)$/, '') : w).join(' ');
   const plural = k => k.endsWith('y') ? k.slice(0, -1) + 'ies' : k + 's';
   function word(k) {
     for (let w of [k, singular(k)]) {
@@ -40,7 +43,14 @@
     }
     return null;
   }
-  const here = decodeURIComponent(location.href.slice(root.length)).split('/').slice(0, 2).join('/') + '/';
+  const path = decodeURIComponent(location.href.slice(root.length)).split(/[?#]/)[0];
+  const folder = path.split('/').length > 2 ? path.split('/')[1] : '', here = path.split('/').slice(0, 2).join('/') + '/';
+  const NAMES = {'service-marketing': 'Service Marketing', 'b2b-marketing': 'B2B Marketing', 'decision-science': 'Decision Science', 'entrepreneurship-development': 'Entrepreneurship Development', imc: 'Integrated Marketing Communication', 'product-brand-management': 'Product & Brand Management', 'retail-management': 'Retail Management', 'rural-marketing': 'Rural Marketing'};
+  // meanings written for this subject, and for the other subjects
+  function meanings(k) {
+    const all = written.get(k) || written.get(singular(k)) || written.get(plural(k)) || written.get('~' + stem(k)) || [];
+    return {own: all.filter(t => t[3] === folder), other: all.filter(t => t[3] !== folder)};
+  }
   function terms(k) {
     const hit = index.get(k) || index.get(singular(k)) || index.get(plural(k)) || (k.includes(' ') && index.get('~' + stem(k))) || [];
     // this subject's own definition first, then full "X is ..." sentences
@@ -49,8 +59,48 @@
   // one-word headings such as "Producer:" are often about something narrower than the word itself
   const solid = g => g[4] || g[0].some(k => k.includes(' ')) || /^[A-Z&0-9]{2,}$/.test(g[1]) || /\([A-Z&]{2,}\)/.test(g[1]);
 
+  /* ---------- context: the section the text was selected in ---------- */
+  const BUSINESS = new Set('market marketing business company firm customer consumer buyer seller sale selling retail retailer store shop product service brand price pricing cost profit money finance financial economic economy trade goods industry industrial commercial commerce advertising advertisement promotion media manager management organization organisation employee strategy planning distribution supplier supply demand investment capital bank credit agricultural farmer rural entrepreneur enterprise venture decision probability optimal optimization linear network project'.split(' ').map(w => stem(w)));
+  const wordsOf = t => norm(t).split(' ').filter(w => w.length > 2 && !STOP.has(w)).map(w => stem(w));
+  function contextOf(node) {
+    const c = {heading: '', id: '', words: new Set()};
+    const e = node && (node.nodeType === 1 ? node : node.parentElement); if (!e || !e.closest('main, .wrap')) return c;
+    let h = null;
+    document.querySelectorAll('main h3[id], main h2.uh').forEach(x => { if (x.contains(e) || x.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) h = x; });
+    if (h) {
+      c.id = h.id; c.heading = clean([...h.childNodes].map(n => n.textContent).join(''));
+      for (let x = h.nextElementSibling, n = 0; x && x.tagName !== 'H3' && n < 40; x = x.nextElementSibling, n++) if (!x.matches('.vids')) wordsOf(x.textContent).forEach(w => c.words.add(w));
+    }
+    const block = e.closest('p,li,tr,figure'); if (block) wordsOf(block.textContent).forEach(w => c.words.add(w));
+    wordsOf(c.heading + ' ' + (NAMES[folder] || '')).forEach(w => c.words.add(w));
+    return c;
+  }
+  // dictionary senses, the one that fits this section first
+  function senses(e, k, ctx) {
+    const self = new Set(wordsOf(k));
+    return e.map((s, i) => {
+      const w = new Set(wordsOf(s[1] + ' ' + (s[2] || '')).filter(x => !self.has(x))); let n = -0.7 * i;
+      w.forEach(x => { if (BUSINESS.has(x)) n += 1; else if (ctx.words.has(x)) n += 0.6; });
+      return [n, s];
+    }).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  }
+  // places in the notes that use the phrase: this section, then this subject
+  function places(k, ctx, max) {
+    const want = ' ' + stem(k) + ' ', out = [];
+    data.N.forEach(([url, heading, parts]) => {
+      const mine = url.startsWith(here); if (folder && NAMES[folder] && !mine) return;
+      const inHead = (' ' + stem(norm(heading)) + ' ').includes(want), same = mine && ctx.id && url.endsWith('#' + ctx.id);
+      parts.forEach((t, i) => {
+        const at = (' ' + stem(norm(t)) + ' ').indexOf(want); if (at < 0 && !(inHead && i === 0)) return;
+        out.push({url, heading, t, n: (same ? 3 : 0) + (mine ? 1 : 0) + (inHead ? 2 : 0) + (at >= 0 && at < 12 ? 2 : 0) - i * 0.02});
+      });
+    });
+    const seen = new Set();
+    return out.sort((a, b) => b.n - a.n).filter(p => !seen.has(p.t) && seen.add(p.t)).slice(0, max);
+  }
+
   /* ---------- panel ---------- */
-  let panel, body, input, run = 0, opener = null;
+  let panel, body, input, run = 0, opener = null, ctx = contextOf(null);
   const recent = () => { try { return JSON.parse(localStorage.getItem('meaning-recent')) || []; } catch (e) { return []; } };
   function remember(q) { try { localStorage.setItem('meaning-recent', JSON.stringify([q, ...recent().filter(x => x !== q)].slice(0, 8))); } catch (e) { /* private mode */ } }
   function build() {
@@ -75,8 +125,11 @@
   const chips = list => '<div class="mnchips">' + list.map(q => `<button type="button" data-q="${esc(q)}">${esc(q.length > 40 ? q.slice(0, 38) + '…' : q)}</button>`).join('') + '</div>';
   const section = (title, html) => `<div class="mnsec"><h3>${title}</h3>${html}</div>`;
   const termCard = g => `<div class="mncard own"><p><b>${esc(g[1])}</b></p><p>${esc(g[2])}</p><a class="src" href="${esc(root + g[3])}">Read this part of the notes</a></div>`;
+  const meaningCard = t => `<div class="mncard own"><p><b>${esc(t[1])}</b></p><p>${esc(t[2])}</p></div>`;
+  const placeCard = p => `<div class="mncard"><p><b>${esc(p.heading)}</b></p><p>${esc(p.t)}</p><a class="src" href="${esc(root + p.url)}">Read this part of the notes</a></div>`;
+  const wordCard = (w, s) => `<div class="mncard"><p><b>${esc(w)}</b> <span class="pos">${POS[s[0]]}</span></p><p>${esc(s[1])}</p></div>`;
   const sense = ([p, d, x]) => `<div class="mncard"><p><span class="pos">${POS[p] || esc(p)}</span>${esc(d)}</p>${x ? `<p><i>“${esc(x)}”</i></p>` : ''}</div>`;
-  const google = q => `<a class="mngoogle" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q.split(' ').length > 8 ? q : q + ' meaning')}">See Google results</a>`;
+  const google = q => `<a class="mngoogle" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q.split(' ').length > 8 ? q : q + ' meaning' + (NAMES[folder] ? ' in ' + NAMES[folder] : ''))}">See Google results</a>`;
 
   function home() {
     reveal(); input.value = ''; run++;
@@ -86,29 +139,54 @@
     input.focus();
   }
 
-  function sentence(q) {
+  // terms and harder words inside a longer selection
+  function inside(q, phrase, inNotes) {
     const w = norm(q).split(' '), found = [], used = new Set(), rare = new Map();
     for (let i = 0; i < w.length; i++) {
       for (let n = Math.min(5, w.length - i); n > 0; n--) {
         const k = w.slice(i, i + n).join(' ');
         if (n === 1 && (k.length < 3 || STOP.has(k))) break;
-        const t = terms(k).filter(solid)[0], d = n > 1 && word(k);
-        if (t || d) {
-          if (!used.has(k)) { used.add(k); found.push(t ? termCard(t) : `<div class="mncard"><p><b>${esc(k)}</b></p><p>${esc(d.e[0][1])}</p></div>`); }
+        if (n === w.length) continue;
+        const m = meanings(k), t = m.own[0] || (n > 1 && m.other[0]), g = !t && terms(k).filter(x => solid(x) && (x[3].startsWith(here) || !NAMES[folder]))[0];
+        const e = word(k), d = n > 1 && !t && !g && e;
+        if (t || g || d) {
+          const id = t ? t[1] : g ? g[1] : e.w;
+          if (!used.has(id)) { used.add(id); found.push(t ? meaningCard(t) : g ? termCard(g) : wordCard(k, senses(d.e, k, ctx)[0])); }
           i += n - 1; break;
         }
-        if (n === 1 && k.length > 4) { const e = word(k); if (e && !STOP.has(e.w) && !rare.has(e.w)) rare.set(e.w, e); }
+        if (n === 1 && k.length > 4 && e && !STOP.has(e.w)) rare.set(e.w, e);
       }
     }
-    const words = [...rare.values()].sort((a, b) => a.freq - b.freq).slice(0, 8);
-    return (found.length ? section('Terms in this sentence', found.slice(0, 6).join('')) : '')
-      + (words.length ? section('Harder words in this sentence', words.map(e => `<div class="mncard"><p><b>${esc(e.w)}</b> <span class="pos">${POS[e.e[0][0]]}</span></p><p>${esc(e.e[0][1])}</p></div>`).join('')) : '');
+    const words = [...rare.values()].sort((a, b) => a.freq - b.freq).slice(0, phrase ? 4 : 8), what = phrase ? 'phrase' : 'sentence';
+    return (found.length ? section(`Terms in this ${what}`, found.slice(0, 6).join('')) : '')
+      + (words.length && !(phrase && inNotes) ? section(phrase ? 'Word by word' : `Harder words in this ${what}`, words.map(e => wordCard(e.w, senses(e.e, e.w, ctx)[0])).join('')) : '');
   }
-  function single(q) {
-    const k = norm(q), t = k ? terms(k) : [], w = k && word(k);
-    const own = l => l.length ? section('From your notes', l.slice(0, 3).map(termCard).join('')) : '';
-    const dict = w ? section(w.w === k ? 'Dictionary' : `Dictionary: ${esc(w.w)}`, w.e.slice(0, 4).map(sense).join('')) : '';
-    return {html: own(t.filter(solid)) + dict + own(t.filter(g => !solid(g))), dict: !!w, any: !!(w || t.length)};
+  // html to show, whether the notes explain it, and whether a dictionary entry was found
+  function local(q) {
+    // "Saddle point (pure strategy)" is looked up as "saddle point" when the full wording is not known
+    let k = norm(q); const bare = norm(q.replace(/\s*\([^)]*\)?/g, ''));
+    if (bare && bare !== k && !meanings(k).own.length && (meanings(bare).own.length || terms(bare).length)) k = bare;
+    const count = k ? k.split(' ').length : 0; if (!k) return {html: '', known: false, dict: false};
+    const subject = esc(NAMES[folder] || ''), m = meanings(k), all = terms(k).filter(solid);
+    const mine = all.filter(g => g[3].startsWith(here)), w = word(k);
+    let html = '', known = false, inNotes = false;
+    if (m.own.length) { html += section(`Meaning in ${subject}`, m.own.slice(0, 2).map(meaningCard).join('')); known = true; }
+    else if (mine.length) {
+      // "X is ..." is a definition; "X: ..." may only be an example or a detail
+      known = !!mine[0][4]; html += section(known ? `Meaning in ${subject}` : 'What your notes say', mine.slice(0, 2).map(termCard).join(''));
+    }
+    else if ((count > 1 || !NAMES[folder]) && m.other.length) { html += m.other.slice(0, 3).map(t => section(`Meaning in ${esc(NAMES[t[3]] || t[3])}`, meaningCard(t))).join(''); known = true; }
+    const used = !m.own.length ? mine.slice(0, 2).map(g => g[2].slice(0, 60)) : [];
+    const dict = !known && !mine.length && w ? section(NAMES[folder] ? 'Dictionary meaning that fits here' : 'Dictionary', senses(w.e, k, ctx).slice(0, NAMES[folder] ? 1 : 3).map(sense).join('')) : '';
+    html += dict;
+    if (count <= 8) {
+      const p = places(k, ctx, 4).filter(x => !used.some(u => x.t.includes(u.slice(-30)))).slice(0, known || mine.length ? 1 : 2);
+      if (p.length) { html += section(known || mine.length ? 'How your notes use it' : 'What your notes say', p.map(placeCard).join('')); inNotes = true; }
+    }
+    if (!known && !w && m.other.length) { html += m.other.slice(0, 1).map(t => section(`Meaning in ${esc(NAMES[t[3]] || t[3])}`, meaningCard(t))).join(''); }
+    const direct = m.own.length || mine.length || m.other.length || w;
+    if (count > 1 && !direct) html += inside(q, count <= 5, inNotes);
+    return {html, known, dict: !!w || count > 1};
   }
   const get = url => { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); return fetch(url, {signal: c.signal}).finally(() => clearTimeout(t)); };
   async function online(k) {
@@ -118,56 +196,60 @@
     (await r.json()).forEach(e => e.meanings.forEach(m => m.definitions.slice(0, 2).forEach(d => out.push({p: m.partOfSpeech, d: d.definition, x: d.example}))));
     return out.length ? section('Dictionary', out.slice(0, 4).map(o => sense([o.p, o.d, o.x])).join('')) : '';
   }
+  // Wikipedia only when the page is about this very term and about business, not a namesake from another field
+  function fits(p, k) {
+    const want = stem(k), title = stem(norm(p.title.replace(/\s*\(.*\)/, ''))), start = stem(norm(p.extract.slice(0, 160)));
+    if (title !== want && !(' ' + start + ' ').includes(' ' + want + ' ')) return false;
+    const self = new Set(want.split(' ')), near = new Set(wordsOf(p.extract).filter(w => !self.has(w)));
+    return [...near].filter(w => BUSINESS.has(w)).length >= (title === want ? 1 : 2);
+  }
   async function wiki(q) {
-    const r = await get('https://en.wikipedia.org/w/api.php?' + new URLSearchParams({action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: q, gsrlimit: 2, prop: 'extracts|info', inprop: 'url', exintro: 1, explaintext: 1, exsentences: 2, exlimit: 2}));
+    const k = norm(q), r = await get('https://en.wikipedia.org/w/api.php?' + new URLSearchParams({action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: q + (/marketing/i.test(q) ? '' : folder === 'decision-science' ? ' operations research' : ' marketing'), gsrlimit: 6, prop: 'extracts|info', inprop: 'url', exintro: 1, explaintext: 1, exsentences: 2, exlimit: 6}));
     if (!r.ok) throw new Error(r.status);
-    const pages = Object.values(((await r.json()).query || {}).pages || {}).filter(p => p.extract).sort((a, b) => a.index - b.index);
-    return pages.length ? section('From Wikipedia', pages.map(p => `<div class="mncard"><p><b>${esc(p.title)}</b></p><p>${esc(p.extract)}</p><a class="src" target="_blank" rel="noopener" href="${esc(p.fullurl)}">Open on Wikipedia</a></div>`).join('')) : '';
+    const p = Object.values(((await r.json()).query || {}).pages || {}).filter(x => x.extract && fits(x, k)).sort((a, b) => a.index - b.index)[0];
+    return p ? section('From Wikipedia', `<div class="mncard"><p><b>${esc(p.title)}</b></p><p>${esc(p.extract)}</p><a class="src" target="_blank" rel="noopener" href="${esc(p.fullurl)}">Open on Wikipedia</a></div>`) : '';
   }
 
-  async function show(raw) {
+  async function show(raw, from) {
     let q = clean(raw); if (!q) return;
     const cut = q.length > LIMIT; if (cut) q = q.slice(0, LIMIT).replace(/\s\S*$/, '');
-    reveal(); const id = ++run; input.value = q.length > 80 ? '' : q; body.scrollTop = 0;
-    const count = norm(q).split(' ').length, head = `<p class="mnq${q.length > 40 ? ' long' : ''}">${esc(q)}</p>` + (cut ? '<p class="mnnote">That was a long selection, so this covers the first part.</p>' : '');
+    reveal(); const id = ++run; ctx = from || contextOf(null); input.value = q.length > 80 ? '' : q; body.scrollTop = 0;
+    const count = norm(q).split(' ').length, head = `<p class="mnq${q.length > 40 ? ' long' : ''}">${esc(q)}</p>` + (from && ctx.heading && norm(ctx.heading) !== norm(q) ? `<p class="mnnote">From: ${esc(ctx.heading)}</p>` : '') + (cut ? '<p class="mnnote">That was a long selection, so this covers the first part.</p>' : '');
     body.innerHTML = head + '<p class="mnnote">Looking it up…</p>' + google(q);
-    let local = '', res = {}, failed = false;
-    try {
-      await load();
-      res = single(q); local = res.any ? res.html : '';
-      if (!res.any && count > 1) local = sentence(q);
-    } catch (e) { failed = true; }
+    let res = {html: '', known: false, dict: false}, failed = false;
+    try { await load(); res = local(q); } catch (e) { failed = true; }
     if (id !== run) return;
     remember(q);
     const k = norm(q), jobs = [];
-    if (count === 1 && !res.dict && /^[a-z'-]{2,}$/.test(k)) jobs.push(online(k));
-    if (count <= 8 && k) jobs.push(wiki(q));
-    const draw = (extra, note) => { body.innerHTML = head + local + extra + (note ? `<p class="mnnote">${note}</p>` : '') + google(q); };
-    draw('', jobs.length ? 'Checking online for more…' : local ? '' : 'No meaning found here. Try selecting fewer words.');
+    if (count === 1 && !res.dict && !res.known && /^[a-z'-]{2,}$/.test(k)) jobs.push(online(k));
+    if (count <= 6 && k && !res.known) jobs.push(wiki(q));
+    const draw = (extra, note) => { body.innerHTML = head + res.html + extra + (note ? `<p class="mnnote">${note}</p>` : '') + google(q); };
+    draw('', jobs.length ? 'Checking online for more…' : res.html ? '' : 'No meaning found here. Try selecting fewer words.');
     if (!jobs.length) return;
     const done = await Promise.allSettled(jobs); if (id !== run) return;
     const extra = done.map(d => d.value || '').join(''), offline = done.every(d => d.status === 'rejected');
     const top = body.scrollTop;
-    draw(extra, local || extra ? '' : offline || failed ? 'Could not reach the online dictionary. Check your internet and try again.' : 'No meaning found. Check the spelling, or try Google.');
+    draw(extra, res.html || extra ? '' : offline || failed ? 'Could not reach the online dictionary. Check your internet and try again.' : 'No meaning found. Check the spelling, or try Google.');
     body.scrollTop = top;
   }
 
   /* ---------- the button that appears on selection ---------- */
   const pill = el('button', 'mnpill', '🔍 Meaning'); pill.type = 'button'; pill.hidden = true;
-  let picked = '', shown = '', timer = 0, pressing = false;
+  let picked = '', where = null, shown = '', timer = 0, pressing = false;
   const touch = () => matchMedia('(pointer:coarse)').matches;
   function selection() {
     const s = getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
     const n = s.anchorNode, host = n && (n.nodeType === 1 ? n : n.parentElement);
     if (!host || host.closest('input,textarea,.mnpill')) return null;
-    const t = clean(s.toString()); return /[A-Za-z0-9]/.test(t) ? {t, r: s.getRangeAt(0).getBoundingClientRect()} : null;
+    const t = clean(s.toString()); return /[A-Za-z0-9]/.test(t) ? {t, n: s.getRangeAt(0).startContainer, r: s.getRangeAt(0).getBoundingClientRect()} : null;
   }
+  const host = n => (panel && panel.contains(n) ? ctx : contextOf(n));
   function place() {
     if (pressing) return;
     const s = selection();
     if (!s) { pill.hidden = true; shown = ''; return; }
     if (s.t === shown) { pill.hidden = true; return; }  // already looked up, text is still highlighted
-    picked = s.t; load().catch(() => {});
+    picked = s.t; where = host(s.n); load().catch(() => {});
     pill.hidden = false;
     const low = touch(); pill.classList.toggle('low', low);
     pill.classList.toggle('up', low && !!document.querySelector('.bar'));
@@ -177,7 +259,7 @@
       pill.style.cssText = h ? `bottom:${h}px` : '';
     } else {
       const w = pill.offsetWidth, below = s.r.bottom + 8, y = below + 50 > innerHeight ? Math.max(8, s.r.top - 54) : below;
-      const max = innerWidth - w - 12;
+      const max = (panel && !panel.hidden && innerWidth >= 700 ? panel.getBoundingClientRect().left : innerWidth) - w - 12;  // never under the open panel
       pill.style.cssText = `left:${scrollX + Math.max(8, Math.min(s.r.left, max))}px;top:${scrollY + y}px`;
     }
   }
@@ -187,11 +269,11 @@
   document.addEventListener('mouseup', () => { dragging = false; soon(10); });
   document.addEventListener('selectionchange', () => { if (!dragging || touch()) soon(200); });
   // keep the selection alive while the button is pressed
-  pill.addEventListener('pointerdown', () => { pressing = true; const s = selection(); if (s) picked = s.t; });
+  pill.addEventListener('pointerdown', () => { pressing = true; const s = selection(); if (s) picked = s.t; where = host(s.n); });
   pill.addEventListener('mousedown', e => e.preventDefault());
   addEventListener('pointerup', () => setTimeout(() => { pressing = false; }, 350));
   addEventListener('pointercancel', () => { pressing = false; });
-  pill.addEventListener('click', () => { pressing = false; clearTimeout(timer); pill.hidden = true; opener = null; shown = picked; show(picked); });
+  pill.addEventListener('click', () => { pressing = false; clearTimeout(timer); pill.hidden = true; opener = null; shown = picked; show(picked, where); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { pill.hidden = true; if (panel && !panel.hidden) close(); } });
 
   document.body.appendChild(pill);

@@ -1,5 +1,5 @@
 /* "Meaning" panel: select any text in the notes to see what it means (meaning.js) */
-.mnpill{position:absolute;z-index:60;min-height:44px;padding:0 16px;border:2px solid #1d2939;border-radius:14px;background:#fff2b3;color:#1d2939;font:600 16px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;box-shadow:3px 3px 0 #1d2939;cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.mnpill{position:absolute;z-index:80;min-height:44px;padding:0 16px;border:2px solid #1d2939;border-radius:14px;background:#fff2b3;color:#1d2939;font:600 16px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;box-shadow:3px 3px 0 #1d2939;cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .mnpill.low{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:52px;padding:0 24px;font-size:17px}
 .mnpill.low.up{bottom:calc(110px + env(safe-area-inset-bottom))}
 .mnpill[hidden],.mn[hidden]{display:none}
