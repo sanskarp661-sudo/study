@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7: Parametric and non-parametric tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/business-research-methods/index.html">Business Research Methods</a><span>›</span><b>Unit 7</b></nav><a class="dlbtn" href="unit-7.pdf" download="Business Research Methods - Unit 7 - Parametric and non-parametric tests.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 7 · Business Research Methods</span>Parametric and non-parametric tests</h1><div class="notes">
+<h3 id="unit-7-1">7.1 Difference <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="45.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">What do you compare?</text><path d="M360.0,72 L360.0,100 L74.4,100 L74.4,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="128.8" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="74.4" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">Counts</text><text x="74.4" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">chi-square</text><path d="M360.0,72 L360.0,100 L217.20000000000002,100 L217.20000000000002,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="152.8" y="124" width="128.8" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="217.20000000000002" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">One mean</text><text x="217.20000000000002" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">z or t</text><path d="M360.0,72 L360.0,100 L360.0,100 L360.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="295.6" y="124" width="128.8" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">Two groups</text><text x="360.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">t or Mann-Whitney</text><path d="M360.0,72 L360.0,100 L502.80000000000007,100 L502.80000000000007,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="438.40000000000003" y="124" width="128.8" height="92" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="502.80000000000007" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57">Before-after</text><text x="502.80000000000007" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">paired t, Wilcoxon</text><path d="M360.0,72 L360.0,100 L645.6,100 L645.6,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="581.2" y="124" width="128.8" height="92" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="645.6" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">3+ groups</text><text x="645.6" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">ANOVA, Kruskal</text></svg><figcaption>Choosing the test</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Parametric</th>
+<th>Non-parametric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assumes</td>
+<td>Normal data, similar variance</td>
+<td>Very little</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Interval, ratio</td>
+<td>Nominal, ordinal, ranks</td>
+</tr>
+<tr>
+<td>Compares</td>
+<td>Means</td>
+<td>Medians, ranks, counts</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Higher, if assumptions hold</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>t, z, F</td>
+<td>Chi-square, sign, Mann-Whitney</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pairs to learn:</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Situation</th>
+<th>Parametric</th>
+<th>Non-parametric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before-after, same people</td>
+<td>Paired t</td>
+<td>Sign, Wilcoxon</td>
+</tr>
+<tr>
+<td>Two separate groups</td>
+<td>Independent t</td>
+<td>Mann-Whitney U</td>
+</tr>
+<tr>
+<td>Three or more groups</td>
+<td>One-way ANOVA</td>
+<td>Kruskal-Wallis</td>
+</tr>
+<tr>
+<td>Two category variables</td>
+<td>–</td>
+<td>Chi-square</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-7-2">7.2 Good and bad points of non-parametric tests <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Good:</strong> easy, no normal curve needed, works for small samples and ranks, outliers don't disturb much.</p>
+<p><strong>Bad:</strong> uses less information, less power, special tables, weaker for complex questions.</p>
+<h3 id="unit-7-3">7.3 Chi-square test <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>χ² = Σ (O − E)² ÷ E</strong>, with <strong>E = row total × column total ÷ grand total</strong>.</p>
+<p><strong>Solved 1: independence.</strong> Is buying linked to city?</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>Bought</th>
+<th>Didn't</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pune</td>
+<td>60</td>
+<td>40</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Nashik</td>
+<td>30</td>
+<td>70</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>90</td>
+<td>110</td>
+<td>200</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>E for Pune, bought = 100 × 90 ÷ 200 = 45. The others: 55, 45, 55</li>
+<li>χ² = 15²/45 + 15²/55 + 15²/45 + 15²/55 = 5 + 4.09 + 5 + 4.09 = <strong>18.18</strong></li>
+<li>df = 1 × 1 = 1; table = 3.84</li>
+<li>18.18 &gt; 3.84 → <strong>reject H₀</strong>. Buying is linked to city.</li>
+</ol>
+<p><strong>Solved 2: goodness of fit.</strong> 120 people choose among 3 colours: 30, 50, 40. Equal liking? E = 40 each. χ² = 100/40 + 100/40 + 0 = <strong>5.0</strong>. df = 2; table 5.99. <strong>Don't reject.</strong> The choice may be equal.</p>
+<p><strong>Condition:</strong> each expected count should be at least 5.</p>
+<h3 id="unit-7-4">7.4 ANOVA (analysis of variance) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M100.0,130.0 L660.0,130.0" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><text x="256" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="308" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">4</text><text x="360" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">5</text><text x="412" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="464" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">7</text><text x="516" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">8</text><text x="568" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">9</text><text x="620" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">10</text><circle cx="308" cy="30" r="9" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><circle cx="360" cy="30" r="9" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><circle cx="412" cy="30" r="9" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><circle cx="412" cy="65" r="9" fill="#fef3e2" stroke="#d9822b" stroke-width="1.6"/><circle cx="464" cy="65" r="9" fill="#fef3e2" stroke="#d9822b" stroke-width="1.6"/><circle cx="516" cy="65" r="9" fill="#fef3e2" stroke="#d9822b" stroke-width="1.6"/><circle cx="516" cy="100" r="9" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><circle cx="568" cy="100" r="9" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><circle cx="620" cy="100" r="9" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><path d="M360.0,16.0 L360.0,44.0" fill="none" stroke="#2b6cb0" stroke-width="3"/><path d="M464.0,51.0 L464.0,79.0" fill="none" stroke="#d9822b" stroke-width="3"/><path d="M568.0,86.0 L568.0,114.0" fill="none" stroke="#2e8b57" stroke-width="3"/><text x="50" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Pack A</text><text x="50" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Pack B</text><text x="50" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Pack C</text></svg><figcaption>Groups are far apart (between) and tight inside (within): F is big</figcaption></figure>
+
+<p><strong>Use:</strong> compare <strong>three or more</strong> means with one test. <strong>F = variation between groups ÷ variation within groups.</strong></p>
+<p><strong>Solved:</strong> sales with 3 packs. A: 4, 5, 6. B: 6, 7, 8. C: 8, 9, 10.</p>
+<ol>
+<li>Means = 5, 7, 9. Grand mean = 7</li>
+<li><strong>Between (SSB)</strong> = 3 × (4 + 0 + 4) = <strong>24</strong></li>
+<li><strong>Within (SSW)</strong> = 2 + 2 + 2 = <strong>6</strong></li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Source</th>
+<th>SS</th>
+<th>df</th>
+<th>MS</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Between</td>
+<td>24</td>
+<td>2</td>
+<td>12</td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td>Within</td>
+<td>6</td>
+<td>6</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>30</td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Table F (2, 6) at 5% = 5.14. 12 &gt; 5.14 → <strong>reject H₀</strong>. At least one pack is different.</li>
+</ol>
+<p><strong>Why not many t-tests?</strong> Each one adds its own 5% risk of a false result.</p>
+<h3 id="unit-7-5">7.5 T-test for two groups <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>t = (x̄₁ − x̄₂) ÷ √[sₚ²(1/n₁ + 1/n₂)]</strong>, where sₚ² = (SS₁ + SS₂) ÷ (n₁ + n₂ − 2).</p>
+<p><strong>Solved:</strong> training A: 12, 14, 16, 18. Training B: 10, 11, 12, 15.</p>
+<ol>
+<li>Means = 15 and 12</li>
+<li>SS₁ = 9 + 1 + 1 + 9 = 20. SS₂ = 4 + 1 + 0 + 9 = 14</li>
+<li>sₚ² = 34 ÷ 6 = 5.67. SE = √(5.67 × 0.5) = 1.68</li>
+<li>t = 3 ÷ 1.68 = <strong>1.78</strong>. df = 6; table = 2.447</li>
+<li><strong>Don't reject H₀.</strong> There isn't enough proof of a difference.</li>
+</ol>
+<h3 id="unit-7-6">7.6 Paired t-test <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use:</strong> the <strong>same people</strong> before and after. <strong>t = d̄ ÷ (s_d ÷ √n)</strong></p>
+<p><strong>Solved:</strong> calls handled by 5 workers.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Worker</th>
+<th>Before</th>
+<th>After</th>
+<th>d</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>13</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>14</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14</td>
+<td>17</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>16</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>d̄ = 10 ÷ 5 = 2. Squares of (d − 2): 1, 0, 1, 1, 1 = 4. s_d = √(4 ÷ 4) = 1. t = 2 ÷ (1 ÷ √5) = <strong>4.47</strong>. df = 4; table = 2.776 → <strong>reject H₀</strong>. Training helped.</p>
+<h3 id="unit-7-7">7.7 Sign test <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use:</strong> before-after when only the <strong>direction</strong> is known.</p>
+<p><strong>Solved:</strong> 10 people taste a new recipe. 8 like the new one more, 2 the old. H₀: no preference (chance ½).</p>
+<ul>
+<li>P(8 or more) = (45 + 10 + 1) ÷ 1,024 = <strong>0.055</strong>. Two-tailed = <strong>0.109</strong> &gt; 0.05 → <strong>don't reject</strong>.</li>
+<li>With 9 out of 10: 2 × 11 ÷ 1,024 = 0.021 → reject.</li>
+</ul>
+<p><strong>Ties (no change) are dropped.</strong></p>
+<h3 id="unit-7-8">7.8 Wilcoxon signed-rank test <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Like the sign test, but it also uses the size of the change.</strong></p>
+<p><strong>Solved:</strong> differences: 5, −2, 7, 4, −1, 6, 8, 3.</p>
+<ol>
+<li>Rank without the sign: 1→1, 2→2, 3→3, … 8→8</li>
+<li>Sum of negative ranks = 2 + 1 = <strong>3</strong>. Sum of positive = 33</li>
+<li>W = smaller = <strong>3</strong>. Table (n = 8, 5%, two-tailed) = 3</li>
+<li>W ≤ table → <strong>reject H₀</strong></li>
+</ol>
+<p><strong>Here a small value means reject.</strong></p>
+<h3 id="unit-7-9">7.9 Mann-Whitney U test <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use:</strong> two <strong>separate</strong> groups, ranks.</p>
+<p><strong>Solved:</strong> group 1: 12, 15, 18, 20. Group 2: 8, 9, 11, 14.</p>
+<ol>
+<li>Rank all: 8(1), 9(2), 11(3), <strong>12(4)</strong>, 14(5), <strong>15(6)</strong>, <strong>18(7)</strong>, <strong>20(8)</strong></li>
+<li>R₁ = 4 + 6 + 7 + 8 = 25</li>
+<li>U₁ = n₁n₂ + n₁(n₁ + 1)/2 − R₁ = 16 + 10 − 25 = <strong>1</strong>. U₂ = 16 − 1 = 15</li>
+<li>U = smaller = <strong>1</strong>. Table (4, 4) at 5% = 0</li>
+<li>1 &gt; 0 → <strong>don't reject H₀</strong> (the sample is too small)</li>
+</ol>
+<h3 id="unit-7-10">7.10 Kruskal-Wallis test <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Use:</strong> three or more groups with ranks. <strong>H = 12 ÷ [N(N + 1)] × Σ(R² ÷ n) − 3(N + 1)</strong></p>
+<p><strong>Solved:</strong> A: 10, 12, 14. B: 15, 16, 18. C: 20, 22, 25.</p>
+<ol>
+<li>Rank sums: A = 6, B = 15, C = 24</li>
+<li>Σ R²/n = 12 + 75 + 192 = 279</li>
+<li>H = 12/90 × 279 − 30 = 37.2 − 30 = <strong>7.2</strong></li>
+<li>df = 2; table (chi-square) = 5.99 → <strong>reject H₀</strong>. The groups differ.</li>
+</ol>
+</div><div class="pager"><a class="btn" href="unit-6.html">← Unit 6</a><a class="btn dark" href="unit-8.html">Unit 8 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

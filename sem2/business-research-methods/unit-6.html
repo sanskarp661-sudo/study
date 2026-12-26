@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Testing of hypothesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/business-research-methods/index.html">Business Research Methods</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Business Research Methods - Unit 6 - Testing of hypothesis.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Business Research Methods</span>Testing of hypothesis</h1><div class="notes">
+<h3 id="unit-6-1">6.1 Concepts <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Like a court:</strong> a person is <strong>innocent until proved guilty</strong>. H₀ = innocent. We need strong proof to reject it. If the proof is weak, we "<strong>fail to reject</strong>"; we haven't proved innocence.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th></th>
+<th>H₀ is really true</th>
+<th>H₀ is really false</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>We reject H₀</td>
+<td><strong>Type I error (α)</strong></td>
+<td>Correct (power, 1 − β)</td>
+</tr>
+<tr>
+<td>We don't reject H₀</td>
+<td>Correct</td>
+<td><strong>Type II error (β)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> Type I = punishing an innocent person. Type II = freeing a guilty one.</p>
+<p><strong>Level of significance (α):</strong> the risk of a Type I error that we accept, usually <strong>5%</strong>.</p>
+<h3 id="unit-6-2">6.2 Test statistic, critical region, critical value <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M60.0,160 L60.0,159.7 L61.9,159.7 L63.8,159.7 L65.7,159.6 L67.5,159.6 L69.4,159.6 L71.3,159.6 L73.2,159.5 L75.1,159.5 L77.0,159.4 L78.9,159.4 L80.7,159.4 L82.6,159.3 L84.5,159.3 L86.4,159.2 L88.3,159.1 L90.2,159.1 L92.1,159.0 L93.9,158.9 L95.8,158.9 L97.7,158.8 L99.6,158.7 L101.5,158.6 L103.4,158.5 L105.3,158.4 L107.1,158.3 L109.0,158.2 L110.9,158.1 L112.8,158.0 L114.7,157.8 L116.6,157.7 L118.5,157.5 L120.3,157.4 L122.2,157.2 L124.1,157.1 L126.0,156.9 L127.9,156.7 L129.8,156.5 L131.7,156.3 L133.5,156.0 L135.4,155.8 L137.3,155.6 L139.2,155.3 L141.1,155.0 L143.0,154.7 L144.9,154.4 L146.7,154.1 L148.6,153.8 L150.5,153.4 L152.4,153.1 L154.3,152.7 L156.2,152.3 L158.1,151.9 L159.9,151.5 L161.8,151.0 L163.7,150.6 L165.6,150.1 L167.5,149.6 L169.4,149.0 L171.3,148.5 L173.1,147.9 L175.0,147.3 L176.9,146.7 L178.8,146.1 L180.7,145.4 L182.6,144.7 L184.5,144.0 L186.3,143.3 L188.2,142.5 L190.1,141.8 L192.0,141.0 L192.0,160 Z" fill="#f7c9c4" stroke="none"/><path d="M528.0,160 L528.0,141.0 L529.9,141.8 L531.8,142.5 L533.7,143.3 L535.5,144.0 L537.4,144.7 L539.3,145.4 L541.2,146.1 L543.1,146.7 L545.0,147.3 L546.9,147.9 L548.7,148.5 L550.6,149.0 L552.5,149.6 L554.4,150.1 L556.3,150.6 L558.2,151.0 L560.1,151.5 L561.9,151.9 L563.8,152.3 L565.7,152.7 L567.6,153.1 L569.5,153.4 L571.4,153.8 L573.3,154.1 L575.1,154.4 L577.0,154.7 L578.9,155.0 L580.8,155.3 L582.7,155.6 L584.6,155.8 L586.5,156.0 L588.3,156.3 L590.2,156.5 L592.1,156.7 L594.0,156.9 L595.9,157.1 L597.8,157.2 L599.7,157.4 L601.5,157.5 L603.4,157.7 L605.3,157.8 L607.2,158.0 L609.1,158.1 L611.0,158.2 L612.9,158.3 L614.7,158.4 L616.6,158.5 L618.5,158.6 L620.4,158.7 L622.3,158.8 L624.2,158.9 L626.1,158.9 L627.9,159.0 L629.8,159.1 L631.7,159.1 L633.6,159.2 L635.5,159.3 L637.4,159.3 L639.3,159.4 L641.1,159.4 L643.0,159.4 L644.9,159.5 L646.8,159.5 L648.7,159.6 L650.6,159.6 L652.5,159.6 L654.3,159.6 L656.2,159.7 L658.1,159.7 L660.0,159.7 L660.0,160 Z" fill="#f7c9c4" stroke="none"/><path d="M192.0,160 L192.0,141.0 L196.8,138.8 L201.6,136.4 L206.4,133.9 L211.2,131.2 L216.0,128.3 L220.8,125.2 L225.6,122.0 L230.4,118.6 L235.2,115.0 L240.0,111.2 L244.8,107.3 L249.6,103.3 L254.4,99.1 L259.2,94.9 L264.0,90.6 L268.8,86.2 L273.6,81.8 L278.4,77.4 L283.2,73.0 L288.0,68.6 L292.8,64.4 L297.6,60.3 L302.4,56.3 L307.2,52.5 L312.0,48.9 L316.8,45.5 L321.6,42.4 L326.4,39.6 L331.2,37.1 L336.0,35.0 L340.8,33.2 L345.6,31.8 L350.4,30.8 L355.2,30.2 L360.0,30.0 L364.8,30.2 L369.6,30.8 L374.4,31.8 L379.2,33.2 L384.0,35.0 L388.8,37.1 L393.6,39.6 L398.4,42.4 L403.2,45.5 L408.0,48.9 L412.8,52.5 L417.6,56.3 L422.4,60.3 L427.2,64.4 L432.0,68.6 L436.8,73.0 L441.6,77.4 L446.4,81.8 L451.2,86.2 L456.0,90.6 L460.8,94.9 L465.6,99.1 L470.4,103.3 L475.2,107.3 L480.0,111.2 L484.8,115.0 L489.6,118.6 L494.4,122.0 L499.2,125.2 L504.0,128.3 L508.8,131.2 L513.6,133.9 L518.4,136.4 L523.2,138.8 L528.0,141.0 L528.0,160 Z" fill="#e0f4e8" stroke="none"/><path d="M60.0,159.7 L68.6,159.6 L77.1,159.4 L85.7,159.2 L94.3,158.9 L102.9,158.6 L111.4,158.1 L120.0,157.4 L128.6,156.6 L137.1,155.6 L145.7,154.3 L154.3,152.7 L162.9,150.8 L171.4,148.4 L180.0,145.7 L188.6,142.4 L197.1,138.6 L205.7,134.3 L214.3,129.4 L222.9,123.9 L231.4,117.8 L240.0,111.2 L248.6,104.2 L257.1,96.7 L265.7,89.0 L274.3,81.2 L282.9,73.3 L291.4,65.6 L300.0,58.2 L308.6,51.4 L317.1,45.3 L325.7,40.0 L334.3,35.7 L342.9,32.6 L351.4,30.6 L360.0,30.0 L368.6,30.6 L377.1,32.6 L385.7,35.7 L394.3,40.0 L402.9,45.3 L411.4,51.4 L420.0,58.2 L428.6,65.6 L437.1,73.3 L445.7,81.2 L454.3,89.0 L462.9,96.7 L471.4,104.2 L480.0,111.2 L488.6,117.8 L497.1,123.9 L505.7,129.4 L514.3,134.3 L522.9,138.6 L531.4,142.4 L540.0,145.7 L548.6,148.4 L557.1,150.8 L565.7,152.7 L574.3,154.3 L582.9,155.6 L591.4,156.6 L600.0,157.4 L608.6,158.1 L617.1,158.6 L625.7,158.9 L634.3,159.2 L642.9,159.4 L651.4,159.6 L660.0,159.7" fill="none" stroke="#1f3a5f" stroke-width="2.4"/><path d="M60.0,160.0 L660.0,160.0" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><path d="M192.0,176.0 L192.0,110.0" fill="none" stroke="#c0392b" stroke-width="2"/><path d="M528.0,176.0 L528.0,110.0" fill="none" stroke="#c0392b" stroke-width="2"/><text x="360" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">don&#x27;t reject H₀ (95%)</text><text x="192" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">−1.96</text><text x="528" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">+1.96</text><text x="95" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">reject 2.5%</text><text x="625" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">reject 2.5%</text><line x1="531" y1="70" x2="531" y2="144" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="560" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">z = 2.0</text></svg><figcaption>Two-tailed test at 5%: z = 2.0 falls just inside the red part</figcaption></figure>
+
+<ul>
+<li><strong>Test statistic:</strong> (what we saw − what H₀ says) ÷ standard error</li>
+<li><strong>Critical value:</strong> the border</li>
+<li><strong>Critical region:</strong> beyond the border, where we reject H₀</li>
+</ul>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Two-tailed z</th>
+<th>One-tailed z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td>1.645</td>
+<td>1.28</td>
+</tr>
+<tr>
+<td><strong>5%</strong></td>
+<td><strong>1.96</strong></td>
+<td><strong>1.645</strong></td>
+</tr>
+<tr>
+<td>1%</td>
+<td>2.58</td>
+<td>2.33</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two-tailed:</strong> H₁ says "different" (≠). <strong>One-tailed:</strong> H₁ says "more" or "less".</p>
+<h3 id="unit-6-3">6.3 Procedure <span class="star" title="likely to be asked">★</span></h3>
+<ol>
+<li>Write <strong>H₀ and H₁</strong></li>
+<li>Choose <strong>α</strong> (5%)</li>
+<li>Choose the <strong>test</strong></li>
+<li><strong>Calculate</strong></li>
+<li><strong>Compare</strong> with the critical value or use the p-value</li>
+<li><strong>Decide</strong>, and say it in plain words</li>
+</ol>
+<h3 id="unit-6-4">6.4 Test for one mean <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Large sample or known σ: z = (x̄ − μ) ÷ (σ ÷ √n).</strong></p>
+<p><strong>Solved 1:</strong> a machine should fill 50 g. A sample of 64 gives 52 g, σ = 8.</p>
+<ol>
+<li>H₀: μ = 50, H₁: μ ≠ 50. α = 5%</li>
+<li>z = (52 − 50) ÷ (8 ÷ 8) = <strong>2.0</strong></li>
+<li>2.0 &gt; 1.96 → <strong>reject H₀</strong></li>
+<li>The machine isn't filling 50 g on average.</li>
+</ol>
+<p><strong>Small sample, σ unknown: t = (x̄ − μ) ÷ (s ÷ √n), df = n − 1.</strong></p>
+<p><strong>Solved 2:</strong> n = 16, x̄ = 48, s = 4, μ = 50. t = −2 ÷ 1 = <strong>−2.0</strong>. Table t (df 15, 5%) = 2.131. 2.0 &lt; 2.131 → <strong>don't reject H₀</strong>.</p>
+<h3 id="unit-6-5">6.5 Test for one proportion <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>z = (p − P) ÷ √(PQ ÷ n)</strong></p>
+<p><strong>Solved:</strong> a firm claims 50% like its tea. In 400 people, 224 (56%) do.</p>
+<p>z = (0.56 − 0.50) ÷ √(0.25 ÷ 400) = 0.06 ÷ 0.025 = <strong>2.4</strong> &gt; 1.96 → <strong>reject H₀</strong>. The share isn't 50%.</p>
+<h3 id="unit-6-6">6.6 Test for one variance <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>χ² = (n − 1)s² ÷ σ², df = n − 1</strong></p>
+<p><strong>Solved:</strong> allowed variance 25. A sample of 20 gives s² = 36. Is the variance higher?</p>
+<p>χ² = 19 × 36 ÷ 25 = <strong>27.36</strong>. Table (df 19, 5%) = 30.14. 27.36 &lt; 30.14 → <strong>don't reject H₀</strong>. There's no proof that it is higher.</p>
+<h3 id="unit-6-7">6.7 Difference of two means <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Large samples: z = (x̄₁ − x̄₂) ÷ √(s₁²/n₁ + s₂²/n₂)</strong></p>
+<p><strong>Solved:</strong> shop A: mean 68, s = 10, n = 100. Shop B: mean 65, s = 12, n = 144.</p>
+<p>SE = √(100/100 + 144/144) = √2 = 1.414. z = 3 ÷ 1.414 = <strong>2.12</strong> &gt; 1.96 → <strong>reject H₀</strong>. The averages differ.</p>
+<h3 id="unit-6-8">6.8 Difference of two proportions <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>z = (p₁ − p₂) ÷ √[pq(1/n₁ + 1/n₂)]</strong>, where p is the joint share.</p>
+<p><strong>Solved:</strong> ad A: 60 of 200 bought. Ad B: 40 of 200.</p>
+<ol>
+<li>p₁ = 0.30, p₂ = 0.20, p = 100 ÷ 400 = 0.25</li>
+<li>SE = √(0.25 × 0.75 × 0.01) = 0.0433</li>
+<li>z = 0.10 ÷ 0.0433 = <strong>2.31</strong> &gt; 1.96 → <strong>reject H₀</strong>. Ad A works better.</li>
+</ol>
+<h3 id="unit-6-9">6.9 Difference of two variances (F-test) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>F = bigger s² ÷ smaller s²</strong></p>
+<p><strong>Solved:</strong> machine A: s² = 50, n = 11. Machine B: s² = 20, n = 13. F = 50 ÷ 20 = <strong>2.5</strong>. Table F (10, 12) at 5% (one-tailed) = 2.75. 2.5 &lt; 2.75 → <strong>don't reject H₀</strong>. There's no proof that A varies more.</p>
+<h3 id="unit-6-10">6.10 P-value <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M531.4,130 L531.4,115.9 L533.3,116.5 L535.1,117.1 L536.9,117.6 L538.8,118.2 L540.6,118.7 L542.4,119.2 L544.3,119.7 L546.1,120.2 L548.0,120.6 L549.8,121.0 L551.6,121.5 L553.5,121.9 L555.3,122.2 L557.1,122.6 L559.0,123.0 L560.8,123.3 L562.7,123.6 L564.5,124.0 L566.3,124.3 L568.2,124.6 L570.0,124.8 L571.8,125.1 L573.7,125.3 L575.5,125.6 L577.3,125.8 L579.2,126.0 L581.0,126.3 L582.9,126.5 L584.7,126.7 L586.5,126.8 L588.4,127.0 L590.2,127.2 L592.0,127.3 L593.9,127.5 L595.7,127.6 L597.6,127.8 L599.4,127.9 L601.2,128.0 L603.1,128.1 L604.9,128.2 L606.7,128.3 L608.6,128.4 L610.4,128.5 L612.2,128.6 L614.1,128.7 L615.9,128.8 L617.8,128.9 L619.6,128.9 L621.4,129.0 L623.3,129.1 L625.1,129.1 L626.9,129.2 L628.8,129.2 L630.6,129.3 L632.4,129.3 L634.3,129.4 L636.1,129.4 L638.0,129.5 L639.8,129.5 L641.6,129.5 L643.5,129.6 L645.3,129.6 L647.1,129.6 L649.0,129.6 L650.8,129.7 L652.7,129.7 L654.5,129.7 L656.3,129.7 L658.2,129.8 L660.0,129.8 L660.0,130 Z" fill="#f7c9c4" stroke="none"/><path d="M60.0,130 L60.0,129.8 L61.8,129.8 L63.7,129.7 L65.5,129.7 L67.3,129.7 L69.2,129.7 L71.0,129.6 L72.9,129.6 L74.7,129.6 L76.5,129.6 L78.4,129.5 L80.2,129.5 L82.0,129.5 L83.9,129.4 L85.7,129.4 L87.6,129.3 L89.4,129.3 L91.2,129.2 L93.1,129.2 L94.9,129.1 L96.7,129.1 L98.6,129.0 L100.4,128.9 L102.2,128.9 L104.1,128.8 L105.9,128.7 L107.8,128.6 L109.6,128.5 L111.4,128.4 L113.3,128.3 L115.1,128.2 L116.9,128.1 L118.8,128.0 L120.6,127.9 L122.4,127.8 L124.3,127.6 L126.1,127.5 L128.0,127.3 L129.8,127.2 L131.6,127.0 L133.5,126.8 L135.3,126.7 L137.1,126.5 L139.0,126.3 L140.8,126.0 L142.7,125.8 L144.5,125.6 L146.3,125.3 L148.2,125.1 L150.0,124.8 L151.8,124.6 L153.7,124.3 L155.5,124.0 L157.3,123.6 L159.2,123.3 L161.0,123.0 L162.9,122.6 L164.7,122.2 L166.5,121.9 L168.4,121.5 L170.2,121.0 L172.0,120.6 L173.9,120.2 L175.7,119.7 L177.6,119.2 L179.4,118.7 L181.2,118.2 L183.1,117.6 L184.9,117.1 L186.7,116.5 L188.6,115.9 L188.6,130 Z" fill="#f7c9c4" stroke="none"/><path d="M60.0,129.8 L68.6,129.7 L77.1,129.6 L85.7,129.4 L94.3,129.1 L102.9,128.8 L111.4,128.4 L120.0,127.9 L128.6,127.3 L137.1,126.5 L145.7,125.4 L154.3,124.2 L162.9,122.6 L171.4,120.8 L180.0,118.5 L188.6,115.9 L197.1,112.9 L205.7,109.4 L214.3,105.5 L222.9,101.1 L231.4,96.2 L240.0,91.0 L248.6,85.3 L257.1,79.4 L265.7,73.2 L274.3,66.9 L282.9,60.6 L291.4,54.5 L300.0,48.6 L308.6,43.1 L317.1,38.2 L325.7,34.0 L334.3,30.6 L342.9,28.1 L351.4,26.5 L360.0,26.0 L368.6,26.5 L377.1,28.1 L385.7,30.6 L394.3,34.0 L402.9,38.2 L411.4,43.1 L420.0,48.6 L428.6,54.5 L437.1,60.6 L445.7,66.9 L454.3,73.2 L462.9,79.4 L471.4,85.3 L480.0,91.0 L488.6,96.2 L497.1,101.1 L505.7,105.5 L514.3,109.4 L522.9,112.9 L531.4,115.9 L540.0,118.5 L548.6,120.8 L557.1,122.6 L565.7,124.2 L574.3,125.4 L582.9,126.5 L591.4,127.3 L600.0,127.9 L608.6,128.4 L617.1,128.8 L625.7,129.1 L634.3,129.4 L642.9,129.6 L651.4,129.7 L660.0,129.8" fill="none" stroke="#1f3a5f" stroke-width="2.4"/><path d="M60.0,130.0 L660.0,130.0" fill="none" stroke="#5f6b7a" stroke-width="1.4"/><text x="531" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">z = 2.0</text><text x="188" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">−2.0</text><text x="615" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2.3%</text><text x="105" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">2.3%</text><text x="360" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">p = 2.3% + 2.3% ≈ 4.6%</text></svg><figcaption>The p-value is the red area</figcaption></figure>
+
+<p><strong>In simple words:</strong> the p-value says <strong>how often luck alone would give a result this strange, if H₀ were true</strong>.</p>
+<ul>
+<li><strong>p &lt; 0.05 → reject H₀.</strong> p ≥ 0.05 → don't reject.</li>
+</ul>
+<p><strong>Example:</strong> in 6.4, z = 2.0 gives p = <strong>0.046</strong>. That is less than 0.05 → reject. At 1% we wouldn't.</p>
+<p><strong>It isn't</strong> the chance that H₀ is true. <strong>Small p doesn't mean a big effect.</strong></p>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "If the p is low, the null must go."</p>
+</blockquote>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
