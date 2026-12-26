@@ -20,10 +20,9 @@
   const num = l => l.id.replace('-', '.');
 
   root.innerHTML = `
-    <div class="chead"><p class="ckick">${esc(data.kicker)}</p><h1>${esc(data.subject)} course</h1>
-      <p class="cstat">${data.units.length} units · ${lessons.length} lessons · videos and notes together</p>
+    <div class="chead"><h1>${esc(data.subject)} course</h1>
       <div class="cbar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="${lessons.length}"><i></i></div>
-      <div class="crow"><span class="cprog" aria-live="polite"></span><button type="button" class="cgo"></button></div></div>
+      <span class="cprog" aria-live="polite"></span><button type="button" class="cgo"></button></div>
     <div class="cgrid"><section class="cplay" aria-label="Lesson">
         <div class="cvid"></div>
         <p class="cunit"></p><h2 class="clt" tabindex="-1"></h2>
@@ -41,7 +40,7 @@
     const n = done.size;
     $('.cbar i').style.width = n / lessons.length * 100 + '%';
     $('.cbar').setAttribute('aria-valuenow', n);
-    $('.cprog').textContent = `${n} of ${lessons.length} lessons done`;
+    $('.cprog').textContent = `${n} of ${lessons.length} done`;
     const next = lessons.find(l => !done.has(l.id));
     $('.cgo').textContent = !n ? 'Start course' : next ? `Continue: lesson ${num(next)}` : 'Start again from lesson 1.1';
     data.units.forEach(u => {
@@ -71,9 +70,9 @@
       $('.csrc').textContent = '';
       return;
     }
-    const [id, title] = l.v[code];
+    const [id, title, meta] = l.v[code];
     $('.cvid').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="${esc(title)}" allow="accelerometer; encrypted-media; fullscreen; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    $('.csrc').innerHTML = `${esc(title)} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Video not playing? Open in YouTube</a>`;
+    $('.csrc').innerHTML = `${esc(title)}<br>${meta ? esc(meta) + ' · ' : ''}<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Video not playing? Open in YouTube</a>`;
   }
 
   async function notes() {
