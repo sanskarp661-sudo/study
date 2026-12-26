@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 2: Data visualisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem1/index.html">Semester 1</a><span>›</span><a href="../../sem1/business-analytics-excel/index.html">Business Analytics Using Excel</a><span>›</span><b>Unit 2</b></nav><a class="dlbtn" href="unit-2.pdf" download="Business Analytics Using Excel - Unit 2 - Data visualisation.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 2 · Business Analytics Using Excel</span>Data visualisation</h1><div class="notes">
+<h3 id="unit-2-1">2.1 Concept and tools <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> showing data as pictures so that people understand it <strong>quickly</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Best for</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td>Small data, quick charts</td>
+<td>Paid, common</td>
+</tr>
+<tr>
+<td>Tableau</td>
+<td>Drag and drop dashboards</td>
+<td>Paid, free public version</td>
+</tr>
+<tr>
+<td>Power BI</td>
+<td>Microsoft users, company reports</td>
+<td>Free desktop version</td>
+</tr>
+<tr>
+<td>R (ggplot2)</td>
+<td>Statistics and research</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Python (Matplotlib)</td>
+<td>Automation and models</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Looker Studio</td>
+<td>Google data</td>
+<td>Free version</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good chart rules:</strong> one message, clear title, start bars at zero, few colours, label directly, no 3D.</p>
+<h3 id="unit-2-2">2.2 Exploratory Data Analysis (EDA) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="95.0" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="57.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Look</text><text x="57.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">rows, columns</text><line x1="107.0" y1="58.0" x2="129.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="131.0" y="15" width="95.0" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="178.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Check</text><text x="178.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">types, blanks</text><line x1="228.0" y1="58.0" x2="250.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="252.0" y="15" width="95.0" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="299.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Summarise</text><text x="299.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">mean, median</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="95.0" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="420.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Draw</text><text x="420.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">charts</text><line x1="470.0" y1="58.0" x2="492.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="494.0" y="15" width="95.0" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="541.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Compare</text><text x="541.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">two variables</text><line x1="591.0" y1="58.0" x2="613.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="615.0" y="15" width="95.0" height="86" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="662.5" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Ask</text><text x="662.5" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">new questions</text></svg><figcaption>Exploratory data analysis step by step</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>first look</strong> at the data, before any model, to learn its shape and problems.</p>
+<p><strong>Steps:</strong> look at rows and columns → check types and blanks → summary statistics → charts of one variable → compare two variables → note questions.</p>
+<h3 id="unit-2-3">2.3 Data inspection and cleaning <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 218" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="6" width="70" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="45" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">C2</text><rect x="86" y="6" width="624" height="30" rx="4" fill="#fff" stroke="#9fb0c6"/><text x="96" y="26" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57">fx</text><text x="120" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">=PROPER(TRIM(A2))</text><rect x="10" y="46" width="700" height="24" fill="#e6edf6" stroke="#b9c6d8"/><text x="122" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">A</text><text x="265" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">B</text><text x="452" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">C</text><text x="638" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">D</text><rect x="10" y="70" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">1</text><rect x="50.0" y="70" width="143.5" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="58" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Raw city</text><rect x="193.5" y="70" width="143.5" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="201" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Raw amount</text><rect x="337.0" y="70" width="229.6" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="345" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Clean city</text><rect x="566.5" y="70" width="143.5" height="28" fill="#dff3e6" stroke="#c9d3e0"/><text x="575" y="89" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Clean amount</text><rect x="10" y="98" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">2</text><rect x="50.0" y="98" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">  pune</text><rect x="193.5" y="98" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="201" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">&#x27;250</text><rect x="337.0" y="98" width="229.6" height="28" fill="#fff3b0" stroke="#c9d3e0"/><text x="345" y="117" text-anchor="start" font-size="12.5" font-weight="700" fill="#13263f">Pune</text><rect x="566.5" y="98" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="117" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">250</text><rect x="10" y="126" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">3</text><rect x="50.0" y="126" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">PUNE</text><rect x="193.5" y="126" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="329" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">300</text><rect x="337.0" y="126" width="229.6" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="345" y="145" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Pune</text><rect x="566.5" y="126" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="702" y="145" text-anchor="end" font-size="12.5" font-weight="400" fill="#13263f">300</text><rect x="10" y="154" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">4</text><rect x="50.0" y="154" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bombay</text><rect x="193.5" y="154" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="201" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="337.0" y="154" width="229.6" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="345" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Mumbai</text><rect x="566.5" y="154" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="575" y="173" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">ask</text><rect x="10" y="182" width="40" height="28" fill="#e6edf6" stroke="#b9c6d8"/><text x="30" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#5f6b7a">5</text><rect x="50.0" y="182" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="58" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">Bombay</text><rect x="193.5" y="182" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="201" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text><rect x="337.0" y="182" width="229.6" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="345" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f">duplicate row: delete</text><rect x="566.5" y="182" width="143.5" height="28" fill="#ffffff" stroke="#c9d3e0"/><text x="575" y="201" text-anchor="start" font-size="12.5" font-weight="400" fill="#13263f"></text></svg><figcaption>The same data before and after cleaning</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Example</th>
+<th>Fix in Excel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicates</td>
+<td>Same bill twice</td>
+<td>Data &gt; Remove Duplicates</td>
+</tr>
+<tr>
+<td>Extra spaces</td>
+<td>" Pune"</td>
+<td><code>=TRIM(A2)</code></td>
+</tr>
+<tr>
+<td>Mixed case</td>
+<td>PUNE, pune</td>
+<td><code>=PROPER(A2)</code></td>
+</tr>
+<tr>
+<td>Numbers as text</td>
+<td>'250</td>
+<td><code>=VALUE(A2)</code></td>
+</tr>
+<tr>
+<td>Joined data</td>
+<td>"Asha, Pune"</td>
+<td>Text to Columns</td>
+</tr>
+<tr>
+<td>Blanks</td>
+<td>No age</td>
+<td>Ask, use the median, or leave out</td>
+</tr>
+<tr>
+<td>Different spellings</td>
+<td>Bombay, Mumbai</td>
+<td>Find and Replace</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> 1,000 rows have 40 duplicates and 25 blank amounts. After removing both, 935 rows remain. Always write down what you changed.</p>
+<h3 id="unit-2-4">2.4 Functions named in the syllabus: grepl, grep, sub, summarize, list <span class="star" title="likely to be asked">★</span></h3>
+<p>These are functions of <strong>R</strong>, not Excel. Know the job and the Excel way.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>R function</th>
+<th>Job</th>
+<th>R example</th>
+<th>In Excel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grepl()</code></td>
+<td>Is the text there? Gives TRUE or FALSE</td>
+<td><code>grepl("Pune", x)</code></td>
+<td><code>=ISNUMBER(SEARCH("Pune",A2))</code></td>
+</tr>
+<tr>
+<td><code>grep()</code></td>
+<td><strong>Which rows</strong> have it? Gives positions</td>
+<td><code>grep("Pune", x)</code></td>
+<td>Filter &gt; Contains</td>
+</tr>
+<tr>
+<td><code>sub()</code></td>
+<td>Replaces the <strong>first</strong> match</td>
+<td><code>sub("Rs", "₹", x)</code></td>
+<td><code>=SUBSTITUTE(A2,"Rs","₹",1)</code></td>
+</tr>
+<tr>
+<td><code>summarize()</code></td>
+<td>Makes a summary table (dplyr package)</td>
+<td><code>summarize(d, avg = mean(sales))</code></td>
+<td>Pivot table</td>
+</tr>
+<tr>
+<td><code>list()</code></td>
+<td>Holds things of different types together</td>
+<td><code>list("Asha", 72)</code></td>
+<td>A row in a table</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>gsub()</strong> replaces <strong>all</strong> matches, like SUBSTITUTE without the last number.</p>
+<h3 id="unit-2-5">2.5 Chart types <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 184" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M30,52 L30,150 L168,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="160" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="24" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="95" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Line</text><polyline points="50.0,123.0 70.0,114.0 90.0,117.6 110.0,96.0 130.0,87.0 150.0,72.6" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/><text x="95" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">time</text><path d="M210,52 L210,150 L348,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="340" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="204" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="275" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Bar</text><rect x="218" y="105" width="18" height="45" fill="#cfe2fa" stroke="#2f6db5" stroke-width="1.5"/><rect x="249" y="78" width="18" height="72" fill="#cfe2fa" stroke="#2f6db5" stroke-width="1.5"/><rect x="280" y="123" width="18" height="27" fill="#cfe2fa" stroke="#2f6db5" stroke-width="1.5"/><rect x="311" y="96" width="18" height="54" fill="#cfe2fa" stroke="#2f6db5" stroke-width="1.5"/><text x="275" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">compare</text><path d="M390,52 L390,150 L528,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="520" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="384" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="455" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Histogram</text><rect x="390.0" y="141" width="18.6" height="9" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><rect x="408.6" y="123" width="18.6" height="27" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><rect x="427.1" y="96" width="18.6" height="54" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><rect x="445.7" y="69" width="18.6" height="81" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><rect x="464.3" y="96" width="18.6" height="54" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><rect x="482.9" y="123" width="18.6" height="27" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><rect x="501.4" y="141" width="18.6" height="9" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="455" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">spread</text><path d="M570,52 L570,150 L708,150" fill="none" stroke="#44546a" stroke-width="2"/><text x="700" y="184" text-anchor="end" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="564" y="44" text-anchor="start" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3"></text><text x="635" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Scatter</text><circle cx="583.0" cy="132.0" r="4" fill="#d9822b"/><circle cx="596.0" cy="119.4" r="4" fill="#d9822b"/><circle cx="609.0" cy="124.8" r="4" fill="#d9822b"/><circle cx="622.0" cy="105.0" r="4" fill="#d9822b"/><circle cx="635.0" cy="108.6" r="4" fill="#d9822b"/><circle cx="648.0" cy="92.4" r="4" fill="#d9822b"/><circle cx="661.0" cy="96.0" r="4" fill="#d9822b"/><circle cx="674.0" cy="78.0" r="4" fill="#d9822b"/><circle cx="687.0" cy="74.4" r="4" fill="#d9822b"/><text x="635" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">relation</text></svg><figcaption>Four plots you must be able to draw</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Plot</th>
+<th>Shows</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line plot</td>
+<td>Change over time</td>
+<td>Monthly users</td>
+</tr>
+<tr>
+<td>Bar plot</td>
+<td>Comparison</td>
+<td>Sales by city</td>
+</tr>
+<tr>
+<td>Bar plot for population</td>
+<td>Size of groups</td>
+<td>People by age group</td>
+</tr>
+<tr>
+<td>Pie chart</td>
+<td>Share of a total</td>
+<td>Market share</td>
+</tr>
+<tr>
+<td>Table plot</td>
+<td>Exact numbers</td>
+<td>Price list</td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td>Spread of one variable</td>
+<td>Ages of customers</td>
+</tr>
+<tr>
+<td>Scatter</td>
+<td>Relation of two</td>
+<td>Ads and sales</td>
+</tr>
+<tr>
+<td>Box plot</td>
+<td>Median, quartiles, outliers</td>
+<td>Delivery time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Base graphics in R:</strong> <code>plot()</code>, <code>hist()</code>, <code>barplot()</code>, <code>pie()</code>, <code>boxplot()</code>: ready functions with no extra package.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Bar plot</th>
+<th>Histogram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Categories</td>
+<td>Numbers in groups</td>
+</tr>
+<tr>
+<td>Gaps</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>Can change</td>
+<td>Fixed</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-1.html">← Unit 1</a><a class="btn dark" href="unit-3.html">Unit 3 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
