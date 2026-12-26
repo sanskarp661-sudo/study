@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marketing Analytics using Power BI: one-shot revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/marketing-analytics-power-bi/index.html">Marketing Analytics using Power BI</a><span>›</span><b>One-shot</b></nav><a class="dlbtn" href="one-shot.pdf" download="Marketing Analytics using Power BI - one-shot revision.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>⚡ One-shot · Marketing Analytics using Power BI</span>Complete exam revision</h1><section id="basics"><h2 class="uh"><span>Start here</span>The basics in 2 minutes</h2><div class="bgrid">
+<div class="sec"><span class="tag pink">🧠 The idea</span><p>Marketing analytics answers three questions with <b>numbers</b>: <b>What happened? What will happen? What should we do?</b> Then the money goes to what works, and not to the loudest opinion.</p></div><div class="sec"><span class="tag yel">🍎 Real-life example</span><p>A bakery spends ₹5,000 on Instagram and ₹5,000 on newspaper leaflets. Instagram brings 50 new customers, leaflets bring 10. So one customer costs ₹100 on Instagram and ₹500 through leaflets. Next month's choice is easy.</p></div>
+<div class="sec"><span class="tag mint">📒 Words to know</span><dl class="words"><dt>KPI</dt><dd>A key number that shows if the goal is being reached.</dd><dt>ROI</dt><dd>Profit earned on the money spent.</dd><dt>CAC</dt><dd>Cost of getting one new customer.</dd><dt>CLV</dt><dd>Total profit from one customer over time.</dd><dt>Churn</dt><dd>The share of customers who leave.</dd><dt>CTR</dt><dd>Clicks out of every 100 times an ad is shown.</dd></dl></div>
+<div class="sec tip"><span class="tag mint">💯 Exam tip</span><p>For every metric write four things: formula, a small sum, what the answer means, and what you would do next. That last line is what makes it 'analytics' and not just arithmetic.</p></div></div></section><section id="s1"><h2 class="uh">⏱️ 30-minute revision: just the pointers</h2><div class="notes">
+<p>Read this right before the paper.</p>
+<h3 id="s1-1">1. Types of analytics (4 min)</h3>
+<ul>
+<li><strong>Descriptive</strong> = what happened. <strong>Predictive</strong> = what will happen. <strong>Prescriptive</strong> = what to do.</li>
+</ul>
+<h3 id="s1-2">2. Main formulas (10 min)</h3>
+<ul>
+<li><strong>ROI</strong> = (profit from campaign − cost) ÷ cost × 100</li>
+<li><strong>CAC</strong> = sales and marketing cost ÷ new customers</li>
+<li><strong>CLV</strong> = order value × orders a year × years × margin</li>
+<li><strong>Conversion</strong> = buyers ÷ visitors × 100. <strong>Churn</strong> = customers lost ÷ customers at the start × 100</li>
+<li><strong>CTR</strong> = clicks ÷ impressions × 100. <strong>CPC</strong> = cost ÷ clicks</li>
+<li>Healthy <strong>CLV : CAC</strong> = 3 : 1 or more</li>
+</ul>
+<h3 id="s1-3">3. Customers (5 min)</h3>
+<ul>
+<li><strong>Segments:</strong> demographic, geographic, psychographic, behavioural.</li>
+<li><strong>RFM</strong> = recency, frequency, money.</li>
+<li><strong>Journey:</strong> awareness → consideration → purchase → retention → advocacy.</li>
+</ul>
+<h3 id="s1-4">4. Digital (6 min)</h3>
+<ul>
+<li><strong>Bounce rate, traffic source, session duration, engagement, reach, sentiment.</strong></li>
+<li><strong>Attribution:</strong> first click, last click, linear, time decay, position based, data-driven.</li>
+</ul>
+<h3 id="s1-5">5. Price, product, brand (5 min)</h3>
+<ul>
+<li><strong>Elasticity</strong> = % change in demand ÷ % change in price.</li>
+<li><strong>Funnel:</strong> visitors → leads → qualified → customers.</li>
+<li><strong>Awareness:</strong> top of mind, unaided, aided.</li>
+</ul>
+</div></section><section id="unit-1"><h2 class="uh"><span>Unit 1</span>Introduction to marketing analytics</h2><div class="notes">
+<h3 id="unit-1-1">1.1 Marketing analytics and its importance <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> <strong>collecting, measuring and studying</strong> marketing data to take <strong>better decisions</strong>.</p>
+<p><strong>Importance:</strong> shows what works, saves money, understands customers, personal offers, predicts demand, proves marketing's value to the CEO.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Gut feeling</th>
+<th>Data-driven</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Based on</td>
+<td>Experience, opinion</td>
+<td>Facts</td>
+</tr>
+<tr>
+<td>Can be checked?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>"Youth love this ad"</td>
+<td>"18–24 clicked 4%, others 1%"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Role in modern strategy:</strong> choose segment → set the message → pick the channel → fix the price → measure → improve.</p>
+<p><strong>Challenges:</strong> poor data, too much data, privacy (<strong>DPDP Act, 2023</strong> in India), lack of skill, many tools that don't connect.</p>
+<h3 id="unit-1-2">1.2 Types of marketing analytics <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="126" width="210" height="54" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="148.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Descriptive</text><text x="115.0" y="169.5" text-anchor="middle" font-size="11.5" fill="#333">sales fell 8% in June</text><rect x="255" y="74" width="210" height="54" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="96.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Predictive</text><text x="360.0" y="117.5" text-anchor="middle" font-size="11.5" fill="#333">200 may leave</text><rect x="500" y="22" width="210" height="54" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="605.0" y="44.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Prescriptive</text><text x="605.0" y="65.5" text-anchor="middle" font-size="11.5" fill="#333">send a 10% coupon</text><line x1="220" y1="140" x2="253" y2="118" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="465" y1="88" x2="498" y2="66" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="115" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">What happened?</text><text x="360" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">What will happen?</text><text x="605" y="12" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">What should we do?</text></svg><figcaption>Each step is harder, and more useful</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Question</th>
+<th>Tools</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descriptive</td>
+<td>What happened?</td>
+<td>Reports, dashboards</td>
+<td>Sales fell 8% in June</td>
+</tr>
+<tr>
+<td>Diagnostic (extra)</td>
+<td>Why?</td>
+<td>Drill down</td>
+<td>Fell only in Pune</td>
+</tr>
+<tr>
+<td>Predictive</td>
+<td>What will happen?</td>
+<td>Regression, forecasting</td>
+<td>200 customers may leave</td>
+</tr>
+<tr>
+<td>Prescriptive</td>
+<td>What should we do?</td>
+<td>Optimisation, A/B test</td>
+<td>Send them a 10% coupon</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>D</strong>on't <strong>P</strong>anic, <strong>P</strong>lease" = Descriptive, Predictive, Prescriptive.</p>
+</blockquote>
+<h3 id="unit-1-3">1.3 Power BI: the tool for this subject <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="213.33333333333334" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="116.66666666666667" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Get data</text><text x="116.66666666666667" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">Excel, web, database</text><line x1="225.33333333333334" y1="47.0" x2="251.33333333333334" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="10" width="213.33333333333334" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Power Query</text><text x="360.0" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">clean</text><line x1="468.6666666666667" y1="47.0" x2="494.6666666666667" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="10" width="213.33333333333334" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="603.3333333333334" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Model</text><text x="603.3333333333334" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">link the tables</text><line x1="603.3333333333334" y1="86" x2="603.3333333333334" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="124" width="213.33333333333334" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="603.3333333333334" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">DAX</text><text x="603.3333333333334" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">ROI, CTR</text><line x1="494.6666666666667" y1="161.0" x2="468.6666666666667" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="124" width="213.33333333333334" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Visuals</text><text x="360.0" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">charts, cards</text><line x1="251.33333333333334" y1="161.0" x2="225.33333333333334" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="213.33333333333334" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="116.66666666666667" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Publish</text><text x="116.66666666666667" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">share</text></svg><figcaption>Making a report in Power BI</figcaption></figure>
+
+<p><strong>What it is:</strong> Microsoft's tool to <strong>connect data, build a model and make interactive reports</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power BI Desktop</td>
+<td>Make reports (free, on Windows)</td>
+</tr>
+<tr>
+<td>Power BI Service</td>
+<td>Share online</td>
+</tr>
+<tr>
+<td>Power BI Mobile</td>
+<td>See on the phone</td>
+</tr>
+<tr>
+<td>Power Query</td>
+<td>Clean the data</td>
+</tr>
+<tr>
+<td>DAX</td>
+<td>Formula language</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Views:</strong> Report (charts), Data/Table (rows), Model (links between tables).</p>
+<p><strong>Steps:</strong> Get data → Transform (Power Query) → Load → link tables in Model view → write measures → add visuals → publish.</p>
+<p><strong>Measures for marketing (DAX)</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>DAX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total sales</td>
+<td><code>Sales = SUM(Orders[Amount])</code></td>
+</tr>
+<tr>
+<td>Customers</td>
+<td><code>Customers = DISTINCTCOUNT(Orders[CustomerID])</code></td>
+</tr>
+<tr>
+<td>CTR</td>
+<td><code>CTR = DIVIDE(SUM(Ads[Clicks]), SUM(Ads[Impressions]))</code></td>
+</tr>
+<tr>
+<td>ROI</td>
+<td><code>ROI = DIVIDE([Gross Profit] - [Ad Cost], [Ad Cost])</code></td>
+</tr>
+<tr>
+<td>Pune only</td>
+<td><code>Pune Sales = CALCULATE([Sales], Store[City] = "Pune")</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>DIVIDE</code></strong> is safer than <code>/</code>: it gives a blank and not an error when dividing by zero.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Calculated column</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calculated</td>
+<td>For each row</td>
+<td>For the chart, when you look</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Profit of each order</td>
+<td>Total ROI</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Visuals:</strong> card (one number), bar, line, funnel, map, slicer (filter), matrix, key influencers.</p>
+</div></section><section id="unit-2"><h2 class="uh"><span>Unit 2</span>Marketing metrics and KPIs</h2><div class="notes">
+<h3 id="unit-2-1">2.1 Metrics and KPIs <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Metric</th>
+<th>KPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Any number you can measure</td>
+<td>The few that show the goal</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>Many</td>
+<td>5 to 7</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Page views</td>
+<td>Cost per new customer</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vanity metric:</strong> looks good but changes nothing, such as total likes.</p>
+<p><strong>A good KPI is SMART:</strong> specific, measurable, achievable, relevant, time-bound.</p>
+<h3 id="unit-2-2">2.2 Return on investment (ROI) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Formula:</strong> ROI = (gross profit from campaign − campaign cost) ÷ campaign cost × 100.</p>
+<p><strong>Solved:</strong> cost ₹50,000. Extra sales ₹2,00,000. Gross margin 40%.</p>
+<ol>
+<li>Gross profit = 40% of 2,00,000 = ₹80,000</li>
+<li>ROI = (80,000 − 50,000) ÷ 50,000 = <strong>60%</strong></li>
+</ol>
+<p><strong>Meaning:</strong> each ₹1 came back with 60 paise profit. <strong>Common mistake:</strong> using sales in place of profit gives a false 300%.</p>
+<p><strong>ROAS</strong> (return on ad spend) = sales ÷ ad cost = <strong>4 times</strong>. ROAS uses sales; ROI uses profit.</p>
+<h3 id="unit-2-3">2.3 Customer acquisition cost (CAC) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Formula:</strong> (marketing + sales cost) ÷ new customers.</p>
+<p><strong>Solved:</strong> marketing ₹1,00,000, sales salaries ₹50,000, new customers 300. CAC = 1,50,000 ÷ 300 = <strong>₹500</strong>.</p>
+<p><strong>To reduce it:</strong> referrals, better targeting, better landing page, search optimisation.</p>
+<h3 id="unit-2-4">2.4 Customer lifetime value (CLV) <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="80" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">CLV</text><rect x="90.0" y="3.0" width="440.0" height="24.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="538" y="20" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">₹3,000 earned</text><text x="80" y="64" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">CAC</text><rect x="90.0" y="47.0" width="73.3" height="24.0" rx="4" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/><text x="171" y="64" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">₹500 spent</text><text x="90" y="108" text-anchor="start" font-size="14" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">CLV : CAC = 6 : 1</text></svg><figcaption>A customer should bring much more than they cost</figcaption></figure>
+
+<p><strong>Simple formula:</strong> average order × orders a year × years × margin %.</p>
+<p><strong>Solved:</strong> ₹800 × 5 × 3 years × 25% = <strong>₹3,000</strong>.</p>
+<p><strong>CLV : CAC</strong> = 3,000 : 500 = <strong>6 : 1</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 1 : 1</td>
+<td>Losing money on each customer</td>
+</tr>
+<tr>
+<td>About 3 : 1</td>
+<td>Healthy (a common rule of thumb)</td>
+</tr>
+<tr>
+<td>Far above 5 : 1</td>
+<td>Good, but perhaps spending too little on growth</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Formula with retention:</strong> CLV = yearly margin × r ÷ (1 + d − r). With margin ₹1,000, retention r = 80%, discount rate d = 10%: 1,000 × 0.8 ÷ 0.3 = <strong>₹2,667</strong>.</p>
+<h3 id="unit-2-5">2.5 Conversion rate and churn rate <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M70,14 L70,170 L690,170" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M70,25 L120,32 L170,39 L220,46 L270,52 L320,58 L370,63 L420,69 L470,74 L520,79 L570,83 L620,88 L670,92" fill="none" stroke="#c0392b" stroke-width="2.4" /><circle cx="70" cy="25" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="120" cy="32" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="170" cy="39" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="220" cy="46" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="270" cy="52" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="320" cy="58" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="370" cy="63" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="420" cy="69" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="470" cy="74" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="520" cy="79" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="570" cy="83" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="620" cy="88" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><circle cx="670" cy="92" r="3.5" fill="#f4dbd9" stroke="#c0392b" stroke-width="2"/><text x="84" y="18" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">1,200 members</text><text x="670" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">648 left</text><text x="70" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">0</text><text x="220" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">3</text><text x="370" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">6</text><text x="520" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">9</text><text x="670" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">12</text><text x="380" y="208" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Months</text></svg><figcaption>A 5% monthly churn, with no new members</figcaption></figure>
+
+<p><strong>Conversion rate</strong> = conversions ÷ visitors × 100. <strong>Solved:</strong> 240 buyers from 8,000 visitors = <strong>3%</strong>.</p>
+<p><strong>Churn rate</strong> = customers lost ÷ customers at the start × 100. <strong>Solved:</strong> 1,200 at the start of the month, 60 left: <strong>5%</strong>. Retention = <strong>95%</strong>. Average life = 1 ÷ 0.05 = <strong>20 months</strong>.</p>
+<p><strong>Why churn matters:</strong> at 5% a month, only about 54% of today's customers remain after a year (0.95¹² = 0.54).</p>
+<p><strong>To reduce churn:</strong> good welcome, quick service, loyalty points, a call before renewal.</p>
+<h3 id="unit-2-6">2.6 Linking KPIs to goals <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Goal</th>
+<th>KPI</th>
+<th>Action if weak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Awareness</td>
+<td>Reach, share of voice</td>
+<td>New channel</td>
+</tr>
+<tr>
+<td>Interest</td>
+<td>CTR, time on page</td>
+<td>Better content</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Conversion, CAC</td>
+<td>Easier checkout</td>
+</tr>
+<tr>
+<td>Loyalty</td>
+<td>Churn, repeat rate, NPS</td>
+<td>Loyalty plan</td>
+</tr>
+<tr>
+<td>Profit</td>
+<td>ROI, CLV : CAC</td>
+<td>Stop weak campaigns</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NPS (net promoter score)</strong> = % giving 9–10 − % giving 0–6. 60% − 15% = <strong>+45</strong>.</p>
+</div></section><section id="unit-3"><h2 class="uh"><span>Unit 3</span>Customer analytics and segmentation</h2><div class="notes">
+<h3 id="unit-3-1">3.1 Bases of segmentation <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">The market</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">different people</text><path d="M360.0,72 L360.0,100 L92.25,100 L92.25,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="164.5" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="92.25" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">Demographic</text><text x="92.25" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">age, income</text><path d="M360.0,72 L360.0,100 L270.75,100 L270.75,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="188.5" y="124" width="164.5" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="270.75" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">Geographic</text><text x="270.75" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">city, climate</text><path d="M360.0,72 L360.0,100 L449.25,100 L449.25,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="367.0" y="124" width="164.5" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="449.25" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">Psychographic</text><text x="449.25" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">lifestyle</text><path d="M360.0,72 L360.0,100 L627.75,100 L627.75,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="545.5" y="124" width="164.5" height="92" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="627.75" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57">Behavioural</text><text x="627.75" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">use, loyalty</text></svg><figcaption>Four ways to divide customers</figcaption></figure>
+
+<p><strong>What it is:</strong> dividing customers into <strong>groups with similar needs</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Base</th>
+<th>Uses</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demographic</td>
+<td>Age, income, gender, family</td>
+<td>Baby products</td>
+</tr>
+<tr>
+<td>Geographic</td>
+<td>City, climate</td>
+<td>Raincoats in Mumbai</td>
+</tr>
+<tr>
+<td>Psychographic</td>
+<td>Lifestyle, values</td>
+<td>Fitness lovers</td>
+</tr>
+<tr>
+<td>Behavioural</td>
+<td>Use, loyalty, occasion</td>
+<td>Frequent flyers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A good segment is</strong> measurable, big enough, reachable, different, and actionable.</p>
+<h3 id="unit-3-2">3.2 RFM and clustering <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="425" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Recency</text><text x="288" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Bought recently</text><text x="562" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Long ago</text><text transform="rotate(-90 20 150)" x="20" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Frequency and money</text><text x="90" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">High</text><text x="90" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f6b7a">Low</text><rect x="154.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="287.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6db5">Champions</text><text x="287.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">thank them</text><rect x="429.0" y="54.0" width="267.0" height="92.0" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="562.5" y="96.1" text-anchor="middle" font-size="15" font-weight="700" fill="#14857a">At risk</text><text x="562.5" y="118.1" text-anchor="middle" font-size="11.5" fill="#333">win them back</text><rect x="154.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="287.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#d9822b">New</text><text x="287.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">welcome offer</text><rect x="429.0" y="154.0" width="267.0" height="92.0" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="562.5" y="196.1" text-anchor="middle" font-size="15" font-weight="700" fill="#6c4ab6">Lost</text><text x="562.5" y="218.1" text-anchor="middle" font-size="11.5" fill="#333">spend little</text></svg><figcaption>RFM groups and what to do</figcaption></figure>
+
+<p><strong>RFM</strong> scores customers on <strong>R</strong>ecency (last purchase), <strong>F</strong>requency (how often), <strong>M</strong>oney (how much). Score 1 to 5 each; 5 is best.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Customer</th>
+<th>R, F, M</th>
+<th>Group</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asha</td>
+<td>5, 5, 5</td>
+<td>Champion</td>
+<td>Early access, thank-you</td>
+</tr>
+<tr>
+<td>Bilal</td>
+<td>5, 1, 2</td>
+<td>New</td>
+<td>Welcome offer</td>
+</tr>
+<tr>
+<td>Chitra</td>
+<td>1, 5, 5</td>
+<td>At risk</td>
+<td>"We miss you" call</td>
+</tr>
+<tr>
+<td>Dev</td>
+<td>1, 1, 1</td>
+<td>Lost</td>
+<td>Don't spend much</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>K-means clustering:</strong> the computer makes K groups so that people inside each group are alike. <strong>Choose K</strong> where the "elbow" of the curve bends.</p>
+<h3 id="unit-3-3">3.3 Targeting and personalisation <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Targeting</strong> = choosing which segment to serve. <strong>Personalisation</strong> = a different message for each customer.</p>
+<p><strong>Example:</strong> a customer who bought running shoes 6 months ago sees "Time for a new pair?"</p>
+<p><strong>Benefits:</strong> higher conversion, loyalty, less waste. <strong>Limit:</strong> don't be creepy; take consent.</p>
+<h3 id="unit-3-4">3.4 Customer profile and persona <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Persona:</strong> an <strong>imaginary person</strong> who stands for a segment, built from real data.</p>
+<blockquote>
+<p><strong>Name:</strong> Working Neha, 27, Pune<br />
+<strong>Job:</strong> IT analyst, ₹9 lakh a year<br />
+<strong>Goals:</strong> eat healthy, save time<br />
+<strong>Problems:</strong> no time to cook, unsure about quality<br />
+<strong>Media:</strong> Instagram, YouTube<br />
+<strong>Buys:</strong> weeknights after 9 PM on the phone<br />
+<strong>Message:</strong> "Healthy dinner in 10 minutes"</p>
+</blockquote>
+<p><strong>Steps:</strong> collect data → find patterns → write 3–5 personas → use them → update every year.</p>
+<h3 id="unit-3-5">3.5 Customer journey mapping <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 162" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Awareness</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">sees a reel</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Consideration</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">reads reviews</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Purchase</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">pays</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Retention</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">buys again</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Advocacy</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">tells friends</text><path d="M650.4,101 L650.4,129 L69.6,129 L69.6,105" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#ahr)"/><text x="360.0" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#c0392b">Friends begin their own journey</text></svg><figcaption>The customer journey</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Customer does</th>
+<th>Touchpoint</th>
+<th>Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Awareness</td>
+<td>Sees the brand</td>
+<td>Reel, hoarding</td>
+<td>Reach</td>
+</tr>
+<tr>
+<td>Consideration</td>
+<td>Compares</td>
+<td>Website, reviews</td>
+<td>Time on page</td>
+</tr>
+<tr>
+<td>Purchase</td>
+<td>Pays</td>
+<td>App, shop</td>
+<td>Conversion</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Uses, buys again</td>
+<td>Email, service</td>
+<td>Repeat rate</td>
+</tr>
+<tr>
+<td>Advocacy</td>
+<td>Tells friends</td>
+<td>Review, referral</td>
+<td>NPS</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>🧠 <strong>Memory trick:</strong> "<strong>A</strong>ll <strong>C</strong>ats <strong>P</strong>refer <strong>R</strong>ich <strong>A</strong>nchovies" = Awareness, Consideration, Purchase, Retention, Advocacy.</p>
+</blockquote>
+<p><strong>Use:</strong> find the <strong>pain point</strong>. If 70 of 100 carts are abandoned, look at delivery cost and payment steps first.</p>
+</div></section><section id="unit-4"><h2 class="uh"><span>Unit 4</span>Market research analytics</h2><div class="notes">
+<h3 id="unit-4-1">4.1 Designing a survey <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="10" width="213.33333333333334" height="74" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="116.66666666666667" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Aim</text><text x="116.66666666666667" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">what to decide?</text><line x1="225.33333333333334" y1="47.0" x2="251.33333333333334" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="10" width="213.33333333333334" height="74" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="360.0" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">People</text><text x="360.0" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">who, how many</text><line x1="468.6666666666667" y1="47.0" x2="494.6666666666667" y2="47.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="10" width="213.33333333333334" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="603.3333333333334" y="43.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Questions</text><text x="603.3333333333334" y="62.6" text-anchor="middle" font-size="10.5" fill="#333">short, clear</text><line x1="603.3333333333334" y1="86" x2="603.3333333333334" y2="122" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="496.6666666666667" y="124" width="213.33333333333334" height="74" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="603.3333333333334" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Pilot</text><text x="603.3333333333334" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">test on 10</text><line x1="494.6666666666667" y1="161.0" x2="468.6666666666667" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="253.33333333333334" y="124" width="213.33333333333334" height="74" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="360.0" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Collect</text><text x="360.0" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">385 replies</text><line x1="251.33333333333334" y1="161.0" x2="225.33333333333334" y2="161.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="10.0" y="124" width="213.33333333333334" height="74" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="116.66666666666667" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Analyse</text><text x="116.66666666666667" y="176.6" text-anchor="middle" font-size="10.5" fill="#333">%, cross-tab</text></svg><figcaption>Steps of a survey</figcaption></figure>
+
+<p><strong>Steps:</strong> aim → who → sample size → questions → pilot test → collect → analyse → report.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Question type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes or no</td>
+<td>Have you tried our tea?</td>
+</tr>
+<tr>
+<td>Multiple choice</td>
+<td>Which brand do you use most?</td>
+</tr>
+<tr>
+<td>Likert scale</td>
+<td>"Tasty": 1 strongly disagree to 5 strongly agree</td>
+</tr>
+<tr>
+<td>Rating</td>
+<td>Rate 1 to 10</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>What should we improve?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Avoid:</strong> leading ("How good is our great tea?"), double questions ("tasty and cheap?"), difficult words, long forms.</p>
+<p><strong>Sample size:</strong> n = z² × p × q ÷ e². At 95% confidence (z = 1.96), p = 0.5, error 5%: 3.8416 × 0.25 ÷ 0.0025 = 384.2, so <strong>385 people</strong>.</p>
+<h3 id="unit-4-2">4.2 Analysing survey data <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Steps:</strong> clean → count → average → cross-tabulate → test → chart.</p>
+<p><strong>Cross-tab (solved):</strong> "Would you buy the new tea?"</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Age</th>
+<th>Yes</th>
+<th>No</th>
+<th>Total</th>
+<th>Yes %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18–30</td>
+<td>90</td>
+<td>60</td>
+<td>150</td>
+<td><strong>60%</strong></td>
+</tr>
+<tr>
+<td>31–50</td>
+<td>40</td>
+<td>60</td>
+<td>100</td>
+<td><strong>40%</strong></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>130</td>
+<td>120</td>
+<td>250</td>
+<td>52%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Meaning:</strong> younger people like it more. Launch to 18–30 first.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean, %</td>
+<td>Describe</td>
+</tr>
+<tr>
+<td>Chi-square</td>
+<td>Are age and choice related?</td>
+</tr>
+<tr>
+<td>t-test, ANOVA</td>
+<td>Are group averages different?</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>What drives satisfaction?</td>
+</tr>
+<tr>
+<td>Factor analysis</td>
+<td>Join many questions into few themes</td>
+</tr>
+<tr>
+<td>Conjoint</td>
+<td>Which feature is valued most?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-3">4.3 Analytics for qualitative data <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="8" width="210" height="42" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="33.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">&quot;I waited 20 minutes&quot;</text><rect x="10" y="62" width="210" height="42" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="87.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">&quot;Staff was rude&quot;</text><rect x="10" y="116" width="210" height="42" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="115.0" y="141.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6db5">&quot;Pack leaks&quot;</text><line x1="220" y1="29" x2="298" y2="29" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="220" y1="83" x2="298" y2="83" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="220" y1="137" x2="298" y2="137" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300" y="8" width="140" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="33.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Waiting</text><rect x="300" y="62" width="140" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="87.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Behaviour</text><rect x="300" y="116" width="140" height="42" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Leak</text><line x1="440" y1="29" x2="528" y2="48" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="440" y1="83" x2="528" y2="62" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="440" y1="137" x2="528" y2="137" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="530" y="32" width="170" height="46" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="615.0" y="50.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Service</text><text x="615.0" y="71.5" text-anchor="middle" font-size="11.5" fill="#333">2 comments</text><rect x="530" y="114" width="170" height="46" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="615.0" y="132.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">Packaging</text><text x="615.0" y="153.5" text-anchor="middle" font-size="11.5" fill="#333">1 comment</text></svg><figcaption>Thematic analysis: comment, code, theme</figcaption></figure>
+
+<p><strong>Focus group:</strong> 6–10 people discuss with a moderator. <strong>Interview:</strong> one to one, deep.</p>
+<p><strong>Thematic analysis:</strong> record → type out → code (label lines) → group into <strong>themes</strong> → count → report with quotes.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Comment</th>
+<th>Code</th>
+<th>Theme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I waited 20 minutes"</td>
+<td>Waiting</td>
+<td>Service</td>
+</tr>
+<tr>
+<td>"Staff was rude"</td>
+<td>Behaviour</td>
+<td>Service</td>
+</tr>
+<tr>
+<td>"Pack leaks"</td>
+<td>Leak</td>
+<td>Packaging</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tools:</strong> NVivo, word cloud, text and sentiment analysis.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Qualitative</th>
+<th>Quantitative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers</td>
+<td>Why?</td>
+<td>How many?</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Words</td>
+<td>Numbers</td>
+</tr>
+<tr>
+<td>Sample</td>
+<td>Small</td>
+<td>Large</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-4-4">4.4 Combining primary and secondary data <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Primary</th>
+<th>Secondary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Collected by you</td>
+<td>Collected already by others</td>
+</tr>
+<tr>
+<td>Cost, time</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Fit</td>
+<td>Exact</td>
+<td>May not fit</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Your survey</td>
+<td>Census, industry report</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> secondary: the green tea market is growing. Primary: 60% of young people in Pune will try ours. Together: launch in Pune colleges. This cross-checking is called <strong>triangulation</strong>.</p>
+</div></section><section id="unit-5"><h2 class="uh"><span>Unit 5</span>Digital marketing analytics</h2><div class="notes">
+<h3 id="unit-5-1">5.1 Website analytics <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><line x1="360.0" y1="165.0" x2="360.0" y2="42.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="587.8" y2="103.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="587.8" y2="226.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="360.0" y2="288.0" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="132.2" y2="226.5" stroke="#9aa7b8" stroke-width="2"/><line x1="360.0" y1="165.0" x2="132.2" y2="103.5" stroke="#9aa7b8" stroke-width="2"/><rect x="275.0" y="12.0" width="170" height="60" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="360.0" y="38.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Organic</text><text x="360.0" y="57.6" text-anchor="middle" font-size="10.5" fill="#333">Google search</text><rect x="502.7646811953074" y="73.49999999999999" width="170" height="60" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="587.7646811953074" y="99.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Paid</text><text x="587.7646811953074" y="119.1" text-anchor="middle" font-size="10.5" fill="#333">ads</text><rect x="502.7646811953074" y="196.49999999999997" width="170" height="60" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="587.7646811953074" y="222.5" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Social</text><text x="587.7646811953074" y="242.1" text-anchor="middle" font-size="10.5" fill="#333">Instagram</text><rect x="275.00000000000006" y="258.0" width="170" height="60" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.00000000000006" y="284.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Direct</text><text x="360.00000000000006" y="303.6" text-anchor="middle" font-size="10.5" fill="#333">types the address</text><rect x="47.235318804692696" y="196.50000000000006" width="170" height="60" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="132.2353188046927" y="222.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Referral</text><text x="132.2353188046927" y="242.1" text-anchor="middle" font-size="10.5" fill="#333">other sites</text><rect x="47.23531880469264" y="73.49999999999999" width="170" height="60" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="132.23531880469264" y="99.5" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Email</text><text x="132.23531880469264" y="119.1" text-anchor="middle" font-size="10.5" fill="#333">newsletter</text><rect x="275.0" y="127.0" width="170" height="76" rx="10" fill="#dbe7f7" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="170.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">Your website</text></svg><figcaption>Six traffic sources</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+<th>If poor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users, sessions</td>
+<td>People; visits</td>
+<td>More promotion</td>
+</tr>
+<tr>
+<td>Bounce rate</td>
+<td>Visits that leave without engaging</td>
+<td>Faster page, right message</td>
+</tr>
+<tr>
+<td>Traffic source</td>
+<td>Where they come from</td>
+<td>Spend more on the best one</td>
+</tr>
+<tr>
+<td>Session duration</td>
+<td>Average time of a visit</td>
+<td>Better content</td>
+</tr>
+<tr>
+<td>Conversion rate</td>
+<td>Buyers ÷ visits</td>
+<td>Easier checkout</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Traffic sources:</strong> organic search, paid search, social, direct, referral, email.</p>
+<p><strong>Solved:</strong> 5,000 sessions, 2,000 not engaged: bounce rate = <strong>40%</strong>.</p>
+<h3 id="unit-5-2">5.2 Google Analytics (GA4) <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> a free Google tool that shows <strong>who visits, from where, and what they do</strong>.</p>
+<p><strong>Steps:</strong> make an account → add the tag to the site → set events → mark <strong>key events</strong> (such as purchase) → read reports.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Report</th>
+<th>Tells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acquisition</td>
+<td>Where visitors come from</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>What they see and do</td>
+</tr>
+<tr>
+<td>Monetisation</td>
+<td>What they buy</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Do they come back?</td>
+</tr>
+<tr>
+<td>Realtime</td>
+<td>Who is there now</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In GA4,</strong> an <strong>engaged session</strong> lasts more than 10 seconds, or has a key event, or has 2 or more page views. <strong>Bounce rate = 100% − engagement rate.</strong></p>
+<p><strong>UTM tags</strong> are added to links to know which post brought the visit: <code>?utm_source=instagram&amp;utm_medium=story&amp;utm_campaign=diwali</code></p>
+<h3 id="unit-5-3">5.3 Social media analytics <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula or meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reach</td>
+<td><strong>Different people</strong> who saw it</td>
+</tr>
+<tr>
+<td>Impressions</td>
+<td><strong>Total times</strong> it was seen</td>
+</tr>
+<tr>
+<td>Engagement rate</td>
+<td>(Likes + comments + shares + saves) ÷ reach × 100</td>
+</tr>
+<tr>
+<td>Follower growth</td>
+<td>New ÷ old × 100</td>
+</tr>
+<tr>
+<td>Share of voice</td>
+<td>Your mentions ÷ all brands' mentions × 100</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> 400 likes, 60 comments, 40 shares, reach 10,000: 500 ÷ 10,000 = <strong>5%</strong>.</p>
+<p><strong>Sentiment analysis:</strong> the computer marks comments as positive, neutral or negative. <strong>Net sentiment</strong> = (positive − negative) ÷ total. With 300, 120 and 80 comments: 220 ÷ 500 = <strong>+44%</strong>. <strong>Weak at sarcasm:</strong> "Great, late again!"</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Platform</th>
+<th>Tool</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facebook, Instagram</td>
+<td>Meta Business Suite, Insights</td>
+<td>Reach, saves, reel views</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>Page Analytics</td>
+<td>Job titles, clicks</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>YouTube Studio</td>
+<td>Watch time</td>
+</tr>
+<tr>
+<td>All together</td>
+<td>Metricool, Hootsuite, Power BI</td>
+<td>Comparison</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-5-4">5.4 Campaign performance: CTR, CPC and more <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 142" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20.0" y="6.0" width="560.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="300" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Impressions: 1,00,000</text><rect x="100.0" y="52.0" width="400.0" height="34.0" rx="4" fill="#e2f4f2" stroke="#17877c" stroke-width="1.5"/><text x="300" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Clicks: 2,000</text><text x="640" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">CTR 2%</text><rect x="170.0" y="98.0" width="260.0" height="34.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="300" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Orders: 80</text><text x="640" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Conversion 4%</text></svg><figcaption>The campaign as a funnel (widths are not to scale)</figcaption></figure>
+
+<p><strong>Solved:</strong> spend ₹20,000; impressions 1,00,000; clicks 2,000; orders 80; sales ₹1,60,000.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTR</td>
+<td>Clicks ÷ impressions × 100</td>
+<td><strong>2%</strong></td>
+</tr>
+<tr>
+<td>CPC</td>
+<td>Spend ÷ clicks</td>
+<td><strong>₹10</strong></td>
+</tr>
+<tr>
+<td>CPM</td>
+<td>Spend ÷ impressions × 1,000</td>
+<td><strong>₹200</strong></td>
+</tr>
+<tr>
+<td>Conversion rate</td>
+<td>Orders ÷ clicks × 100</td>
+<td><strong>4%</strong></td>
+</tr>
+<tr>
+<td>CPA</td>
+<td>Spend ÷ orders</td>
+<td><strong>₹250</strong></td>
+</tr>
+<tr>
+<td>ROAS</td>
+<td>Sales ÷ spend</td>
+<td><strong>8 times</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reading them together:</strong> high CTR with low conversion = a good ad but a poor page. Low CTR = change the picture or audience.</p>
+<p><strong>A/B test:</strong> show version A to half and B to half, change <strong>only one thing</strong>, and keep the winner after enough visits.</p>
+<h3 id="unit-5-5">5.5 Attribution modelling <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="130" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">First click</text><rect x="140.0" y="40.0" width="552.0" height="28.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="416" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">1,200</text><text x="130" y="96" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Last click</text><rect x="140.0" y="78.0" width="552.0" height="28.0" rx="0" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="416" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,200</text><text x="130" y="134" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Linear</text><rect x="140.0" y="116.0" width="138.0" height="28.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="209" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">300</text><rect x="278.0" y="116.0" width="138.0" height="28.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="347" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">300</text><rect x="416.0" y="116.0" width="138.0" height="28.0" rx="0" fill="#efe9fb" stroke="#6b46b8" stroke-width="1.5"/><text x="485" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">300</text><rect x="554.0" y="116.0" width="138.0" height="28.0" rx="0" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="623" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">300</text><text x="130" y="172" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Time decay</text><rect x="140.0" y="154.0" width="36.8" height="28.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="158" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">80</text><rect x="176.8" y="154.0" width="73.6" height="28.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="214" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">160</text><rect x="250.4" y="154.0" width="147.2" height="28.0" rx="0" fill="#efe9fb" stroke="#6b46b8" stroke-width="1.5"/><text x="324" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">320</text><rect x="397.6" y="154.0" width="294.4" height="28.0" rx="0" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="545" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">640</text><text x="130" y="210" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Position based</text><rect x="140.0" y="192.0" width="220.8" height="28.0" rx="0" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="250" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">480</text><rect x="360.8" y="192.0" width="55.2" height="28.0" rx="0" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="388" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">120</text><rect x="416.0" y="192.0" width="55.2" height="28.0" rx="0" fill="#efe9fb" stroke="#6b46b8" stroke-width="1.5"/><text x="444" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">120</text><rect x="471.2" y="192.0" width="220.8" height="28.0" rx="0" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="582" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">480</text><rect x="140.0" y="6.0" width="16.0" height="16.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="162" y="19" text-anchor="start" font-size="12.5" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Instagram</text><rect x="270.0" y="6.0" width="16.0" height="16.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="292" y="19" text-anchor="start" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Search</text><rect x="400.0" y="6.0" width="16.0" height="16.0" rx="4" fill="#efe9fb" stroke="#6b46b8" stroke-width="1.5"/><text x="422" y="19" text-anchor="start" font-size="12.5" font-weight="700" fill="#6b46b8" paint-order="stroke" stroke="#fff" stroke-width="3">Email</text><rect x="530.0" y="6.0" width="16.0" height="16.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="552" y="19" text-anchor="start" font-size="12.5" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Direct</text></svg><figcaption>Who gets the credit for a ₹1,200 sale?</figcaption></figure>
+
+<p><strong>What it is:</strong> deciding <strong>which touchpoint gets credit</strong> for a sale.</p>
+<p><strong>Solved:</strong> Instagram ad → Google search → Email → Direct visit → buys for <strong>₹1,200</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Model</th>
+<th>Instagram</th>
+<th>Search</th>
+<th>Email</th>
+<th>Direct</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First click</td>
+<td>1,200</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>All to the first</td>
+</tr>
+<tr>
+<td>Last click</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1,200</td>
+<td>All to the last</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td>300</td>
+<td>300</td>
+<td>300</td>
+<td>300</td>
+<td>Equal</td>
+</tr>
+<tr>
+<td>Time decay</td>
+<td>80</td>
+<td>160</td>
+<td>320</td>
+<td>640</td>
+<td>Later gets more (doubles here)</td>
+</tr>
+<tr>
+<td>Position based</td>
+<td>480</td>
+<td>120</td>
+<td>120</td>
+<td>480</td>
+<td>40–20–40</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Data-driven attribution:</strong> the computer learns the credit from real paths.</p>
+<p><strong>Danger of last click:</strong> you may stop Instagram, though it began the sale.</p>
+</div></section><section id="unit-6"><h2 class="uh"><span>Unit 6</span>Pricing and sales analytics</h2><div class="notes">
+<h3 id="unit-6-1">6.1 Dynamic pricing <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> price <strong>changes with demand, time or customer</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time based</td>
+<td>Morning movie shows are cheap</td>
+</tr>
+<tr>
+<td>Demand based (surge)</td>
+<td>Cab fare in the rain</td>
+</tr>
+<tr>
+<td>Stock based</td>
+<td>Last flight seats cost more</td>
+</tr>
+<tr>
+<td>Competitor based</td>
+<td>Online shops match prices</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good:</strong> more revenue, fills empty seats. <strong>Bad:</strong> customers may feel cheated. <strong>Rule:</strong> be open and set a maximum.</p>
+<h3 id="unit-6-2">6.2 Price sensitivity analysis <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M80,12 L80,175 L680,175" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M80,175 L88,167 L96,159 L104,151 L112,143 L120,136 L128,129 L136,122 L144,115 L152,109 L160,103 L168,97 L176,91 L184,86 L192,81 L200,76 L208,71 L216,67 L224,63 L232,59 L240,55 L248,52 L256,48 L264,45 L272,43 L280,40 L288,38 L296,36 L304,34 L312,32 L320,31 L328,30 L336,29 L344,28 L352,28 L360,28 L368,28 L376,28 L384,29 L392,30 L400,31 L408,32 L416,34 L424,36 L432,38 L440,40 L448,43 L456,45 L464,48 L472,52 L480,55 L488,59 L496,63 L504,67 L512,71 L520,76 L528,81 L536,86 L544,91 L552,97 L560,103 L568,109 L576,115 L584,122 L592,129 L600,136 L608,143 L616,151 L624,159 L632,167 L640,175" fill="none" stroke="#2b6cb0" stroke-width="2.4" /><path d="M360,28 L360,175" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="360" cy="28" r="5" fill="#d9822b"/><text x="370" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Best: ₹130, profit ₹49,000</text><text x="80" y="193" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">₹60 (cost)</text><text x="360" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">₹130</text><text x="640" y="193" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">₹200 (no demand)</text><text x="380" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Price</text><text x="88" y="18" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Profit</text></svg><figcaption>Profit rises, reaches a top and then falls as price goes up</figcaption></figure>
+
+<p><strong>Elasticity</strong> = % change in quantity ÷ % change in price.</p>
+<p><strong>Solved:</strong> price rises ₹100 → ₹110, demand falls 1,000 → 850.</p>
+<ol>
+<li>−15% ÷ +10% = <strong>−1.5</strong>: elastic (above 1)</li>
+<li>Sales: 1,00,000 → 110 × 850 = <strong>₹93,500</strong>. Raising the price was a mistake.</li>
+</ol>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Value</th>
+<th>Name</th>
+<th>Price rise does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Above 1</td>
+<td>Elastic (snacks)</td>
+<td>Sales value falls</td>
+</tr>
+<tr>
+<td>Below 1</td>
+<td>Inelastic (salt, medicine)</td>
+<td>Sales value rises</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Best price (solved):</strong> demand Q = 2,000 − 10P, cost ₹60 each. Profit is highest at P = (200 + 60) ÷ 2 = <strong>₹130</strong> (200 is the price at which demand becomes zero). Q = 700, profit = 70 × 700 = <strong>₹49,000</strong>.</p>
+<p><strong>Van Westendorp method:</strong> ask four prices: too cheap, cheap, costly, too costly. The lines show the acceptable range.</p>
+<h3 id="unit-6-3">6.3 Sales funnel analysis <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 188" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="20.0" y="6.0" width="560.0" height="34.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="300" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Visitors: 10,000</text><rect x="85.0" y="52.0" width="430.0" height="34.0" rx="4" fill="#e2f4f2" stroke="#17877c" stroke-width="1.5"/><text x="300" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Leads: 2,000</text><text x="640" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text><rect x="145.0" y="98.0" width="310.0" height="34.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="300" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Qualified: 500</text><text x="640" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">25%</text><rect x="195.0" y="144.0" width="210.0" height="34.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="300" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Customers: 100</text><text x="640" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text></svg><figcaption>Sales funnel: only 1 visitor in 100 buys (widths are not to scale)</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Number</th>
+<th>Moved from the last stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visitors</td>
+<td>10,000</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Leads</td>
+<td>2,000</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Qualified</td>
+<td>500</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>100</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Overall</strong> = 100 ÷ 10,000 = <strong>1%</strong>.</p>
+<p><strong>What if?</strong> Improve the last stage from 20% to 30%: 150 customers, <strong>50% more sales with the same ad money</strong>.</p>
+<h3 id="unit-6-4">6.4 Sales forecasting <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M80,12 L80,180 L680,180" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M120,124 L280,96 L440,68" fill="none" stroke="#2b6cb0" stroke-width="3" /><path d="M440,68 L600,40" fill="none" stroke="#2e8b57" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M440,68 L600,96" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="124" r="5" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="120" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">120</text><circle cx="280" cy="96" r="5" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="280" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">130</text><circle cx="440" cy="68" r="5" fill="#d9e5f1" stroke="#2b6cb0" stroke-width="2"/><text x="440" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">140</text><circle cx="600" cy="40" r="5" fill="#2e8b57"/><text x="600" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Trend 150</text><circle cx="600" cy="96" r="5" fill="#d9822b"/><text x="600" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Average 130</text><text x="120" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Apr</text><text x="280" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">May</text><text x="440" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jun</text><text x="600" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Jul</text></svg><figcaption>Two forecasts for July: the average stays behind a rising trend</figcaption></figure>
+
+<p><strong>Solved:</strong> sales in April 120, May 130, June 140 (₹'000).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Method</th>
+<th>July</th>
+<th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moving average (3)</td>
+<td>(120 + 130 + 140) ÷ 3 = <strong>130</strong></td>
+<td>Behind when sales are rising</td>
+</tr>
+<tr>
+<td>Trend line</td>
+<td>Rises 10 a month: <strong>150</strong></td>
+<td>Better here</td>
+</tr>
+<tr>
+<td>Smoothing (α = 0.5, last forecast 130)</td>
+<td>0.5 × 140 + 0.5 × 130 = <strong>135</strong></td>
+<td>Between the two</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In Power BI:</strong> line chart → Analytics pane → Forecast → length and seasonality.</p>
+<h3 id="unit-6-5">6.5 Sales pipeline performance <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="100" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">All deals</text><rect x="110.0" y="3.0" width="460.0" height="24.0" rx="4" fill="#f3f6fa" stroke="#5f6b7a" stroke-width="1.5"/><text x="578" y="20" text-anchor="start" font-size="13" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">₹12,00,000</text><text x="100" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Weighted</text><rect x="110.0" y="49.0" width="207.0" height="24.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="325" y="66" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">₹5,40,000: the realistic figure</text><text x="110" y="118" text-anchor="start" font-size="13" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1,00,000 + 2,00,000 + 2,40,000</text></svg><figcaption>Pipeline value and expected value</figcaption></figure>
+
+<p><strong>Pipeline</strong> = all open deals, by stage.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Deal</th>
+<th>Value ₹</th>
+<th>Chance</th>
+<th>Weighted ₹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: first meeting</td>
+<td>5,00,000</td>
+<td>20%</td>
+<td>1,00,000</td>
+</tr>
+<tr>
+<td>B: proposal</td>
+<td>4,00,000</td>
+<td>50%</td>
+<td>2,00,000</td>
+</tr>
+<tr>
+<td>C: final talks</td>
+<td>3,00,000</td>
+<td>80%</td>
+<td>2,40,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>12,00,000</strong></td>
+<td></td>
+<td><strong>5,40,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Expected sales ₹5.4 lakh, not ₹12 lakh.</strong></p>
+<p><strong>Sales velocity</strong> = deals × average value × win rate ÷ days in the cycle = 30 × 40,000 × 25% ÷ 60 = <strong>₹5,000 a day</strong>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Funnel</th>
+<th>Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View of</td>
+<td>The customer's steps</td>
+<td>The seller's deals</td>
+</tr>
+<tr>
+<td>Shows</td>
+<td>Conversion %</td>
+<td>Value and stage</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-7"><h2 class="uh"><span>Unit 7</span>Product and brand analytics</h2><div class="notes">
+<h3 id="unit-7-1">7.1 Product life cycle analytics <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 225" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M50,14 L50,190 L700,190" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M60,185 L120,178 L180,160 L240,120 L300,75 L360,48 L430,38 L500,40 L560,58 L620,95 L680,135" fill="none" stroke="#2b6cb0" stroke-width="3" /><path d="M190,20 L190,190" fill="none" stroke="#c9d3e0" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M370,20 L370,190" fill="none" stroke="#c9d3e0" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M535,20 L535,190" fill="none" stroke="#c9d3e0" stroke-width="1.2" stroke-dasharray="4 4"/><text x="120" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Introduction</text><text x="280" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Growth</text><text x="452" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Maturity</text><text x="618" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Decline</text><text x="58" y="22" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text></svg><figcaption>Product life cycle</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Data shows</th>
+<th>Watch</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction</td>
+<td>Low sales, loss</td>
+<td>Trial, awareness</td>
+<td>Inform</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Fast rise</td>
+<td>Share, repeat</td>
+<td>Add places</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>Flat</td>
+<td>Profit, churn</td>
+<td>New uses, offers</td>
+</tr>
+<tr>
+<td>Decline</td>
+<td>Falling</td>
+<td>Cost, stock</td>
+<td>Renew or stop</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> growth of 40%, 22%, 6%, 1% over four years means the product has reached <strong>maturity</strong>.</p>
+<h3 id="unit-7-2">7.2 New product performance <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="130" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Target people</text><rect x="140.0" y="3.0" width="440.0" height="24.0" rx="4" fill="#f3f6fa" stroke="#5f6b7a" stroke-width="1.5"/><text x="588" y="20" text-anchor="start" font-size="13" font-weight="700" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">1,00,000</text><text x="130" y="62" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Aware 50%</text><rect x="140.0" y="45.0" width="220.0" height="24.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="368" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">50,000</text><text x="130" y="104" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Can buy 60%</text><rect x="140.0" y="87.0" width="132.0" height="24.0" rx="4" fill="#e2f4f2" stroke="#17877c" stroke-width="1.5"/><text x="280" y="104" text-anchor="start" font-size="13" font-weight="700" fill="#17877c" paint-order="stroke" stroke="#fff" stroke-width="3">30,000</text><text x="130" y="146" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Try 20%</text><rect x="140.0" y="129.0" width="26.4" height="24.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="174" y="146" text-anchor="start" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">6,000</text><text x="130" y="188" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Repeat 30%</text><rect x="140.0" y="171.0" width="7.9" height="24.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="156" y="188" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">1,800</text></svg><figcaption>From target people to repeat buyers</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial rate</td>
+<td>First-time buyers ÷ target people</td>
+</tr>
+<tr>
+<td>Repeat rate</td>
+<td>Buy again ÷ first-time buyers</td>
+</tr>
+<tr>
+<td>Share of sales from new products</td>
+<td>New sales ÷ all sales</td>
+</tr>
+<tr>
+<td>Cannibalisation</td>
+<td>New sales taken from your own old product</td>
+</tr>
+<tr>
+<td>Time to break even</td>
+<td>Months until cost is recovered</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved:</strong> 1,00,000 target people; 50% aware; available to 60%; 20% of them try; 30% repeat.</p>
+<ol>
+<li>Triers = 1,00,000 × 0.5 × 0.6 × 0.2 = <strong>6,000</strong></li>
+<li>Repeat buyers = 6,000 × 0.3 = <strong>1,800</strong></li>
+</ol>
+<p><strong>Low trial</strong> = weak promotion or price. <strong>Low repeat</strong> = weak product.</p>
+<h3 id="unit-7-3">7.3 Measuring brand awareness <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 194" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><polygon points="100,184 620,184 533,129 187,129" fill="#dae5f2" stroke="#2f6db5" stroke-width="2"/><text x="360" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Aided recall</text><text x="360" y="170" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1f3a5f">80%: know it when told</text><polygon points="187,126 533,126 447,71 273,71" fill="#d5e9e7" stroke="#14857a" stroke-width="2"/><text x="360" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Unaided recall</text><text x="360" y="112" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1f3a5f">45%: remember it</text><polygon points="273,68 447,68 360,13 360,13" fill="#d9822b" opacity="0.9"/><text x="360" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f3a5f">Top of mind</text><text x="360" y="54" text-anchor="middle" font-size="9.5" font-weight="400" fill="#1f3a5f">20%</text></svg><figcaption>Brand awareness pyramid</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Level</th>
+<th>Question</th>
+<th>200 people</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top of mind</td>
+<td>First brand you name?</td>
+<td>40</td>
+<td><strong>20%</strong></td>
+</tr>
+<tr>
+<td>Unaided recall</td>
+<td>Which brands do you know?</td>
+<td>90</td>
+<td><strong>45%</strong></td>
+</tr>
+<tr>
+<td>Aided recall</td>
+<td>Do you know this one?</td>
+<td>160</td>
+<td><strong>80%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Meaning:</strong> people <strong>recognise</strong> the brand but don't <strong>remember</strong> it by themselves. Advertise more often.</p>
+<p><strong>Other signs:</strong> brand searches, direct visits, share of voice.</p>
+<h3 id="unit-7-4">7.4 Brand equity and customer perception <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 246" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><path d="M360,14 L360,236" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><path d="M60,125 L660,125" fill="none" stroke="#5f6b7a" stroke-width="1.4" /><text x="660" y="142" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">High price</text><text x="60" y="142" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Low price</text><text x="368" y="22" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">High quality</text><text x="368" y="236" text-anchor="start" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Low quality</text><circle cx="560" cy="60" r="24" fill="#d9e5f1" fill-opacity=".2" stroke="#2b6cb0" stroke-width="2"/><text x="560" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">Brand A</text><circle cx="170" cy="190" r="24" fill="#d9822b" fill-opacity=".2" stroke="#d9822b" stroke-width="2"/><text x="170" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">Brand B</text><circle cx="580" cy="185" r="24" fill="#f4dbd9" fill-opacity=".2" stroke="#c0392b" stroke-width="2"/><text x="580" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Brand C</text><circle cx="220" cy="62" r="24" fill="#2e8b57" fill-opacity=".2" stroke="#2e8b57" stroke-width="2"/><text x="220" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Us</text></svg><figcaption>Perceptual map: we offer high quality at a low price; Brand C is in trouble</figcaption></figure>
+
+<p><strong>Brand equity:</strong> the <strong>extra value</strong> a name adds. <strong>Example:</strong> a plain T-shirt sells at ₹300 and the same one with a famous logo at ₹900: the price premium is ₹600.</p>
+<p><strong>Aaker's parts:</strong> awareness, associations, perceived quality, loyalty, other assets (patents).</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Tells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perceptual map</td>
+<td>Position against rivals (price, quality)</td>
+</tr>
+<tr>
+<td>NPS</td>
+<td>Will they recommend?</td>
+</tr>
+<tr>
+<td>Brand tracking survey</td>
+<td>Change every quarter</td>
+</tr>
+<tr>
+<td>Sentiment analysis</td>
+<td>Mood online</td>
+</tr>
+<tr>
+<td>Conjoint</td>
+<td>How much the name is worth</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="unit-8"><h2 class="uh"><span>Unit 8</span>Marketing analytics case studies</h2><div class="notes">
+<p>The cases below are <strong>made-up examples</strong> for practice.</p>
+<h3 id="unit-8-1">8.1 Case 1: segmentation for a retail chain <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Problem:</strong> the same coupon goes to 1,00,000 members, and only 2% use it.</p>
+<p><strong>Analysis (RFM):</strong></p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Group</th>
+<th>Members</th>
+<th>Share of sales</th>
+<th>Offer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Champions</td>
+<td>15%</td>
+<td>45%</td>
+<td>Early sale, no discount</td>
+</tr>
+<tr>
+<td>Regulars</td>
+<td>35%</td>
+<td>38%</td>
+<td>Points for a bigger basket</td>
+</tr>
+<tr>
+<td>At risk</td>
+<td>20%</td>
+<td>12%</td>
+<td>20% off, valid 7 days</td>
+</tr>
+<tr>
+<td>Lost</td>
+<td>30%</td>
+<td>5%</td>
+<td>SMS only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lesson:</strong> half of the members bring 83% of sales. Give discounts only to those who <strong>need</strong> a push.</p>
+<h3 id="unit-8-2">8.2 Case 2: e-commerce campaign <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="110" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Search ads</text><rect x="120.0" y="3.0" width="440.0" height="24.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="568" y="20" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">6.0 ✓</text><text x="110" y="60" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Instagram</text><rect x="120.0" y="43.0" width="220.0" height="24.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.5"/><text x="348" y="60" text-anchor="start" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">3.0 ✓</text><text x="110" y="100" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Display</text><rect x="120.0" y="83.0" width="73.3" height="24.0" rx="4" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/><text x="201" y="100" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">1.0 ✗</text><path d="M303,0 L303,112" fill="none" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="6 4"/><text x="303" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">break-even 2.5</text></svg><figcaption>ROAS of each channel against break-even</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Channel</th>
+<th>Spend ₹</th>
+<th>Orders</th>
+<th>CPA ₹</th>
+<th>Sales ₹</th>
+<th>ROAS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search ads</td>
+<td>1,00,000</td>
+<td>400</td>
+<td>250</td>
+<td>6,00,000</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>Instagram</td>
+<td>1,00,000</td>
+<td>250</td>
+<td>400</td>
+<td>3,00,000</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>50,000</td>
+<td>50</td>
+<td>1,000</td>
+<td>50,000</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision:</strong> if margin is 40%, break-even ROAS = 1 ÷ 0.4 = <strong>2.5</strong>. Search and Instagram earn; <strong>display loses</strong>. Before stopping it, check attribution: display may start the journey. Move half of its money to search and test.</p>
+<h3 id="unit-8-3">8.3 Case 3: product launch review <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>A juice brand after 3 months:</strong> awareness 60% (target 50%) ✓; trial 18% (15%) ✓; repeat 12% (30%) ✗.</p>
+<p><strong>Finding:</strong> promotion worked and the <strong>product did not</strong>. Reviews say "too sweet". <strong>Action:</strong> reduce sugar, test with 100 people, relaunch, and hold advertising until repeat crosses 25%.</p>
+<h3 id="unit-8-4">8.4 Case 4: social media ROI <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Skincare brand:</strong> influencers ₹25,000, ads ₹10,000, content ₹5,000: total ₹40,000. Sales by coupon code ₹1,50,000, margin 40%.</p>
+<ol>
+<li>Gross profit = ₹60,000</li>
+<li>ROI = (60,000 − 40,000) ÷ 40,000 = <strong>50%</strong></li>
+<li><strong>Not counted:</strong> 3,000 new followers, sales without the code. So real value may be higher.</li>
+</ol>
+</div></section><section id="unit-9"><h2 class="uh"><span>Unit 9</span>Final project and presentation</h2><div class="notes">
+<h3 id="unit-9-1">9.1 Steps of the project <span class="star" title="likely to be asked">★</span></h3>
+<ol>
+<li><strong>Problem:</strong> one clear question, "Why do 70% leave the cart?"</li>
+<li><strong>Data:</strong> website, sales, survey of 100 people.</li>
+<li><strong>Clean</strong> in Power Query.</li>
+<li><strong>Analyse:</strong> funnel by device and city.</li>
+<li><strong>Find:</strong> phone users drop at the payment page.</li>
+<li><strong>Solution:</strong> UPI first, fewer boxes, show delivery cost early.</li>
+<li><strong>Expected gain:</strong> conversion 2% → 2.6% gives 30% more orders.</li>
+<li><strong>Report</strong> and <strong>present</strong>.</li>
+</ol>
+<p><strong>Report:</strong> title, summary, problem, method, findings with charts, advice, limits, sources.</p>
+<h3 id="unit-9-2">9.2 The Power BI dashboard and presentation <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="8.0" width="700.0" height="300.0" rx="4" fill="#fbfcfe" stroke="#b9c6d8" stroke-width="1.5"/><rect x="20.0" y="18.0" width="110.0" height="280.0" rx="4" fill="#f3f6fa" stroke="#b9c6d8" stroke-width="1.5"/><text x="75" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Slicers</text><rect x="32.0" y="54.0" width="86.0" height="28.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="75" y="73" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Month ▾</text><rect x="32.0" y="94.0" width="86.0" height="28.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="75" y="113" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">City ▾</text><rect x="32.0" y="134.0" width="86.0" height="28.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="75" y="153" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Channel ▾</text><rect x="140.0" y="18.0" width="133.0" height="54.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="206" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><text x="206" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">₹9.5 L</text><rect x="281.0" y="18.0" width="133.0" height="54.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="347" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">ROAS</text><text x="347" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">3.8</text><rect x="422.0" y="18.0" width="133.0" height="54.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="488" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">CPA</text><text x="488" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">₹357</text><rect x="563.0" y="18.0" width="133.0" height="54.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="629" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Orders</text><text x="629" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">700</text><rect x="140.0" y="82.0" width="272.0" height="216.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="276" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Orders by channel</text><rect x="180.0" y="126.0" width="50.0" height="144.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="205" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><text x="205" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Search</text><rect x="255.0" y="180.0" width="50.0" height="90.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="280" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">250</text><text x="280" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Insta</text><rect x="330.0" y="252.0" width="50.0" height="18.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.5"/><text x="355" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">50</text><text x="355" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Display</text><rect x="422.0" y="82.0" width="274.0" height="216.0" rx="4" fill="#fff" stroke="#b9c6d8" stroke-width="1.5"/><text x="559" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Spend share</text><text x="500" y="142" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Search</text><rect x="508.0" y="126.0" width="120.0" height="24.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="636" y="143" text-anchor="start" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">40%</text><text x="500" y="190" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Insta</text><rect x="508.0" y="174.0" width="120.0" height="24.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="636" y="191" text-anchor="start" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">40%</text><text x="500" y="238" text-anchor="end" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">Display</text><rect x="508.0" y="222.0" width="60.0" height="24.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.5"/><text x="576" y="239" text-anchor="start" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">20%</text></svg><figcaption>A one-page report using the numbers of Case 2</figcaption></figure>
+
+<p><strong>One page:</strong> top: 4 cards (sales, ROI, CAC, conversion); middle: funnel and trend; bottom: channel table; left: slicers (month, city).</p>
+<p><strong>10-minute talk:</strong> problem 1, data 1, findings 4, advice 2, questions 2. <strong>Give each member a role</strong> and end with one clear request.</p>
+<p><strong>Marks usually look at:</strong> clear problem, right data, correct analysis, useful advice, teamwork.</p></div></section><div class="pager"><a class="btn" href="index.html">← Marketing Analytics using Power BI</a><a class="btn dark" href="pyq.html">Important questions →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
