@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 5: Calculations and expressions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/tableau/index.html">Business Intelligence Tool: Tableau</a><span>›</span><b>Unit 5</b></nav><a class="dlbtn" href="unit-5.pdf" download="Business Intelligence Tool - Tableau - Unit 5 - Calculations and expressions.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 5 · Business Intelligence Tool: Tableau</span>Calculations and expressions</h1><div class="notes">
+<h3 id="unit-5-1">5.1 Calculated fields <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="130" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">Average of each row&#x27;s ratio</text><text x="520" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">Total profit ÷ total sales</text><rect x="20.0" y="36.0" width="320.0" height="86.0" rx="3" fill="#fdeceb" stroke="#c0392b" stroke-width="1.4"/><text x="180" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">20%, 20%, −10%, 28.75%</text><text x="180" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b" paint-order="stroke" stroke="#fff" stroke-width="3">average = 14.7%  ✗</text><rect x="380.0" y="36.0" width="320.0" height="86.0" rx="3" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.4"/><text x="540" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">380 ÷ 2,000</text><text x="540" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">= 19%  ✓</text></svg><figcaption>West region: why the profit ratio must use SUM on both sides</figcaption></figure>
+
+<p><strong>What it is:</strong> a <strong>new field made with a formula</strong>. <strong>Steps:</strong> Analysis → Create Calculated Field → name → formula → "The calculation is valid" → OK.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td><code>[Sales] - [Profit]</code></td>
+<td>Order 1: 320</td>
+</tr>
+<tr>
+<td>Profit ratio</td>
+<td><code>SUM([Profit]) / SUM([Sales])</code></td>
+<td>All: 20%</td>
+</tr>
+<tr>
+<td>Average order</td>
+<td><code>SUM([Sales]) / COUNT([Order])</code></td>
+<td>625</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The most common mistake:</strong> <code>AVG([Profit] / [Sales])</code> gives the average of each row's ratio. For West this is <strong>14.7%</strong>. The right figure, <code>SUM([Profit]) / SUM([Sales])</code>, is 380 ÷ 2,000 = <strong>19%</strong>.</p>
+<h3 id="unit-5-2">5.2 Logical expressions <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Need</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two results</td>
+<td><code>IF [Profit] &lt; 0 THEN "Loss" ELSE "Profit" END</code></td>
+</tr>
+<tr>
+<td>Many results</td>
+<td><code>IF [Sales] &gt;= 800 THEN "Big" ELSEIF [Sales] &gt;= 500 THEN "Medium" ELSE "Small" END</code></td>
+</tr>
+<tr>
+<td>Short form</td>
+<td><code>IIF([Profit] &lt; 0, "Loss", "Profit")</code></td>
+</tr>
+<tr>
+<td>Exact matches</td>
+<td><code>CASE [Region] WHEN "West" THEN "W" WHEN "North" THEN "N" ELSE "S" END</code></td>
+</tr>
+<tr>
+<td>Both conditions</td>
+<td><code>IF [Region] = "West" AND [Sales] &gt; 400 THEN "Yes" ELSE "No" END</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Results on our data:</strong> Loss: order 5 only. Big: orders 4, 7, 8. Medium: 2, 3, 6. Small: 1, 5.</p>
+<p><strong>IF</strong> can test ranges; <strong>CASE</strong> only exact values of one field.</p>
+<h3 id="unit-5-3">5.3 Date and time calculations <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YEAR([Order Date])</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>DATEPART('month', [Order Date])</code></td>
+<td>1 for January</td>
+</tr>
+<tr>
+<td><code>DATENAME('month', [Order Date])</code></td>
+<td>"January"</td>
+</tr>
+<tr>
+<td><code>DATETRUNC('month', [Order Date])</code></td>
+<td>First day of that month</td>
+</tr>
+<tr>
+<td><code>DATEDIFF('day', #2026-01-05#, #2026-02-03#)</code></td>
+<td><strong>29</strong></td>
+</tr>
+<tr>
+<td><code>DATEADD('day', 7, #2026-01-05#)</code></td>
+<td>12 January 2026</td>
+</tr>
+<tr>
+<td><code>TODAY()</code>, <code>NOW()</code></td>
+<td>Date; date with time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Discrete month</strong> (blue) joins January of all years. <strong>Continuous month</strong> (green) keeps January 2025 and January 2026 apart.</p>
+<h3 id="unit-5-4">5.4 Text (string) calculations <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEFT("PUNE-411001", 4)</code></td>
+<td>PUNE</td>
+</tr>
+<tr>
+<td><code>RIGHT("PUNE-411001", 6)</code></td>
+<td>411001</td>
+</tr>
+<tr>
+<td><code>MID("PUNE-411001", 6, 3)</code></td>
+<td>411</td>
+</tr>
+<tr>
+<td><code>LEN("Pune")</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>UPPER("pune")</code></td>
+<td>PUNE</td>
+</tr>
+<tr>
+<td><code>TRIM("  Pune ")</code></td>
+<td>Pune</td>
+</tr>
+<tr>
+<td><code>REPLACE("Bombay", "Bombay", "Mumbai")</code></td>
+<td>Mumbai</td>
+</tr>
+<tr>
+<td><code>CONTAINS("Green Tea", "Tea")</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>SPLIT("Pune-West", "-", 2)</code></td>
+<td>West</td>
+</tr>
+<tr>
+<td><code>[City] + ", " + [Region]</code></td>
+<td>Pune, West</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Change types:</strong> <code>STR()</code>, <code>INT()</code>, <code>FLOAT()</code>, <code>DATE()</code>. A number must become text before you join it with text.</p>
+</div><div class="pager"><a class="btn" href="unit-4.html">← Unit 4</a><a class="btn dark" href="unit-6.html">Unit 6 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
