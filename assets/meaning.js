@@ -7,7 +7,7 @@
   const me = document.currentScript.src, base = me.slice(0, me.lastIndexOf('/') + 1), root = new URL('..', base).href;
   const css = document.createElement('link'); css.rel = 'stylesheet'; 
 
-  // ID of a Google Programmable Search Engine (programmablesearchengine.google.com). If it is empty, only the link to Google shows.
+  // ID of a Google Programmable Search Engine (programmablesearchengine.google.com). If it is empty, there are no Google results.
   const GOOGLE_ID = '044e2830321884ad4';
   const POS = {n: 'noun', v: 'verb', a: 'adjective', r: 'adverb'};
   const STOP = new Set('about above after again against also among because been before being below between both cannot could does doing down during each every from further have having here into itself just like many more most much must only other over same should some such than that their them then there these they this those through under until upon very were what when where which while will with within without would your yours make makes made take takes give gives need needs using used uses use well good best help helps people thing things work works come comes goes always often never less least first second last next new old big small high low'.split(' '));
@@ -19,7 +19,7 @@
 
   /* ---------- data ---------- */
   // Three files with a version in their address (filled in by meaning_data.py), so an old saved copy is never mixed with new code
-  const V = {"terms": "4a919dc3", "notes": "8c3f4cc4", "words": "47b8e648", "css": "ef9da192"};
+  const V = {"terms": "4a919dc3", "notes": "8c3f4cc4", "words": "47b8e648", "css": "ffff1b1b"};
   const data = {T: [], G: [], N: [], W: {}, F: {}}, index = new Map(), written = new Map(), loading = {};
   const add = (map, k, v) => { if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
   const limit = (promise, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('too slow')), ms); promise.then(ok, bad).finally(() => clearTimeout(t)); });
@@ -117,24 +117,18 @@
   }
 
   /* ---------- panel ---------- */
-  let panel, body, scroller, web, link, input, run = 0, opener = null, ctx = contextOf(null);
+  let panel, body, scroller, web, input, run = 0, opener = null, ctx = contextOf(null);
   const recent = () => { try { return JSON.parse(localStorage.getItem('meaning-recent')) || []; } catch (e) { return []; } };
   function remember(q) { try { localStorage.setItem('meaning-recent', JSON.stringify([q, ...recent().filter(x => x !== q)].slice(0, 8))); } catch (e) { /* private mode */ } }
   function build() {
-    panel = el('section', 'mn', '<div class="mnhead"><h2>Meaning</h2><button type="button" class="mnx">Close</button></div><form class="mnform"><input type="search" aria-label="Word or sentence" placeholder="Type a word" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button>Search</button></form><div class="mnscroll"><div class="mnbody" aria-live="polite"></div><div class="mnweb" hidden><h3>Google results</h3><div id="mnweb"></div></div><div class="mnlink"></div></div>');
+    panel = el('section', 'mn', '<div class="mnhead"><h2>Meaning</h2><button type="button" class="mnx">Close</button></div><form class="mnform"><input type="search" aria-label="Word or sentence" placeholder="Type a word" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button>Search</button></form><div class="mnscroll"><div class="mnbody" aria-live="polite"></div><div class="mnweb" hidden><h3>Google results</h3><p class="mnnote"></p><div id="mnweb"></div></div></div>');
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Meaning'); panel.hidden = true;
     document.body.appendChild(panel);
-    body = panel.querySelector('.mnbody'); scroller = panel.querySelector('.mnscroll'); web = panel.querySelector('.mnweb'); link = panel.querySelector('.mnlink'); input = panel.querySelector('input');
+    body = panel.querySelector('.mnbody'); scroller = panel.querySelector('.mnscroll'); web = panel.querySelector('.mnweb'); input = panel.querySelector('input');
     panel.querySelector('.mnx').addEventListener('click', close);
     panel.querySelector('form').addEventListener('submit', e => { e.preventDefault(); if (clean(input.value)) { input.blur(); show(input.value); } });
     scroller.addEventListener('click', e => {
-      const c = e.target.closest('[data-q]'); if (c) { show(c.dataset.q); return; }
-      const g = e.target.closest('.mngoogle');
-      if (g && matchMedia('(min-width:700px) and (pointer:fine)').matches) {
-        // a small window beside the notes; if the browser blocks it the link opens normally
-        const w = window.open(g.href, 'google-meaning', `width=520,height=${Math.min(760, screen.availHeight)},left=${Math.max(0, screen.availWidth - 540)},top=40`);
-        if (w) { e.preventDefault(); w.focus(); }
-      }
+      const c = e.target.closest('[data-q]'); if (c) show(c.dataset.q);
     });
   }
   function close() { run++; panel.hidden = true; if (opener && opener.isConnected) opener.focus(); opener = null; }
@@ -146,7 +140,6 @@
   const placeCard = p => `<div class="mncard"><p><b>${esc(p.heading)}</b></p><p>${esc(p.t)}</p><a class="src" href="${esc(root + p.url)}">Read this part of the notes</a></div>`;
   const wordCard = (w, s) => `<div class="mncard"><p><b>${esc(w)}</b> <span class="pos">${POS[s[0]]}</span></p><p>${esc(s[1])}</p></div>`;
   const sense = ([p, d, x]) => `<div class="mncard"><p><span class="pos">${POS[p] || esc(p)}</span>${esc(d)}</p>${x ? `<p><i>“${esc(x)}”</i></p>` : ''}</div>`;
-  const google = q => `<a class="mngoogle" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(topic(q))}">${web.hidden ? 'See Google results' : 'Open full Google search'}</a>`;
 
   /* ---------- Google results inside the panel ---------- */
   // the subject goes with every search, so "supplementary services" means the marketing ones
@@ -167,16 +160,28 @@
       }};
       const s = document.createElement('script'); s.async = true; s.src = 'https://cse.google.com/cse.js?cx=' + encodeURIComponent(GOOGLE_ID);
       s.onerror = () => bad(new Error('google')); document.head.appendChild(s);
-    }), 10000);
+    }), 10000).catch(e => { engine = null; throw e; });
   }
   function searchGoogle(q, id) {
-    link.innerHTML = google(q); if (!GOOGLE_ID) return;
-    web.hidden = true;
-    startGoogle().then(e => { if (id !== run) return; web.hidden = false; e.execute(topic(q)); link.innerHTML = google(q); }, () => { if (id === run) { web.hidden = true; link.innerHTML = google(q); } });
+    if (!GOOGLE_ID) return;
+    const note = web.querySelector('.mnnote'), box = web.querySelector('#mnweb');
+    const say = t => { note.innerHTML = t; note.hidden = !t; };
+    const failed = () => { if (id === run) { box.hidden = true; say(`Google did not answer. Check your internet, or allow this page in your ad blocker.<br><button type="button" class="mnretry" data-q="${esc(q)}">Try again</button>`); } };
+    web.hidden = false; box.hidden = true; say('Searching Google…');
+    startGoogle().then(e => {
+      if (id !== run) return;
+      e.clearAllResults(); e.execute(topic(q));
+      // Google fills the box by itself; wait for this search's answer, then show it
+      const t0 = Date.now(), timer = setInterval(() => {
+        if (id !== run) clearInterval(timer);
+        else if (box.querySelector('.gsc-result, .gs-no-results-result')) { clearInterval(timer); box.hidden = false; say(''); }
+        else if (Date.now() - t0 > 10000) { clearInterval(timer); if (box.textContent.trim()) { box.hidden = false; say(''); } else failed(); }
+      }, 100);
+    }).catch(failed);
   }
 
   function home() {
-    reveal(); input.value = ''; run++; web.hidden = true; link.innerHTML = '';
+    reveal(); input.value = ''; run++; web.hidden = true;
     const r = recent();
     body.innerHTML = '<p class="mnnote">Select any word or sentence in the notes and press Meaning, or type a word above.</p>' + (r.length ? section('Looked up before', chips(r)) : '');
     preload();
@@ -276,7 +281,7 @@
     const extra = done.map(d => d.value || '').join(''), retry = `<br><button type="button" class="mnretry" data-q="${esc(q)}">Try again</button>`;
     draw(extra, missing && !res.known ? 'Your internet is slow, so part of the word list did not load.' + retry
       : res.html || extra ? '' : jobs.length && done.every(d => d.status === 'rejected') ? 'This is not in your notes, and the online dictionary did not answer.' + retry
-        : 'No meaning found. Try selecting fewer words, or see Google below.');
+        : 'No meaning found. Try selecting fewer words.');
   }
 
   /* ---------- the button that appears on selection ---------- */
