@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 6: Functions and modularity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 6</b></nav><a class="dlbtn" href="unit-6.pdf" download="Basics of Python - Unit 6 - Functions and modularity.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 6 · Basics of Python</span>Functions and modularity</h1><div class="notes">
+<h3 id="unit-6-1">6.1 Functions <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10" y="20" width="170" height="34" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="41.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">price = 1000</text><rect x="10" y="72" width="170" height="34" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="95.0" y="93.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">discount = 10</text><line x1="180" y1="37" x2="258" y2="52" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><line x1="180" y1="89" x2="258" y2="74" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="260" y="26" width="220" height="74" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="370.0" y="58.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">final_price()</text><text x="370.0" y="79.5" text-anchor="middle" font-size="11.5" fill="#333">less discount, plus GST</text><line x1="480" y1="63" x2="558" y2="63" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="560" y="40" width="140" height="46" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="630.0" y="67.9" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57">1062.0</text><text x="518" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">return</text></svg><figcaption>A function: inputs go in, one answer comes out</figcaption></figure>
+
+<p><strong>What it is:</strong> a named block of code: give it <strong>input</strong>, get an <strong>output</strong>, use it again and again.</p>
+<pre><code>def final_price(price, gst=18, discount=0):
+    """Price after discount, with GST added"""
+    price = price - price * discount / 100
+    return price + price * gst / 100
+
+print(final_price(1000))
+print(final_price(1000, discount=10))
+print(final_price(200, gst=5))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1180.0
+1062.0
+210.0
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def</code></td>
+<td>Starts a function</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>Name in the definition: <code>price</code></td>
+</tr>
+<tr>
+<td>Argument</td>
+<td>Value you send: <code>1000</code></td>
+</tr>
+<tr>
+<td>Default value</td>
+<td>Used if you send nothing: <code>gst=18</code></td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Sends the answer back</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Benefits:</strong> write once, use often; easy to test; short main program.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>print</th>
+<th>return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does</td>
+<td>Shows on the screen</td>
+<td>Gives the value back to the program</td>
+</tr>
+<tr>
+<td>Can be used in the next calculation</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-6-2">6.2 Scope and lambda</h3>
+<p><strong>Local variable:</strong> lives only inside its function. <strong>Global variable:</strong> made outside, seen everywhere.</p>
+<p><strong>Lambda:</strong> a small function in one line.</p>
+<pre><code>products = [("Tea", 20), ("Coffee", 45), ("Snacks", 30)]
+products.sort(key=lambda p: p[1])
+print(products)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[('Tea', 20), ('Snacks', 30), ('Coffee', 45)]
+</code></pre>
+<h3 id="unit-6-3">6.3 Modular programming <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">main.py</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">runs the shop</text><path d="M360.0,72 L360.0,100 L122.0,100 L122.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="224.0" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="122.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">billing.py</text><text x="122.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">bills, GST</text><path d="M360.0,72 L360.0,100 L360.0,100 L360.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="248.0" y="124" width="224.0" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">stock.py</text><text x="360.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">items left</text><path d="M360.0,72 L360.0,100 L598.0,100 L598.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="486.0" y="124" width="224.0" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="598.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">report.py</text><text x="598.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">daily summary</text></svg><figcaption>Modular program: one file for each job</figcaption></figure>
+
+<p><strong>What it is:</strong> splitting a big program into small files (<strong>modules</strong>).</p>
+<p><strong>Example for a shop:</strong> <code>billing.py</code>, <code>stock.py</code>, <code>report.py</code>, and <code>main.py</code> that uses all three.</p>
+<pre><code>import math
+from statistics import mean
+print(math.ceil(4.2), math.sqrt(144))
+print(mean([400, 600, 500]))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>5 12.0
+500
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module</td>
+<td>One .py file</td>
+</tr>
+<tr>
+<td>Package</td>
+<td>A folder of modules</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>A big collection, such as Pandas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Benefits:</strong> easy to find errors, many people can work together, code is reused.</p>
+</div><div class="pager"><a class="btn" href="unit-5.html">← Unit 5</a><a class="btn dark" href="unit-7.html">Unit 7 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

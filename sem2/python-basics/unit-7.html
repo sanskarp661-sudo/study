@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7: File handling and data processing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 7</b></nav><a class="dlbtn" href="unit-7.pdf" download="Basics of Python - Unit 7 - File handling and data processing.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 7 · Basics of Python</span>File handling and data processing</h1><div class="notes">
+<h3 id="unit-7-1">7.1 Reading and writing files <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="155.5" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="87.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6db5">Open</text><text x="87.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">choose r, w or a</text><line x1="167.5" y1="58.0" x2="189.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="191.5" y="15" width="155.5" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="269.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#14857a">Read or write</text><text x="269.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">line by line</text><line x1="349.0" y1="58.0" x2="371.0" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="373.0" y="15" width="155.5" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="450.75" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Process</text><text x="450.75" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">split, int, add</text><line x1="530.5" y1="58.0" x2="552.5" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="554.5" y="15" width="155.5" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="632.25" y="53.7" text-anchor="middle" font-size="14" font-weight="700" fill="#6c4ab6">Close</text><text x="632.25" y="74.5" text-anchor="middle" font-size="11.5" fill="#333">with does it</text></svg><figcaption>Working with a file</figcaption></figure>
+
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Mode</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"r"</code></td>
+<td>Read (error if the file is missing)</td>
+</tr>
+<tr>
+<td><code>"w"</code></td>
+<td>Write: <strong>erases old content</strong></td>
+</tr>
+<tr>
+<td><code>"a"</code></td>
+<td>Adds at the end</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>with open("sales.txt", "w") as f:
+    f.write("Tea,400\n")
+    f.write("Coffee,900\n")
+with open("sales.txt", "a") as f:
+    f.write("Snacks,300\n")
+total = 0
+with open("sales.txt", "r") as f:
+    for line in f:
+        item, amount = line.strip().split(",")
+        total += int(amount)
+print("Total:", total)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Total: 1600
+</code></pre>
+<p><strong><code>with</code></strong> closes the file by itself. <code>\n</code> means a new line. <code>strip()</code> removes it while reading.</p>
+<h3 id="unit-7-2">7.2 CSV files <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>CSV</strong> = comma-separated values: a table as plain text. Excel can open it.</p>
+<pre><code>import csv
+rows = [["Item", "Sales"], ["Tea", 400], ["Coffee", 900]]
+with open("data.csv", "w", newline="") as f:
+    csv.writer(f).writerows(rows)
+with open("data.csv") as f:
+    for row in csv.DictReader(f):
+        if int(row["Sales"]) &gt; 500:
+            print(row["Item"], row["Sales"])
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Coffee 900
+</code></pre>
+<h3 id="unit-7-3">7.3 Data processing and errors <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="10.0" y="15" width="119.2" height="86" rx="10" fill="#e8f0fb" stroke="#2f6db5" stroke-width="2"/><text x="69.6" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6db5">Read</text><text x="69.6" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">file</text><line x1="131.2" y1="58.0" x2="153.2" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="155.2" y="15" width="119.2" height="86" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="214.79999999999998" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14857a">Clean</text><text x="214.79999999999998" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">remove bad rows</text><line x1="276.4" y1="58.0" x2="298.4" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="300.4" y="15" width="119.2" height="86" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="360.0" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#d9822b">Calculate</text><text x="360.0" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">margin, %</text><line x1="421.59999999999997" y1="58.0" x2="443.59999999999997" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="445.59999999999997" y="15" width="119.2" height="86" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="505.2" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c4ab6">Group</text><text x="505.2" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">by region</text><line x1="566.8" y1="58.0" x2="588.8" y2="58.0" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><rect x="590.8" y="15" width="119.2" height="86" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="650.4" y="54.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2e8b57">Save</text><text x="650.4" y="73.6" text-anchor="middle" font-size="10.5" fill="#333">report</text></svg><figcaption>Data processing steps</figcaption></figure>
+
+<p><strong>Steps:</strong> read → clean → calculate → group → save.</p>
+<pre><code>raw = [" 400", "600 ", "", "abc", "500"]
+clean = []
+for x in raw:
+    try:
+        clean.append(int(x))
+    except ValueError:
+        print("Skipped:", repr(x))
+print(clean, sum(clean))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Skipped: ''
+Skipped: 'abc'
+[400, 600, 500] 1500
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Error</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>Missing colon or bracket</td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>Wrong spaces</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>Variable not made</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td><code>"5" + 5</code></td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td><code>int("abc")</code></td>
+</tr>
+<tr>
+<td><code>IndexError</code></td>
+<td><code>items[10]</code> in a list of 4</td>
+</tr>
+<tr>
+<td><code>KeyError</code></td>
+<td>Missing dictionary key</td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td><code>5 / 0</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td>Wrong file name</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="pager"><a class="btn" href="unit-6.html">← Unit 6</a><a class="btn dark" href="unit-8.html">Unit 8 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

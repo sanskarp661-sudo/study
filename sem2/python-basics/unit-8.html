@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 8: Data analysis libraries (optional)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 8</b></nav><a class="dlbtn" href="unit-8.pdf" download="Basics of Python - Unit 8 - Data analysis libraries (optional).pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 8 · Basics of Python</span>Data analysis libraries (optional)</h1><div class="notes">
+<h3 id="unit-8-1">8.1 NumPy <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>What it is:</strong> fast maths on <strong>arrays</strong> (lists of numbers of one type).</p>
+<pre><code>import numpy as np
+sales = np.array([400, 600, 500, 900])
+print(sales * 1.1)
+print(sales.mean(), sales.max(), round(sales.std(), 2))
+print(sales[sales &gt; 450])
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[440. 660. 550. 990.]
+600.0 900 187.08
+[600 500 900]
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Basis</th>
+<th>List</th>
+<th>NumPy array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Types</td>
+<td>Mixed</td>
+<td>One type</td>
+</tr>
+<tr>
+<td><code>x * 2</code></td>
+<td>Repeats the list</td>
+<td>Doubles each number</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slower</td>
+<td>Much faster</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-8-2">8.2 Pandas <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="130" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">DataFrame</text><rect x="20.0" y="30.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="130.0" y="30.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><rect x="20.0" y="60.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="130.0" y="60.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">400</text><rect x="20.0" y="90.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="130.0" y="90.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><rect x="20.0" y="120.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="130.0" y="120.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">500</text><rect x="20.0" y="150.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="75" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="130.0" y="150.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="185" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text><line x1="250" y1="105" x2="438" y2="105" stroke="#44546a" stroke-width="2" marker-end="url(#ah)"/><text x="344" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">groupby(&quot;Region&quot;)</text><text x="344" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">then .sum()</text><text x="560" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Result</text><rect x="450.0" y="45.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Region</text><rect x="560.0" y="45.0" width="110.0" height="30.0" rx="0" fill="#dbe7f7" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">Sales</text><rect x="450.0" y="75.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">North</text><rect x="560.0" y="75.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">600</text><rect x="450.0" y="105.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">South</text><rect x="560.0" y="105.0" width="110.0" height="30.0" rx="0" fill="#fff" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text><rect x="450.0" y="135.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="505" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">West</text><rect x="560.0" y="135.0" width="110.0" height="30.0" rx="0" fill="#fff4d6" stroke="#b9c6d8" stroke-width="1.6"/><text x="615" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">900</text></svg><figcaption>groupby joins the two West rows: 400 + 500 = 900</figcaption></figure>
+
+<p><strong>What it is:</strong> the library for <strong>tables</strong>. <strong>Series</strong> = one column. <strong>DataFrame</strong> = the whole table.</p>
+<pre><code>import pandas as pd
+df = pd.DataFrame({
+    "Region": ["West", "North", "West", "South"],
+    "Sales": [400, 600, 500, 900],
+    "Profit": [80, 90, 100, 270]})
+print(df.head(2))
+print(df["Sales"].sum(), df["Sales"].mean())
+print(df[df["Sales"] &gt; 450])
+df["Margin"] = df["Profit"] / df["Sales"] * 100
+print(df.groupby("Region")["Sales"].sum())
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>  Region  Sales  Profit
+0   West    400      80
+1  North    600      90
+2400 600.0
+  Region  Sales  Profit
+1  North    600      90
+2   West    500     100
+3  South    900     270
+Region
+North    600
+South    900
+West     900
+Name: Sales, dtype: int64
+</code></pre>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Task</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td><code>pd.read_csv("f.csv")</code>, <code>pd.read_excel("f.xlsx")</code></td>
+</tr>
+<tr>
+<td>Look</td>
+<td><code>df.head()</code>, <code>df.info()</code>, <code>df.describe()</code></td>
+</tr>
+<tr>
+<td>Empty cells</td>
+<td><code>df.isnull().sum()</code>, <code>df.fillna(0)</code>, <code>df.dropna()</code></td>
+</tr>
+<tr>
+<td>Repeats</td>
+<td><code>df.drop_duplicates()</code></td>
+</tr>
+<tr>
+<td>Sort</td>
+<td><code>df.sort_values("Sales", ascending=False)</code></td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>df.groupby("Region")["Sales"].sum()</code></td>
+</tr>
+<tr>
+<td>Join</td>
+<td><code>pd.merge(a, b, on="ID")</code></td>
+</tr>
+<tr>
+<td>Save</td>
+<td><code>df.to_csv("out.csv", index=False)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Like Excel:</strong> filter = <code>df[...]</code>, pivot table = <code>groupby</code>, VLOOKUP = <code>merge</code>.</p>
+</div><div class="pager"><a class="btn" href="unit-7.html">← Unit 7</a><a class="btn dark" href="unit-9.html">Unit 9 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>

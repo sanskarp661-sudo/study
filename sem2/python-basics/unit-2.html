@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 2: Environment setup and basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div class="page"><div class="wrap">
+<header class="top"><a class="brand" href="../../index.html">📚 Sanskar's Study Notes</a><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="../../sem2/index.html">Semester 2</a><span>›</span><a href="../../sem2/python-basics/index.html">Basics of Python</a><span>›</span><b>Unit 2</b></nav><a class="dlbtn" href="unit-2.pdf" download="Basics of Python - Unit 2 - Environment setup and basics.pdf">⬇ Download PDF</a></header>
+<div class="lay"><aside class="side"><nav class="toc" id="toc" aria-label="On this page"></nav></aside><main class="main"><h1 class="uh"><span>Unit 2 · Basics of Python</span>Environment setup and basics</h1><div class="notes">
+<h3 id="unit-2-1">2.1 Installing Python and using IDEs <span class="star" title="likely to be asked">★</span></h3>
+<p><strong>Steps:</strong> python.org → Downloads → run the installer → tick <strong>"Add Python to PATH"</strong> → Install → open a terminal → type <code>python --version</code>.</p>
+<p><strong>IDE</strong> = one place to write, run and correct code.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>IDE</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDLE</td>
+<td>Comes with Python; small programs</td>
+</tr>
+<tr>
+<td>Jupyter Notebook</td>
+<td>Data analysis, step by step</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>In the browser, nothing to install</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>All kinds of work</td>
+</tr>
+<tr>
+<td>PyCharm</td>
+<td>Big projects</td>
+</tr>
+<tr>
+<td>Spyder</td>
+<td>Scientific work</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Install a library:</strong> <code>pip install pandas</code></p>
+<h3 id="unit-2-2">2.2 Syntax, comments, input and output <span class="star" title="likely to be asked">★</span></h3>
+<pre><code># This is a comment: Python ignores it
+name = "Asha"
+sales = 5000
+print("Hello", name)
+print(f"{name} sold ₹{sales:,}")
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Hello Asha
+Asha sold ₹5,000
+</code></pre>
+<p><strong>Rules:</strong> no semicolons; <strong>indentation</strong> (4 spaces) shows which lines belong together; capital letters matter (<code>Sales</code> and <code>sales</code> are different).</p>
+<p><strong>Input:</strong> <code>age = int(input("Your age: "))</code>. Without <code>int</code>, <code>"20" + "5"</code> becomes <code>"205"</code>.</p>
+<h3 id="unit-2-3">2.3 Variables and data types <span class="star" title="likely to be asked">★</span></h3>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 110" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="40.0" y="36.0" width="150.0" height="50.0" rx="4" fill="#e6effb" stroke="#2b6cb0" stroke-width="1.6"/><text x="115" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">5000</text><text x="115" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0" paint-order="stroke" stroke="#fff" stroke-width="3">sales</text><rect x="285.0" y="36.0" width="150.0" height="50.0" rx="4" fill="#e0f4e8" stroke="#2e8b57" stroke-width="1.6"/><text x="360" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">&quot;Asha&quot;</text><text x="360" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#2e8b57" paint-order="stroke" stroke="#fff" stroke-width="3">name</text><rect x="530.0" y="36.0" width="150.0" height="50.0" rx="4" fill="#fef3e2" stroke="#d9822b" stroke-width="1.6"/><text x="605" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3">True</text><text x="605" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b" paint-order="stroke" stroke="#fff" stroke-width="3">paid</text><text x="360" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">A variable is a box with a name on it</text></svg><figcaption>Three variables</figcaption></figure>
+<figure class="diagram"><div class="dw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="100%" style="max-width:720px" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><rect x="230.0" y="10" width="260" height="62" rx="10" fill="#d7dce2" stroke="#1f3a5f" stroke-width="2"/><text x="360.0" y="36.7" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Data types</text><text x="360.0" y="57.5" text-anchor="middle" font-size="11.5" fill="#333">what kind of value?</text><path d="M360.0,72 L360.0,100 L74.4,100 L74.4,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="124" width="128.8" height="92" rx="10" fill="#e6f5f3" stroke="#14857a" stroke-width="2"/><text x="74.4" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14857a">int</text><text x="74.4" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">25</text><path d="M360.0,72 L360.0,100 L217.20000000000002,100 L217.20000000000002,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="152.8" y="124" width="128.8" height="92" rx="10" fill="#fdf0e3" stroke="#d9822b" stroke-width="2"/><text x="217.20000000000002" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9822b">float</text><text x="217.20000000000002" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">99.5</text><path d="M360.0,72 L360.0,100 L360.0,100 L360.0,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="295.6" y="124" width="128.8" height="92" rx="10" fill="#f1ecfb" stroke="#6c4ab6" stroke-width="2"/><text x="360.0" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6c4ab6">str</text><text x="360.0" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">&quot;Pune&quot;</text><path d="M360.0,72 L360.0,100 L502.80000000000007,100 L502.80000000000007,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="438.40000000000003" y="124" width="128.8" height="92" rx="10" fill="#e9f6ee" stroke="#2e8b57" stroke-width="2"/><text x="502.80000000000007" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e8b57">bool</text><text x="502.80000000000007" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">True, False</text><path d="M360.0,72 L360.0,100 L645.6,100 L645.6,122" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah)"/><rect x="581.2" y="124" width="128.8" height="92" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="2"/><text x="645.6" y="166.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">Collections</text><text x="645.6" y="186.4" text-anchor="middle" font-size="10.5" fill="#333">list, tuple, dict, set</text></svg><figcaption>Main data types in Python</figcaption></figure>
+
+<p><strong>Variable names:</strong> letters, digits and <code>_</code>; can't begin with a digit; no spaces; not a keyword such as <code>for</code>. Right: <code>total_sales</code>. Wrong: <code>2sales</code>, <code>total sales</code>.</p>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>25</td>
+<td>Units</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>99.5</td>
+<td>Price</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>"Pune"</td>
+<td>Name</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>True</td>
+<td>Paid or not</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>[1, 2]</td>
+<td>Many values</td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td>None</td>
+<td>Empty</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>price = "250"
+print(type(price))
+price = int(price)
+print(type(price), price * 2)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>&lt;class 'str'&gt;
+&lt;class 'int'&gt; 500
+</code></pre>
+<p><strong>Type casting</strong> = changing the type: <code>int()</code>, <code>float()</code>, <code>str()</code>.</p>
+<h3 id="unit-2-4">2.4 Operators <span class="star" title="likely to be asked">★</span></h3>
+<div class="tw"><table class="nt">
+<thead>
+<tr>
+<th>Group</th>
+<th>Operators</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td><code>+ - * / // % **</code></td>
+<td><code>17 // 5</code> = 3, <code>17 % 5</code> = 2</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>== != &gt; &lt; &gt;= &lt;=</code></td>
+<td><code>5 == 5</code> is True</td>
+</tr>
+<tr>
+<td>Logical</td>
+<td><code>and or not</code></td>
+<td><code>True and False</code> is False</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td><code>= += -=</code></td>
+<td><code>x += 1</code> adds 1</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td><code>in</code>, <code>not in</code></td>
+<td><code>"a" in "asha"</code> is True</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>print(10 / 4, 10 // 4, 10 % 4, 2 ** 3)
+print(2 + 3 * 4, (2 + 3) * 4)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>2.5 2 2 8
+14 20
+</code></pre>
+<p><strong>Useful text methods:</strong> <code>upper()</code>, <code>lower()</code>, <code>strip()</code>, <code>replace()</code>, <code>split()</code>, <code>len()</code>.</p>
+<pre><code>city = " pune city "
+print(city.strip().title(), len(city))
+print("2026-12-26".split("-"))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Pune City 11
+['2026', '12', '26']
+</code></pre>
+</div><div class="pager"><a class="btn" href="unit-1.html">← Unit 1</a><a class="btn dark" href="unit-3.html">Unit 3 →</a></div></main></div>
+<footer class="foot">Prepared for Sanskar 💙 · PGDM 2025–27</footer>
+</div></div><script src="../../assets/app.js"></script></body></html>
