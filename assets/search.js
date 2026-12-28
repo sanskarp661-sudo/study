@@ -6,7 +6,7 @@
   if (window.__search) return; window.__search = true;
   const me = document.currentScript.src, base = me.slice(0, me.lastIndexOf('/') + 1), root = new URL('..', base).href;
   // Versions in the file addresses (filled in by search_data.py), so an old saved list is never mixed with new code
-  const V = {"topics": "0bdbbd33", "text": "0bdbbd33", "css": "dcb977b3"};
+  const V = {"topics": "a18ef68c", "text": "a18ef68c", "css": "dcb977b3"};
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${base}search.css?v=${V.css}`; document.head.appendChild(css);
   const wrap = document.querySelector('.wrap'); if (!wrap) return;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
